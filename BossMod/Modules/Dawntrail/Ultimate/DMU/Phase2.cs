@@ -1154,9 +1154,9 @@ sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAwa
         var assignment = partyConfig[Raid.Members[slot].ContentId];
         var msg = assignment switch
         {
-            PartyRolesConfig.Assignment.MT => "MT: Bait NEAR TB",
-            PartyRolesConfig.Assignment.OT => "OT: Bait FAR TB (outer edge)",
-            _ => "Party: Stay mid-range (2 rings from edge)"
+            PartyRolesConfig.Assignment.MT => "주탱: 가까운 탱크버스터 유도",
+            PartyRolesConfig.Assignment.OT => "부탱: 먼 탱크버스터 유도 (외곽)",
+            _ => "파티: 중간 거리 대기 (가장자리에서 두 겹 안쪽)"
         };
         hints.Add(msg, false);
     }
@@ -1246,9 +1246,9 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
         var assignment = partyConfig[Raid.Members[slot].ContentId];
         var msg = assignment switch
         {
-            PartyRolesConfig.Assignment.MT => "MT: Dodge CCW from 1 (near boss)",
-            PartyRolesConfig.Assignment.OT => "OT: Dodge CCW from 1 (outer edge)",
-            _ => "Party: Dodge CW from A (mid-range)"
+            PartyRolesConfig.Assignment.MT => "주탱: 1번부터 반시계 방향으로 회피 (보스 근처)",
+            PartyRolesConfig.Assignment.OT => "부탱: 1번부터 반시계 방향으로 회피 (외곽)",
+            _ => "파티: A부터 시계 방향으로 회피 (중간 거리)"
         };
         hints.Add(msg, false);
     }
