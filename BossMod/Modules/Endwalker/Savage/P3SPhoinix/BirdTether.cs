@@ -75,7 +75,7 @@ sealed class BirdTether(BossModule module) : BossComponent(module)
                 var tetherSource = numCharges > 0 ? p1 : bird;
                 if (tetherSource?.Tether.ID != (uint)TetherID.LargeBirdFar)
                 {
-                    hints.Add("너무 가깝습니다!);
+                    hints.Add("너무 가깝습니다!");
                 }
             }
         }
