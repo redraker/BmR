@@ -37,7 +37,7 @@ class HoodSwing(BossModule module) : Components.Cleave(module, (uint)AID.HoodSwi
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Next cleave in ~{SecondsUntilNextCast():f1}s");
+        hints.Add($"다음 부채꼴 공격까지 약 {SecondsUntilNextCast():f1}초");
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
