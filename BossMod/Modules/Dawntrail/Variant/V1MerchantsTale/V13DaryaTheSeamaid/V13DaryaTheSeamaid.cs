@@ -34,7 +34,7 @@ sealed class BigWave(BossModule module) : Components.SimpleKnockbacks(module, (u
     {
         if (IsKnockbackIntoAOE(slot, actor))
         {
-            hints.Add("About to be knocked into danger!");
+            hints.Add("넉백되어 위험 지대로 밀려납니다!");
         }
         else
         {
