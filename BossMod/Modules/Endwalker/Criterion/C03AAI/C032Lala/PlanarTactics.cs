@@ -49,12 +49,12 @@ sealed class PlanarTactics(BossModule module) : Components.GenericAOEs(module)
             Mines.Add(new(_shape, spell.LocXZ, spell.Rotation, Module.CastFinishAt(spell)));
             if (Mines.Count == 8)
             {
-                Init안전 지점();
+                InitSafespots();
             }
         }
     }
 
-    private void Init안전 지점()
+    private void InitSafespots()
     {
         WDir safeCornerOffset = default;
         var count = Mines.Count;
@@ -100,13 +100,13 @@ sealed class PlanarTacticsForcedMarch : Components.GenericForcedMarch
 
     public PlanarTacticsForcedMarch(BossModule module) : base(module)
     {
-        이동mentSpeed = 4;
+        MovementSpeed = 4;
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_rotation[slot] != default)
-            hints.Add($"회전 방향: {(_rotation[slot].Rad < 0 ? "시계 방향" : "C시계 방향")}", false);
+            hints.Add($"Rotation: {(_rotation[slot].Rad < 0 ? "시계 방향" : "반시계 방향")}", false);
         base.AddHints(slot, actor, hints);
     }
 
@@ -125,8 +125,8 @@ sealed class PlanarTacticsForcedMarch : Components.GenericForcedMarch
                     _rotationCount[slot2] = 1;
                 break;
             case (uint)SID.ForcedMarch:
-                State.GetOrAdd(actor.InstanceID).Pending이동s.Clear();
-                ActivateForced이동ment(actor, status.ExpireAt);
+                State.GetOrAdd(actor.InstanceID).PendingMoves.Clear();
+                ActivateForcedMovement(actor, status.ExpireAt);
                 break;
         }
     }
@@ -135,14 +135,14 @@ sealed class PlanarTacticsForcedMarch : Components.GenericForcedMarch
     {
         var rot = iconID switch
         {
-            (uint)IconID.PlayerRotate시계 방향 => -90f.Degrees(),
-            (uint)IconID.PlayerRotateC시계 방향 => 90f.Degrees(),
+            (uint)IconID.PlayerRotateCW => -90f.Degrees(),
+            (uint)IconID.PlayerRotateCCW => 90f.Degrees(),
             _ => default
         };
         if (rot != default && Raid.FindSlot(actor.InstanceID) is var slot && slot >= 0 && slot < _rotationCount.Length)
         {
             _rotation[slot] = rot * _rotationCount[slot];
-            AddForced이동ment(actor, _rotation[slot], 6, _activation);
+            AddForcedMovement(actor, _rotation[slot], 6, _activation);
         }
     }
 }
