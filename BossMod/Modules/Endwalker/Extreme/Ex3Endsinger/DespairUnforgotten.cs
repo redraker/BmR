@@ -21,7 +21,7 @@ sealed class DespairUnforgotten(BossModule module) : BossComponent(module)
                 break;
             case State.Spread:
             case State.Flare:
-                hints.Add("Go to edge", false);
+                hints.Add("가장자리로 이동하세요", false);
                 break;
         }
     }
