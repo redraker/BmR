@@ -113,7 +113,7 @@ sealed class BondsOfDarkness(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_partners[slot] >= 0)
-            hints.Add("Break tether!");
+            hints.Add("연결선을 끊으세요!);
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor) => _partners[pcSlot] == playerSlot ? PlayerPriority.Interesting : PlayerPriority.Irrelevant;
