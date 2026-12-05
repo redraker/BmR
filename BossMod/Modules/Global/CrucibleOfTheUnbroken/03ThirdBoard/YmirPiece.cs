@@ -91,7 +91,7 @@ sealed class ParalyzingSpikes(BossModule module) : Components.Adds(module, (uint
         {
             if (avoidBosses[i].InstanceID == actor.TargetID)
             {
-                hints.Add("Attacking boss with spikes debuff!");
+                hints.Add("가시 디버프 상태로 보스를 공격하고 있습니다!");
             }
         }
     }
@@ -145,7 +145,7 @@ sealed class VulnDown(BossModule module) : Components.Adds(module, (uint)OID.Ymi
         {
             if (avoidBosses[i].InstanceID == actor.TargetID)
             {
-                hints.Add("Attacking invincible target!");
+                hints.Add("무적 대상에게 공격하고 있습니다!");
             }
         }
     }
