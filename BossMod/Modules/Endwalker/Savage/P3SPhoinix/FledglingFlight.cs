@@ -47,7 +47,7 @@ sealed class FledglingFlight(BossModule module) : BossComponent(module)
         }
         else if (_playerAOECount[slot] > _playerDeathTollStacks[slot])
         {
-            hints.Add($"GTFO from eyes ({_playerAOECount[slot]}/{_playerDeathTollStacks[slot]})!");
+            hints.Add($"눈 장판에서 벗어나세요 ({_playerAOECount[slot]}/{_playerDeathTollStacks[slot]})!");
         }
     }
 
