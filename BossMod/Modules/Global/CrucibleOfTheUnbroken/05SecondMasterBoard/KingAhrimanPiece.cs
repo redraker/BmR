@@ -98,7 +98,7 @@ sealed class CurtainsForRank5(BossModule module) : Components.RaidwideCast(modul
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Casters.Count != 0 && WorldState.Actors.Find(WorldState.Client.ActivePet.InstanceID) is { IsDead: false })
-            hints.Add("Dismiss pet!");
+            hints.Add("소환수를 해제하세요!");
     }
 }
 
