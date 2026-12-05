@@ -53,7 +53,7 @@ sealed class ScorpionsClaw(BossModule module) : Components.Adds(module, (uint)OI
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Kill the Scorpion's Claws before Borehole finishes!");
+            hints.Add("땅굴 파기가 끝나기 전에 전갈의 집게를 처치하세요!");
         }
     }
 }
