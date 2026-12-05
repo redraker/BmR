@@ -52,10 +52,10 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
         {
             if (_playerIcons[slot] == (uint)IconID.AkanthaiWater)
             {
-                hints.Add("연결선을 끊으세요!);
+                hints.Add("연결선을 끊으세요!");
                 if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _waterExplosionRange))
                 {
-                    hints.Add("다른 플레이어에게서 떨어지세요!);
+                    hints.Add("다른 플레이어에게서 떨어지세요!");
                 }
             }
             else if (_playerIcons[slot] == (uint)IconID.AkanthaiDark)
@@ -70,7 +70,7 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
                         break;
                     }
                 }
-                hints.Add("기둥을 밟으세요!, soakedTower == null);
+                hints.Add("기둥을 밟으세요!", soakedTower == null);
             }
         }
         else
@@ -80,11 +80,11 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
             {
                 if (nextAOE.Tether.Target == actor.InstanceID)
                 {
-                    hints.Add("연결선을 끊으세요!);
+                    hints.Add("연결선을 끊으세요!");
                 }
                 if (actor.Position.InCircle(nextAOE.Position, P4S2.WreathAOERadius))
                 {
-                    hints.Add("장판에서 벗어나세요!);
+                    hints.Add("장판에서 벗어나세요!");
                 }
             }
         }
