@@ -10,7 +10,7 @@ sealed class AetherialConversion(BossModule module) : Components.CastCounter(mod
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (CurMechanic != default)
-            hints.Add($"{CurMechanic} {(FirstOffsetX < 0 ? "L->R" : "R->L")}");
+            hints.Add($"{CurMechanic} {(FirstOffsetX < 0 ? "왼쪽 → 오른쪽" : "오른쪽 → 왼쪽")}");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
