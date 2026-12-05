@@ -19,14 +19,14 @@ sealed class Synergy(BossModule module) : BossComponent(module)
             if (Module.PrimaryActor.TargetID == _targets[0]?.InstanceID)
             {
                 if (actor == _targets[0])
-                    hints.Add("Shirk!");
+                    hints.Add("기피를 사용하세요!");
                 else if (actor.Role == Role.Tank)
                     hints.Add("도발하세요!);
             }
         }
         else if (_targets[0] == actor)
         {
-            hints.Add("Stack with other tanks or press invuln!", false);
+            hints.Add("다른 탱커와 쉐어하거나 무적기를 사용하세요!", false);
         }
         else
         {
