@@ -8,7 +8,7 @@ namespace BossMod;
 public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
 {
     private const string WindowID = "###Boss module pre-pull hints";
-    private const string NeverShowTooltip = "You can turn this popup back on in this encounter's settings.";
+    private const string NeverShowTooltip = "이 팝업은 이 전투의 설정에서 다시 켤 수 있습니다.";
 
     private readonly BossModuleManager _mgr;
     private BossModule? _displayedModule;
@@ -94,7 +94,7 @@ public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
 
     private void DrawClassic(BossModule module)
     {
-        ImGui.TextWrapped("Before the pull:");
+        ImGui.TextWrapped("전투 시작 전:");
         ImGui.Separator();
         using (ImRaii.TextWrapPos(0f))
         {
