@@ -40,7 +40,7 @@ sealed class RedTether(BossModule module) : Components.BaitAwayIcon(module, new 
 
         if (actor.DistanceToPoint(source.Position) <= 30f)
         {
-            hints.Add("Stretch tether!");
+            hints.Add("줄을 늘리세요!");
         }
 
         var orbs = Module.Enemies((uint)OID.WateryGrave);
@@ -55,7 +55,7 @@ sealed class RedTether(BossModule module) : Components.BaitAwayIcon(module, new 
         var inside = orb.Position.InRect(pos, rotation, 60f, 0f, 7f);
         if (!inside)
         {
-            hints.Add("Bait through orb!");
+            hints.Add("구슬을 통과하도록 장판을 유도하세요!");
         }
     }
 }
@@ -88,7 +88,7 @@ sealed class BlueTether(BossModule module) : Components.BaitAwayIcon(module, new
 
         if (actor.DistanceToPoint(source.Position) <= 30f)
         {
-            hints.Add("Stretch tether!");
+            hints.Add("줄을 늘리세요!");
         }
 
         var orbs = Module.Enemies((uint)OID.WateryGrave);
@@ -107,7 +107,7 @@ sealed class BlueTether(BossModule module) : Components.BaitAwayIcon(module, new
         var inside = orb.Position.InRect(pos, rotation, 60f, 0f, 9f);
         if (inside)
         {
-            hints.Add("Bait away from orb!");
+            hints.Add("구슬에서 멀리 장판을 유도하세요!");
         }
     }
 }
