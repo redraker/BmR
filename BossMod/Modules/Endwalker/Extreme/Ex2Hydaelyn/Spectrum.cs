@@ -20,7 +20,7 @@ sealed class Spectrum(BossModule module) : Components.CastCounter(module, (uint)
         }
 
         if (nonTanksInRange != 0 || actor.Role != Role.Tank && tanksInRange != 0)
-            hints.Add("Spread!");
+            hints.Add("산개하세요!);
 
         if (actor.Role == Role.Tank && tanksInRange == 0)
             hints.Add("Stack with co-tank");
