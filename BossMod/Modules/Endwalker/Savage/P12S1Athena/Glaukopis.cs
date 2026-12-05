@@ -19,7 +19,7 @@ sealed class Glaukopis(BossModule module) : Components.GenericBaitAway(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.Role == Role.Tank && BossTargetsBaiter())
-            hints.Add(Module.PrimaryActor.TargetID != actor.InstanceID ? "도발하세요! : "적개심을 넘기세요!);
+            hints.Add(Module.PrimaryActor.TargetID != actor.InstanceID ? "도발하세요!" : "적개심을 넘기세요!");
         base.AddHints(slot, actor, hints);
     }
 
