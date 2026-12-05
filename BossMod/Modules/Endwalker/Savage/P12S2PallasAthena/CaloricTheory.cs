@@ -40,7 +40,7 @@ sealed class CaloricTheory1Part2(BossModule module) : Components.UniformStackSpr
         if (IsStackTarget(actor))
         {
             // TODO: do all strategies require fires to stand still here?
-            hints.Add("움직이지 마세요!, false);
+            hints.Add("움직이지 마세요!", false);
         }
         else
         {
@@ -71,7 +71,7 @@ sealed class CaloricTheory1Part3(BossModule module) : Components.UniformStackSpr
         if (IsSpreadTarget(actor))
         {
             // TODO: do all strategies require airs to stand still here?
-            hints.Add("움직이지 마세요!, false);
+            hints.Add("움직이지 마세요!", false);
         }
         else
         {
