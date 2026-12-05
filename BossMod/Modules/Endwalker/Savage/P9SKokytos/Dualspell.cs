@@ -7,7 +7,7 @@ sealed class DualspellFire(BossModule module) : Components.GenericStackSpread(mo
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_active)
-            hints.Add("Pairs");
+            hints.Add("2인조");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
