@@ -115,7 +115,7 @@ public sealed class ColumnPlannerTrackStrategy(Timeline timeline, StateMachineTr
                     ImGui.CloseCurrentPopup();
                 }
                 ImGui.Separator();
-                if (ImGui.Selectable("Hide column"))
+                if (ImGui.Selectable("열 숨기기"))
                 {
                     Width = 0;
                 }
