@@ -45,7 +45,7 @@ public enum AID : uint
     ClearCut = 33491, // AnthroposAdd->self, 2.5s cast, range 4 270-degree cone
     RayOfLightAdd = 33492, // AnthroposAdd->self, 4.0s cast, range 60 width 10 rect
     Glaukopis = 33493, // Boss->self/players, 5.0s cast, range 60 width 5 rect, tankbuster line
-    Dialogos = 33494, // Boss->players, 5.0s cast, range 6 circle, party stack
+    Dialogos = 33494, // Boss->players, 5.0s cast, range 6 circle, party 쉐어
     DialogosSpread = 33495, // Helper->players, 5.0s cast, range 6 circle
     Parthenos = 33496, // Boss->self, 7.0s cast, range 120 width 16 rect
     OnTheSoul = 33497, // Boss->self, 5.0s cast, range 60 circle
@@ -219,7 +219,7 @@ sealed class PalladionJumps(BossModule module) : Components.GenericAOEs(module, 
         base.AddHints(slot, actor, hints);
         var order = _targets.IndexOf(actor);
         if (_active && order >= 0)
-            hints.Add(order == 0 ? "Jump on you: move away from the party!" : $"Jump order: {order + 1}", order == 0 && Raid.WithoutSlot().AnyInRadiusExcluding(actor, _landing.Radius));
+            hints.Add(order == 0 ? "자신에게 도약하면 파티에서 멀리 이동하세요!" : $"도약 순서: {order + 1}", order == 0 && Raid.WithoutSlot().AnyInRadiusExcluding(actor, _landing.Radius));
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -342,7 +342,7 @@ sealed class Tiles(BossModule module) : BossComponent(module)
     }
 }
 
-sealed class PalladionArenaEdge(BossModule module) : Components.GenericAOEs(module, default, "Stay inside the octagon!")
+sealed class PalladionArenaEdge(BossModule module) : Components.GenericAOEs(module, default, "대기 inside the octagon!")
 {
     public const float OctagonRadius = 13.5f;
     private const float ShowLead = 5;
@@ -368,7 +368,7 @@ sealed class PalladionArenaEdge(BossModule module) : Components.GenericAOEs(modu
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_active && _activation > WorldState.CurrentTime)
-            hints.Add("Raidwide, then the floor outside the octagon is lethal");
+            hints.Add("전체 공격 후 팔각형 바깥 바닥은 즉사 영역입니다");
     }
 
     public override void OnMapEffect(byte index, uint state)
