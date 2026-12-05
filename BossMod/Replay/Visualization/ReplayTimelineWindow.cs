@@ -41,7 +41,7 @@ sealed class ReplayTimelineWindow : UIWindow
             ImGui.OpenPopup("config");
         }
         ImGui.SameLine();
-        if (ImGui.Button($"Save {(_colPlayers.AnyPlanModified ? "모든 변경 사항 저장" : "(변경 사항 없음)")}"))
+        if (ImGui.Button($"저장 {(_colPlayers.AnyPlanModified ? "모든 변경 사항 저장" : "(변경 사항 없음)")}"))
         {
             _colPlayers.SaveAll();
         }
