@@ -73,7 +73,7 @@ sealed class AlchemyEngine(BossModule module) : Components.Adds(module, (uint)OI
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Destroy the Alchemy Engines!");
+            hints.Add("연금술 엔진을 파괴하세요!");
         }
     }
 }
@@ -86,7 +86,7 @@ sealed class ShockingCounter(BossModule module) : BossComponent(module)
     {
         if (Active)
         {
-            hints.Add("Don't attack Be Gu during Shocking Counter!");
+            hints.Add("충격 반격 중에는 베구를 공격하지 마세요!");
         }
     }
 
@@ -165,7 +165,7 @@ sealed class Plumes(BossModule module) : BossComponent(module)
     {
         if (HasGel(actor) && NearestPlume(actor) != null)
         {
-            hints.Add("Bring the gel to a plume and kill it there!");
+            hints.Add("젤을 분출구로 유인해 그곳에서 처치하세요!");
         }
     }
 
