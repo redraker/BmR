@@ -236,7 +236,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (shieldActive)
         {
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all magic damage!");
+            hints.Add($"{Module.PrimaryActor.Name}이(가) 모든 마법 피해를 반사합니다!");
         }
     }
 
@@ -244,7 +244,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isBound)
         {
-            hints.Add("You were bound! Cleanse it with Exuviation.");
+            hints.Add("속박에 걸렸습니다! 정화의 비약으로 해제하세요.");
         }
     }
 }
