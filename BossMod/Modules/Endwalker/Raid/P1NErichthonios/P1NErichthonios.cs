@@ -19,7 +19,7 @@ public enum AID : uint
     AetherflailRL = 26080, // Boss->self, 8.0+1.0s cast, (as above), then aether explosion
     PitilessFlail = 26085, // Boss->player, 5.0s cast, range 60 width 6 rect, knockback
     TrueHolyVisual = 26086, // Boss->self, no cast, single-target
-    TrueHoly = 26087, // Helper->players, no cast, range 6 circle stack
+    TrueHoly = 26087, // Helper->players, no cast, range 6 circle 쉐어
     ShiningCells = 26089, // Boss->self, 7.0s cast, range 60 circle, raidwide and cells arena
     SlamShut = 26090, // Boss->self, 7.0s cast, range 60 circle, raidwide and square arena
     Aetherchain = 26091, // Boss->self, 5.0s cast, single-target
@@ -182,9 +182,9 @@ sealed class Intemperance(BossModule module) : Components.GenericAOEs(module)
     {
         base.AddHints(slot, actor, hints);
         if (_active && _wave < 3 && actor.FindStatus((uint)SID.HotSpell) != null)
-            hints.Add("Go to a cold quadrant!", false);
+            hints.Add("차가운 사분면으로 이동하세요!", false);
         else if (_active && _wave < 3 && actor.FindStatus((uint)SID.ColdSpell) != null)
-            hints.Add("Go to a hot quadrant!", false);
+            hints.Add("뜨거운 사분면으로 이동하세요!", false);
     }
 
     public override void OnMapEffect(byte index, uint state)
