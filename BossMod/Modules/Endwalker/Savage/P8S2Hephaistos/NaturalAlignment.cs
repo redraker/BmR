@@ -81,7 +81,7 @@ sealed class NaturalAlignment(BossModule module) : Components.GenericStackSpread
         var firstPart = CurMechanicProgress == (CurMechanicInverted ? 1 : 0);
         var hint = CurMechanic switch
         {
-            Mechanic.StackSpread => firstPart ? "Stack" : "Spread",
+            Mechanic.StackSpread => firstPart ? "Stack" : "산개",
             Mechanic.FireIce => firstPart ? "Fire" : "Ice",
             _ => ""
         };
