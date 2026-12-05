@@ -8,7 +8,7 @@ sealed class Fireworks(BossModule module) : Components.UniformStackSpread(module
     {
         if (TetheredAdds[slot] is var add && add != null)
         {
-            hints.Add($"Tether: {(add.OID is (uint)OID.NSurprisingMissile or (uint)OID.SSurprisingMissile ? "미사일" : "발톱")}", false);
+            hints.Add($"연결선: {(add.OID is (uint)OID.NSurprisingMissile or (uint)OID.SSurprisingMissile ? "미사일" : "발톱")}", false);
         }
         base.AddHints(slot, actor, hints);
     }
