@@ -26,7 +26,7 @@ sealed class FortuneFluxOrder(BossModule module) : BossComponent(module)
         var order = orderBuilder.ToString();
         if (order.Length != 0)
         {
-            hints.Add($"Order: {order}");
+            hints.Add($"순서: {order}");
         }
     }
 
