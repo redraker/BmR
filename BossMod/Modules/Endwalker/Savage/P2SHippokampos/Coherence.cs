@@ -44,14 +44,14 @@ sealed class Coherence(BossModule module) : Components.CastCounter(module, (uint
             }
             else if (_inRay.NumSetBits() < 7)
             {
-                hints.Add("Make sure ray hits everyone!");
+                hints.Add("광선이 모두에게 맞도록 하세요!");
             }
         }
         else
         {
             if (actor.Role == Role.Tank)
             {
-                hints.Add("Go in front of raid!");
+                hints.Add("파티 앞으로 이동하세요!");
             }
             else if (!_inRay[slot])
             {
