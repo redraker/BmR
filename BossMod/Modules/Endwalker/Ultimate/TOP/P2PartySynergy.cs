@@ -17,7 +17,7 @@ sealed class P2PartySynergy(BossModule module) : CommonAssignments(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (ActiveGlitch != Glitch.Unknown)
-            hints.Add($"Glitch: {ActiveGlitch}");
+            hints.Add($"글리치: {ActiveGlitch}");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
