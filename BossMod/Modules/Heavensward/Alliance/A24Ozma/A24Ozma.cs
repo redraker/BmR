@@ -196,9 +196,9 @@ class OzmasphereOrbs(BossModule module) : BossComponent(module)
             }
         }
         if (any && actor.Role == Role.Tank)
-            hints.Add("Soak Ozmasphere orbs!", false);
+            hints.Add("오즈마스피어 구슬을 받아내세요!", false);
         else if (near && actor.Role != Role.Tank)
-            hints.Add("Move away from Ozmasphere orb!", true);
+            hints.Add("오즈마스피어 구슬에서 떨어지세요!", true);
     }
 }
 
