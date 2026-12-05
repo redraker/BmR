@@ -24,7 +24,7 @@ sealed class WreathOfThorns5(BossModule module) : BossComponent(module)
 
         if (_playersOrder.Count < 8)
         {
-            hints.Add("산개하세요!, Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _impulseAOERadius));
+            hints.Add("산개하세요!", Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _impulseAOERadius));
         }
     }
 
