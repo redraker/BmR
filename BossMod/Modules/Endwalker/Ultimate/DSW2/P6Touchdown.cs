@@ -35,7 +35,7 @@ class P6TouchdownCauterize(BossModule module) : BossComponent(module)
         var nidhoggSide = NidhoggSide(actor);
         var forbiddenMask = nidhoggSide ? _boiling : _freezing;
         if (forbiddenMask[slot])
-            hints.Add("GTFO from wrong side!");
+            hints.Add("잘못된 방향에서 벗어나세요!");
 
         // note: assume both dragons are always at north side
         Actor? closestOnSide = null;
@@ -49,7 +49,7 @@ class P6TouchdownCauterize(BossModule module) : BossComponent(module)
         var isClosest = closestOnSide == actor;
         var shouldBeClosest = actor.Role == Role.Tank;
         if (isClosest != shouldBeClosest)
-            hints.Add(shouldBeClosest ? "Move closer to dragons!" : "Move away from dragons!");
+            hints.Add(shouldBeClosest ? "용에게 가까이 이동하세요!" : "용에게서 멀리 이동하세요!");
     }
 
     private bool NidhoggSide(Actor p) => p.DistanceToHitbox(_nidhogg) < p.DistanceToHitbox(_hraesvelgr);
