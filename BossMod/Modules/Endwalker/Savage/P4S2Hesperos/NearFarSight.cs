@@ -50,7 +50,7 @@ sealed class NearFarSight : BossComponent
         var shouldBeTarget = actor.Role == Role.Tank;
         var isFailing = isTarget != shouldBeTarget;
         var shouldBeNear = CurState == State.Near ? shouldBeTarget : !shouldBeTarget;
-        hints.Add(shouldBeNear ? "Stay near boss" : "Stay on max melee", isFailing);
+        hints.Add(shouldBeNear ? "보스 가까이에 머무르세요" : "최대 근접 사거리에서 대기하세요", isFailing);
         if (_inAOE[slot])
         {
             hints.Add("탱커들에게서 떨어지세요!);
