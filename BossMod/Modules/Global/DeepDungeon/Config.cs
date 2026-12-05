@@ -69,8 +69,8 @@ public sealed class AutoDDConfig : ConfigNode
     {
         foreach (var _ in tree.Node("Automatic pomander usage"))
         {
-            ImGui.TextWrapped("Highlighted pomanders will be used when a gold chest contains one that you can't carry.");
-            ImGui.TextWrapped("This feature is disabled in parties.");
+            ImGui.TextWrapped("금 상자에서 소지 한도를 초과하는 마기트가 나오면 강조 표시된 마기트를 사용합니다.");
+            ImGui.TextWrapped("파티에서는 이 기능을 사용할 수 없습니다.");
 
             for (var i = 1; i < (int)PomanderID.Count; ++i)
                 using (ImRaii.PushId($"pom{i}"))
