@@ -160,13 +160,13 @@ sealed class DebugArenaRecorder
         if (ImGui.Button("Add Vertex") && player != null)
             AddVertex(player.Position);
         ImGui.SameLine();
-        if (ImGui.Button("Undo") && ActivePolygon.Vertices.Count > 0)
+        if (ImGui.Button("실행 취소") && ActivePolygon.Vertices.Count > 0)
         {
             ActivePolygon.Vertices.RemoveAt(ActivePolygon.Vertices.Count - 1);
             MarkDirty($"Removed last vertex from polygon {_activeIndex}");
         }
         ImGui.SameLine();
-        if (ImGui.Button("Clear") && ActivePolygon.Vertices.Count > 0)
+        if (ImGui.Button("지우기") && ActivePolygon.Vertices.Count > 0)
         {
             ActivePolygon.Vertices.Clear();
             MarkDirty($"Cleared polygon {_activeIndex}");
@@ -272,7 +272,7 @@ sealed class DebugArenaRecorder
             MarkDirty("Deleted active polygon");
         }
         ImGui.SameLine();
-        if (ImGui.Button("Clear All"))
+        if (ImGui.Button("모두 지우기"))
         {
             _polygons.Clear();
             _polygons.Add(new());
