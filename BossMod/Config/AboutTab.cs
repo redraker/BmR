@@ -135,7 +135,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
         catch (Exception e)
         {
             Service.Log($"Error opening link {link}: {e}");
-            return $"링크 '{link}', open it manually in the browser.";
+            return $"링크 '{link}'을(를) 열지 못했습니다. 브라우저에서 직접 열어 주세요.";
         }
     }
 
