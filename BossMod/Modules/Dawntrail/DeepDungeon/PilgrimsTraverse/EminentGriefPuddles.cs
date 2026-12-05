@@ -106,7 +106,7 @@ abstract class LightAndDarkBase(BossModule module) : Components.GenericAOEs(modu
     {
         if (hpDifference != default)
         {
-            hints.Add($"Eater HP: {(hpDifference > 0f ? "+" : "")}{hpDifference:f1}%");
+            hints.Add($"포식자 체력 변화: {(hpDifference > 0f ? "+" : "")}{hpDifference:f1}%");
         }
     }
 
