@@ -40,15 +40,15 @@ sealed class P1FallOfFaith(BossModule module) : Components.CastCounter(module, d
     {
         var order = _playerOrder[slot];
         if (order > 4)
-            hints.Add($"Help group {(order < 7 ? 1 : 2)}", false);
+            hints.Add($"{(order < 7 ? 1 : 2)}번 그룹을 도우세요", false);
         else if (order > 0)
-            hints.Add($"Order: {order}", false);
+            hints.Add($"순서: {order}", false);
 
         foreach (var bait in ActiveBaits(slot, actor, true))
         {
             if (bait.shape.Check(actor.Position, bait.origin, bait.dir))
             {
-                hints.Add("GTFO from baited aoe!");
+                hints.Add("유도된 장판에서 벗어나세요!");
                 break;
             }
         }
