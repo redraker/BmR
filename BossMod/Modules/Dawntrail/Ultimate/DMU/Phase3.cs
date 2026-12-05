@@ -752,14 +752,14 @@ sealed class UmbraSmash(BossModule module) : Components.GenericBaitProximity(mod
 
         if (castStarted)
         {
-            hints.Add("Stack behind Exdeath for Vacuum Wave + Tank LB3", false);
+            hints.Add("진공파와 탱커 리미트 브레이크 3단계를 위해 엑스데스 뒤에서 쉐어하세요", false);
             return;
         }
 
         var slots = partyConfig.SlotsPerAssignment(Raid);
         if (slots.Length > 0 && partyConfig[Raid.Members[slot].ContentId] == PartyRolesConfig.Assignment.R1)
         {
-            hints.Add("Bait Umbra Smash opposite Wind crystal", false);
+            hints.Add("바람 수정 반대편에서 엄브라 스매시를 유도하세요", false);
         }
     }
 
@@ -900,7 +900,7 @@ sealed class UltimaBlasterLimitCut(BossModule module) : Components.GenericBaitAw
 
         if (orbNumbers[slot] >= 0)
         {
-            hints.Add($"Limit Cut #{orbNumbers[slot] + 1}: Stand on green spot", false);
+            hints.Add($"리미트 컷 #{orbNumbers[slot] + 1}: 초록색 위치에 서세요", false);
         }
     }
 
@@ -1258,11 +1258,11 @@ sealed class SlapHappyBaits(BossModule module) : Components.GenericBaitStack(mod
 
         if (isPartyStack)
         {
-            hints.Add("Slap Happy: Party Stack on safe side");
+            hints.Add("슬랩 해피: 안전한 쪽에서 파티 쉐어");
         }
         else if (isRoleStack)
         {
-            hints.Add("Slap Happy: Role Stacks (Tanks Front / Healers Mid / DPS Back)");
+            hints.Add("슬랩 해피: 역할별 쉐어 (탱커 앞 / 힐러 중앙 / 딜러 뒤)");
         }
     }
 
