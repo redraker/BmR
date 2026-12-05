@@ -456,7 +456,7 @@ sealed class AbilityInfo : CommonEnumInfo
             _points.Sort(static (b, a) => a.MinDistance.CompareTo(b.MinDistance));
         }
 
-        public void Draw(UITree tree) => tree.LeafNodes(_points, p => $"{p.MinDistance:f3}: {p.Inst.TimestampString()}");
+        public void Draw(UITree tree) => tree.LeafNodes(_points, p => $"{p.Min거리:f3}: {p.Inst.TimestampString()}");
     }
 
     sealed class ActionData
@@ -590,7 +590,7 @@ sealed class AbilityInfo : CommonEnumInfo
             {
                 if (ImGui.BeginPopupContextItem("casts-ctx"))
                 {
-                    if (ImGui.MenuItem("Copy (WPos, Angle) array"))
+                    if (ImGui.MenuItem("좌표(WPos, Angle) 배열 복사"))
                     {
                         data.Casts.Sort(static (a, b) => a.Item3.Time.Start.CompareTo(b.Item3.Time.Start));
                         var inv = CultureInfo.InvariantCulture;
