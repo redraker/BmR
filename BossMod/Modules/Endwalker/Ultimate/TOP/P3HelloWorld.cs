@@ -26,7 +26,7 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
             {
                 case PlayerRole.Defamation:
                     if (CountNearby(party, actor, 20f, PlayerRole.LocalTether, true) > 0)
-                        hints.Add("다른 플레이어에게서 떨어지세요!);
+                        hints.Add("다른 플레이어에게서 떨어지세요!");
                     break;
                 case PlayerRole.RemoteTether:
                     if (CountNearby(party, actor, 20f, PlayerRole.Defamation) > 0)
@@ -60,7 +60,7 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
             if (PendingRot(slot))
             {
                 if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, 5))
-                    hints.Add("파티에서 멀리 떨어지세요!);
+                    hints.Add("파티에서 멀리 떨어지세요!");
             }
             else
             {
