@@ -385,12 +385,12 @@ public class PartyRolesConfig : ConfigNode
 
     public override void DrawCustom(UITree tree, WorldState ws)
     {
-        if (ImGui.Button("Auto-Assign Roles"))
+        if (ImGui.Button("역할 자동 배정"))
         {
             AutoAssignRoles(ws.Party);
         }
         ImGui.SameLine();
-        ImGui.TextUnformatted("Click to automatically assign party roles based on job and party order");
+        ImGui.TextUnformatted("직업과 파티 순서에 따라 파티 역할을 자동으로 배정하려면 클릭하세요.");
 
         foreach (var _ in tree.Node("Tank auto-assign priority (drag to reorder, highest to lowest)"))
         {
@@ -464,20 +464,20 @@ public class PartyRolesConfig : ConfigNode
         if (AssignmentsPerSlot(ws.Party).Length == 0)
         {
             using var color = ImRaii.PushColor(ImGuiCol.Text, Colors.TextColor2);
-            ImGui.TextUnformatted("Invalid assignments: there should be exactly one raid member per role");
+            ImGui.TextUnformatted("역할마다 파티원이 정확히 한 명씩 배정되어야 합니다.");
         }
         else
         {
             using var color = ImRaii.PushColor(ImGuiCol.Text, Colors.TextColor4);
-            ImGui.TextUnformatted("All good!");
+            ImGui.TextUnformatted("문제없습니다!");
         }
 
-        if (ImGui.Button("Clear all assignments"))
+        if (ImGui.Button("모든 배정 지우기"))
         {
             Assignments.Clear();
             Modified.Fire();
         }
         ImGui.SameLine();
-        ImGui.TextUnformatted("Clears all assignments, for example to debloat config file size.");
+        ImGui.TextUnformatted("모든 배정을 지웁니다. 예를 들어 설정 파일 크기를 줄일 때 사용합니다.");
     }
 }
