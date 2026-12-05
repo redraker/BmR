@@ -59,7 +59,7 @@ sealed class SwordQuiverLaceration(BossModule module) : Components.CastCounter(m
                 ++mismatch;
         }
         if (match != 0 || mismatch != 1)
-            hints.Add("Spread by roles!");
+            hints.Add("역할별로 산개하세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
