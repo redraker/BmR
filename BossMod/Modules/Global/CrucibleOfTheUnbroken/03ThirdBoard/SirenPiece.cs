@@ -69,7 +69,7 @@ sealed class CrawlingPiece(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Bind) != null)
         {
-            hints.Add("Kill the crawler holding you!");
+            hints.Add("자신을 붙잡은 크롤러를 처치하세요!");
         }
     }
 
