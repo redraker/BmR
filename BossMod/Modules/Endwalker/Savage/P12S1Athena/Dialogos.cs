@@ -38,11 +38,11 @@ sealed class Dialogos(BossModule module) : Components.UniformStackSpread(module,
         {
             if (Spreads[0].Target == actor)
             {
-                hints.Add(_type == Type.TankOutPartyIn ? "더 가까이 이동하세요! : "더 멀리 이동하세요!);
+                hints.Add(_type == Type.TankOutPartyIn ? "더 가까이 이동하세요!" : "더 멀리 이동하세요!");
             }
             else if (actor.Role == Role.Tank)
             {
-                hints.Add(_type == Type.TankOutPartyIn ? "더 멀리 이동하세요! : "더 가까이 이동하세요!);
+                hints.Add(_type == Type.TankOutPartyIn ? "더 멀리 이동하세요!" : "더 가까이 이동하세요!");
             }
         }
     }
