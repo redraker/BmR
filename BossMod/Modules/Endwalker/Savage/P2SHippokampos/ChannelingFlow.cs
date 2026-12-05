@@ -39,18 +39,18 @@ sealed class ChannelingFlow(BossModule module) : BossComponent(module)
             }
 
             if (numPartners == 0)
-                hints.Add("Aim to hit partner!");
+                hints.Add("파트너에게 맞도록 유도하세요!");
             if (numPartners > 1 || numClipped > 0)
-                hints.Add("Avoid clipping irrelevant players!");
+                hints.Add("대상이 아닌 플레이어에게 공격이 스치지 않게 하세요!");
             if (minDistance < 20) // TODO: verify min range
-                hints.Add("Too close to partner!");
+                hints.Add("파트너와 너무 가깝습니다!");
         }
 
         foreach (var (s, p) in Raid.WithSlot(false, true, true))
         {
             if (SlotActive(s) && p != actor && p != partner && actor.Position.InRect(p.Position, _arrows[s].Item1, 50f, default, _typhoonHalfWidth))
             {
-                hints.Add("GTFO from imminent flow!");
+                hints.Add("곧 발생할 물살 공격에서 벗어나세요!");
                 break;
             }
         }
