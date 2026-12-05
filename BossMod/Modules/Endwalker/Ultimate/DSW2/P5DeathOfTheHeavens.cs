@@ -12,7 +12,7 @@ sealed class P5DeathOfTheHeavensDooms(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Dooms[slot])
-            hints.Add("Doom", false);
+            hints.Add("죽음의 선고", false);
     }
 
     // note: we could also use status, but it appears slightly later
