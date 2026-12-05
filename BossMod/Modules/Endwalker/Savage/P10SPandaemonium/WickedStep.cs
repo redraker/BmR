@@ -36,7 +36,7 @@ sealed class WickedStep(BossModule module) : Components.GenericKnockback(module)
         var soaking = (_towers[0]?.Position.InCircle(actor.Position, _towerRadius) ?? false) || (_towers[1]?.Position.InCircle(actor.Position, _towerRadius) ?? false);
         var shouldSoak = actor.Role == Role.Tank;
         if (soaking != shouldSoak)
-            hints.Add(shouldSoak ? "기둥을 밟으세요! : "기둥에서 벗어나세요!);
+            hints.Add(shouldSoak ? "기둥을 밟으세요!" : "기둥에서 벗어나세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
