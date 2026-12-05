@@ -46,7 +46,7 @@ sealed class PureOfHeartSkyblindBait(BossModule module) : BossComponent(module)
             {
                 if (!_baiters[s] && p.Position.InCircle(actor.Position, _radius))
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("파티에서 멀리 떨어지세요!);
                     break;
                 }
             }
