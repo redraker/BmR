@@ -29,7 +29,7 @@ sealed class Cursekeeper(BossModule module) : Components.GenericBaitAway(module,
     {
         if (actor.Role == Role.Tank && Module.PrimaryActor.TargetID == prevTarget)
         {
-            hints.Add(prevTarget != actor.InstanceID ? "Provoke!" : "Pass aggro!");
+            hints.Add(prevTarget != actor.InstanceID ? "도발하세요!" : "적개심을 넘기세요!");
         }
         base.AddHints(slot, actor, hints);
     }
