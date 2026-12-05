@@ -280,8 +280,8 @@ public sealed class ConfigRoot
         selectedField = null;
         if (args.Length == 0)
         {
-            result.Add("사용법: /bmr cfg <config-type> <field> <value>");
-            result.Add("config-type과 field는 줄여 쓸 수 있습니다. 사용할 수 있는 config-type:");
+            result.Add("Usage: /bmr cfg <config-type> <field> <value>");
+            result.Add("Both config-type and field can be shortened. Valid config-types:");
             foreach (var type in _nodes.Keys)
                 result.Add($"- {type.Name}");
             return false;
@@ -321,8 +321,8 @@ public sealed class ConfigRoot
         var fields = GeneratedConfigMetadata.Get(selectedNode).DisplayFields;
         if (args.Length == 1)
         {
-            result.Add("사용법: /bmr cfg <config-type> <field> <value>");
-            result.Add($"{selectedNode.GetType().Name}에서 사용할 수 있는 필드:");
+            result.Add("Usage: /bmr cfg <config-type> <field> <value>");
+            result.Add($"Valid fields for {selectedNode.GetType().Name}:");
             foreach (var field in fields)
                 result.Add($"- {field.Name}");
             return false;
