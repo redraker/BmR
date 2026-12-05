@@ -177,7 +177,7 @@ sealed class Chess(BossModule module) : Components.GenericAOEs(module)
             return;
         if (distancesPending[slot] != default)
         {
-            hints.Add("Prepare for movement!", false);
+            hints.Add("이동에 대비하세요!", false);
             return;
         }
         var aoes = ActiveAOEs(slot, actor);
@@ -194,7 +194,7 @@ sealed class Chess(BossModule module) : Components.GenericAOEs(module)
                 break;
             }
         }
-        hints.Add("Move to a safe tile!", !isInside);
+        hints.Add("안전한 칸으로 이동하세요!", !isInside);
     }
 
     private readonly List<ShapeDistance> _forbiddenBuffer = [];
