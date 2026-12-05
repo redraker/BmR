@@ -98,9 +98,9 @@ sealed class P4MirageDive(BossModule module) : Components.CastCounter(module, (u
         {
             // note: not showing this hint, since typically pc will wait until someone swaps the color
             //if (_forbidden[slot])
-            //    hints.Add("연결선을 넘기세요!);
+            //    hints.Add("연결선을 넘기세요!");
             if (!_forbidden[slot] && Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radius))
-                hints.Add("파티에서 멀리 떨어지세요!);
+                hints.Add("파티에서 멀리 떨어지세요!");
         }
         else if (AnyBaiterInRadius(actor.Position))
         {
