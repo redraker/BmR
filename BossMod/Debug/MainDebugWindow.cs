@@ -372,7 +372,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         ImGui.BeginTable("items", 3, ImGuiTableFlags.Resizable | ImGuiTableFlags.RowBg);
         ImGui.TableSetupColumn("ID", ImGuiTableColumnFlags.WidthFixed, 30);
         ImGui.TableSetupColumn("Quant", ImGuiTableColumnFlags.WidthFixed, 30);
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableHeadersRow();
         foreach (var (k, i) in ws.Client.Inventory)
         {
@@ -455,7 +455,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         ImGui.TextUnformatted($"StD: {overall.StdDevCurrent:f3} (current) / {overall.StdDevCurrent:f3} (predicted)");
 
         ImGui.BeginTable("partyhealth", 4, ImGuiTableFlags.Resizable);
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableSetupColumn("HP");
         ImGui.TableSetupColumn("Type");
         ImGui.TableHeadersRow();
