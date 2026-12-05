@@ -17,9 +17,9 @@ sealed class P3FiendishWail(BossModule module) : Components.CastCounter(module, 
         var wantToSoak = _physResistMask.Any() ? _physResistMask[slot] : actor.Role == Role.Tank;
         var soaking = _towers.AnyInRadius(actor.Position, _radius);
         if (wantToSoak)
-            hints.Add("기둥을 밟으세요!, !soaking);
+            hints.Add("기둥을 밟으세요!", !soaking);
         else
-            hints.Add("기둥에서 벗어나세요!, soaking);
+            hints.Add("기둥에서 벗어나세요!", soaking);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
