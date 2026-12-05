@@ -32,7 +32,7 @@ sealed class VengefulBelone(BossModule module) : BossComponent(module)
         var ruinCount = _playerRuinCount[slot];
         if (ruinCount > 2 || ruinCount == 2 && _playerActingRole[slot] != Role.None)
         {
-            hints.Add("Failed orbs...");
+            hints.Add("구슬 처리 실패...");
         }
 
         if (NearLethalOrb(slot, actor))
