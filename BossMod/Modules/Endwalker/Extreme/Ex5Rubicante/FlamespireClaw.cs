@@ -27,7 +27,7 @@ sealed class FlamespireClaw(BossModule module) : Components.GenericBaitAway(modu
                 _ => NumCasts is 0 or 1,
             };
             if (shouldBeTethered != _tethers[slot])
-                hints.Add(shouldBeTethered ? "연결선을 가로채세요! : "연결선을 넘기세요!);
+                hints.Add(shouldBeTethered ? "연결선을 가로채세요!" : "연결선을 넘기세요!");
         }
     }
 
