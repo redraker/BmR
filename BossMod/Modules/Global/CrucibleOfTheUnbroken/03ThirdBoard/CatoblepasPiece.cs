@@ -409,7 +409,7 @@ public sealed class CatoblepasPiece(WorldState ws, Actor primary) : BossModule(w
 [ConfigDisplay(Order = 0x10, Parent = typeof(GlobalConfig))]
 public sealed class CatoblepasPieceConfig : ConfigNode
 {
-    [PropertyDisplay("??? ?? ?? ??? ???? ?? ?????")]
+    [PropertyDisplay("도넛형 범위 공격 안으로 달려들어 일찍 발동시키기")]
     public bool PopDonut = false;
 }
 
