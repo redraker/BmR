@@ -851,7 +851,7 @@ public sealed unsafe class DebugCollision() : IDisposable
         }
 
         var module = Framework.Instance()->BGCollisionModule;
-        ImGui.TextUnformatted($"Module: {(nint)module:X}->{(nint)module->SceneManager:X} ({module->SceneManager->NumScenes} scenes, {module->LoadInProgressCounter} loads)");
+        ImGui.TextUnformatted($"모듈: {(nint)module:X}->{(nint)module->SceneManager:X} ({module->SceneManager->NumScenes} scenes, {module->LoadInProgressCounter} loads)");
         ImGui.TextUnformatted($"Streaming: {SphereStr(module->ForcedStreamingSphere)} / {SphereStr(module->SceneManager->StreamingSphere)}");
         _visualizeCenterXZ = new(module->ForcedStreamingSphere.X, module->ForcedStreamingSphere.Z);
 
