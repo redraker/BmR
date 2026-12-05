@@ -185,7 +185,7 @@ sealed class FloorAOEs(BossModule module) : Components.GenericAOEs(module)
 
         var onBottomFloor = actor.PosRot.Y < -890f;
         var shouldBeOnBottom = desired == 0;
-        hints.Add(shouldBeOnBottom ? "Be on bottom floor!" : "Be on top floor!", onBottomFloor != shouldBeOnBottom);
+        hints.Add(shouldBeOnBottom ? "아래층에 있으세요!" : "위층에 있으세요!", onBottomFloor != shouldBeOnBottom);
     }
 }
 
