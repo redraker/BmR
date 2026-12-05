@@ -19,7 +19,7 @@ sealed class EngravementOfSoulsTethers(BossModule module) : Components.GenericBa
     {
         base.AddHints(slot, actor, hints);
         if (States[slot].TooClose)
-            hints.Add("Stretch the tether!");
+            hints.Add("연결선을 늘리세요!);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
