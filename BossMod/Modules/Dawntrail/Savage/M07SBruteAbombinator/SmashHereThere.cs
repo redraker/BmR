@@ -7,7 +7,7 @@ sealed class BrutalSmash(BossModule module) : Components.GenericSharedTankbuster
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (Source != null)
-            hints.Add($"Proximity shared tankbuster");
+            hints.Add($"근접형 쉐어 탱크 버스터");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -30,25 +30,25 @@ sealed class BrutalSmash(BossModule module) : Components.GenericSharedTankbuster
                         break;
                     }
                 }
-                hints.Add("Stack with other tanks or press invuln!", !otherTanksInAOE);
+                hints.Add("다른 탱커와 함께 맞거나 무적기를 사용하세요!", !otherTanksInAOE);
             }
             else
             {
-                hints.Add(close ? "Move further away from boss!" : "Move closer to boss!");
+                hints.Add(close ? "보스에게서 더 멀리 이동하세요!" : "보스에게 더 가까이 이동하세요!");
             }
         }
         else if (actor.Role == Role.Tank)
         {
             if (Target.Role != Role.Tank)
             {
-                hints.Add(!close ? "Move further away from boss!" : "Move closer to boss!");
+                hints.Add(!close ? "보스에게서 더 멀리 이동하세요!" : "보스에게 더 가까이 이동하세요!");
             }
             else
-                hints.Add("Stack with tank!", !InAOE(actor));
+                hints.Add("탱커와 함께 모이세요!", !InAOE(actor));
         }
         else if (Target.Role == Role.Tank)
         {
-            hints.Add("GTFO from tank!", InAOE(actor));
+            hints.Add("탱커에게서 떨어지세요!", InAOE(actor));
         }
         bool InAOE(Actor actor) => Source != null && Target != null && Shape.Check(actor.Position, Target);
     }
