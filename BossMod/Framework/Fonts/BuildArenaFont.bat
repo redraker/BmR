@@ -26,7 +26,7 @@ if not exist "%GEN%" (
     exit /b 1
 )
 if not defined TEXT_FONT (
-    set "TEXT_FONT=%HERE%Source\Inter-SemiBold.otf"
+    set "TEXT_FONT=%HERE%..\..\..\Data\NotoSansCJKjp-Medium.otf"
 )
 if not defined ICON_FONT (
     set "ICON_FONT=%HERE%Source\Font Awesome 7 Free-Solid-900.otf"
@@ -46,7 +46,7 @@ echo Generating immutable BossMod arena MSDF atlas...
   -font "%TEXT_FONT%" -fontname ArenaText -charset "%HERE%arena-text.charset" ^
   -and ^
   -font "%ICON_FONT%" -fontname ArenaIcons -charset "%HERE%arena-icons.charset" ^
-  -type msdf -format bin -size 64 -pxrange 8 -yorigin bottom -potr ^
+  -type msdf -format bin -size 32 -pxrange 8 -yorigin bottom -potr ^
   -imageout "%OUT%\arena_font_msdf.rgb" ^
   -json "%OUT%\arena_font_msdf.json"
 if errorlevel 1 (
@@ -61,3 +61,4 @@ echo   %OUT%\arena_font_msdf.json
 echo.
 echo Recompile text_ps.hlsl after changing -pxrange; the shader currently expects 8.
 exit /b 0
+
