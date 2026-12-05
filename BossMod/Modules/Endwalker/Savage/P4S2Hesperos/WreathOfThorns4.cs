@@ -102,7 +102,7 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
                     sb.Append(" -> ");
                 sb.Append(WorldState.Actors.Find(_darkOrder[i].Tether.Target)?.Name ?? "???");
             }
-            hints.Add($"Dark order: {sb}");
+            hints.Add($"어둠 순서: {sb}");
         }
     }
 
