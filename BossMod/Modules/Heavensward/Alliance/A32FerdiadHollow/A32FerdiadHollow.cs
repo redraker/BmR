@@ -231,7 +231,7 @@ class DebilitatorPuddles(BossModule module) : BossComponent(module)
         {
             if (_puddles[i].isWater == targetWater)
             {
-                hints.Add(targetWater ? "Flip Blue (Water) circles to Red!" : "Flip Red (Fire) circles to Blue!");
+                hints.Add(targetWater ? "파란색(물) 원을 빨간색으로 바꾸세요!" : "빨간색(불) 원을 파란색으로 바꾸세요!");
                 break;
             }
         }
