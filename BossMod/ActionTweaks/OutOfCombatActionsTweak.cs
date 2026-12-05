@@ -1,4 +1,4 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 [ConfigDisplay(Name = "Automatic out-of-combat utility actions", Parent = typeof(ActionTweaksConfig), Order = -10, Tags = ["peloton"])]
 class OutOfCombatActionsConfig : ConfigNode
@@ -6,7 +6,7 @@ class OutOfCombatActionsConfig : ConfigNode
     [PropertyDisplay("사용")]
     public bool Enabled = false;
 
-    [PropertyDisplay("Auto use Peloton when moving out of combat")]
+    [PropertyDisplay("??? ? ??? ? ??? ???? ??")]
     public bool AutoPeloton = false;
 }
 
@@ -86,3 +86,4 @@ public sealed class OutOfCombatActionsTweak : IDisposable
         }
     }
 }
+
