@@ -25,7 +25,7 @@ public static class UIStrategyValue
                     $"Option: {opt.UIName}",
                     $"Comment: {value.Comment}",
                     $"Priority: {(float.IsNaN(t.PriorityOverride) ? $"default ({opt.DefaultPriority:f})" : t.PriorityOverride.ToString("f"))}",
-                    $"Target: {PreviewTarget(t, moduleInfo)}"
+                    $"대상: {PreviewTarget(t, moduleInfo)}"
                 ];
             default:
                 return [];
