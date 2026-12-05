@@ -23,7 +23,7 @@ sealed class Garuda(BossModule module) : BossComponent(module)
         if (_eots != null)
             hints.Add("Stand near inner edge", _aoeEOTS.Check(actor.Position, _eots));
         else if (_aoeGeocrush.Check(actor.Position, _geocrush))
-            hints.Add("Go to edge!");
+            hints.Add("가장자리로 이동하세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
