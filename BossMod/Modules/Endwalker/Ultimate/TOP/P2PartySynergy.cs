@@ -30,7 +30,7 @@ sealed class P2PartySynergy(BossModule module) : CommonAssignments(module)
             if (distSq < range.min * range.min)
                 hints.Add("파트너에게서 멀리 이동하세요!");
             else if (distSq > range.max * range.max)
-                hints.Add("파트너에게 가까이 이동하세요!);
+                hints.Add("파트너에게 가까이 이동하세요!");
         }
     }
 
