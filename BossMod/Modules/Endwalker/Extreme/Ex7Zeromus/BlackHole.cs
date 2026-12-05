@@ -22,7 +22,7 @@ sealed class BlackHole(BossModule module) : BossComponent(module)
                 var p = party[i];
                 if (p != actor && p.Position.InCircle(actor.Position, _startingRadius))
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("파티에서 멀리 떨어지세요!);
                     break;
                 }
             }
