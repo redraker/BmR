@@ -59,21 +59,21 @@ sealed class WreathOfThorns3(BossModule module) : BossComponent(module)
             var soakedTower = (CurState == State.RangedTowers ? RangedTowers : MeleeTowers).FirstInRadius(actor.Position, P4S2.WreathTowerRadius);
             if (shouldSoakTower)
             {
-                hints.Add("기둥을 밟으세요!, soakedTower == null);
+                hints.Add("기둥을 밟으세요!", soakedTower == null);
             }
             else if (soakedTower != null)
             {
-                hints.Add("기둥에서 벗어나세요!);
+                hints.Add("기둥에서 벗어나세요!");
             }
         }
 
         if (_playersInAOE[slot])
         {
-            hints.Add("장판에서 벗어나세요!);
+            hints.Add("장판에서 벗어나세요!");
         }
         if (NumCones == NumJumps && actor == _jumpTarget && _playersInAOE.Any())
         {
-            hints.Add("파티에서 멀리 떨어지세요!);
+            hints.Add("파티에서 멀리 떨어지세요!");
         }
         if (NumCones != NumJumps && actor == _jumpTarget && _coneTargets[slot])
         {
