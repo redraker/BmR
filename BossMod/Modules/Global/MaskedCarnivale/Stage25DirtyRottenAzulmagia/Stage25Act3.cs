@@ -59,7 +59,7 @@ sealed class Web(BossModule module) : BossComponent(module)
     {
         if (casting)
         {
-            hints.Add("Bait the Meteor to the edge of the arena!\nUse Loom to escape or Diamondback to survive.");
+            hints.Add("운석을 투기장 가장자리로 유도하세요!\n도약 이동으로 피하거나 다이아몬드백으로 버티세요.");
         }
     }
 }
@@ -140,11 +140,11 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (repellingSprayActive)
         {
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all magic damage!");
+            hints.Add($"{Module.PrimaryActor.Name}이(가) 모든 마법 피해를 반사합니다!");
         }
         else if (iceSpikesActive)
         {
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all physical damage!");
+            hints.Add($"{Module.PrimaryActor.Name}이(가) 모든 물리 피해를 반사합니다!");
         }
     }
 
@@ -152,7 +152,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isDoomed)
         {
-            hints.Add("You were doomed! Cleanse it with Exuviation or finish the act fast.");
+            hints.Add("죽음의 선고에 걸렸습니다! 정화의 비약으로 해제하거나 빠르게 단계를 끝내세요.");
         }
     }
 }
