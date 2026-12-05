@@ -173,7 +173,7 @@ abstract class BaitAway(BossModule module) : Components.GenericBaitAway(module)
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away!");
+            hints.Add("떨어져서 유도하세요!");
         }
     }
 
