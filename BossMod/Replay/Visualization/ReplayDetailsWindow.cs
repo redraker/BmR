@@ -96,7 +96,7 @@ sealed class ReplayDetailsWindow : UIWindow
             }
         }
 
-        ImGui.TextUnformatted($"Num loaded modules: {_mgr.LoadedModules.Count}, num active modules: {activeModuleCount}, num pending modules: {_mgr.PendingModules.Count}, active module: {_mgr.ActiveModule?.GetType()}, zone module: {_zmm.ActiveModule?.GetType()}");
+        ImGui.TextUnformatted($"불러온 모듈 수: {_mgr.LoadedModules.Count}, 활성 모듈 수: {activeModuleCount}, 대기 중인 모듈 수: {_mgr.PendingModules.Count}, 활성 모듈: {_mgr.ActiveModule?.GetType()}, 구역 모듈: {_zmm.ActiveModule?.GetType()}");
         if (_zmm.ActiveModule != null)
         {
             // TODO: reconsider where this is all drawn...
@@ -171,7 +171,7 @@ sealed class ReplayDetailsWindow : UIWindow
                 var povOffset = pov.Position - _mgr.ActiveModule.Center;
                 povOffsetString = $"{povOffset} [R={povOffset.Length():f3}, dir={Angle.FromDirection(povOffset)}]";
             }
-            ImGui.TextUnformatted($"Current state: {_mgr.ActiveModule.StateMachine.ActiveState?.ID:X}, Time since pull: {_mgr.ActiveModule.StateMachine.TimeSinceActivation:f3}, Draw time: {(drawTimerPost - drawTimerPre).TotalMilliseconds:f3}ms, Components: {compList}, Player offset: {povOffsetString}");
+            ImGui.TextUnformatted($"현재 상태: {_mgr.ActiveModule.StateMachine.ActiveState?.ID:X}, 전투 시작 후 경과: {_mgr.ActiveModule.StateMachine.TimeSinceActivation:f3}, 그리기 시간: {(drawTimerPost - drawTimerPre).TotalMilliseconds:f3}ms, 구성 요소: {compList}, 플레이어 오프셋: {povOffsetString}");
         }
 
         if (!drawnGauge)
@@ -417,14 +417,14 @@ sealed class ReplayDetailsWindow : UIWindow
             {
                 if (hoverTime >= e.Time.Start && hoverTime <= e.Time.End)
                 {
-                    ImGui.TextUnformatted($"{BossModuleRegistry.FindByOID(e.OID)?.ModuleType.Name ?? $"{e.OID:X}"}: pull+{FormatSpan(hoverTime - e.Time.Start)}");
+                    ImGui.TextUnformatted($"{BossModuleRegistry.FindByOID(e.OID)?.ModuleType.Name ?? $"{e.OID:X}"}: 전투 시작+{FormatSpan(hoverTime - e.Time.Start)}");
                 }
             }
             foreach (var m in _player.Replay.UserMarkers)
             {
                 if (Math.Abs((hoverTime - m.Timestamp).TotalSeconds) <= margin)
                 {
-                    ImGui.TextUnformatted($"Marker: {m.Text}");
+                    ImGui.TextUnformatted($"표식: {m.Text}");
                 }
             }
         }
@@ -518,7 +518,7 @@ sealed class ReplayDetailsWindow : UIWindow
             }
         }
 
-        ImGui.TextUnformatted($"{(actor.PendingKnockbacks.Count > 0 ? "Knockbacks pending, " : "")}{(actor.MountId != 0 ? $"Mounted ({actor.MountId}), " : "")}{numRealStatuses} + {actor.PendingStatuses.Count} statuses, {actor.PendingDispels.Count} dispels, {numIncoming} incoming effects");
+        ImGui.TextUnformatted($"{(actor.PendingKnockbacks.Count > 0 ? "Knockbacks pending, " : "")}{(actor.MountId != 0 ? $"Mounted ({actor.MountId}), " : "")}{numRealStatuses} + {actor.PendingStatuses.Count} 상태 효과, {actor.PendingDispels.Count} 해제, {numIncoming} 예정된 효과");
         if (ImGui.IsItemHovered() && numRealStatuses + actor.PendingStatuses.Count + actor.PendingDispels.Count + numIncoming > 0)
         {
             using var tooltip = ImRaii.Tooltip();
