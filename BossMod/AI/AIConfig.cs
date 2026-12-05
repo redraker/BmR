@@ -8,7 +8,7 @@ public enum AIMovementMode
     PositionalOnly
 }
 
-[ConfigDisplay(Name = "Automovement", Order = 7)]
+[ConfigDisplay(Name = "자동 이동", Order = 7)]
 sealed class AIConfig : ConfigNode
 {
     [PropertyDisplay("따라갈 파티원", tooltip: "자동 이동을 켰을 때 AI가 따라가고 지원할 파티원입니다. 보통 자신을 선택합니다.", renderer: typeof(AIFollowSlotRenderer))]
