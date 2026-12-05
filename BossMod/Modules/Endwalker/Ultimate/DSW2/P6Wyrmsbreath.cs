@@ -30,7 +30,7 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
         else
         {
             if (_tooClose[slot])
-                hints.Add("Stretch the tether!");
+                hints.Add("연결선을 늘리세요!);
 
             var partner = IgnoredPartner(slot, actor);
             var baitsOn = CollectionsMarshal.AsSpan(ActiveBaitsOn(actor));
@@ -48,7 +48,7 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
                 }
             }
             if (clipsRaid)
-                hints.Add("Bait away from raid!");
+                hints.Add("파티에서 떨어져 유도하세요!);
             var baitsNotOn = CollectionsMarshal.AsSpan(ActiveBaitsNotOn(actor));
             for (var i = 0; i < baitsNotOn.Length; ++i)
             {
