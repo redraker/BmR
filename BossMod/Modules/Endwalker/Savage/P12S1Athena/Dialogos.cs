@@ -51,7 +51,7 @@ sealed class Dialogos(BossModule module) : Components.UniformStackSpread(module,
     {
         if (_type != Type.None && NumCasts < 2)
         {
-            hints.Add(_type == Type.TankOutPartyIn ? "Tank out, party in" : "Tank in, party out");
+            hints.Add(_type == Type.TankOutPartyIn ? "탱커는 바깥, 파티는 안쪽" : "탱커는 안쪽, 파티는 바깥");
         }
     }
 
