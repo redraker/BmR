@@ -90,7 +90,7 @@ sealed class StateTransitionTimings
     public void Draw(UITree tree)
     {
         Action? actions = null;
-        ImGui.Checkbox("Show transitions to end", ref _showTransitionsToEnd);
+        ImGui.Checkbox("끝까지의 전환 표시", ref _showTransitionsToEnd);
         foreach (var n in tree.Node("Encounters", _encounters.Count == 0))
         {
             tree.LeafNodes(_encounters, e => $"{e.Item1.Path} @ {e.Item2.Time.Start:O} ({e.Item2.Time.Duration:f3}s)", e => EncounterContextMenu(e.Item2, ref actions));
@@ -98,7 +98,7 @@ sealed class StateTransitionTimings
 
         foreach (var n in tree.Node("Errors", _errors.Count == 0))
         {
-            ImGui.InputFloat("Last seconds to ignore", ref _lastSecondsToIgnore);
+            ImGui.InputFloat("무시할 마지막 시간 (초)", ref _lastSecondsToIgnore);
             tree.LeafNodes(FilterErrors(), error => $"{LocationString(error.Item1, error.Item2, error.Item3.Timestamp)} [{error.Item3.CompType}] {error.Item3.Message}");
         }
 
@@ -179,7 +179,7 @@ sealed class StateTransitionTimings
 
     private void EncounterContextMenu(Replay.Encounter enc, ref Action? actions)
     {
-        if (ImGui.MenuItem("Ignore this encounter"))
+        if (ImGui.MenuItem("이 전투 무시"))
         {
             actions += () =>
             {
@@ -201,7 +201,7 @@ sealed class StateTransitionTimings
 
     private void TransitionContextMenu(StateMetrics state, uint to, TransitionMetrics trans, UITree tree, ref Action? actions)
     {
-        if (ImGui.MenuItem("Ignore this transition"))
+        if (ImGui.MenuItem("이 전환 무시"))
         {
             actions += () =>
             {
@@ -213,7 +213,7 @@ sealed class StateTransitionTimings
                 state.Transitions.Remove(to);
             };
         }
-        if (_selected is TransitionMetrics dest && trans != dest && ImGui.MenuItem("Merge to selected transition"))
+        if (_selected is TransitionMetrics dest && trans != dest && ImGui.MenuItem("선택한 전환에 병합"))
         {
             dest.Instances.AddRange(trans.Instances);
             RecalculateMetrics(dest);
@@ -225,7 +225,7 @@ sealed class StateTransitionTimings
 
     private void TransitionInstanceContextMenu(StateMetrics state, uint to, TransitionMetrics trans, TransitionMetric metric, ref Action? actions)
     {
-        if (ImGui.MenuItem("Ignore this instance"))
+        if (ImGui.MenuItem("이 전투 기록 무시"))
         {
             actions += () =>
             {
