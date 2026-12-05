@@ -24,7 +24,7 @@ sealed class VoiceOfThunder(BossModule module) : BossComponent(module)
         var orbs = GetOrbs(Module);
         var count = orbs.Count;
         if (count != 0)
-            hints.Add("Soak the orbs!");
+            hints.Add("구체를 받으세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
