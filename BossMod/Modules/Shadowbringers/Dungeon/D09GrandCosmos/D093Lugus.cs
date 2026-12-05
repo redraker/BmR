@@ -113,7 +113,7 @@ class MortalFlame(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (burning[slot])
-            hints.Add("Pass flames debuff to furniture!");
+            hints.Add("화염 디버프를 가구에 넘기세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
