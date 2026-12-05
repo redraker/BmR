@@ -1,15 +1,15 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 [ConfigDisplay(Name = "Smart character orientation", Parent = typeof(ActionTweaksConfig), Order = -20)]
 class SmartRotationConfig : ConfigNode
 {
-    [PropertyDisplay("사용", tooltip: "Replace in-game 'auto face target' option with a smarter alternative.\nWhen using an action, changes direction only if target is not in frontal cone.\nDuring cast, keep character facing the target.")]
+    [PropertyDisplay("사용", tooltip: "?? ? '??? ????' ??? ??? ??? ?? ??? ?? ??? ?? ?? ?? ? ??? ????.\n?? ??? ???? ??? ?? ?????.")]
     public bool Enabled = true;
 
-    [PropertyDisplay("Automatically avoid gazes")]
+    [PropertyDisplay("?? ?? ?? ??")]
     public bool AvoidGazes = true;
 
-    [PropertyDisplay("Time before gaze activation to start avoiding")]
+    [PropertyDisplay("?? ?? ?? ? ??? ??? ??")]
     [PropertySlider(0, 10, Speed = 0.01f)]
     public float MinTimeToAvoid = 0.5f;
 }
@@ -175,3 +175,4 @@ public sealed class SmartRotationTweak(WorldState ws, AIHints hints)
         }
     }
 }
+
