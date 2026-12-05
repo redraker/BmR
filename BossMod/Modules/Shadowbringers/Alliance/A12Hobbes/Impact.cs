@@ -141,7 +141,7 @@ sealed class ConvenientSelfDestruction(BossModule module) : Components.BaitAwayT
             }
             else if (IsBaitTarget(actor) && HaveLiveTank())
             {
-                hints.Add("Pass tether to tank!");
+                hints.Add("탱커에게 연결선을 넘기세요!);
                 return;
             }
         }
