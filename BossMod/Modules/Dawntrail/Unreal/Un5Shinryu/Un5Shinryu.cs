@@ -84,7 +84,7 @@ class ThinIce(BossModule module) : Components.ThinIce(module, 30f, stopAtWall: f
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Mask[slot])
-            hints.Add("H2 줄 대상이 아니면 움직이지 마세요");
+            hints.Add("두 번째 힐러의 줄 대상이 아니면 움직이지 마세요");
     }
 }
 // the reiryu have to be HEALED to full before dragonflight resolves, so they are drawn but never a target
