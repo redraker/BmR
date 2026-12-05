@@ -34,7 +34,7 @@ sealed class FlukeGale(BossModule module) : Components.GenericKnockback(module)
                 }
             }
             if (!inSafeZone)
-                hints.Add("Aim towards safe zone!");
+                hints.Add("안전 지대 방향으로 유도하세요!");
         }
     }
 
