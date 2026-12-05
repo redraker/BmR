@@ -42,7 +42,7 @@ sealed class SunshadowTether(BossModule module) : BossComponent(module)
             var birdTarget = BirdTarget(bird);
             if (birdTarget == actor.InstanceID && bird.Tether.ID != (uint)TetherID.LargeBirdFar)
             {
-                hints.Add("Too close!");
+                hints.Add("너무 가깝습니다!);
             }
         }
 
