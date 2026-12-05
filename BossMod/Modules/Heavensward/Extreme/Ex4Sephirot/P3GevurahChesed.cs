@@ -11,7 +11,7 @@ sealed class P3GevurahChesed(BossModule module) : Components.CastCounter(module,
     {
         var side = ForbiddenSide(slot);
         if (side != 0 && _shape.Check(actor.Position, Origin(side), 0.Degrees()))
-            hints.Add("GTFO from aoe!");
+            hints.Add("장판에서 벗어나세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
