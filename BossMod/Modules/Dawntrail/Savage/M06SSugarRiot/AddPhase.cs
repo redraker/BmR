@@ -133,7 +133,7 @@ sealed class HuffyCatHint(BossModule module) : BossComponent(module)
                 max = status.Extra;
         }
         if (max > 0)
-            hints.Add($"Cat stacks: {max}");
+            hints.Add($"고양이 중첩: {max}");
     }
 }
 class WaterIIIBait(BossModule module) : Components.BaitAwayTethers(module, 8f, (uint)TetherID.WaterIII, (uint)AID.WaterIII, (uint)OID.FeatherRay, 7.3f);
@@ -165,7 +165,7 @@ class ManxomeWindersnatch(BossModule module) : Components.SingleTargetInstant(mo
         if (Targets.Count != 0)
         {
             ref readonly var t = ref Targets.Ref(0);
-            hints.Add($"Big hit on {t.target.Name}!");
+            hints.Add($"{t.target.Name}에게 강한 공격이 들어갑니다!");
         }
     }
 
