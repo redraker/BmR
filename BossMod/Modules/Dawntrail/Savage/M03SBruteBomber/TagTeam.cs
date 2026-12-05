@@ -70,7 +70,7 @@ sealed class TagTeamLariatCombo(BossModule module) : Components.GenericAOEs(modu
         else if (_safespot[slot] is AOEInstance[] aoes)
         {
             ref var aoe = ref aoes[0];
-            hints.Add("Go to correct spot!", !aoe.Check(actor.Position));
+            hints.Add("올바른 위치로 이동하세요!", !aoe.Check(actor.Position));
         }
     }
 
