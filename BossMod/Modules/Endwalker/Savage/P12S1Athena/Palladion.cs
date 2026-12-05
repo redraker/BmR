@@ -228,7 +228,7 @@ sealed class PalladionWhiteFlame : Components.GenericBaitAway
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (NumCasts < 4 && !ForbiddenPlayers[slot])
-            hints.Add("Bait next aoe", CurrentBaits.Count != 0 && !IsBaitTarget(actor));
+            hints.Add("다음 장판을 유도하세요", CurrentBaits.Count != 0 && !IsBaitTarget(actor));
         base.AddHints(slot, actor, hints);
     }
 
