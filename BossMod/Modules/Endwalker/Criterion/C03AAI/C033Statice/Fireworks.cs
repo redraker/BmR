@@ -8,7 +8,7 @@ sealed class Fireworks(BossModule module) : Components.UniformStackSpread(module
     {
         if (TetheredAdds[slot] is var add && add != null)
         {
-            hints.Add($"연결선: {(add.OID is (uint)OID.NSurprisingMissile or (uint)OID.SSurprisingMissile ? "미사일" : "발톱")}", false);
+            hints.Add($"Tether: {(add.OID is (uint)OID.NSurprisingMissile or (uint)OID.SSurprisingMissile ? "미사일" : "발톱")}", false);
         }
         base.AddHints(slot, actor, hints);
     }
@@ -78,7 +78,7 @@ sealed class BurningChains(BossModule module) : BossComponent(module)
     {
         if (_chains[pcSlot])
         {
-            var partner = Raid[_chains.WithoutBit(pcSlot).Lo서쪽SetBit()];
+            var partner = Raid[_chains.WithoutBit(pcSlot).LowestSetBit()];
             if (partner != null)
             {
                 Arena.AddLine(pc.Position, partner.Position, Colors.Safe, 1f);
@@ -162,8 +162,8 @@ sealed class FireSpread(BossModule module) : Components.GenericAOEs(module)
     {
         var rot = iconID switch
         {
-            (uint)IconID.Rotate시계 방향 => -10f.Degrees(),
-            (uint)IconID.RotateC시계 방향 => 10f.Degrees(),
+            (uint)IconID.RotateCW => -10f.Degrees(),
+            (uint)IconID.RotateCCW => 10f.Degrees(),
             _ => default
         };
         if (rot != default)
@@ -203,7 +203,7 @@ sealed class FireSpread(BossModule module) : Components.GenericAOEs(module)
     }
 }
 
-// TODO: assign 산개 safespots based on initial 미사일 position
+// TODO: assign spread safespots based on initial missile position
 sealed class Fireworks1Hints(BossModule module) : BossComponent(module)
 {
     private readonly RingARingOExplosions? _bombs = module.FindComponent<RingARingOExplosions>();
@@ -219,7 +219,7 @@ sealed class Fireworks1Hints(BossModule module) : BossComponent(module)
 
         // there are always 6 bombs: one in center, one on north, and other 4 at equal distance (72 degrees apart)
         // one of the active bombs is always in center, two others are then either 72deg ('easy' pattern) or 144deg ('hard' pattern) apart
-        // we assign index 0 to N bomb, then increment in 시계 방향 order
+        // we assign index 0 to N bomb, then increment in CW order
         // so in total there are 10 patterns, 4 of which are mirrored
         // off-center bombs are at radius 15: offsets are (0, -15), (+/- 14.28, -4.64) and (+/- 8.82, +12.14)
         // sum of offsets is 2 * 15 * cos(angle/2) = 9.27 or 24.27
@@ -237,22 +237,22 @@ sealed class Fireworks1Hints(BossModule module) : BossComponent(module)
 
         switch (_pattern.Raw)
         {
-            case 0x3: // 0+1: easy pattern, N + 시계 방향
+            case 0x3: // 0+1: easy pattern, N + CW
                 AddSafeSpot(_safeSpotsClaw, -45f.Degrees());
                 AddSafeSpot(_safeSpotsMissile, -135f.Degrees());
                 AddSafeSpot(_safeSpotsMissile, 50f.Degrees());
                 break;
-            case 0x11: // 0+4: easy pattern, N + C시계 방향
+            case 0x11: // 0+4: easy pattern, N + CCW
                 AddSafeSpot(_safeSpotsClaw, 45f.Degrees());
                 AddSafeSpot(_safeSpotsMissile, 135f.Degrees());
                 AddSafeSpot(_safeSpotsMissile, -50f.Degrees());
                 break;
-            case 0x5: // 0+2: hard pattern, N + 시계 방향
+            case 0x5: // 0+2: hard pattern, N + CW
                 AddSafeSpot(_safeSpotsClaw, -135f.Degrees());
                 AddSafeSpot(_safeSpotsMissile, 125f.Degrees());
                 AddSafeSpot(_safeSpotsMissile, -35f.Degrees());
                 break;
-            case 0x9: // 0+3: hard pattern, N + C시계 방향
+            case 0x9: // 0+3: hard pattern, N + CCW
                 AddSafeSpot(_safeSpotsClaw, 135f.Degrees());
                 AddSafeSpot(_safeSpotsMissile, -125f.Degrees());
                 AddSafeSpot(_safeSpotsMissile, 35f.Degrees());
@@ -321,7 +321,7 @@ sealed class Fireworks2Hints(BossModule module) : BossComponent(module)
     {
         if (_relNorth == null && _fireSpread?.Sequences.Count == 3 && _dartboard != null && _dartboard.ForbiddenColor != Dartboard.Color.None)
         {
-            // relative north is the direction to fire 산개 that has two non-forbidden colors at both sides
+            // relative north is the direction to fire spread that has two non-forbidden colors at both sides
             _relNorth = default;
             var sequences = _fireSpread.Sequences;
             for (var i = 0; i < sequences.Count; ++i)
@@ -356,21 +356,21 @@ sealed class Fireworks2Hints(BossModule module) : BossComponent(module)
         {
             if (_fireworks.IsSpreadTarget(actor))
             {
-                // 산개s always go slightly S of rel E/W
-                var 서쪽 = ShouldGoWest(actor);
-                return [_relNorth.Value + (서쪽 ? 95f : -95f).Degrees()];
+                // spreads always go slightly S of rel E/W
+                var west = ShouldGoWest(actor);
+                return [_relNorth.Value + (west ? 95f : -95f).Degrees()];
             }
             else if (!_dartboard.Bullseye[slot])
             {
-                // non-dartboard non-산개 should just go north
+                // non-dartboard non-spread should just go north
                 return [_relNorth.Value];
             }
-            else if (Raid[_dartboard.Bullseye.WithoutBit(slot).Lo서쪽SetBit()] is var partner && partner != null)
+            else if (Raid[_dartboard.Bullseye.WithoutBit(slot).LowestSetBit()] is var partner && partner != null)
             {
-                var 서쪽 = ShouldGoWest(actor);
-                if (_fireworks.IsSpreadTarget(partner) && ShouldGoWest(partner) == 서쪽)
-                    서쪽 = !서쪽; // adjust to opposite color
-                return [_relNorth.Value + (서쪽 ? 5f : -5f).Degrees()];
+                var west = ShouldGoWest(actor);
+                if (_fireworks.IsSpreadTarget(partner) && ShouldGoWest(partner) == west)
+                    west = !west; // adjust to opposite color
+                return [_relNorth.Value + (west ? 5f : -5f).Degrees()];
             }
         }
         return [];
