@@ -17,7 +17,7 @@ sealed class DespairUnforgotten(BossModule module) : BossComponent(module)
         {
             case State.Donut:
             case State.Stack:
-                hints.Add("중앙에 머무르세요, false);
+                hints.Add("중앙에 머무르세요", false);
                 break;
             case State.Spread:
             case State.Flare:
