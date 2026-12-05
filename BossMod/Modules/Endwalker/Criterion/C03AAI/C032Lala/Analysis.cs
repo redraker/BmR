@@ -125,7 +125,7 @@ sealed class TargetedLight(BossModule module) : Components.GenericGaze(module)
     {
         if (_rotation[slot] != default)
         {
-            hints.Add($"Rotation: {(_rotation[slot].Rad < 0 ? "CW" : "CCW")}", false);
+            hints.Add($"회전 방향: {(_rotation[slot].Rad < 0 ? "시계 방향" : "C시계 방향")}", false);
         }
         base.AddHints(slot, actor, hints);
     }
@@ -148,8 +148,8 @@ sealed class TargetedLight(BossModule module) : Components.GenericGaze(module)
     {
         var rot = iconID switch
         {
-            (uint)IconID.PlayerRotateCW => -90f.Degrees(),
-            (uint)IconID.PlayerRotateCCW => 90f.Degrees(),
+            (uint)IconID.PlayerRotate시계 방향 => -90f.Degrees(),
+            (uint)IconID.PlayerRotateC시계 방향 => 90f.Degrees(),
             _ => default
         };
         if (rot != default && Raid.FindSlot(actor.InstanceID) is var slot && slot >= 0 && slot < _rotation.Length)
