@@ -41,7 +41,7 @@ sealed class DualspellLightning(BossModule module) : Components.GenericBaitAway(
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_active)
-            hints.Add("산개);
+            hints.Add("Spread");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
