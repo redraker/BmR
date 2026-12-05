@@ -86,7 +86,7 @@ sealed class NaturalAlignment(BossModule module) : Components.GenericStackSpread
             _ => ""
         };
         if (hint.Length > 0)
-            hints.Add($"Next NA: {hint}");
+            hints.Add($"다음 자연 정렬: {hint}");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
