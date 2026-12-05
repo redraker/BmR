@@ -39,7 +39,7 @@ sealed class TwinsongAporrhoia(BossModule module) : BossComponent(module)
         }
 
         if (inAOE)
-            hints.Add("장판에서 벗어나세요!);
+            hints.Add("장판에서 벗어나세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
