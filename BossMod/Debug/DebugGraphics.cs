@@ -324,7 +324,7 @@ sealed class DebugGraphics
             return;
         }
 
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableSetupColumn("Value");
         ImGui.TableHeadersRow();
 
