@@ -7,7 +7,7 @@ sealed class P3Daat(BossModule module) : Components.CastCounter(module, (uint)AI
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, radius))
-            hints.Add("Spread!");
+            hints.Add("산개하세요!);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
