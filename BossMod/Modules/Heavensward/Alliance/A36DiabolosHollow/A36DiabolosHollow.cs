@@ -112,7 +112,7 @@ class ParticleBeamTowers(BossModule module) : Components.GenericTowers(module)
             ref readonly var t = ref towers[i];
             if (t.ForbiddenSoakers[slot] && t.IsInside(actor))
             {
-                hints.Add("GTFO from tower!");
+                hints.Add("탑에서 벗어나세요!");
                 return;
             }
         }
@@ -121,7 +121,7 @@ class ParticleBeamTowers(BossModule module) : Components.GenericTowers(module)
             ref readonly var t = ref towers[i];
             if (!t.ForbiddenSoakers[slot] && t.IsInside(actor))
             {
-                hints.Add("Soak the tower!", false);
+                hints.Add("탑 기믹을 처리하세요!", false);
                 return;
             }
         }
@@ -130,7 +130,7 @@ class ParticleBeamTowers(BossModule module) : Components.GenericTowers(module)
             ref readonly var t = ref towers[i];
             if (!t.ForbiddenSoakers[slot] && t.NumInside(Module) == 0)
             {
-                hints.Add("Soak an empty tower!");
+                hints.Add("비어 있는 탑 기믹을 처리하세요!");
                 return;
             }
         }
