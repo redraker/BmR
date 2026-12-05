@@ -18,7 +18,7 @@ public sealed class ColumnPlannerTrackTarget(Timeline timeline, StateMachineTree
     {
         var modified = false;
         modified |= UIStrategyValue.DrawEditorTarget((StrategyValueTrack)e.Value, ActionTargets.All, moduleInfo);
-        modified |= ImGui.InputText("Comment", ref e.Value.Comment, 256);
+        modified |= ImGui.InputText("설명", ref e.Value.Comment, 256);
         modified |= EditElementWindow(e);
         return modified;
     }
