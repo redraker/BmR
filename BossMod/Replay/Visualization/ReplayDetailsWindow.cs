@@ -117,7 +117,7 @@ sealed class ReplayDetailsWindow : UIWindow
 
         ImGui.DragFloat("Camera azimuth", ref _azimuth, 1, -180f, 180f);
         ImGui.SameLine();
-        ImGui.Checkbox("Override", ref _azimuthOverride);
+        ImGui.Checkbox("덮어쓰기", ref _azimuthOverride);
         _hintsBuilder.Update(_hints, _povSlot, false);
         _rmm.Update(0, false, false);
         var drawnGauge = false;
@@ -126,7 +126,7 @@ sealed class ReplayDetailsWindow : UIWindow
             if (_mgr.WorldState.Client.CountdownRemaining != null)
             {
                 ImGui.SameLine();
-                ImGui.Text($"Countdown: {_mgr.WorldState.Client.CountdownRemaining.Value:f3}");
+                ImGui.Text($"카운트다운: {_mgr.WorldState.Client.CountdownRemaining.Value:f3}");
             }
 
             var drawTimerPre = DateTime.Now;
@@ -177,11 +177,11 @@ sealed class ReplayDetailsWindow : UIWindow
         if (!drawnGauge)
             DrawGauge(false);
 
-        if (ImGui.CollapsingHeader("Plan execution"))
+        if (ImGui.CollapsingHeader("계획 실행"))
         {
             resetPF |= UIRotationWindow.DrawRotationSelector(_rmm);
 
-            if (_mgr.ActiveModule != null && ImGui.Button("Timeline"))
+            if (_mgr.ActiveModule != null && ImGui.Button("타임라인"))
             {
                 _ = new StateMachineWindow(_mgr.ActiveModule);
             }
@@ -199,7 +199,7 @@ sealed class ReplayDetailsWindow : UIWindow
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Button(plans.SelectedIndex >= 0 ? "Edit" : "New"))
+                if (ImGui.Button(plans.SelectedIndex >= 0 ? "편집" : "새로 만들기"))
                 {
                     if (plans.SelectedIndex < 0)
                     {
@@ -246,12 +246,12 @@ sealed class ReplayDetailsWindow : UIWindow
         DrawAllActorsTable();
         DrawAI();
 
-        if (ImGui.CollapsingHeader($"Events (version: {_player.Replay.GameVersion})"))
+        if (ImGui.CollapsingHeader($"이벤트 (버전: {_player.Replay.GameVersion})"))
         {
             _events.Draw();
         }
 
-        if (ImGui.CollapsingHeader("Analysis"))
+        if (ImGui.CollapsingHeader("분석"))
         {
             _analysis.Draw();
         }
@@ -336,19 +336,19 @@ sealed class ReplayDetailsWindow : UIWindow
         }
 
         ImGui.SameLine();
-        ImGui.Checkbox("Show config", ref _showConfig);
+        ImGui.Checkbox("설정 표시", ref _showConfig);
         ImGui.SameLine();
-        ImGui.Checkbox("Show debug", ref _showDebug);
+        ImGui.Checkbox("디버그 표시", ref _showDebug);
         using (ImRaii.Disabled(_exporting))
         {
             ImGui.SameLine();
-            if (ImGui.Button("Split"))
+            if (ImGui.Button("분할"))
             {
                 SplitLog();
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("Split (encounter)"))
+            if (ImGui.Button("분할 (전투)"))
             {
                 IsolateEncounter();
             }
@@ -557,7 +557,7 @@ sealed class ReplayDetailsWindow : UIWindow
 
     private bool DrawPartyTable()
     {
-        if (!ImGui.CollapsingHeader("Party"))
+        if (!ImGui.CollapsingHeader("파티"))
         {
             return false;
         }
@@ -672,7 +672,7 @@ sealed class ReplayDetailsWindow : UIWindow
 
     private void DrawAllActorsTable()
     {
-        if (!ImGui.CollapsingHeader("All actors"))
+        if (!ImGui.CollapsingHeader("모든 액터"))
         {
             return;
         }
@@ -700,7 +700,7 @@ sealed class ReplayDetailsWindow : UIWindow
 
     private void DrawAI()
     {
-        if (!ImGui.CollapsingHeader("AI hints"))
+        if (!ImGui.CollapsingHeader("AI 힌트"))
         {
             return;
         }
@@ -715,8 +715,8 @@ sealed class ReplayDetailsWindow : UIWindow
         _pfVisu.Draw(_pfTree);
 
         var rebuild = false;
-        rebuild |= ImGui.SliderFloat("Zone cushion", ref _pfCushion, 0f, 5f);
-        rebuild |= ImGui.SliderFloat("Ability range", ref _pfTargetRadius, 3f, 25f);
+        rebuild |= ImGui.SliderFloat("위험 구역 여유", ref _pfCushion, 0f, 5f);
+        rebuild |= ImGui.SliderFloat("기술 사거리", ref _pfTargetRadius, 3f, 25f);
         rebuild |= UICombo.Enum("Ability positional", ref _pfPositional);
         if (rebuild)
         {
