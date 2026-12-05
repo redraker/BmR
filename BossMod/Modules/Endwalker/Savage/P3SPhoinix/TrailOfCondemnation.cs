@@ -36,7 +36,7 @@ sealed class TrailOfCondemnation(BossModule module) : BossComponent(module)
             }
             else if (!goodPair)
             {
-                hints.Add("Incorrect pairing!");
+                hints.Add("잘못된 짝입니다!");
             }
         }
     }
