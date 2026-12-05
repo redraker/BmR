@@ -353,11 +353,11 @@ sealed class Paintings(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.MountId == EarthMount && _quakeDone)
-            hints.Add("Dismount");
+            hints.Add("내리기");
         else if (actor.MountId == WindMount)
-            hints.Add(SafePocket(actor.Position) != null ? "Dismount" : "Snort");
+            hints.Add(SafePocket(actor.Position) != null ? "내리기" : "콧김");
         else if (NextCanvas(actor) is WPos canvas)
-            hints.Add((actor.Position - canvas).LengthSq() < 9 ? "Use the brush" : "Canvas");
+            hints.Add((actor.Position - canvas).LengthSq() < 9 ? "붓을 사용하세요" : "그림 속으로 이동");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
