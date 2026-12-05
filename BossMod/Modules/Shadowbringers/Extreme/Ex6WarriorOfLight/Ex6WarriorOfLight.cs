@@ -162,7 +162,7 @@ sealed class ImbuedSaber(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_elements.Count != 0)
-            hints.Add($"Imbued: {string.Join(" + ", _elements)}");
+            hints.Add($"부여된 속성: {string.Join(" + ", _elements)}");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -262,13 +262,13 @@ sealed class LimitBreak(BossModule module) : BossComponent(module)
         switch (_level)
         {
             case 1:
-                hints.Add("LB1 Braver: cone stacks on a tank, a healer and a DPS");
+                hints.Add("리미트 브레이크 1단계 용맹: 탱커·힐러·딜러에게 부채꼴 쉐어");
                 break;
             case 2:
-                hints.Add("LB2 Desperado: line stacks on each healer in turn");
+                hints.Add("리미트 브레이크 2단계 무법자: 각 힐러에게 순서대로 직선 쉐어");
                 break;
             case 3:
-                hints.Add("LB3 Meteor: pair support + DPS in the corners");
+                hints.Add("리미트 브레이크 3단계 운석: 모서리에서 지원 역할과 딜러가 짝을 이루세요");
                 break;
         }
     }
