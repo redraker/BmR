@@ -61,7 +61,7 @@ sealed class GraspingRancor : Components.SimpleAOEs
             {
                 var shouldBeFrozen = Shape.Check(hand.Position, Casters[0].Origin, default);
                 var isFrozen = hand.Tether.ID == (uint)TetherID.Frozen;
-                hints.Add(shouldBeFrozen ? "Face the hand!" : "Look away from hand and kite into safezone!", shouldBeFrozen != isFrozen);
+                hints.Add(shouldBeFrozen ? "손을 바라보세요!" : "손에게서 시선을 돌리고 안전 지대로 유도하세요!", shouldBeFrozen != isFrozen);
             }
         }
     }
