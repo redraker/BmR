@@ -25,7 +25,7 @@ sealed class P3GrandOctet(BossModule module) : Components.GenericAOEs(module)
     {
         if (BaitOrder[slot] >= NextBaitOrder)
         {
-            hints.Add($"Bait {BaitOrder[slot]}", false);
+            hints.Add($"장판 유도 {BaitOrder[slot]}", false);
         }
         base.AddHints(slot, actor, hints);
     }
@@ -34,7 +34,7 @@ sealed class P3GrandOctet(BossModule module) : Components.GenericAOEs(module)
     {
         if (DiveOrder != 0)
         {
-            hints.Add($"Move {(DiveOrder < 0 ? "CW" : "CCW")}");
+            hints.Add($"{(DiveOrder < 0 ? "시계 방향" : "반시계 방향")}으로 이동하세요");
         }
     }
 
