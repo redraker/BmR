@@ -62,7 +62,7 @@ public sealed class VeynWAR(RotationModuleManager manager, Actor player) : Rotat
 
         res.Define(Track.InnerRelease).As<OffensiveStrategy>("IR", uiPriority: 50)
             .AddOption(OffensiveStrategy.Automatic, "Use normally (whenever ST is up)")
-            .AddOption(OffensiveStrategy.Delay, "Delay")
+            .AddOption(OffensiveStrategy.Delay, "지연 시간")
             .AddOption(OffensiveStrategy.Force, "Force use ASAP (even during downtime or without ST)")
             .AddAssociatedActions(WAR.AID.Berserk, WAR.AID.InnerRelease);
 
@@ -75,13 +75,13 @@ public sealed class VeynWAR(RotationModuleManager manager, Actor player) : Rotat
 
         res.Define(Track.Upheaval).As<OffensiveStrategy>("Upheaval", uiPriority: 40)
             .AddOption(OffensiveStrategy.Automatic, "Use normally (ASAP, assuming ST is up)")
-            .AddOption(OffensiveStrategy.Delay, "Delay")
+            .AddOption(OffensiveStrategy.Delay, "지연 시간")
             .AddOption(OffensiveStrategy.Force, "Force use ASAP (even without ST)")
             .AddAssociatedActions(WAR.AID.Upheaval, WAR.AID.Orogeny);
 
         res.Define(Track.Wrath).As<OffensiveStrategy>("Wrath", uiPriority: -10)
             .AddOption(OffensiveStrategy.Automatic, "Use normally (ASAP, assuming ST is up)")
-            .AddOption(OffensiveStrategy.Delay, "Delay")
+            .AddOption(OffensiveStrategy.Delay, "지연 시간")
             .AddOption(OffensiveStrategy.Force, "Force use ASAP (even without ST)")
             .AddAssociatedActions(WAR.AID.PrimalWrath);
 
