@@ -200,7 +200,7 @@ sealed class ForegoneFatality(BossModule module) : Components.TankbusterTether(m
         base.AddHints(slot, actor, hints);
         if (!Active && _cometTethers.Count != 0 && actor.Role == Role.Tank)
         {
-            hints.Add("Grab the tether!");
+            hints.Add("줄을 잡으세요!");
         }
     }
 
