@@ -92,7 +92,7 @@ class TheRamsKeeperBait(BossModule module) : Components.GenericBaitAway(module, 
         if (CurrentBaits[0].Target != actor)
             base.AddHints(slot, actor, hints);
         else
-            hints.Add("Bait away!");
+            hints.Add("떨어져서 유도하세요!");
     }
 }
 
