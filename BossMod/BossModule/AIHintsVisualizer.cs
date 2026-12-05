@@ -33,7 +33,7 @@ public sealed class AIHintsVisualizer(AIHints hints, WorldState ws, Actor player
 
         foreach (var _1 in tree.Node("Potential targets", hints.PotentialTargets.Count == 0))
         {
-            tree.LeafNodes(hints.PotentialTargets, e => $"[{e.Priority}] {e.Actor} (str={e.AttackStrength:f2}), dist={e.Actor.DistanceToHitbox(player):f2}, tank={e.ShouldBeTanked}/{e.PreferProvoking}/{e.DesiredPosition}/{e.DesiredRotation}, forbid dots={e.ForbidDOTs}");
+            tree.LeafNodes(hints.PotentialTargets, e => $"[{e.Priority}] {e.Actor} (str={e.AttackStrength:f2}), 거리={e.Actor.DistanceToHitbox(player):f2}, tank={e.ShouldBeTanked}/{e.PreferProvoking}/{e.DesiredPosition}/{e.DesiredRotation}, forbid dots={e.ForbidDOTs}");
         }
         tree.LeafNode($"Forced target: {hints.ForcedTarget}{((hints.ForcedTarget?.IsTargetable ?? true) ? "" : " (untargetable)")}");
         tree.LeafNode($"Forced movement: {hints.ForcedMovement} (misdirection threshold={hints.MisdirectionThreshold})");
@@ -100,12 +100,12 @@ public sealed class AIHintsVisualizer(AIHints hints, WorldState ws, Actor player
         }
         foreach (var _1 in tree.Node("Pathfinding"))
         {
-            ImGui.TextUnformatted($"Center={hints.PathfindMapCenter}, Bounds={hints.PathfindMapBounds}");
-            ImGui.TextUnformatted($"Obstacles={hints.PathfindMapObstacles}");
+            ImGui.TextUnformatted($"중심={hints.PathfindMapCenter}, 경계={hints.PathfindMapBounds}");
+            ImGui.TextUnformatted($"장애물={hints.PathfindMapObstacles}");
             _pathfindVisualizer ??= BuildPathfindingVisualizer();
             _pathfindVisualizer!.Draw();
-            ImGui.TextUnformatted($"Time: Total: {_naviTimeTotal:f3}ms, Raster: {_naviTimeRaster:f3}ms, Pathfinding: {_naviTimePathfinding:f3}ms");
-            ImGui.TextUnformatted($"Leeway={_navi.LeewaySeconds:f3}, ttg={_navi.TimeToGoal:f3}, dist={(_navi.Destination != null ? $"{(_navi.Destination.Value - player.Position).Length():f3}" : "---")}");
+            ImGui.TextUnformatted($"시간: 전체= {_naviTimeTotal:f3}ms, 격자화= {_naviTime격자화=f3}ms, 경로 탐색= {_naviTime경로 탐색=f3}ms");
+            ImGui.TextUnformatted($"허용 오차={_navi.LeewaySeconds:f3}, 목표까지={_navi.TimeToGoal:f3}, 거리={(_navi.Destination != null ? $"{(_navi.Destination.Value - player.Position).Length():f3}" : "---")}");
         }
         if (ImGui.Button("경로 탐색 성능 측정 실행 (10,000회)"))
         {
