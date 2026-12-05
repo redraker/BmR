@@ -233,7 +233,7 @@ sealed class Cauterize(BossModule module) : BossComponent(module)
             ref var aoe = ref incomingAOEs[i];
             if (!aoe.IsKnockback && i == 0 && rect.Check(actor.Position, aoe.Origin, aoe.Rotation))
             {
-                hints.Add("GTFO from aoe!");
+                hints.Add("장판에서 벗어나세요!");
             }
 
             if (aoe.IsKnockback)
@@ -241,7 +241,7 @@ sealed class Cauterize(BossModule module) : BossComponent(module)
                 var endPoint = Components.GenericKnockback.AwayFromSource(actor.Position, aoe.Origin, knockbackDistance);
                 if (!Arena.InBounds(endPoint))
                 {
-                    hints.Add("About to be knocked into wall!");
+                    hints.Add("넉백으로 벽에 부딪힙니다!");
                 }
             }
         }
