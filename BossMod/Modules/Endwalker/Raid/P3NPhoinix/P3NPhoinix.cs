@@ -228,9 +228,9 @@ sealed class BrightenedFire(BossModule module) : Components.CastCounter(module, 
         {
             var hit = NumHit(actor.Position);
             if (hit == 0)
-                hints.Add($"Fire #{_order[slot]}: get darkened fires into your circle!");
+                hints.Add($"불꽃 #{_order[slot]}: 어두운 불꽃을 자신의 원 안으로 유도하세요!");
             else if (hit == 1 && NumLiveFires() > 1)
-                hints.Add($"Fire #{_order[slot]}: stand between two darkened fires!", false);
+                hints.Add($"불꽃 #{_order[slot]}: 어두운 불꽃 두 개 사이에 서세요!", false);
         }
         var party = Raid.WithSlot();
         for (var i = 0; i < party.Length; ++i)
