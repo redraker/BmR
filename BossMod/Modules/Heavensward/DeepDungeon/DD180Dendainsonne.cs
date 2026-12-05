@@ -92,7 +92,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast Trounce (Cone AOE) from the South and North wall. \nMake sure to stay near him to dodge the AOE. \n{Module.PrimaryActor.Name} will also cast Ecliptic Meteor at 15% HP, plan accordingly!");
+        hints.Add($"{Module.PrimaryActor.Name} 이(가) 남쪽과 북쪽 벽에서 원뿔 장판 트라운스를 사용합니다. \n장판을 피할 수 있도록 보스 가까이에 있으세요. \n{Module.PrimaryActor.Name} 체력이 15%일 때 일식 메테오도 사용하니 미리 대비하세요!");
     }
 }
 
