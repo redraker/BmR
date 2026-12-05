@@ -41,14 +41,14 @@ sealed class P5PolarizingStrikes(BossModule module) : Components.GenericAOEs(mod
         if (_source != null && _aoes.Count == 0 && _baitsActive)
         {
             if (_baiters.Contains(actor) && (_forbidden[0] | _forbidden[1])[slot])
-                hints.Add("Hide behind party!");
+                hints.Add("파티원 뒤에 숨으세요!");
 
             var inLight = InAOE(_source, _baiters[0], actor);
             var inDark = InAOE(_source, _baiters[1], actor);
             if (inLight == inDark)
-                hints.Add("Stay in group!");
+                hints.Add("그룹 안에 있으세요!");
             else if (_forbidden[inLight ? 0 : 1][slot])
-                hints.Add("Go to correct group!");
+                hints.Add("올바른 그룹으로 이동하세요!");
         }
         else
         {
