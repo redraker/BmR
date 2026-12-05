@@ -73,7 +73,7 @@ public abstract class DirectionalParry(BossModule module, uint[] actorOID, int f
 
         if ((forbiddenSides & attackSide) != default)
         {
-            hints.Add("Attack target from unshielded side!");
+            hints.Add("방어막이 없는 쪽에서 대상을 공격하세요!");
         }
     }
 
