@@ -324,7 +324,7 @@ sealed class Tapasya(BossModule module) : Components.GenericAOEs(module, (uint)A
         base.AddHints(slot, actor, hints);
         if (Module.PrimaryActor.TargetID == actor.InstanceID && (Module.FindComponent<Avatars>()?.Dragonfly ?? false) && Module.FindComponent<IronGates>() is IronGates gates && gates.AnyIntact
             && (Module.PrimaryActor.Position - Arena.Center).LengthSq() > 49f)
-            hints.Add("Pull the boss back to the center - Tapasya breaks barriers!");
+            hints.Add("보스를 중앙으로 다시 유인하세요. 타파샤가 장벽을 파괴합니다!");
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
@@ -406,9 +406,9 @@ sealed class WarlordFlame(BossModule module) : Components.GenericKnockback(modul
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_shellUp)
-            hints.Add("Break the shell before Warlord Flame!");
+            hints.Add("군주 화염을 시전하기 전에 껍질을 파괴하세요!");
         if (_activation != default && Module.FindComponent<IronGates>() is IronGates gates && gates.AnyOpen)
-            hints.Add(gates.AllOpen ? "No barriers left - use knockback immunity!" : $"Barrier gaps: {gates.OpenSlots()} - get knocked into an intact barrier!");
+            hints.Add(gates.AllOpen ? "남은 장벽이 없습니다. 넉백 무효 기술을 사용하세요!" : $"장벽의 빈틈: {gates.OpenSlots()} - 넉백되어 멀쩡한 장벽에 부딪히세요!");
     }
 }
 
@@ -539,7 +539,7 @@ sealed class LiberationClones(BossModule module) : Components.GenericAOEs(module
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_activation != default)
-            hints.Add("Stay in the center for the clone landings!", (actor.Position - Arena.Center).LengthSq() > 25f);
+            hints.Add("분신이 착지할 때 중앙에 머무르세요!", (actor.Position - Arena.Center).LengthSq() > 25f);
     }
 }
 
@@ -700,7 +700,7 @@ sealed class SwiftLiberationCharges(BossModule module) : Components.GenericAOEs(
         base.AddHints(slot, actor, hints);
         var order = OrderOf(actor);
         if (order >= NumCasts && _first != default)
-            hints.Add($"Charge #{order + 1}: go to the edge, away from the raid!", false);
+            hints.Add($"돌진 #{order + 1}: 파티와 떨어져 전장 가장자리로 이동하세요!", false);
     }
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)
@@ -827,7 +827,7 @@ sealed class PillarsOfHeavenKnockback(BossModule module) : Components.SimpleKnoc
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (Casters.Count != 0 && Module.FindComponent<IronGates>() is IronGates gates && gates.AnyOpen)
-            hints.Add(gates.AllOpen ? "No barriers left - use knockback immunity!" : $"Barrier gaps: {gates.OpenSlots()} - get knocked into an intact barrier!");
+            hints.Add(gates.AllOpen ? "남은 장벽이 없습니다. 넉백 무효 기술을 사용하세요!" : $"장벽의 빈틈: {gates.OpenSlots()} - 넉백되어 멀쩡한 장벽에 부딪히세요!");
     }
 }
 
@@ -870,7 +870,7 @@ sealed class TheRoseOfHate(BossModule module) : Components.SimpleAOEs(module, (u
     {
         base.AddHints(slot, actor, hints);
         if (_expected != default && Module.PrimaryActor.TargetID == actor.InstanceID && Module.FindComponent<IronGates>() is IronGates gates && gates.AnyOpen)
-            hints.Add($"Rose of Hate: aim it through a gap ({gates.OpenSlots()})", false);
+            hints.Add($"증오의 장미: 빈틈({gates.OpenSlots()})을 향해 조준하세요.", false);
     }
 }
 
