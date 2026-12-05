@@ -45,7 +45,7 @@ public enum AID : uint
     ClearCut = 33491, // AnthroposAdd->self, 2.5s cast, range 4 270-degree cone
     RayOfLightAdd = 33492, // AnthroposAdd->self, 4.0s cast, range 60 width 10 rect
     Glaukopis = 33493, // Boss->self/players, 5.0s cast, range 60 width 5 rect, tankbuster line
-    Dialogos = 33494, // Boss->players, 5.0s cast, range 6 circle, party 쉐어
+    Dialogos = 33494, // Boss->players, 5.0s cast, range 6 circle, party stack
     DialogosSpread = 33495, // Helper->players, 5.0s cast, range 6 circle
     Parthenos = 33496, // Boss->self, 7.0s cast, range 120 width 16 rect
     OnTheSoul = 33497, // Boss->self, 5.0s cast, range 60 circle
@@ -342,7 +342,7 @@ sealed class Tiles(BossModule module) : BossComponent(module)
     }
 }
 
-sealed class PalladionArenaEdge(BossModule module) : Components.GenericAOEs(module, default, "대기 inside the octagon!")
+sealed class PalladionArenaEdge(BossModule module) : Components.GenericAOEs(module, default, "Stay inside the octagon!")
 {
     public const float OctagonRadius = 13.5f;
     private const float ShowLead = 5;
