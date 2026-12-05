@@ -129,7 +129,7 @@ public sealed class ActionTweaksConfig : ConfigNode
         ImGui.SameLine();
         var rsrEnabled = IsRSREnabled();
         using var color = ImRaii.PushColor(ImGuiCol.Text, 0xFF0000FFu, rsrEnabled);
-        if (ImGui.Checkbox("Smart ability targeting (Do not use with RSR)", ref SmartTargeting))
+        if (ImGui.Checkbox("스마트 기술 대상 지정 (RSR 사용 시 사용하지 마세요)", ref SmartTargeting))
         {
             Modified.Fire();
         }
