@@ -114,7 +114,7 @@ sealed class CanuVanusTotem(BossModule module) : Components.Adds(module, (uint)O
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Kill Canu Vanu's Totem to remove the boss's invincibility!");
+            hints.Add("보스의 무적을 해제하려면 카누바누의 토템을 파괴하세요!");
         }
     }
 }
@@ -180,7 +180,7 @@ sealed class TotemChant(BossModule module) : Components.GenericAOEs(module, (uin
         }
         if (inside != 0)
         {
-            hints.Add($"Carry {inside} totem(s) out of the purple circle!");
+            hints.Add($"토템 {inside}개를 보라색 원 밖으로 옮기세요!");
         }
     }
 
