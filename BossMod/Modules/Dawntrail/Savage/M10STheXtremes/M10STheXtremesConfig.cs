@@ -4,25 +4,25 @@ namespace BossMod.Dawntrail.Savage.M10STheXtremes;
 
 public enum Strategy
 {
-    [PropertyDisplay("Hector (??)")]
+    [PropertyDisplay("Hector (북미)")]
     Hector,
 
-    [PropertyDisplay("game8 (??)")]
+    [PropertyDisplay("game8 (일본)")]
     game8,
 }
 
 [ConfigDisplay(Order = 0x150, Parent = typeof(DawntrailConfig))]
 public class M10STheXtremesConfig : ConfigNode
 {
-    [PropertyDisplay("??? ??? ?? ??")]
+    [PropertyDisplay("안내에 사용할 공략 선택")]
     public Strategy HintOption = Strategy.Hector;
 
     // NA does NW - S - NW - N, drops puddle along voidzone in L-shape
     // JP does NE - NW - NE - NW, drops puddle along voidzone + wall in L-shape
-    [PropertyDisplay("??? ??? ?? ??")]
+    [PropertyDisplay("플레임 플로터 위치 표시")]
     public bool ShowFlameFloaterHints = false;
 
-    [PropertyDisplay("??/??? ??? ?? ??")]
+    [PropertyDisplay("더블/리버스 앨리웁 위치 표시")]
     public bool ShowWaterAlleyOopHints = false;
 
     //[GroupPreset("TTHH/MMRR", [0, 1, 2, 3, 4, 5, 6, 7])]
@@ -31,15 +31,15 @@ public class M10STheXtremesConfig : ConfigNode
     // different positions for watersnaking (3-1 instead of 2-2)
     // same spots during split arena
     // same spots after IA2
-    [PropertyDisplay("??/??? ??? ?? (?? ??)")]
+    [PropertyDisplay("더블/리버스 앨리웁 순서 (보스 기준)")]
     [GroupDetails(["N", "NE", "E", "SE", "S", "SW", "W", "NW"])]
     [GroupPreset("Default", [0, 4, 6, 2, 5, 3, 7, 1])]
     public GroupAssignmentUnique WaterAlleyOopAssignment = new() { Assignments = [0, 4, 6, 2, 5, 3, 7, 1] };
 
-    [PropertyDisplay("??? ??? ?? ??")]
+    [PropertyDisplay("플레임 앨리웁 위치 표시")]
     public bool ShowFireAlleyOopHints = false;
 
-    [PropertyDisplay("? ??? ?? ??? ?? ??")]
+    [PropertyDisplay("딥 바리얼 참격 위치를 미리 표시")]
     public bool ShowDeepVarialEarly = false;
 
     public override void DrawCustom(UITree tree, WorldState ws)
