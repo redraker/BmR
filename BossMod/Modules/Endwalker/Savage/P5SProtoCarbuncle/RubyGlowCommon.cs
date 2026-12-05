@@ -173,7 +173,7 @@ abstract class RubyGlowRecolor(BossModule module, int expectedMagicStones) : Rub
     {
         base.AddHints(slot, actor, hints);
         if (VenomPoolActive && Raid.WithoutSlot(false, true, true).CountInRadius(actor.Position, _recolorRadius, Role.Healer) != 1)
-            hints.Add("힐러와 쉐어하세요!);
+            hints.Add("힐러와 쉐어하세요!");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor) => VenomPoolActive && player.Role == Role.Healer ? PlayerPriority.Interesting : PlayerPriority.Irrelevant;
