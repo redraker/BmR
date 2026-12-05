@@ -96,7 +96,7 @@ class PassageOfArms(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (EnrageCast != null && Paladin != null && !actor.Position.InCircleCone(Paladin.Position, 8f, Paladin.Rotation + 180f.Degrees(), 60f.Degrees()))
-            hints.Add("Hide behind tank!");
+            hints.Add("탱커 뒤에 숨으세요!");
     }
 }
 
