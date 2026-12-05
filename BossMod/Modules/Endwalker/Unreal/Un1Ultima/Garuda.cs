@@ -17,7 +17,7 @@ sealed class Garuda(BossModule module) : BossComponent(module)
         {
             var adjPos = _vulcanBurstImminent ? Arena.ClampToBounds(Components.GenericKnockback.AwayFromSource(actor.Position, _mistralSong, 30)) : actor.Position;
             if (_aoeMistralSong.Check(adjPos, _mistralSong))
-                hints.Add("장판에서 벗어나세요!);
+                hints.Add("장판에서 벗어나세요!");
         }
 
         if (_eots != null)
