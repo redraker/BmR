@@ -49,7 +49,7 @@ sealed class ArcaneSphere(BossModule module) : Components.Adds(module, (uint)OID
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Kill the Arcane Sphere before it explodes!");
+            hints.Add("비전 구체가 폭발하기 전에 처치하세요!");
         }
     }
 }
@@ -138,7 +138,7 @@ sealed class Orbs(BossModule module) : BossComponent(module)
     {
         foreach (var _ in ActiveOrbs())
         {
-            hints.Add("Pop the orbs before they explode!");
+            hints.Add("구슬이 폭발하기 전에 파괴하세요!");
             return;
         }
     }
@@ -149,7 +149,7 @@ sealed class Orbs(BossModule module) : BossComponent(module)
         {
             if (Popper(o) == actor)
             {
-                hints.Add("Pop the orb!", false);
+                hints.Add("구슬을 파괴하세요!", false);
                 return;
             }
         }
