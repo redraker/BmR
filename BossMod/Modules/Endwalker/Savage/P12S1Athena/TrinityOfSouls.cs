@@ -21,7 +21,7 @@ sealed class TrinityOfSouls(BossModule module) : Components.GenericAOEs(module)
                 2 => "move before last",
                 _ => "move twice"
             };
-            hints.Add($"Trinity: {hint}");
+            hints.Add($"삼위일체: {hint}");
         }
     }
 
