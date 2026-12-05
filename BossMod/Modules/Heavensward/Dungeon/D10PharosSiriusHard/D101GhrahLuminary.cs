@@ -123,7 +123,7 @@ sealed class Prey(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Prey) != null)
         {
-            hints.Add("Pass Prey to a circling mob before Targeting finishes!");
+            hints.Add("표적 시전이 끝나기 전에 표식(Prey)을 배회하는 적에게 넘기세요!");
         }
     }
 
