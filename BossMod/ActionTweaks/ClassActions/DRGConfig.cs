@@ -1,4 +1,4 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class DRGConfig : ConfigNode
@@ -6,19 +6,20 @@ class DRGConfig : ConfigNode
     // TODO: generalize to common utility
     public enum ElusiveJumpBehavior : uint
     {
-        [PropertyDisplay("Game default (character-relative, backwards)")]
+        [PropertyDisplay("?? ??? (??? ??, ??)")]
         Default = 0,
 
-        [PropertyDisplay("Character-relative, forwards")]
+        [PropertyDisplay("??? ??, ??")]
         CharacterForward = 1,
 
-        [PropertyDisplay("Camera-relative, backwards")]
+        [PropertyDisplay("??? ??, ??")]
         CameraBackward = 2,
 
-        [PropertyDisplay("Camera-relative, forwards")]
+        [PropertyDisplay("??? ??, ??")]
         CameraForward = 3,
     }
 
-    [PropertyDisplay("Elusive Jump direction")]
+    [PropertyDisplay("??? ?? ??")]
     public ElusiveJumpBehavior ElusiveJump = ElusiveJumpBehavior.Default;
 }
+
