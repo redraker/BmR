@@ -172,7 +172,7 @@ sealed class Shield(BossModule module) : Components.GenericAOEs(module)
             return;
         }
         ref var aoe = ref _aoe[0];
-        hints.Add("보호막 아래로 들어가세요!, !aoe.Check(actor.Position));
+        hints.Add("보호막 아래로 들어가세요!", !aoe.Check(actor.Position));
     }
 }
 
