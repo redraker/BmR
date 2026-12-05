@@ -200,7 +200,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         DrawNewEntry();
         if (_activeConversions > 0)
         {
-            ImGui.TextUnformatted($"Converting {_activeConversions} replay(s) in background...");
+            ImGui.TextUnformatted($"리플레이 {_activeConversions}개를 백그라운드에서 변환 중...");
         }
         DrawEntries();
         DrawEntriesOperations();
@@ -243,7 +243,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
             }
             else if (e.Replay.IsFaulted || e.Replay.Result.Ops.Count == 0)
             {
-                ImGui.TextUnformatted("(failed)");
+                ImGui.TextUnformatted("(실패)");
             }
             else
             {
