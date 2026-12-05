@@ -97,7 +97,7 @@ sealed class KanRhaiBait(BossModule module) : Components.GenericBaitAway(module,
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away and move!");
+            hints.Add("떨어져서 유도한 뒤 이동하세요!");
         }
     }
 }
