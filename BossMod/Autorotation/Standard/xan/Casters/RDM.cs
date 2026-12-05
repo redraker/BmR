@@ -32,7 +32,7 @@ public sealed class RDM(RotationModuleManager manager, Actor player) : Castxan<A
     {
         [PropertyDisplay("Use at full mana, if needed for movement, or during burst")]
         Automatic,
-        [PropertyDisplay("Do not use")]
+        [PropertyDisplay("사용 안 함")]
         Delay,
         [PropertyDisplay("Use ASAP, break combos if necessary")]
         Force
