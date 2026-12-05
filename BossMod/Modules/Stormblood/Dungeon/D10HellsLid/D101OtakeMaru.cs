@@ -148,7 +148,7 @@ sealed class LiquidCarapace(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor == _target)
-            hints.Add("Kite boss away!");
+            hints.Add("보스를 멀리 유인하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
