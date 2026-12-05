@@ -167,7 +167,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
         var explosive = explosives[0];
         if (!explosive.IsDead)
         {
-            hints.Add($"A {explosive.Name} spawned, destroy it asap.");
+            hints.Add($"{explosive.Name}이(가) 나타났습니다. 즉시 파괴하세요.");
         }
     }
 
@@ -182,7 +182,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
         var explosive = explosives[0];
         if (explosive.IsTargetable)
         {
-            hints.Add($"Explosion in ca.: {Math.Max(35d - (WorldState.CurrentTime - _activation).TotalSeconds, 0d):f1}s");
+            hints.Add($"폭발까지 약 {Math.Max(35d - (WorldState.CurrentTime - _activation).TotalSeconds, 0d):f1}초");
         }
     }
 
