@@ -27,11 +27,11 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
         {
             if (!isTowerSoaker)
             {
-                hints.Add("중앙에 머무르세요, false);
+                hints.Add("중앙에 머무르세요", false);
             }
             else if (_darkTH.Item1!.Tether.ID != default) // tether not broken yet
             {
-                hints.Add("연결선을 끊으세요!);
+                hints.Add("연결선을 끊으세요!");
             }
         }
         else
@@ -40,7 +40,7 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
             var isFromCurrentPair = actor == curFirePair.Item1 || actor == curFirePair.Item2;
             if (isFromCurrentPair)
             {
-                hints.Add("연결선을 끊으세요!);
+                hints.Add("연결선을 끊으세요!");
             }
             else if (curFirePair.Item1 != null && !isTowerSoaker)
             {
@@ -63,17 +63,17 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
                 }
                 if (inAOE)
                 {
-                    hints.Add("장판에서 벗어나세요!);
+                    hints.Add("장판에서 벗어나세요!");
                 }
 
                 if (isTowerSoaker)
                 {
                     // note: we're assuming that players with 'dark' soak all towers
-                    hints.Add("기둥을 밟으세요!, soakedTower == null);
+                    hints.Add("기둥을 밟으세요!", soakedTower == null);
                 }
                 else if (soakedTower != null)
                 {
-                    hints.Add("기둥에서 벗어나세요!);
+                    hints.Add("기둥에서 벗어나세요!");
                 }
             }
         }
