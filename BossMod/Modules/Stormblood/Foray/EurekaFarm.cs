@@ -16,15 +16,15 @@ public sealed class NMAttribute(uint nameID, uint prepNameID, uint fateID = 0) :
 [ConfigDisplay(Name = "Eureka", Parent = typeof(StormbloodConfig))]
 public class EurekaConfig : ConfigNode
 {
-    [PropertyDisplay("?? ??? ?? ?? ?? ??")]
+    [PropertyDisplay("새로 끌어올 적을 찾을 최대 거리")]
     [PropertySlider(20, 100, Speed = 0.1f)]
     public float MaxPullDistance = 30f;
 
-    [PropertyDisplay("? ?? ??? ?? ? ? (0? ?? ??)")]
+    [PropertyDisplay("한 번에 끌어올 최대 적 수 (0은 제한 없음)")]
     [PropertySlider(0, 30, Speed = 0.1f)]
     public int MaxPullCount = 10;
 
-    [PropertyDisplay("?? ?? ? ??")]
+    [PropertyDisplay("자동 사냥 창 표시")]
     public bool ShowAutoFarmWindow = false;
 
     public bool AssistMode;
@@ -133,7 +133,7 @@ public abstract class EurekaZone<NM> : ZoneModule where NM : struct, Enum
     public override void DrawExtra()
     {
         var tar = FarmTarget;
-        if (UICombo.Enum("?? ??", ref tar, t => GetAttr(t)?.Label ?? t.ToString()))
+        if (UICombo.Enum("준비 대상", ref tar, t => GetAttr(t)?.Label ?? t.ToString()))
             FarmTarget = tar;
 
         ImGui.Spacing();
@@ -141,9 +141,9 @@ public abstract class EurekaZone<NM> : ZoneModule where NM : struct, Enum
         var modified = false;
 
         ImGui.SetNextItemWidth(200);
-        modified |= ImGui.DragFloat("?? ??? ?? ?? ?? ??", ref globalConfig.MaxPullDistance, 1, 20, 80);
+        modified |= ImGui.DragFloat("새로 끌어올 적을 찾을 최대 거리", ref globalConfig.MaxPullDistance, 1, 20, 80);
         ImGui.SetNextItemWidth(200);
-        modified |= ImGui.DragInt("??? ?? ? ? (0? ?? ??)", ref globalConfig.MaxPullCount, 1, 0, 30);
+        modified |= ImGui.DragInt("끌어올 최대 적 수 (0은 제한 없음)", ref globalConfig.MaxPullCount, 1, 0, 30);
         modified |= ImGui.Checkbox("지원 모드 (이미 전투 중인 적만 공격)", ref globalConfig.AssistMode);
 
         if (modified)
