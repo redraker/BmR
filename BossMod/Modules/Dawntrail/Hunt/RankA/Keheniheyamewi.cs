@@ -93,7 +93,7 @@ sealed class PoisonGasMarch(BossModule module) : Components.StatusDrivenForcedMa
             return;
         var last = movements[count - 1];
         if (last.from != last.to && DestinationUnsafe(slot, actor, last.to))
-            hints.Add("Aim for green safe spot!");
+            hints.Add("초록색 안전 지대로 이동하세요!");
     }
 }
 
