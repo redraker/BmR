@@ -10,7 +10,7 @@ sealed class EventideFallTriad(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_curMechanic != Mechanic.None)
-            hints.Add($"Stack by: {_curMechanic}");
+            hints.Add($"쉐어 방식: {_curMechanic}");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
