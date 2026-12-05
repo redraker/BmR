@@ -103,7 +103,7 @@ sealed class MorbolFruit(BossModule module) : BossComponent(module)
         {
             if (_fruits[i].IsTargetable)
             {
-                hints.Add("Eat a fruit to cleanse debuff!");
+                hints.Add("열매를 먹어 디버프를 해제하세요!");
                 return;
             }
         }
