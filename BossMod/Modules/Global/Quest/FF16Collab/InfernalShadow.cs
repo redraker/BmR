@@ -174,9 +174,9 @@ class BurningStrike(BossModule module) : BossComponent(module)
         if (clive == null)
             return;
         if (casting && !clive.IsTargetable)
-            hints.Add("Prepare to defend Clive!");
+            hints.Add("클라이브를 방어할 준비를 하세요!");
         else if (clive.IsTargetable)
-            hints.Add($"Interact with {clive.Name} and solve a QTE!");
+            hints.Add($"{clive.Name}와 상호작용해 연속 입력 이벤트를 해결하세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -214,7 +214,7 @@ class SearingStomp(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (casting)
-            hints.Add("Prepare to solve a QTE!");
+            hints.Add("연속 입력 이벤트에 대비하세요!");
     }
 }
 
