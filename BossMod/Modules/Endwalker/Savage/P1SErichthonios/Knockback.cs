@@ -49,7 +49,7 @@ sealed class Knockback : BossComponent
                 // check that raid is stacked on actor, except for vulnerable target (note that raid never stacks if knockback target is actor, since he is current aoe target)
                 if (_knockbackTarget != null && actor.Position.InCircle(_knockbackPos, aoeRange))
                 {
-                    hints.Add("GTFO from co-tank!");
+                    hints.Add("부탱에게서 떨어지세요!");
                 }
                 if (Raid.WithoutSlot(false, true, true).CountInRadius(actor.Position, aoeRange) - 1 < 7 /* minus self */)
                 {
@@ -81,7 +81,7 @@ sealed class Knockback : BossComponent
                 // check that actor is stacked with tank
                 if (!actor.Position.InCircle(target.Position, aoeRange))
                 {
-                    hints.Add("Stack with target!");
+                    hints.Add("대상과 쉐어하세요!");
                 }
             }
             else
@@ -90,7 +90,7 @@ sealed class Knockback : BossComponent
                 var pos = actor == _knockbackTarget ? _knockbackPos : actor.Position;
                 if (pos.InCircle(target.Position, aoeRange))
                 {
-                    hints.Add("GTFO from target!");
+                    hints.Add("대상에게서 떨어지세요!");
                 }
             }
         }
