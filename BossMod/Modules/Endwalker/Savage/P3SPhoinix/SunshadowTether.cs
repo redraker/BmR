@@ -48,7 +48,7 @@ sealed class SunshadowTether(BossModule module) : BossComponent(module)
 
         if (_playersInAOE[slot])
         {
-            hints.Add("GTFO from charge zone!");
+            hints.Add("돌진 범위에서 벗어나세요!");
         }
     }
 
