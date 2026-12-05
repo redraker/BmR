@@ -51,11 +51,11 @@ public class GenericWildCharge(BossModule module, float halfWidth, uint aid = de
 
                 if (inOtherCharge)
                 {
-                    hints.Add("GTFO from other charges!");
+                    hints.Add("다른 돌진 공격 범위에서 벗어나세요!");
                 }
                 else if (!AnyRoleCloser(GetAOEForTarget(Source.Position, actor.Position), PlayerRole.Share, PlayerRole.Share, (actor.Position - Source.Position).LengthSq()))
                 {
-                    hints.Add("Hide behind tank!");
+                    hints.Add("탱커 뒤에 숨으세요!");
                 }
 
                 break;
@@ -81,15 +81,15 @@ public class GenericWildCharge(BossModule module, float halfWidth, uint aid = de
                 }
                 if (numShares == 0)
                 {
-                    hints.Add("Stay inside charge!");
+                    hints.Add("돌진 공격을 함께 맞으세요!");
                 }
                 else if (numShares > 1)
                 {
-                    hints.Add("Stay in single charge!");
+                    hints.Add("돌진 공격 하나만 맞으세요!");
                 }
                 else if (badShare)
                 {
-                    hints.Add(PlayerRoles[slot] == PlayerRole.Share ? "Move closer to charge source!" : "Hide behind tank!");
+                    hints.Add(PlayerRoles[slot] == PlayerRole.Share ? "돌진 공격 시전자에게 더 가까이 가세요!" : "탱커 뒤에 숨으세요!");
                 }
 
                 break;
@@ -106,7 +106,7 @@ public class GenericWildCharge(BossModule module, float halfWidth, uint aid = de
 
                 if (inCharge)
                 {
-                    hints.Add("GTFO from charge!");
+                    hints.Add("돌진 공격 범위에서 벗어나세요!");
                 }
 
                 break;
@@ -307,11 +307,11 @@ public class InverseWildCharge(BossModule module, float halfWidth, float distanc
 
                 if (inOtherChargeInv)
                 {
-                    hints.Add("GTFO from other charges!");
+                    hints.Add("다른 돌진 공격 범위에서 벗어나세요!");
                 }
                 else if (!AnyRoleCloser(GetAOEForTarget(Source.Position, actor.Position, distancebehind), PlayerRole.Share, PlayerRole.Share, (actor.Position - Source.Position).LengthSq()))
                 {
-                    hints.Add("Hide behind tank!");
+                    hints.Add("탱커 뒤에 숨으세요!");
                 }
 
                 break;
@@ -337,15 +337,15 @@ public class InverseWildCharge(BossModule module, float halfWidth, float distanc
                 }
                 if (numSharesInv == 0)
                 {
-                    hints.Add("Stay inside charge!");
+                    hints.Add("돌진 공격을 함께 맞으세요!");
                 }
                 else if (numSharesInv > 1)
                 {
-                    hints.Add("Stay in single charge!");
+                    hints.Add("돌진 공격 하나만 맞으세요!");
                 }
                 else if (badShareInv)
                 {
-                    hints.Add(PlayerRoles[slot] == PlayerRole.Share ? "Move closer to charge source!" : "Hide behind tank!");
+                    hints.Add(PlayerRoles[slot] == PlayerRole.Share ? "돌진 공격 시전자에게 더 가까이 가세요!" : "탱커 뒤에 숨으세요!");
                 }
 
                 break;
@@ -362,7 +362,7 @@ public class InverseWildCharge(BossModule module, float halfWidth, float distanc
 
                 if (inChargeInv)
                 {
-                    hints.Add("GTFO from charge!");
+                    hints.Add("돌진 공격 범위에서 벗어나세요!");
                 }
 
                 break;
