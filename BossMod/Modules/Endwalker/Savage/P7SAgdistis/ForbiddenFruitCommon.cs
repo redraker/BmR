@@ -65,9 +65,9 @@ abstract class ForbiddenFruitCommon(BossModule module, uint watchedAction) : Com
     {
         base.AddHints(slot, actor, hints);
         if (_tetherClips[slot].Any())
-            hints.Add("Hitting others with tether!");
+            hints.Add("연결선으로 다른 플레이어를 맞히고 있습니다!");
         if (_tetherClips.AnyBitInColumn(slot))
-            hints.Add("Clipped by other tethers!");
+            hints.Add("다른 연결선에 스칩니다!");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)
