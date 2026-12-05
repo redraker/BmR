@@ -64,9 +64,9 @@ class Hints(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (NumCasts < 4)
-            hints.Add($"Bait the boss away from the middle of the arena. \n{Module.PrimaryActor.Name} will cast x2 Fire Puddles & x2 Ice Puddles. \nAfter the 4th puddle is dropped, run to the middle.");
+            hints.Add($"보스를 전장 중앙에서 떨어뜨려 장판을 유도하세요. \n{Module.PrimaryActor.Name} 이(가) 불 장판 2개와 얼음 장판 2개를 사용합니다. \n네 번째 장판이 깔리면 중앙으로 이동하세요.");
         else if (NumCasts >= 4)
-            hints.Add($"Run to the middle of the arena! \n{Module.PrimaryActor.Name} is about to cast a donut AOE!");
+            hints.Add($"전장 중앙으로 이동하세요! \n{Module.PrimaryActor.Name} 이(가) 도넛형 장판을 곧 사용합니다!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
