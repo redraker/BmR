@@ -88,12 +88,12 @@ sealed class StormsOfAsphodelos(BossModule module) : BossComponent(module)
             }
             if (_hitByMultipleAOEs[slot])
             {
-                hints.Add("GTFO from aoes!");
+                hints.Add("장판에서 벗어나세요!");
             }
         }
         if (_closeToTetherTarget[slot])
         {
-            hints.Add("GTFO from tether!");
+            hints.Add("연결선에서 벗어나세요!");
         }
     }
 
