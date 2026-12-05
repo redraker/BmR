@@ -37,16 +37,16 @@ sealed class Crystallize : BossComponent
                         ++healersInRange;
                 }
                 if (healersInRange > 1)
-                    hints.Add("장판 두 개에 맞습니다!);
+                    hints.Add("장판 두 개에 맞습니다!");
                 else if (healersInRange == 0)
-                    hints.Add("힐러와 쉐어하세요!);
+                    hints.Add("힐러와 쉐어하세요!");
                 break;
             case Element.Earth:
                 for (var i = 0; i < party.Length; ++i)
                 {
                     if (!party[i].Position.InCircle(pos, _earthRadius))
                     {
-                        hints.Add("쉐어하세요!);
+                        hints.Add("쉐어하세요!");
                         break;
                     }
                 }
@@ -57,7 +57,7 @@ sealed class Crystallize : BossComponent
                     var p = party[i];
                     if (p != actor && p.Position.InCircle(pos, _iceRadius))
                     {
-                        hints.Add("산개하세요!);
+                        hints.Add("산개하세요!");
                         break;
                     }
                 }
@@ -71,7 +71,7 @@ sealed class Crystallize : BossComponent
         {
             Element.Water => "Stack in fours",
             Element.Earth => "Stack all",
-            Element.Ice => "산개,
+            Element.Ice => "Spread",
             _ => ""
         };
         if (hint.Length > 0)
