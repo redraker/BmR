@@ -198,7 +198,7 @@ sealed class Thunderbolt(BossModule module) : Components.BaitAwayIcon(module, ne
         }
 
         base.AddHints(slot, actor, hints);
-        hints.Add("Applies paralysis debuff");
+        hints.Add("마비 디버프를 부여합니다");
     }
 }
 
@@ -557,7 +557,7 @@ sealed class MoltenMetalBait(BossModule module) : Components.BaitAwayIcon(module
             return;
         }
 
-        hints.Add("Bait far away on one side of the map!");
+        hints.Add("맵 한쪽 끝으로 멀리 유도하세요!");
     }
 
     private readonly WPos[] baitSpots = [new(520f, -440f), new(520f, -400f)];
