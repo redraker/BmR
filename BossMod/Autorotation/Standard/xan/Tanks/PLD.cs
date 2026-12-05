@@ -38,7 +38,7 @@ public sealed class PLD(RotationModuleManager manager, Actor player) : Attackxan
         Force,
         [Option("Always use when out of melee range", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
     public enum AtonementStrategy
@@ -47,7 +47,7 @@ public sealed class PLD(RotationModuleManager manager, Actor player) : Attackxan
         Automatic,
         [Option("Use ASAP", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
     public enum DashStrategy
@@ -58,7 +58,7 @@ public sealed class PLD(RotationModuleManager manager, Actor player) : Attackxan
         HoldOne,
         [Option("Only use when out of melee range", Targets = ActionTargets.Hostile)]
         GapCloser,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
     public enum ComboStrategy
