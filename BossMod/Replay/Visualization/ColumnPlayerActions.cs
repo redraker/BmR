@@ -190,7 +190,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
 
     public void DrawConfig(UITree tree)
     {
-        if (ImGui.Button("Show all"))
+        if (ImGui.Button("모두 표시"))
         {
             foreach (var col in Columns)
             {
@@ -199,7 +199,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Hide all"))
+        if (ImGui.Button("모두 숨기기"))
         {
             foreach (var col in Columns)
             {
