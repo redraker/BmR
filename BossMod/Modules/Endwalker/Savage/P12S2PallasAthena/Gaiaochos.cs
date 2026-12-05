@@ -99,7 +99,7 @@ sealed class UltimaBlow(BossModule module) : Components.CastCounter(module, (uin
             if (numHit == 0)
                 hints.Add("Hide behind partner!");
             else if (numHit > 1)
-                hints.Add("Bait away from raid!");
+                hints.Add("파티에서 떨어져 유도하세요!);
         }
         else if (_tethers.Count > 0)
         {
