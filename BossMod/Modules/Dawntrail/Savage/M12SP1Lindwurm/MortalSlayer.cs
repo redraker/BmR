@@ -299,17 +299,17 @@ sealed class MortalSlayer(BossModule module) : Components.GenericAOEs(module)
         if (playerOnPurpleSide != shouldBeOnPurpleSide)
         {
             var targetIsLeft = shouldBeOnPurpleSide ? _purpleSideIsLeft.Value : !_purpleSideIsLeft.Value;
-            hints.Add($"Go {(targetIsLeft ? "left" : "right")}!", true);
+            hints.Add($"Go {(targetIsLeft ? "왼쪽" : "오른쪽")}!", true);
             return;
         }
 
         // show bait order
         if (isDPS && _dpsGreenBaited < DPSOrder.Length)
-            hints.Add($"Order: {BuildRemainingOrder(DPSOrder, _dpsGreenBaited)}", false);
+            hints.Add($"순서: {BuildRemainingOrder(DPSOrder, _dpsGreenBaited)}", false);
         else if (isHealer && _healerGreenBaited < HealerOrder.Length)
-            hints.Add($"Order: {BuildRemainingOrder(HealerOrder, _healerGreenBaited)}", false);
+            hints.Add($"순서: {BuildRemainingOrder(HealerOrder, _healerGreenBaited)}", false);
         else if (isTank && _tankPurpleBaited < TankOrder.Length)
-            hints.Add($"Order: {BuildRemainingOrder(TankOrder, _tankPurpleBaited)}", false);
+            hints.Add($"순서: {BuildRemainingOrder(TankOrder, _tankPurpleBaited)}", false);
     }
 
     private static string BuildRemainingOrder(PartyRolesConfig.Assignment[] order, int baited)
