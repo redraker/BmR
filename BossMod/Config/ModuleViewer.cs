@@ -789,8 +789,8 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
     {
         var planning = info.PlanLevel > 0 ? $"L{info.PlanLevel}" : "미지원";
         return info.Contributors.Length > 0
-            ? $"Cooldown planning: {planning}\nContributors: {info.Contributors}\n"
-            : $"Cooldown planning: {planning}\n";
+            ? $"쿨다운 계획: {planning}\n기여자: {info.Contributors}\n"
+            : $"쿨다운 계획: {planning}\n";
     }
 
     private void ModulePlansPopup(BossModuleRegistry.Info info)
@@ -808,7 +808,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             for (var i = 0; i < count; ++i)
             {
                 var plan = plansL[i];
-                if (ImGui.Selectable($"Edit {cls} '{plan.Name}' ({plan.Guid})"))
+                if (ImGui.Selectable($"{cls} '{plan.Name}' 편집 ({plan.Guid})"))
                 {
                     UIPlanDatabaseEditor.StartPlanEditor(_planDB, plan);
                 }
@@ -818,7 +818,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         var player = _ws.Party.Player();
         if (player != null)
         {
-            if (ImGui.Selectable($"New plan for {player.Class}..."))
+            if (ImGui.Selectable($"{player.Class} 새 계획 만들기..."))
             {
                 var plans = mplans.GetOrAdd(player.Class);
                 var plan = new Plan($"New {plans.Plans.Count + 1}", info.ModuleType) { Guid = Guid.NewGuid().ToString(), Class = player.Class, Level = info.PlanLevel };
