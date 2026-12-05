@@ -7,7 +7,7 @@ sealed class AetherialRay(BossModule module) : Components.GenericBaitAway(module
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_activation != default)
-            hints.Add("Tankbuster 5x");
+            hints.Add("탱크버스터 5회");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
