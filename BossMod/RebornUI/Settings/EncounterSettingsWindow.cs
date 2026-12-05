@@ -45,7 +45,7 @@ internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, Worl
     {
         if (_info.HasPrePullHints)
         {
-            using var card = M3Card.Begin("hints", "Pre-fight hints", FontAwesomeIcon.CommentDots, M3.Scheme.Secondary);
+            using var card = M3Card.Begin("hints", "전투 전 안내", FontAwesomeIcon.CommentDots, M3.Scheme.Secondary);
             SettingsRenderer.DrawPrePullHintSetting(_info);
         }
 
