@@ -20,7 +20,7 @@ sealed class BurningCyclone(BossModule module) : Components.SimpleAOEs(module, (
 {
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add("Order: Fater -> mother -> brother -> sister -> drakeling");
+        hints.Add("처치 순서: 아버지 → 어머니 → 형제 → 자매 → 새끼용");
     }
 }
 
