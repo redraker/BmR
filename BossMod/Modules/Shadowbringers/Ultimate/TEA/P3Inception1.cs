@@ -31,12 +31,12 @@ sealed class P3Inception1(BossModule module) : Components.CastCounter(module, (u
         if (sphere != null)
         {
             if (!sphere.IsDead && AnyNearby(actor, _sphereRadius * 2f, true))
-                hints.Add("GTFO from other tethers!");
+                hints.Add("다른 연결선 대상에게서 떨어지세요!");
         }
         else if (!CrystalsDone)
         {
             if (AnyNearby(actor, _crystalRadius * 2f, false))
-                hints.Add("GTFO from other crystals!");
+                hints.Add("다른 수정 대상에게서 떨어지세요!");
         }
     }
 
