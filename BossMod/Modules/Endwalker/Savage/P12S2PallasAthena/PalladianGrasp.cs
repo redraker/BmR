@@ -24,7 +24,7 @@ sealed class PalladianGrasp(BossModule module) : Components.CastCounter(module, 
             else
             {
                 if (_shape.Check(actor.Position, Origin(target), default))
-                    hints.Add("GTFO from cleaved side!");
+                    hints.Add("부채꼴 공격 방향에서 벗어나세요!");
             }
         }
     }
