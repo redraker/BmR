@@ -1016,7 +1016,7 @@ public class InterceptTetherStatus(BossModule module, uint aid, uint tetherID, u
 
         if (_tetheredPlayers[slot] && _hasStatus[slot])
         {
-            hints.Add("Give tether away!");
+            hints.Add("연결선을 넘기세요!");
         }
 
         if (_inAnyAOE[slot])
