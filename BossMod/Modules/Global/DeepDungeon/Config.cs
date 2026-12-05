@@ -1,4 +1,4 @@
-﻿using Dalamud.Bindings.ImGui;
+using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using Lumina.Excel.Sheets;
@@ -10,55 +10,55 @@ public sealed class AutoDDConfig : ConfigNode
 {
     public enum ClearBehavior
     {
-        [PropertyDisplay("Do not auto target")]
+        [PropertyDisplay("?? ?? ?? ? ?")]
         None,
-        [PropertyDisplay("Stop when passage opens")]
+        [PropertyDisplay("??? ??? ??")]
         Passage,
-        [PropertyDisplay("Target everything if not at level cap, otherwise stop when passage opens")]
+        [PropertyDisplay("?? ?? ??? ?? ?? ???? ????, ?? ?? ??? ??? ??? ??")]
         Leveling,
-        [PropertyDisplay("Target everything")]
+        [PropertyDisplay("?? ?? ???? ??")]
         All,
     }
 
-    [PropertyDisplay("Enable module", tooltip: "WARNING: This feature is very experimental and most likely will contain bugs or unintended behavior.\nTo enable this feature in its current state, you must activate 'Work-in-Progress' maturity modules in the `Full Duty Automation` tab.")]
+    [PropertyDisplay("?? ???", tooltip: "WARNING: This feature is very experimental and most likely will contain bugs or unintended behavior.\nTo enable this feature in its current state, you must activate 'Work-in-Progress' maturity modules in the `Full Duty Automation` tab.")]
     public bool Enable = true;
 
-    [PropertyDisplay("Enable minimap")]
+    [PropertyDisplay("??? ???")]
     public bool EnableMinimap = true;
 
-    [PropertyDisplay("Minimap scale")]
+    [PropertyDisplay("??? ??")]
     [PropertySlider(min: 0.2f, max: 3, Speed = 0.05f)]
     public float MinimapScale = 1.0f;
 
-    [PropertyDisplay("Try to avoid traps", tooltip: "Avoid known trap locations sourced from PalacePal data. Does not need PalacePal installed since data is included in BMR. (Traps revealed by a Pomander of Sight will always be avoided regardless of this setting.)")]
+    [PropertyDisplay("?? ?? ??", tooltip: "PalacePal ???? ???? ??? ?? ??? ????. ???? BMR? ???? ?? PalacePal ??? ???? ????. (??? ??? ??? ??? ? ??? ???? ?? ????.)")]
     public bool TrapHints = true;
-    [PropertyDisplay("Automatically navigate to Cairn of Passage")]
+    [PropertyDisplay("??? ???? ?? ??")]
     public bool AutoPassage = true;
 
-    [PropertyDisplay("Automatic mob targeting behavior")]
+    [PropertyDisplay("? ?? ?? ?? ??")]
     public ClearBehavior AutoClear = ClearBehavior.Leveling;
 
-    [PropertyDisplay("Disable DoTs on non-boss floors (only affects BMR autorotation)")]
+    [PropertyDisplay("?? ?? ?? ??? ?? ?? ?? ???? (BMR ?? ???? ??)")]
     public bool ForbidDOTs = false;
 
-    [PropertyDisplay("Max number of mobs to pull before pausing navigation (0 = do not navigate while in combat)")]
+    [PropertyDisplay("??? ??? ??? ??? ?? ? ? (0 = ?? ? ?? ? ?)")]
     [PropertySlider(0, 15)]
     public int MaxPull = 0;
-    [PropertyDisplay("Try to use terrain to LOS attacks")]
+    [PropertyDisplay("??? ??? ??? ?? ?? ??")]
     public bool AutoLOS = false;
 
-    [PropertyDisplay("Automatically navigate to coffers")]
+    [PropertyDisplay("????? ?? ??")]
     public bool AutoMoveTreasure = true;
-    [PropertyDisplay("Prioritize opening coffers over Cairn of Passage")]
+    [PropertyDisplay("??? ???? ???? ??? ??")]
     public bool OpenChestsFirst = false;
-    [PropertyDisplay("Open gold coffers")]
+    [PropertyDisplay("? ???? ??")]
     public bool GoldCoffer = true;
-    [PropertyDisplay("Open silver coffers")]
+    [PropertyDisplay("? ???? ??")]
     public bool SilverCoffer = true;
-    [PropertyDisplay("Open bronze coffers")]
+    [PropertyDisplay("? ???? ??")]
     public bool BronzeCoffer = true;
 
-    [PropertyDisplay("Reveal all rooms before proceeding to next floor")]
+    [PropertyDisplay("?? ??? ???? ?? ?? ? ??")]
     public bool FullClear = false;
 
     public BitMask AutoPoms;
@@ -94,3 +94,4 @@ public sealed class AutoDDConfig : ConfigNode
         }
     }
 }
+
