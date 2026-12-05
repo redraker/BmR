@@ -50,7 +50,7 @@ sealed class HealingWater(BossModule module) : Components.Adds(module, (uint)OID
             return;
         }
 
-        hints.Add("Kill the Flowertender Piece adds");
+        hints.Add("꽃지기 말의 쫄을 처치하세요");
     }
 }
 sealed class Needles(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Needles, 15f, maxCasts: 3);
