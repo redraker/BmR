@@ -23,7 +23,7 @@ sealed class P2BrokenSeal(BossModule module) : BossComponent(module)
             return;
 
         if (_playerStates[slot].TooFar)
-            hints.Add("파트너에게 가까이 이동하세요!);
+            hints.Add("파트너에게 가까이 이동하세요!");
 
         var towers = _playerStates[slot].Color switch
         {
@@ -38,7 +38,7 @@ sealed class P2BrokenSeal(BossModule module) : BossComponent(module)
                 if (actor.Position.InCircle(towers[i].Position, 2f))
                     return;
             }
-            hints.Add("기둥을 밟으세요!);
+            hints.Add("기둥을 밟으세요!");
         }
     }
 
