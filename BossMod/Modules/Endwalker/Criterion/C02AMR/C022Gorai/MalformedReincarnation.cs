@@ -28,7 +28,7 @@ sealed class MalformedPrayer2(BossModule module) : Components.GenericTowers(modu
                 }
             }
             if (nearTower || Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, TowerRadius * 2f))
-                hints.Add("Bait away from other towers!");
+                hints.Add("다른 기둥에서 떨어져 유도하세요!");
         }
         base.AddHints(slot, actor, hints);
     }
