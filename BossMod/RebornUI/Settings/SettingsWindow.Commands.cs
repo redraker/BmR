@@ -9,39 +9,39 @@ internal sealed partial class SettingsWindow
 {
     private static readonly (string, string)[] _autorotationCommands =
     [
-        ( "ar clear", "Clear current preset; autorotation will do nothing unless plan is active" ),
-        ( "ar disable", "Force disable autorotation; no actions will be executed automatically even if plan is active." ),
-        ( "ar set Preset", "Start executing specified preset." ),
-        ( "ar toggle", "Force disable autorotation if not already; otherwise clear overrides." ),
-        ( "ar toggle Preset", "Start executing specified preset unless it's already active; clear otherwise" ),
-        ( "ar ui", "Toggle autorotation ui." ),
+        ( "ar clear", "현재 프리셋을 초기화합니다. 계획이 활성화되지 않으면 자동 전투를 수행하지 않습니다." ),
+        ( "ar disable", "자동 전투를 강제로 끕니다. 계획이 활성화되어도 기술을 자동 실행하지 않습니다." ),
+        ( "ar set Preset", "지정한 프리셋 실행을 시작합니다." ),
+        ( "ar toggle", "자동 전투가 켜져 있으면 강제로 끄고, 이미 꺼져 있으면 재정의를 초기화합니다." ),
+        ( "ar toggle Preset", "지정한 프리셋이 활성화되어 있지 않으면 실행하고, 이미 활성화되어 있으면 초기화합니다." ),
+        ( "ar ui", "자동 전투 창 표시를 전환합니다." ),
     ];
 
     private static readonly (string, string)[] _availableOtherCommands =
     [
-        ( "", "Opens this window." ),
-        ( "restorerotation", "Toggle restore character orientation after action use setting." ),
-        ( "resetcolors", "Resets all colors to their default values." ),
-        ( "d", "Opens the debug menu." ),
-        ( "r", "Opens the replay menu." ),
-        ( "r on/off", "Starts/stops recording a replay." ),
-        ( "gc", "Triggers the garbage collection." ),
-        ( "radar", "Toggles radar display." ),
-        ( "radar on/off", "Sets radar display to on or off." ),
-        ( "radar reset", "Moves the radar window back to the middle of the screen." ),
-        ( "cfg", "Lists all configs; /bmr cfg <config> <field> <value> changes a setting." )
+        ( "", "이 창을 엽니다." ),
+        ( "restorerotation", "기술 사용 후 캐릭터 방향 복원 설정을 전환합니다." ),
+        ( "resetcolors", "모든 색상을 기본값으로 되돌립니다." ),
+        ( "d", "디버그 메뉴를 엽니다." ),
+        ( "r", "리플레이 메뉴를 엽니다." ),
+        ( "r on/off", "리플레이 기록을 시작하거나 중지합니다." ),
+        ( "gc", "가비지 컬렉션을 실행합니다." ),
+        ( "radar", "레이더 표시를 전환합니다." ),
+        ( "radar on/off", "레이더 표시를 켜거나 끕니다." ),
+        ( "radar reset", "레이더 창을 화면 중앙으로 이동합니다." ),
+        ( "cfg", "모든 설정을 나열합니다. /bmr cfg <config> <field> <value>로 설정을 변경합니다." )
     ];
 
     private static void DrawCommands()
     {
-        DrawCommandCard("cmd_general", "General", FontAwesomeIcon.Terminal, "/bmr", _availableOtherCommands, 0);
-        DrawCommandCard("cmd_ai", "Automovement", FontAwesomeIcon.Robot, "/bmrai", AI.AIManager.Commands, 1);
-        DrawCommandCard("cmd_ar", "Autorotation", FontAwesomeIcon.Bolt, "/bmr", _autorotationCommands, 2);
+        DrawCommandCard("cmd_general", "일반", FontAwesomeIcon.Terminal, "/bmr", _availableOtherCommands, 0);
+        DrawCommandCard("cmd_ai", "자동 이동", FontAwesomeIcon.Robot, "/bmrai", AI.AIManager.Commands, 1);
+        DrawCommandCard("cmd_ar", "자동 전투", FontAwesomeIcon.Bolt, "/bmr", _autorotationCommands, 2);
     }
 
     private static void DrawCommandCard(string id, string title, FontAwesomeIcon icon, string prefix, (string, string)[] commands, int index)
     {
-        using var card = M3Card.Begin(id, title, icon, M3.AccentFor(index), subtitle: $"Start with {prefix}");
+        using var card = M3Card.Begin(id, title, icon, M3.AccentFor(index), subtitle: $"{prefix} 명령으로 시작합니다");
         using var scope = ImRaii.PushId(id);
         var button = M3Widgets.IconButtonSize;
         foreach (var (args, description) in commands)
@@ -49,7 +49,7 @@ internal sealed partial class SettingsWindow
             var command = args.Length > 0 ? $"{prefix} {args}" : prefix;
             var row = M3SettingRow.Begin(command, description, new(button, button), M3.Scheme.Primary);
             ImGui.SetCursorScreenPos(row.ControlPosition);
-            _ = M3Widgets.CopyIconButton($"##{command}", command, snackbar: $"Copied {command}");
+            _ = M3Widgets.CopyIconButton($"##{command}", command, snackbar: $"{command} 복사됨");
             M3SettingRow.End(row);
         }
     }
