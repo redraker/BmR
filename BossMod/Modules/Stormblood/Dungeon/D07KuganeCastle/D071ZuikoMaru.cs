@@ -51,7 +51,7 @@ sealed class HarakiriKosho(BossModule module) : Components.Adds(module, (uint)OI
     {
         if (_tethered.Contains(actor.InstanceID))
         {
-            hints.Add("Lead the bomb away from the party!");
+            hints.Add("폭탄을 파티에서 멀리 유인하세요!");
         }
     }
 }
