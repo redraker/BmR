@@ -9,7 +9,7 @@ abstract class ShockWhiteBait(BossModule module, uint iconID, double delay) : Co
     {
         if (_arena.NumWalls != 0 && IsBaitTarget(actor))
         {
-            hints.Add("Intersect black walls!");
+            hints.Add("검은 벽을 교차시키세요!");
         }
     }
 }
@@ -24,7 +24,7 @@ sealed class ShockBlackBait(BossModule module) : Components.BaitAwayIcon(module,
     {
         if (_arena.NumWalls != 0 && IsBaitTarget(actor))
         {
-            hints.Add("Intersect white walls!");
+            hints.Add("흰 벽을 교차시키세요!");
         }
     }
 }
