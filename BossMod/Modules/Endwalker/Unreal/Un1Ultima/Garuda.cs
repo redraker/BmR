@@ -21,7 +21,7 @@ sealed class Garuda(BossModule module) : BossComponent(module)
         }
 
         if (_eots != null)
-            hints.Add("Stand near inner edge", _aoeEOTS.Check(actor.Position, _eots));
+            hints.Add("안쪽 가장자리에 서세요", _aoeEOTS.Check(actor.Position, _eots));
         else if (_aoeGeocrush.Check(actor.Position, _geocrush))
             hints.Add("가장자리로 이동하세요!");
     }
