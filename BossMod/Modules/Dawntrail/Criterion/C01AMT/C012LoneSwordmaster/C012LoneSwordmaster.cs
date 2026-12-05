@@ -186,7 +186,7 @@ sealed class HeavensConfluence(BossModule module) : Components.GenericBaitAway(m
         }
         else if (IsClippedBy(actor, ref next))
         {
-            hints.Add("GTFO from baited aoe!");
+            hints.Add("유도된 장판에서 벗어나세요!");
         }
     }
 
@@ -485,7 +485,7 @@ sealed class SilentEightRock(BossModule module) : BossComponent(module)
             var rock = _rocks[i].Position;
             if (_crossExpanded.Check(pos, rock, default) || _crossExpanded.Check(pos, rock, _a45))
             {
-                hints.Add("Bait away from rocks!");
+                hints.Add("바위에서 멀리 장판을 유도하세요!");
                 return;
             }
         }
