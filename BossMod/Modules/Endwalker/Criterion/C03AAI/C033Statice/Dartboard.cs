@@ -29,11 +29,11 @@ sealed class Dartboard(BossModule module) : BossComponent(module)
             var color = PosToColor(actor.Position);
             if (color == ForbiddenColor)
             {
-                hints.Add("GTFO from forbidden color!");
+                hints.Add("금지된 색상에서 벗어나세요!");
             }
             else if (Bullseye[slot] && SharesColor(actor, color))
             {
-                hints.Add("Stay on different segments!");
+                hints.Add("서로 다른 구역에 서세요!");
             }
         }
     }
