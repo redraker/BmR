@@ -54,7 +54,7 @@ public sealed class KageVPR(RotationModuleManager manager, Actor player) : KageS
         Overcap,
         [Option("Use ASAP (outside combos)", Targets = ActionTargets.Hostile)]
         ASAP,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -62,13 +62,13 @@ public sealed class KageVPR(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Use out of melee without Rattling Coils", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Never
     }
 
     public enum SlitherStrategy
     {
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         None,
         [Option("Use when out of melee range", Targets = ActionTargets.Hostile)]
         GapClose,
