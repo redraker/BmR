@@ -47,7 +47,7 @@ sealed class Ashplume : BossComponent
             }
             else if (haveTanks && haveHealers)
             {
-                hints.Add("Incorrect stack!");
+                hints.Add("잘못된 쉐어입니다!");
             }
         }
         else if (CurState == State.Spread)
