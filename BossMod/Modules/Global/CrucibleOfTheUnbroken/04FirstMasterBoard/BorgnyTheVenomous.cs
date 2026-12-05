@@ -267,7 +267,7 @@ sealed class WrigglingPhlegmBait(BossModule module) : Components.BaitAwayIcon(mo
             return;
         }
 
-        hints.Add("Bait away from puddles!");
+        hints.Add("웅덩이에서 떨어져 유도하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
