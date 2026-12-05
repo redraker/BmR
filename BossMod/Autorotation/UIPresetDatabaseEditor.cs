@@ -32,7 +32,7 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         }
         else
         {
-            ImGui.TextUnformatted("Select preset to edit or create a new one.");
+            ImGui.TextUnformatted("편집할 프리셋을 선택하거나 새 프리셋을 만드세요.");
         }
     }
 
@@ -51,9 +51,9 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         using var modal = ImRaii.PopupModal("Unsaved modifications", ref modalOpen, ImGuiWindowFlags.AlwaysAutoResize);
         if (!modal)
             return;
-        ImGui.TextUnformatted($"Currently opened preset {_selectedPreset?.Preset.Name} has unsaved modifications.");
-        ImGui.TextUnformatted("To select a new preset, you need to either save or discard them.");
-        ImGui.TextUnformatted("How do you want to proceed?");
+        ImGui.TextUnformatted($"현재 열린 프리셋 {_selectedPreset?.Preset.Name}에 저장하지 않은 변경 사항이 있습니다.");
+        ImGui.TextUnformatted("새 프리셋을 선택하려면 변경 사항을 저장하거나 버려야 합니다.");
+        ImGui.TextUnformatted("어떻게 하시겠습니까?");
         if (DrawSaveCurrentPresetButton())
         {
             SaveCurrentPreset();
@@ -66,12 +66,12 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
             CompleteChangeCurrentPreset();
         }
         ImGui.SameLine();
-        if (ImGui.Button("Discard"))
+        if (ImGui.Button("버리기"))
         {
             CompleteChangeCurrentPreset();
         }
         ImGui.SameLine();
-        if (ImGui.Button("Cancel") || !modalOpen)
+        if (ImGui.Button("취소") || !modalOpen)
         {
             _pendingSelectPresetIndex = -1;
         }
@@ -126,7 +126,7 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         if (UIMisc.Button("Copy", 0, (HaveUnsavedModifications, "Current preset is modified, save or discard changes"), (_selectedPresetIndex < 0, "No preset is selected")))
             CreateNewPreset(_selectedPresetIndex, _selectedPresetDefault);
         ImGui.SameLine();
-        if (UIMisc.Button("Delete", 0, (_selectedPresetDefault, "Default presets can't be deleted. If you would like to hide the VBM ones, you can do so in Settings -> Autorotation."), (!ImGui.GetIO().KeyShift, "Hold shift to delete"), (_selectedPresetIndex < 0, "No preset is selected")))
+        if (UIMisc.Button("삭제", 0, (_selectedPresetDefault, "Default presets can't be deleted. If you would like to hide the VBM ones, you can do so in Settings -> Autorotation."), (!ImGui.GetIO().KeyShift, "Hold shift to delete"), (_selectedPresetIndex < 0, "No preset is selected")))
             DeleteCurrentPreset();
         ImGui.SameLine();
         if (UIMisc.Button("Export", _selectedPreset == null, "No preset is selected"))
@@ -168,7 +168,7 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         }
     }
 
-    private bool DrawSaveCurrentPresetButton() => UIMisc.Button("Save", 0, (!HaveUnsavedModifications, "Current preset is not modified"), (_selectedPreset?.NameConflict ?? false, "Current preset name is empty or duplicates name of other existing preset"));
+    private bool DrawSaveCurrentPresetButton() => UIMisc.Button("저장", 0, (!HaveUnsavedModifications, "Current preset is not modified"), (_selectedPreset?.NameConflict ?? false, "Current preset name is empty or duplicates name of other existing preset"));
 
     private void RevertCurrentPreset() => _selectedPreset = new(PresetDB, _selectedPresetIndex, _selectedPresetDefault, _selectedModuleType);
 
