@@ -194,9 +194,9 @@ sealed class HeavenlyShield(BossModule module) : BossComponent(module)
         if (NextThreat(actor) == null)
             return;
         if (actor.FindStatus((uint)SID.Shieldbearer) == null)
-            hints.Add("Get Shieldbearer from a gold pillar!");
+            hints.Add("금색 기둥에서 방패병을 데려오세요!");
         else if (actor.FindStatus((uint)SID.HeavenlyShield) == null)
-            hints.Add("Face the attack and use Heavenly Shield!", false);
+            hints.Add("공격을 바라보고 천상의 방패를 사용하세요!", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -270,7 +270,7 @@ sealed class HeavenlySword(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.Swordbearer) != null && NearestTarget(actor) != null)
-            hints.Add("Use Heavenly Sword on the traps and shields!", false);
+            hints.Add("덫과 방패에 천상의 검을 사용하세요!", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
