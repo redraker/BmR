@@ -124,7 +124,7 @@ public sealed class ConfigUI : IDisposable
         ImGui.SameLine();
         using (ImRaii.Disabled(_searchText.Length == 0))
         {
-            if (ImGui.Button("Clear"))
+            if (ImGui.Button("지우기"))
             {
                 _searchText = "";
                 FilterNodes();
@@ -159,9 +159,9 @@ public sealed class ConfigUI : IDisposable
 
     private static void DrawAvailableCommands()
     {
-        ImGui.Text("Available Commands:");
+        ImGui.Text("사용 가능한 명령어:");
         ImGui.Separator();
-        ImGui.Text("Automovement:");
+        ImGui.Text("자동 이동:");
         ImGui.Separator();
         var aiCommands = AI.AIManager.Commands;
         for (var i = 0; i < aiCommands.Length; ++i)
@@ -170,7 +170,7 @@ public sealed class ConfigUI : IDisposable
             ImGui.Text($"/bmrai {text.Item1}: {text.Item2}");
         }
         ImGui.Separator();
-        ImGui.Text("Autorotation commands:");
+        ImGui.Text("자동 전투 명령어:");
         ImGui.Separator();
         for (var i = 0; i < 6; ++i)
         {
@@ -178,7 +178,7 @@ public sealed class ConfigUI : IDisposable
             ImGui.Text($"/bmr {text.Item1}: {text.Item2}");
         }
         ImGui.Separator();
-        ImGui.Text("Other commands:");
+        ImGui.Text("기타 명령어:");
         ImGui.Separator();
         for (var i = 0; i < 9; ++i)
         {
