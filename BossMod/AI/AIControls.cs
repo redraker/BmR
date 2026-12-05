@@ -113,7 +113,7 @@ internal static class AIControls
     public static void EnabledRow(AIManager ai, bool showStatus)
     {
         var on = ai.Beh != null;
-        var supporting = !showStatus ? null : on ? Status(ai).Text : "Turn on to start following the selected party member. Also /bmrai on, or click the entry in the server info bar.";
+        var supporting = !showStatus ? null : on ? Status(ai).Text : "선택한 파티원을 따라가려면 켜세요. /bmrai on 명령을 사용하거나 서버 정보 표시줄의 항목을 클릭해도 됩니다.";
         if (M3Widgets.RowSwitch("Automovement###ai_enabled", ref on, supporting))
         {
             SetEnabled(ai, on);
