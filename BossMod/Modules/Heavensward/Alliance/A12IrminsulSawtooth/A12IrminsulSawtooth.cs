@@ -70,7 +70,7 @@ class MucusBombTether(BossModule module) : BossComponent(module)
             var (a, b) = _tethers[i];
             if (a == actor || b == actor)
             {
-                hints.Add("Stretch tether to break Seized!");
+                hints.Add("속박을 풀려면 줄을 늘리세요!");
                 return;
             }
         }
@@ -100,11 +100,11 @@ class ResistanceHint(BossModule module) : BossComponent(module)
             return;
 
         if (target.FindStatus((uint)SID.Invincibility2) != null)
-            hints.Add("Target is invincible - switch target!");
+            hints.Add("대상이 무적입니다. 다른 대상을 공격하세요!");
         else if (actor.ClassCategory == ClassCategory.PhysRanged && target.FindStatus((uint)SID.RangedResistance) != null)
-            hints.Add("Target resists ranged - switch target!");
+            hints.Add("대상이 원거리 공격에 저항합니다. 다른 대상을 공격하세요!");
         else if (actor.ClassCategory is ClassCategory.Caster or ClassCategory.Healer && target.FindStatus((uint)SID.MagicResistance) != null)
-            hints.Add("Target resists magic - switch target!");
+            hints.Add("대상이 마법 공격에 저항합니다. 다른 대상을 공격하세요!");
     }
 }
 
