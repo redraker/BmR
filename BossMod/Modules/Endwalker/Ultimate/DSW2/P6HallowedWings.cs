@@ -91,7 +91,7 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
                 {
                     if (PlayersClippedBy(ref baits[i]).Count != 0)
                     {
-                        hints.Add("파티에서 떨어져 유도하세요!);
+                        hints.Add("파티에서 떨어져 유도하세요!");
                         break;
                     }
                 }
