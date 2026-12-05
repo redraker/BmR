@@ -194,11 +194,11 @@ sealed class GhostlyGuise(BossModule module) : Components.GenericAOEs(module)
     {
         if (isFleshbuster || _seek.CurrentBaits.Count != 0)
         {
-            hints.Add("Turn into a ghost!", !Ghostly[slot]);
+            hints.Add("유령으로 변하세요!", !Ghostly[slot]);
         }
         else if (_avoid.Spreads.Count != 0)
         {
-            hints.Add("Turn into flesh!", Ghostly[slot]);
+            hints.Add("인간으로 돌아오세요!", Ghostly[slot]);
         }
     }
 
