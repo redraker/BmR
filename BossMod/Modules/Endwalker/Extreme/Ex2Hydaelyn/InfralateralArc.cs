@@ -16,7 +16,7 @@ sealed class InfralateralArc(BossModule module) : Components.CastCounter(module,
             var a = party[i];
             if (EffectiveRole(a) != pcRole && a.Position.InCone(boss, pcDir, _coneHalfAngle))
             {
-                hints.Add("Spread by roles!");
+                hints.Add("역할별로 산개하세요!");
                 return;
             }
         }
