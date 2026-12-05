@@ -305,7 +305,7 @@ sealed class MnemonicRiddle(BossModule module) : BossComponent(module)
             return;
         }
 
-        hints.Add("Interact with the actor on the green circle", false);
+        hints.Add("초록 원 안의 대상과 상호작용하세요", false);
     }
 }
 
