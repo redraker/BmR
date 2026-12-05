@@ -457,7 +457,7 @@ sealed class LuminousRush(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (LocalLuminous(actor) is Actor src && TetheredToCrystal(src))
-            hints.Add("연결선을 가져가세요!);
+            hints.Add("연결선을 가져가세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
