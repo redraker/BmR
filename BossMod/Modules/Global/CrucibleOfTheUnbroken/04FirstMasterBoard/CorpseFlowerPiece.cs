@@ -115,11 +115,11 @@ public class FloralTrap(BossModule module) : Components.CastCounter(module, (uin
 
         if (Inverted)
         {
-            hints.Add(inVoidzone ? "Stay in voidzone" : "Go to voidzone!", !inVoidzone);
+            hints.Add(inVoidzone ? "공허 지대 안에 머무르세요" : "공허 지대로 이동하세요!", !inVoidzone);
         }
         else if (inVoidzone)
         {
-            hints.Add("GTFO from voidzone!");
+            hints.Add("공허 지대에서 벗어나세요!");
         }
     }
 
