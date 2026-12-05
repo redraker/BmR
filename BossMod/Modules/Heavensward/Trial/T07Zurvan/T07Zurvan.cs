@@ -162,7 +162,7 @@ sealed class BrokenSeal(BossModule module) : BossComponent(module)
                 return;
         }
         if (active)
-            hints.Add("Soak the tower!");
+            hints.Add("탑 기믹을 처리하세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
