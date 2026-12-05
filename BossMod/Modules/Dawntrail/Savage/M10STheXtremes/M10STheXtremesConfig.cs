@@ -1,28 +1,28 @@
-﻿using Dalamud.Bindings.ImGui;
+using Dalamud.Bindings.ImGui;
 
 namespace BossMod.Dawntrail.Savage.M10STheXtremes;
 
 public enum Strategy
 {
-    [PropertyDisplay("Hector (NA)")]
+    [PropertyDisplay("Hector (??)")]
     Hector,
 
-    [PropertyDisplay("game8 (JP)")]
+    [PropertyDisplay("game8 (??)")]
     game8,
 }
 
 [ConfigDisplay(Order = 0x150, Parent = typeof(DawntrailConfig))]
 public class M10STheXtremesConfig : ConfigNode
 {
-    [PropertyDisplay("Select which strat to use for hints")]
+    [PropertyDisplay("??? ??? ?? ??")]
     public Strategy HintOption = Strategy.Hector;
 
     // NA does NW - S - NW - N, drops puddle along voidzone in L-shape
     // JP does NE - NW - NE - NW, drops puddle along voidzone + wall in L-shape
-    [PropertyDisplay("Show spots for Flame Floater")]
+    [PropertyDisplay("??? ??? ?? ??")]
     public bool ShowFlameFloaterHints = false;
 
-    [PropertyDisplay("Show spots for Double/Reverse Alley-Oop")]
+    [PropertyDisplay("??/??? ??? ?? ??")]
     public bool ShowWaterAlleyOopHints = false;
 
     //[GroupPreset("TTHH/MMRR", [0, 1, 2, 3, 4, 5, 6, 7])]
@@ -31,15 +31,15 @@ public class M10STheXtremesConfig : ConfigNode
     // different positions for watersnaking (3-1 instead of 2-2)
     // same spots during split arena
     // same spots after IA2
-    [PropertyDisplay("Order for Double/Reverse Alley-Oop (boss relative)")]
+    [PropertyDisplay("??/??? ??? ?? (?? ??)")]
     [GroupDetails(["N", "NE", "E", "SE", "S", "SW", "W", "NW"])]
     [GroupPreset("Default", [0, 4, 6, 2, 5, 3, 7, 1])]
     public GroupAssignmentUnique WaterAlleyOopAssignment = new() { Assignments = [0, 4, 6, 2, 5, 3, 7, 1] };
 
-    [PropertyDisplay("Show spots for Flame Alley-Oop")]
+    [PropertyDisplay("??? ??? ?? ??")]
     public bool ShowFireAlleyOopHints = false;
 
-    [PropertyDisplay("Show Deep Varial cleave early")]
+    [PropertyDisplay("? ??? ?? ??? ?? ??")]
     public bool ShowDeepVarialEarly = false;
 
     public override void DrawCustom(UITree tree, WorldState ws)
@@ -62,3 +62,4 @@ public class M10STheXtremesConfig : ConfigNode
         }
     }
 }
+
