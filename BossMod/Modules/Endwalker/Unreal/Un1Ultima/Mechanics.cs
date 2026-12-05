@@ -49,7 +49,7 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
             if (Module.PrimaryActor.TargetID == actor.InstanceID)
             {
                 if (_tankStacks[slot] >= 4)
-                    hints.Add("부탱에게 적개심을 넘기세요!);
+                    hints.Add("부탱에게 적개심을 넘기세요!");
             }
             else
             {
@@ -61,7 +61,7 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
         var mt = WorldState.Party[mtSlot];
         if (slot != mtSlot && mt != null && (_aoeCleave.Check(actor.Position, mt) || _aoeDiffractive.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(mt.Position - Module.PrimaryActor.Position))))
         {
-            hints.Add("탱커에게서 떨어지세요!);
+            hints.Add("탱커에게서 떨어지세요!");
         }
 
         // TODO: reconsider whether we really care about spread for vents/lasers...
@@ -72,7 +72,7 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
 
         //if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _homingLasersRange))
         //{
-        //    hints.Add("산개);
+        //    hints.Add("Spread");
         //}
 
         if (_magitekOffset != null && _aoeMagitekRay.Check(actor.Position, Module.PrimaryActor.Position, Module.PrimaryActor.Rotation + _magitekOffset.Value))
