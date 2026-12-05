@@ -12,7 +12,7 @@ sealed class Endsong(BossModule module) : BossComponent(module)
         {
             if (_aoe.Check(actor.Position, _active[i]))
             {
-                hints.Add("GTFO from aoe!");
+                hints.Add("장판에서 벗어나세요!);
                 return;
             }
         }
