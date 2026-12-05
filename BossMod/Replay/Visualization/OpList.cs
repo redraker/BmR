@@ -80,7 +80,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
         if (!_nodesUpToDate)
         {
             RebuildNodes();
-            ImGui.Text($"Filtering...");
+            ImGui.Text($"필터링 중...");
             return;
         }
 
@@ -371,14 +371,14 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
                 ImGui.Separator();
             }
 
-            if (ImGui.MenuItem("Jump to timestamp", "double click"))
+            if (ImGui.MenuItem("해당 시각으로 이동", "두 번 클릭"))
                 scrollTo(o.Timestamp);
         };
     }
 
     private void ContextMenuDirectorUpdate(WorldState.OpDirectorUpdate op)
     {
-        if (ImGui.MenuItem($"Filter out type {op.UpdateID:X8}"))
+        if (ImGui.MenuItem($"유형 {op.UpdateID:X8} 제외"))
         {
             _filteredDirectorUpdateTypes.Add(op.UpdateID);
             _nodesUpToDate = false;
@@ -388,7 +388,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     private void ContextMenuActor(ActorState.Operation op)
     {
         var oid = replay.FindParticipant(op.InstanceID, op.Timestamp)!.OID;
-        if (ImGui.MenuItem($"Filter out OID {oid:X}"))
+        if (ImGui.MenuItem($"OID {oid:X} 제외"))
         {
             _filteredOIDs.Add(oid);
             _nodesUpToDate = false;
@@ -400,7 +400,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
         ContextMenuActor(op);
         foreach (var s in FindStatuses(op.InstanceID, op.Index, op.Timestamp))
         {
-            if (ImGui.MenuItem($"Filter out {Utils.StatusString(s.ID)}"))
+            if (ImGui.MenuItem($"{Utils.StatusString(s.ID)} 제외"))
             {
                 _filteredStatuses.Add(s.ID);
                 _nodesUpToDate = false;
@@ -412,7 +412,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     {
         ContextMenuActor(op);
         var cast = FindCast(replay.FindParticipant(op.InstanceID, op.Timestamp), op.Timestamp, op.Value != null);
-        if (cast != null && ImGui.MenuItem($"Filter out {cast.ID}"))
+        if (cast != null && ImGui.MenuItem($"{cast.ID} 제외"))
         {
             _filteredActions.Add(cast.ID);
             _nodesUpToDate = false;
@@ -422,7 +422,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     private void ContextMenuEventCast(ActorState.OpCastEvent op)
     {
         ContextMenuActor(op);
-        if (ImGui.MenuItem($"Filter out {op.Value.Action}"))
+        if (ImGui.MenuItem($"{op.Value.Action} 제외"))
         {
             _filteredActions.Add(op.Value.Action);
             _nodesUpToDate = false;
@@ -444,7 +444,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     private Replay.Cast? FindCast(Replay.Participant? participant, DateTime timestamp, bool start) => participant?.Casts.Find(c => (start ? c.Time.Start : c.Time.End) == timestamp);
 
     private string ActorString(Replay.Participant? p, DateTime timestamp)
-        => p != null ? $"{ReplayUtils.ParticipantString(p, timestamp)} ({ModuleInfo?.ObjectIDType?.GeneratedEnumName(p.OID)}) {Utils.PosRotString(p.PosRotAt(timestamp))}" : "<none>";
+        => p != null ? $"{ReplayUtils.ParticipantString(p, timestamp)} ({ModuleInfo?.ObjectIDType?.GeneratedEnumName(p.OID)}) {Utils.PosRotString(p.PosRotAt(timestamp))}" : "<없음>";
 
     private string ActorString(ulong instanceID, DateTime timestamp)
     {
