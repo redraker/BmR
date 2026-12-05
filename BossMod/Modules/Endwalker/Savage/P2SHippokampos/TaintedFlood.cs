@@ -37,7 +37,7 @@ sealed class TaintedFlood : Components.CastCounter
         {
             // player is target of flood => make sure no one is in range
             if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radius))
-                hints.Add("산개하세요!);
+                hints.Add("산개하세요!");
         }
     }
 
