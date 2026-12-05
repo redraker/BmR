@@ -69,7 +69,7 @@ sealed class P1UtopianSkySpreadStack(BossModule module) : Components.UniformStac
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (CurMechanic != Mechanic.None)
-            hints.Add($"다음 기믹: {CurMechanic}");
+            hints.Add($"다음 기믹: {(CurMechanic == Mechanic.Spread ? "산개" : CurMechanic == Mechanic.Stack ? "쉐어" : "")}");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
