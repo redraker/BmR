@@ -58,10 +58,10 @@ sealed class SlipperySoapCharge(BossModule module) : Components.GenericKnockback
             switch (_color)
             {
                 case SlipperySoap.Color.Blue:
-                    hints.Add("Move!", false);
+                    hints.Add("이동하세요!, false);
                     break;
                 case SlipperySoap.Color.Yellow:
-                    hints.Add("Prepare to spread", false);
+                    hints.Add("산개 준비, false);
                     break;
             }
         }
