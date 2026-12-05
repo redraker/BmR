@@ -60,9 +60,9 @@ sealed class DeadWindWater(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.WillOfTheWind) != null)
-            hints.Add("Will of the Wind: attack Ul'sanuwa (water), not So'sanuwa!", false);
+            hints.Add("바람의 의지: 물 속성 울사누와를 공격하고 소사누와는 공격하지 마세요!", false);
         else if (actor.FindStatus((uint)SID.WillOfTheWater) != null)
-            hints.Add("Will of the Water: attack So'sanuwa (wind), not Ul'sanuwa!", false);
+            hints.Add("물의 의지: 바람 속성 소사누와를 공격하고 울사누와는 공격하지 마세요!", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -99,14 +99,14 @@ sealed class SanuwaSeparation(BossModule module) : BossComponent(module)
         var dry = Dry;
         var wet = Wet;
         if (OtherSanuwa(actor, dry, wet) != null && (dry!.Tether.ID == (uint)TetherID.SanuwaLink || dry.Position.InCircle(wet!.Position, MinDistance)))
-            hints.Add("Pull the sanuwas apart!");
+            hints.Add("사누와들을 서로 떨어뜨리세요!");
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         var dry = Dry;
         if (dry != null && Wet != null)
-            hints.Add(dry.Tether.ID == (uint)TetherID.SanuwaLink ? "Sanuwas linked: they take less damage!" : "Keep the sanuwas apart");
+            hints.Add(dry.Tether.ID == (uint)TetherID.SanuwaLink ? "사누와들이 연결되어 받는 피해가 감소합니다!" : "사누와들을 계속 떨어뜨려 두세요.");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -157,9 +157,9 @@ sealed class Weather(BossModule module) : BossComponent(module)
         if (Module.Enemies((uint)OID.VaporBubble).Exists(static b => !b.IsDead))
         {
             if (Current == Kind.Thunder)
-                hints.Add("Thunder: keep the Vapor Bubbles alive!");
+                hints.Add("번개: 증기 거품을 살려 두세요!");
             else if (Current == Kind.Water)
-                hints.Add("Water: kill the Vapor Bubbles!");
+                hints.Add("물: 증기 거품을 처치하세요!");
         }
     }
 
@@ -201,7 +201,7 @@ sealed class Writhe(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Active && actor.FindStatus((uint)SID.Whaleback) != null)
-            hints.Add("Bismarck is shaking: get off its back now!");
+            hints.Add("비스마르크가 흔들립니다. 지금 등에서 내려오세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -220,7 +220,7 @@ sealed class Whaleback(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.Whaleback) == null && ShellUp)
-            hints.Add("Get on Bismarck's back!");
+            hints.Add("비스마르크의 등에 올라타세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -295,9 +295,9 @@ sealed class Interactables(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (FirstTargetable((uint)OID.FieldGeneratorSwitch) != null)
-            hints.Add("Use the field generator!");
+            hints.Add("야전 발전기를 사용하세요!");
         if (FirstTargetable((uint)OID.DragonkillerNorth) != null || FirstTargetable((uint)OID.DragonkillerSouth) != null)
-            hints.Add("Fire the Dragonkiller cannons within 10s!");
+            hints.Add("10초 안에 드래곤킬러 대포를 발사하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
