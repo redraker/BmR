@@ -9,9 +9,9 @@ sealed class TrickReload(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (SafeSlice > 0)
-            hints.Add($"Order: {(FirstStack ? "stack" : "spread")} -> {SafeSlice} -> {(FirstStack ? "spread" : "stack")}");
+            hints.Add($"순서: {(FirstStack ? "쉐어" : "산개")} -> {SafeSlice} -> {(FirstStack ? "산개" : "쉐어")}");
         else if (NumLoads > 0)
-            hints.Add($"Order: {(FirstStack ? "stack" : "spread")} -> ???");
+            hints.Add($"순서: {(FirstStack ? "쉐어" : "산개")} → ???");
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
@@ -41,8 +41,8 @@ sealed class Trapshooting(BossModule module) : Components.UniformStackSpread(mod
     {
         if (spell.Action.ID is (uint)AID.NTrapshooting1 or (uint)AID.NTrapshooting2 or (uint)AID.STrapshooting1 or (uint)AID.STrapshooting2 && _reload != null)
         {
-            var stack = NumResolves == 0 ? _reload.FirstStack : !_reload.FirstStack;
-            if (stack)
+            var 쉐어 = NumResolves == 0 ? _reload.FirstStack : !_reload.FirstStack;
+            if (쉐어)
             {
                 var target = Raid.WithoutSlot(false, true, true) is [var first, ..] ? first : null; // TODO: dunno how target is selected...
                 if (target != null)
