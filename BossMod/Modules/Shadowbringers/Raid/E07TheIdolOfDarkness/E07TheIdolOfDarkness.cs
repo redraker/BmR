@@ -280,7 +280,7 @@ sealed class LightsAndDarksCourse(BossModule module) : Components.GenericAOEs(mo
         var astral = actor.FindStatus((uint)SID.AstralEffect) != null;
         var umbral = actor.FindStatus((uint)SID.UmbralEffect) != null;
         if ((astral || umbral) && _aoes.Count > 0)
-            hints.Add(astral ? "Soak dark lane" : "Soak light lane");
+            hints.Add(astral ? "어둠 경로를 밟으세요" : "빛 경로를 밟으세요");
         base.AddHints(slot, actor, hints);
     }
 
