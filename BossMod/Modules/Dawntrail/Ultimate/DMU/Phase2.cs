@@ -454,7 +454,7 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
         {
             var side = swSoakers[slot] ? "남서" : "남동";
             var flexSuffix = isFlexing[slot] ? " [유동 담당]" : "";
-            hints.Add($"{swapPrefix}Tower {currentTowerSet}/8: TAKER ({side}, {shapes[slot]}){flexSuffix}", false);
+            hints.Add($"{swapPrefix}기둥 {currentTowerSet}/8: 인계 담당 ({side}, {shapes[slot]}){flexSuffix}", false);
             return;
         }
 
@@ -474,12 +474,12 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
                 {
                     PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.OT => "왼쪽 복제체 유도",
                     PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2 => "오른쪽 복제체 유도",
-                    PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 => "Bait Left Cone",
-                    _ => "Bait Right Cone",
+                    PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 => "왼쪽 부채꼴 유도",
+                    _ => "오른쪽 부채꼴 유도",
                 };
             }
 
-            hints.Add($"{swapPrefix}Tower {currentTowerSet}/8: HELPER ({job})", false);
+            hints.Add($"{swapPrefix}기둥 {currentTowerSet}/8: 보조 담당 ({job})", false);
         }
     }
 
