@@ -138,7 +138,7 @@ class ThermobaricChargeBait(BossModule module) : Components.GenericBaitAway(modu
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (CurrentBaits.Count != 0 && CurrentBaits.Ref(0).Target == actor)
-            hints.Add("Bait away!");
+            hints.Add("떨어져서 유도하세요!");
         else
             base.AddHints(slot, actor, hints);
     }
