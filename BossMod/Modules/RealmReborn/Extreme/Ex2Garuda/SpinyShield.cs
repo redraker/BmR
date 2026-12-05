@@ -11,7 +11,7 @@ sealed class SpinyShield(BossModule module) : BossComponent(module)
     {
         var shield = ActiveShield;
         if (shield != null && !actor.Position.InCircle(shield.Position, _radius))
-            hints.Add("Go inside shield");
+            hints.Add("보호막 안으로 들어가세요");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
