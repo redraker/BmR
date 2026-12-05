@@ -19,13 +19,13 @@ sealed class MustardBomb(BossModule module) : Components.UniformStackSpread(modu
                 var wantTether = actor.Role == Role.Tank;
                 var hasTether = _bombTargets[slot];
                 if (wantTether != hasTether)
-                    hints.Add(wantTether ? "Grab tether!" : "Pass tether!");
+                    hints.Add(wantTether ? "줄을 잡으세요!" : "줄을 넘기세요!");
                 break;
             case Mechanic.Nisi:
                 var wantNisi = !_forbidden[slot];
                 var hasNisi = _bombTargets[slot];
                 if (wantNisi != hasNisi)
-                    hints.Add(wantNisi ? "Grab nisi!" : "Pass nisi!");
+                    hints.Add(wantNisi ? "니시를 받으세요!" : "니시를 넘기세요!");
                 break;
         }
     }
