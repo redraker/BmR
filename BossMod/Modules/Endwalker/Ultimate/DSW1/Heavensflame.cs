@@ -46,7 +46,7 @@ sealed class HeavensflameKnockback(BossModule module) : Components.SimpleKnockba
 
         var partner = FindTetheredPartner(slot);
         if (partner >= 0 && _playerAdjustedPositions[partner].InCircle(actorAdjPos, _tetherBreakDistance))
-            hints.Add("Aim to break tether!");
+            hints.Add("연결선을 끊도록 유도하세요!");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)
