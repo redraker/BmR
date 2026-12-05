@@ -66,20 +66,20 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
 
         using (ImRaii.PushColor(ImGuiCol.Button, DiscordColor.ABGR))
         {
-            if (ImGui.Button("Combat Reborn Discord", new(220, 0)))
+            if (ImGui.Button("Combat Reborn 디스코드", new(220, 0)))
             {
                 _lastErrorMessage = OpenLink("https://discord.gg/p54TZMPnC9");
             }
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("BossModReborn GitHub", new(220, 0)))
+        if (ImGui.Button("BossModReborn 깃허브", new(220, 0)))
         {
             _lastErrorMessage = OpenLink("https://github.com/FFXIV-CombatReborn/BossmodReborn");
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("BossMod Wiki", new(130, 0)))
+        if (ImGui.Button("BossMod 위키", new(130, 0)))
         {
             _lastErrorMessage = OpenLink("https://github.com/awgil/ffxiv_bossmod/wiki");
         }
