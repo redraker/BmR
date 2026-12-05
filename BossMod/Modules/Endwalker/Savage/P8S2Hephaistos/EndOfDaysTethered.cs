@@ -24,7 +24,7 @@ sealed class EndOfDaysTethered(BossModule module) : BossComponent(module)
             return; // non-tethered players shouldn't need to worry about this mechanic
 
         if (Raid.WithoutSlot(false, true, true).AnyInShape(_shape, tetheredCaster.Position, tetheredCaster.Rotation, actor))
-            hints.Add("파티에서 떨어져 유도하세요!);
+            hints.Add("파티에서 떨어져 유도하세요!");
         if (inOtherBait)
             hints.Add("다른 유도 대상에게서 떨어지세요!");
     }
