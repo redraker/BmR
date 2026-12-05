@@ -115,7 +115,7 @@ sealed class P5DeathOfTheHeavensHeavensflame(BossModule module) : Components.Gen
             return;
 
         if (_naurAssignments.TryGetValue(actor.InstanceID, out var assignment) && assignment.Warning.Length > 0)
-            hints.Add("NAUR: " + assignment.Warning);
+            hints.Add("NAUR 전략: " + assignment.Warning);
 
         if (!KnockbackDone && IsImmune(slot, WorldState.CurrentTime))
             hints.Add("넉백 무효화를 해제하세요!");
