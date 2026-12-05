@@ -125,7 +125,7 @@ internal static class SettingsRenderer
             return;
         }
 
-        title ??= last > 0 ? "General" : null;
+        title ??= last > 0 ? "일반" : null;
         var shown = 0;
         for (var i = 0; i <= last; ++i)
         {
