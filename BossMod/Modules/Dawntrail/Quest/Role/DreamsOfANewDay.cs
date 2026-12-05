@@ -134,7 +134,7 @@ sealed class CradleOfTheSleepless(BossModule module) : Components.GenericAOEs(mo
             return;
         }
         ref var aoe = ref _aoe[0];
-        hints.Add("Go behind shield or duty fails!", !aoe.Check(actor.Position));
+        hints.Add("보호막 뒤로 이동하세요. 실패하면 임무가 종료됩니다!", !aoe.Check(actor.Position));
     }
 }
 
