@@ -18,7 +18,7 @@ sealed class TitanIfrit(BossModule module) : BossComponent(module)
             var (caster, shape) = _activeSimpleAOEs[i];
             if (caster.CastInfo is ActorCastInfo ci && shape.Check(actor.Position, ci.LocXZ))
             {
-                hints.Add("장판에서 벗어나세요!);
+                hints.Add("장판에서 벗어나세요!");
                 return;
             }
         }
@@ -26,7 +26,7 @@ sealed class TitanIfrit(BossModule module) : BossComponent(module)
         {
             if (_aoeCrimsonCyclone.Check(actor.Position, _crimsonCyclone[i]))
             {
-                hints.Add("장판에서 벗어나세요!);
+                hints.Add("장판에서 벗어나세요!");
                 return;
             }
         }
