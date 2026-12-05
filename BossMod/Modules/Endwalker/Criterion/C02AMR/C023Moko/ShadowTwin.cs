@@ -55,7 +55,7 @@ sealed class AccursedEdge : Components.GenericBaitAway
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_curMechanic != Mechanic.None)
-            hints.Add($"Untethered bait: {_curMechanic}");
+            hints.Add($"연결되지 않은 유도 대상: {_curMechanic}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
