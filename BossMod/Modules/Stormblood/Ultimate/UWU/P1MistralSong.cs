@@ -73,11 +73,11 @@ sealed class P1MistralSongAdds : Components.CastCounter
             {
                 if (target == actor && actor.Role != Role.Tank)
                 {
-                    hints.Add("GTFO from add!");
+                    hints.Add("쫄에게서 떨어지세요!");
                 }
                 else if (target.Role != Role.Tank && actor.Role == Role.Tank)
                 {
-                    hints.Add("Intercept add!");
+                    hints.Add("쫄을 가로막으세요!");
                 }
             }
         }
@@ -210,7 +210,7 @@ sealed class P4MistralSong(BossModule module) : Components.CastCounter(module, (
             var target = _pairs[i].target;
             if (actor.Role == Role.Tank && target != null && target.Role != Role.Tank)
             {
-                hints.Add("Intercept add!");
+                hints.Add("쫄을 가로막으세요!");
                 return;
             }
         }
@@ -218,7 +218,7 @@ sealed class P4MistralSong(BossModule module) : Components.CastCounter(module, (
         {
             if (_pairs[i].target == actor)
             {
-                hints.Add("GTFO from add!");
+                hints.Add("쫄에게서 떨어지세요!");
                 return;
             }
         }
