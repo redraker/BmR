@@ -22,7 +22,7 @@ public enum AID : uint
     ExperimentalFireplumeMulti = 26264, // Boss->self, 5.0s cast, single-target
     FireplumeMulti = 26265, // Helper->self, 5.0s cast, range 10 circle
     ExperimentalCharplume = 26268, // Boss->self, 3.0s cast, single-target
-    Charplume = 26269, // Helper->player, 5.0s cast, range 6 circle 산개
+    Charplume = 26269, // Helper->player, 5.0s cast, range 6 circle spread
     DevouringBrand = 26270, // Boss->self, 3.0s cast, single-target
     DevouringBrandFirst = 26271, // Helper->self, 3.0s cast, range 2 width 5 rect
     DevouringBrandRest = 26272, // Helper->self, no cast, range 4 width 5 rect
@@ -38,7 +38,7 @@ public enum AID : uint
     Ability26284 = 26284, // Boss->self, no cast, single-target
     TrailOfCondemnation = 26285, // Boss->self, 3.5s cast, single-target
     TrailOfCondemnationAOE = 26287, // Helper->self, 4.5s cast, range 40 width 15 rect
-    FlareOfCondemnation = 26288, // Helper->player, 5.0s cast, range 6 circle 산개
+    FlareOfCondemnation = 26288, // Helper->player, 5.0s cast, range 6 circle spread
     HeatOfCondemnation = 26290, // Boss->self, 5.0s cast, single-target
     HeatOfCondemnationAOE = 26291, // Helper->player, 6.0s cast, range 6 circle tankbuster
     RightCinderwing = 26292, // Boss->self, 5.0s cast, range 60 180-degree cone
@@ -228,9 +228,9 @@ sealed class BrightenedFire(BossModule module) : Components.CastCounter(module, 
         {
             var hit = NumHit(actor.Position);
             if (hit == 0)
-                hints.Add($"불꽃 #{_order[slot]}: 어두운 불꽃을 자신의 원 안으로 유도하세요!");
+                hints.Add($"Fire #{_order[slot]}: get darkened fires into your circle!");
             else if (hit == 1 && NumLiveFires() > 1)
-                hints.Add($"불꽃 #{_order[slot]}: 어두운 불꽃 두 개 사이에 서세요!", false);
+                hints.Add($"Fire #{_order[slot]}: stand between two darkened fires!", false);
         }
         var party = Raid.WithSlot();
         for (var i = 0; i < party.Length; ++i)
