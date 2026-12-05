@@ -20,7 +20,7 @@ sealed class Dominion : Components.UniformStackSpread
 
         if (NumDeformations >= 4)
         {
-            hints.Add($"Soak order: {(_secondOrder[slot] ? "2" : "1")}", ShouldSoak(slot) && !InActiveTower(actor));
+            hints.Add($"기둥 처리 순서: {(_secondOrder[slot] ? "2" : "1")}", ShouldSoak(slot) && !InActiveTower(actor));
         }
     }
 
