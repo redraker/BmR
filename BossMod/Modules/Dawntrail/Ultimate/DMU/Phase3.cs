@@ -310,7 +310,14 @@ sealed class WaterCrystal(BossModule module) : Components.GenericBaitProximity(m
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"다음 속성: {crystals?.nextElement}");
+        var elementName = crystals?.nextElement switch
+        {
+            Crystals.Element.Water => "물",
+            Crystals.Element.Fire => "불",
+            Crystals.Element.Wind => "바람",
+            _ => "없음"
+        };
+        hints.Add($"다음 속성: {elementName}");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -467,7 +474,14 @@ sealed class FireCrystal(BossModule module) : Components.GenericBaitProximity(mo
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"다음 속성: {crystals?.nextElement}");
+        var elementName = crystals?.nextElement switch
+        {
+            Crystals.Element.Water => "물",
+            Crystals.Element.Fire => "불",
+            Crystals.Element.Wind => "바람",
+            _ => "없음"
+        };
+        hints.Add($"다음 속성: {elementName}");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
