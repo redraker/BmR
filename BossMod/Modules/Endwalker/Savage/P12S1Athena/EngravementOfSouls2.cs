@@ -15,11 +15,11 @@ sealed class EngravementOfSouls2Lines(BossModule module) : BossComponent(module)
     {
         if (InAOE(_lightRay, actor) != _darkCamp[slot])
         {
-            hints.Add(_darkCamp[slot] ? "Go to dark camp" : "GTFO from dark camp");
+            hints.Add(_darkCamp[slot] ? "어둠 진영으로 이동하세요" : "어둠 진영에서 벗어나세요");
         }
         if (InAOE(_darkRay, actor) != _lightCamp[slot])
         {
-            hints.Add(_lightCamp[slot] ? "Go to light camp" : "GTFO from light camp");
+            hints.Add(_lightCamp[slot] ? "빛 진영으로 이동하세요" : "빛 진영에서 벗어나세요");
         }
     }
 
