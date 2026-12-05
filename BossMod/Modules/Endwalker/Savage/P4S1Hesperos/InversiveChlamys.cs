@@ -87,7 +87,7 @@ sealed class InversiveChlamys(BossModule module) : BossComponent(module)
             }
             else
             {
-                hints.Add("Tethers: avoid", false);
+                hints.Add("연결선: 피하세요", false);
             }
         }
     }
@@ -97,7 +97,7 @@ sealed class InversiveChlamys(BossModule module) : BossComponent(module)
         var forbidden = _tetherForbidden.Any() ? Raid[_tetherForbidden.LowestSetBit()] : null;
         if (forbidden != null)
         {
-            hints.Add($"Intercept: {(forbidden.Role is Role.Tank or Role.Healer ? "DD" : "Tanks/Healers")}");
+            hints.Add($"Intercept: {(forbidden.Role is Role.Tank or Role.Healer ? "딜러" : "탱커/힐러")}");
         }
     }
 
