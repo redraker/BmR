@@ -35,7 +35,7 @@ public class Cleave(BossModule module, uint aid, AOEShape shape, uint[]? enemyOI
             var e = origins[i];
             if (actor != e.target && Shape.Check(actor.Position.Quantized(), e.origin.Position, e.angle))
             {
-                hints.Add("GTFO from cleave!");
+                hints.Add("부채꼴 공격 범위에서 벗어나세요!");
                 break;
             }
         }
