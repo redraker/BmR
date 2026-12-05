@@ -118,12 +118,12 @@ sealed class P2StrengthOfTheWard2Charges(DSW2 module) : Components.CastCounter(m
             if (tetherSource == null)
                 hints.Add("연결선을 가져가세요!);
             else if (ChargeHitsNonTanks(tetherSource, actor))
-                hints.Add("Move away from raid!");
+                hints.Add("파티에서 멀리 이동하세요!");
         }
         else
         {
             if (tetherSource != null)
-                hints.Add("Pass tether!");
+                hints.Add("연결선을 넘기세요!");
             else if (IsInChargeAOE(actor))
                 hints.Add("탱커들에게서 떨어지세요!);
         }
