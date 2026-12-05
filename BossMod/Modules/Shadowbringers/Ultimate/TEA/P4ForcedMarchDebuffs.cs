@@ -22,15 +22,15 @@ abstract class P4ForcedMarchDebuffs(BossModule module) : BossComponent(module)
         {
             case Debuff.LightFollow:
                 if (LightBeacon != null && (actor.Position - LightBeacon.Position).LengthSq() < _minLightDistance * _minLightDistance)
-                    hints.Add("Move away from light beacon!");
+                    hints.Add("빛 표식에서 멀리 이동하세요!");
                 break;
             case Debuff.DarkFollow:
                 if (DarkBeacon != null)
                 {
                     if (!Arena.InBounds(Components.GenericKnockback.AwayFromSource(actor.Position, DarkBeacon.Position, _forcedMarchDistance)))
-                        hints.Add("Aim away from wall!");
+                        hints.Add("벽 반대 방향으로 유도하세요!");
                     if ((actor.Position - DarkBeacon.Position).LengthSq() > _maxDarkDistance * _maxDarkDistance)
-                        hints.Add("Move closer to dark beacon!");
+                        hints.Add("어둠 표식에 더 가까이 이동하세요!");
                 }
                 break;
         }
