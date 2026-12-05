@@ -17,11 +17,11 @@ sealed class VenomSquallSurge(BossModule module) : BossComponent(module)
         {
             case Mechanic.Rain:
                 if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radius))
-                    hints.Add("산개하세요!);
+                    hints.Add("산개하세요!");
                 break;
             case Mechanic.Pool:
                 if (Raid.WithoutSlot(false, true, true).CountInRadius(actor.Position, _radius, Role.Healer) != 1)
-                    hints.Add("힐러와 쉐어하세요!);
+                    hints.Add("힐러와 쉐어하세요!");
                 break;
         }
     }
