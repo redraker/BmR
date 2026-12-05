@@ -160,7 +160,7 @@ sealed class ShimmeringShot1(BossModule module) : ShimmeringShot(module, 12.8d)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (ActorUnsafeAt(actor, actor.Position))
-            hints.Add("안전 지대로 이동하세요!);
+            hints.Add("안전 지대로 이동하세요!");
     }
 }
 
