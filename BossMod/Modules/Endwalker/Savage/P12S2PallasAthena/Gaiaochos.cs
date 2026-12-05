@@ -97,7 +97,7 @@ sealed class UltimaBlow(BossModule module) : Components.CastCounter(module, (uin
             var source = _tethers.Find(t => t.target == actor).source;
             var numHit = source != null ? Raid.WithoutSlot(false, true, true).CountInShape(_shape, source.Position, Angle.FromDirection(actor.Position - source.Position), actor) : 0;
             if (numHit == 0)
-                hints.Add("Hide behind partner!");
+                hints.Add("파트너 뒤에 숨으세요!");
             else if (numHit > 1)
                 hints.Add("파티에서 떨어져 유도하세요!);
         }
@@ -111,9 +111,9 @@ sealed class UltimaBlow(BossModule module) : Components.CastCounter(module, (uin
                     ++numHit;
             }
             if (numHit == 0)
-                hints.Add("Intercept the charge!");
+                hints.Add("돌진을 가로막으세요!");
             else if (numHit > 1)
-                hints.Add("GTFO from other charges!");
+                hints.Add("다른 돌진 대상에게서 벗어나세요!");
         }
     }
 
