@@ -3,6 +3,7 @@ namespace BossMod;
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class GNBConfig : ConfigNode
 {
-    [PropertyDisplay("Prevent use of 'Lightning Shot' too early when in pre-pull")]
+    [PropertyDisplay("?? ?? '?? ??'? ?? ?? ???? ??")]
     public bool ForbidEarlyLightningShot = true;
 }
+
