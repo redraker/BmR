@@ -26,7 +26,7 @@ sealed class Lightwave3(BossModule module) : LightwaveCommon(module)
         {
             if (WaveAOE.Check(actor.Position, Waves[i]))
             {
-                hints.Add("파도에서 벗어나세요!);
+                hints.Add("파도에서 벗어나세요!");
                 break;
             }
         }
