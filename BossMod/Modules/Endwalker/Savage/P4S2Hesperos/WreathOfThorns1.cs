@@ -32,7 +32,7 @@ sealed class WreathOfThorns1(BossModule module) : BossComponent(module)
                     }
                     else if (Raid.WithoutSlot(false, true, true).CountInRadius(soakedTower.Position, P4S2.WreathTowerRadius) > 1) // actor is inside, so more than one means extra soakers
                     {
-                        hints.Add("Multiple soakers for the tower!");
+                        hints.Add("기둥에 인원이 너무 많습니다!");
                     }
                 }
                 break;
