@@ -116,7 +116,7 @@ public sealed class ConfigUI : IDisposable
     private void DrawSettings()
     {
         ImGui.SetNextItemWidth(300f);
-        if (ImGui.InputTextEx("##ConfigSearch", "Search for a setting...", ref _searchText))
+        if (ImGui.InputTextEx("##ConfigSearch", "설정 검색...", ref _searchText))
         {
             FilterNodes();
         }
@@ -384,7 +384,7 @@ public sealed class ConfigUI : IDisposable
         if (!BossModuleManager.Config.ShowPrePullHints)
         {
             ImGui.SameLine();
-            ImGui.TextDisabled("(globally disabled)");
+            ImGui.TextDisabled("(전체 비활성화)");
         }
     }
 
@@ -703,7 +703,7 @@ public sealed class ConfigUI : IDisposable
         }
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip("Select a preset");
+            ImGui.SetTooltip("프리셋 선택");
         }
 
         ImGui.SameLine();
@@ -760,7 +760,7 @@ public sealed class ConfigUI : IDisposable
             }
 
             ImGui.TableSetupColumn("----");
-            ImGui.TableSetupColumn("Name");
+            ImGui.TableSetupColumn("이름");
             ImGui.TableHeadersRow();
 
             var assignments = root.Get<PartyRolesConfig>().SlotsPerAssignment(ws.Party);
