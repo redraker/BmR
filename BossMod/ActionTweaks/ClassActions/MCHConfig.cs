@@ -1,8 +1,9 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 public sealed class MCHConfig : ConfigNode
 {
-    [PropertyDisplay("Pause autorotation while channeling Flamethrower")]
+    [PropertyDisplay("???? ?? ? ?? ?? ?? ??")]
     public bool PauseForFlamethrower = false;
 }
+
