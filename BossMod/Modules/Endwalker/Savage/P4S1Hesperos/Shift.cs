@@ -17,7 +17,7 @@ sealed class Shift(BossModule module) : BossComponent(module)
         }
         else if (_cloakCaster != null && !Arena.InBounds(Components.GenericKnockback.AwayFromSource(actor.Position, _cloakCaster, _knockbackRange)))
         {
-            hints.Add("About to be knocked into wall!");
+            hints.Add("넉백으로 벽에 부딪힙니다!);
         }
     }
 
