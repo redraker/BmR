@@ -89,50 +89,50 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("지도 회전이 꺼져 있으면 180° 회전")]
     public bool FlipArena = false;
 
-    [PropertyDisplay("Give radar extra space for rotations", tooltip: "If you are using the above setting, you can give the radar extra space on the sides before the edges are clipped in order to account for rotating your camera during an encounter or to give the cardinal directions space.")]
+    [PropertyDisplay("회전을 위해 레이더 여백 추가", tooltip: "위 설정을 사용하는 경우 전투 중 카메라 회전이나 방위 표시 공간을 위해 가장자리가 잘리기 전에 레이더 양옆에 여백을 둘 수 있습니다.")]
     [PropertySlider(1f, 2f, Speed = 0.1f, Logarithmic = true)]
     public float SlackForRotations = 1.5f;
 
     [PropertyDisplay("레이더에 투기장 테두리 표시")]
     public bool ShowBorder = true;
 
-    [PropertyDisplay("Change arena border color if player is at risk", tooltip: "Changes the white border to red when you are standing somewhere you are likely to be hit by a mechanic")]
+    [PropertyDisplay("위험 시 투기장 테두리 색상 변경", tooltip: "기믹에 맞을 가능성이 있는 위치에 서 있으면 흰색 테두리가 빨간색으로 바뀝니다.")]
     public bool ShowBorderRisk = true;
 
-    [PropertyDisplay("Pulse screen edges when player is at risk", tooltip: "A glow pulses in the risky arena border color (Enemy color) while a player warning is active. Works independently of the radar and 3D projection settings.")]
+    [PropertyDisplay("위험 시 화면 가장자리 점멸", tooltip: "플레이어 경고가 활성화되면 위험 투기장 테두리 색상(적 색상)으로 화면 가장자리가 빛납니다. 레이더와 3D 투영 설정에 관계없이 작동합니다.")]
     public bool ShowScreenRiskBorder = false;
 
-    [PropertyDisplay("Screen danger pulse intensity", depends: nameof(ShowScreenRiskBorder))]
+    [PropertyDisplay("화면 위험 표시 강도", depends: nameof(ShowScreenRiskBorder))]
     [PropertySlider(0f, 10f, Speed = 0.1f)]
     public float ScreenRiskBorderIntensity = 2.5f;
 
-    [PropertyDisplay("Show cardinal direction names on radar")]
+    [PropertyDisplay("레이더에 방위 표시")]
     public bool ShowCardinals = false;
 
-    [PropertyDisplay("Cardinal direction font size", depends: nameof(ShowCardinals))]
+    [PropertyDisplay("방위 글꼴 크기", depends: nameof(ShowCardinals))]
     [PropertySlider(0.1f, 100f, Speed = 1f)]
     public float CardinalsFontSize = 17f;
 
-    [PropertyDisplay("Show waymarks on radar")]
+    [PropertyDisplay("레이더에 징표 표시")]
     public bool ShowWaymarks = false;
 
-    [PropertyDisplay("Waymark font size", depends: nameof(ShowWaymarks))]
+    [PropertyDisplay("징표 글꼴 크기", depends: nameof(ShowWaymarks))]
     [PropertySlider(0.1f, 100f, Speed = 1f)]
     public float WaymarkFontSize = 22f;
 
-    [PropertyDisplay("Show signs on radar ('attack', 'bind', 'ignore', and shape markers)")]
+    [PropertyDisplay("레이더에 표식 표시 (공격, 속박, 무시, 도형 표식)")]
     public bool ShowSigns = false;
 
-    [PropertyDisplay("Always show all alive party members")]
+    [PropertyDisplay("생존한 모든 파티원 항상 표시")]
     public bool ShowIrrelevantPlayers = false;
 
-    [PropertyDisplay("Show role-based colors on otherwise uncolored players in the radar")]
+    [PropertyDisplay("레이더에서 색상이 없는 플레이어에 역할별 색상 사용")]
     public bool ColorPlayersBasedOnRole = false;
 
-    [PropertyDisplay("Always show focus targeted party member", separator: true)]
+    [PropertyDisplay("주시 대상으로 지정한 파티원 항상 표시", separator: true)]
     public bool ShowFocusTargetPlayer = false;
 
-    [PropertyDisplay("Actor triangle scale factor")]
+    [PropertyDisplay("액터 삼각형 배율")]
     [PropertySlider(0.1f, 10f, Speed = 0.1f)]
     public float ActorScale = 1f;
 
@@ -176,7 +176,7 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("근접 공격 거리 표시")]
     public bool ShowMeleeRangeIndicator = false;
 
-    [PropertyDisplay("Maximum load distance", tooltip: "Maximum load distance in yalms (clamped to 100yalms for safety). If the boss is farther away than this, then a module will not be loaded or unloaded if already active.")]
+    [PropertyDisplay("최대 모듈 거리", tooltip: "모듈을 불러올 최대 거리(얄름)입니다. 안전을 위해 100얄름으로 제한됩니다. 보스가 이 거리보다 멀면 모듈을 불러오지 않으며, 이미 활성화된 모듈은 종료하지 않습니다.")]
     [PropertySlider(100f, 500f, Speed = 0.1f, Logarithmic = true)]
     public float MaxLoadDistance = 500f;
 
