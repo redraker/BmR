@@ -9,7 +9,7 @@ sealed class AzdajasShadow(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (CurMechanic != Mechanic.Unknown)
-            hints.Add($"Next mechanic: {(CurMechanic == Mechanic.CircleStack ? "out -> stack" : "in -> spread")}");
+            hints.Add($"다음 기믹: {(CurMechanic == Mechanic.CircleStack ? "out -> 쉐어" : "in -> 산개")}");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
