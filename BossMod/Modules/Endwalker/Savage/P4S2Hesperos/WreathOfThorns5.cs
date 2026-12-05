@@ -37,7 +37,7 @@ sealed class WreathOfThorns5(BossModule module) : BossComponent(module)
                 sb.Append(" -> ");
             sb.Append(WorldState.Actors.Find(_playersOrder[i])?.Name ?? "???");
         }
-        hints.Add($"Order: {sb}");
+        hints.Add($"순서: {sb}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
