@@ -29,18 +29,18 @@ sealed class Coherence(BossModule module) : Components.CastCounter(module, (uint
         {
             if (actor.Role != Role.Tank)
             {
-                hints.Add("Pass tether to tank!");
+                hints.Add("탱커에게 연결선을 넘기세요!);
             }
             else if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _aoeRadius))
             {
-                hints.Add("GTFO from raid!");
+                hints.Add("파티에서 멀리 떨어지세요!);
             }
         }
         else if (actor == _rayTarget)
         {
             if (actor.Role != Role.Tank)
             {
-                hints.Add("Go behind tank!");
+                hints.Add("탱커 뒤로 이동하세요!);
             }
             else if (_inRay.NumSetBits() < 7)
             {
@@ -55,7 +55,7 @@ sealed class Coherence(BossModule module) : Components.CastCounter(module, (uint
             }
             else if (!_inRay[slot])
             {
-                hints.Add("Go behind tank!");
+                hints.Add("탱커 뒤로 이동하세요!);
             }
         }
     }
