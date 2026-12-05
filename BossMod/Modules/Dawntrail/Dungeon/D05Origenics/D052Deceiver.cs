@@ -231,7 +231,7 @@ sealed class SurgeHint(BossModule module) : Components.GenericAOEs(module)
                     break;
                 }
             }
-            hints.Add("Wait inside safespot for knockback!", !isPositionSafe);
+            hints.Add("넉백에 대비해 안전 지대 안에 머무르세요!", !isPositionSafe);
         }
     }
 }
