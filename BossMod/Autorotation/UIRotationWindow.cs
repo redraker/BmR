@@ -70,7 +70,7 @@ public sealed class UIRotationWindow : UIWindow
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Button(plans.SelectedIndex >= 0 ? "Edit" : "New"))
+                if (ImGui.Button(plans.SelectedIndex >= 0 ? "편집" : "새로 만들기"))
                 {
                     if (plans.SelectedIndex < 0)
                     {
