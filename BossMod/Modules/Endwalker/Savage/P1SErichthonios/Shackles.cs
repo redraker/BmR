@@ -75,7 +75,7 @@ sealed class Shackles(BossModule module) : BossComponent(module)
         }
         if (_blueExplosionMatrix[slot].Any() || _redExplosionMatrix[slot].Any())
         {
-            hints.Add("폭발 범위에서 벗어나세요!);
+            hints.Add("폭발 범위에서 벗어나세요!");
         }
     }
 
