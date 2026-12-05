@@ -403,7 +403,7 @@ sealed class AIManager : IDisposable
             return;
         }
 
-        if (messageData[1].StartsWith("Slot", StringComparison.OrdinalIgnoreCase) &&
+        if (messageData[1].StartsWith("슬롯", StringComparison.OrdinalIgnoreCase) &&
                 int.TryParse(messageData[1].AsSpan(4), out var slot) && slot >= 1 && slot <= 8)
         {
             SwitchToFollow(slot - 1);
