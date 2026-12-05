@@ -29,7 +29,7 @@ sealed class UpliftStompDead : Components.UniformStackSpread
     {
         if (OrderPerSlot[slot] > 0)
         {
-            hints.Add($"Bait order: {OrderPerSlot[slot]}", false);
+            hints.Add($"유도 순서: {OrderPerSlot[slot]}", false);
         }
 
         if (Spreads.Count > 0)
