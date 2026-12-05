@@ -23,11 +23,11 @@ sealed class TyrantsUnholyDarkness(BossModule module) : Components.CastCounter(m
     {
         if (IsTarget(actor))
         {
-            hints.Add("파티에서 멀리 떨어지세요!, Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radius));
+            hints.Add("파티에서 멀리 떨어지세요!", Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radius));
         }
         else if (NearTarget(actor))
         {
-            hints.Add("탱커들에게서 떨어지세요!);
+            hints.Add("탱커들에게서 떨어지세요!");
         }
     }
 
