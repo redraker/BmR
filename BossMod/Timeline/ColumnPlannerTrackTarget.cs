@@ -11,7 +11,7 @@ public sealed class ColumnPlannerTrackTarget(Timeline timeline, StateMachineTree
 
     protected override List<string> DescribeElement(Element e) => [
             $"Comment: {e.Value.Comment}",
-            $"Target: {UIStrategyValue.PreviewTarget((StrategyValueTrack)e.Value, moduleInfo)}"
+            $"대상: {UIStrategyValue.PreviewTarget((StrategyValueTrack)e.Value, moduleInfo)}"
         ];
 
     protected override bool EditElement(Element e)
