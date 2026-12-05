@@ -106,7 +106,7 @@ sealed class CruelCoil(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_active && _skinsplitterDonut.Check(actor.Position, Arena.Center))
-            hints.Add("Get out of the snake coil!");
+            hints.Add("뱀의 고리에서 벗어나세요!");
 
         var betaExpiry = _betaExpiry[slot];
         var hasUnbreakable = _hasUnbreakableFlesh[slot];
@@ -114,13 +114,13 @@ sealed class CruelCoil(BossModule module) : BossComponent(module)
         if (betaExpiry != default && (betaExpiry - WorldState.CurrentTime).TotalSeconds < 2.5f)
         {
             if (!_centerTower.Check(actor.Position, Arena.Center))
-                hints.Add("Go to center!");
+                hints.Add("중앙으로 이동하세요!");
         }
         else if (hasUnbreakable && _active)
         {
             var towerPos = Arena.Center + _oppositeTowerOffset * _openingDir.ToDirection();
             if (!_oppositeTower.Check(actor.Position, towerPos))
-                hints.Add("Go to opposite tower!");
+                hints.Add("반대편 탑으로 이동하세요!");
         }
     }
 
