@@ -16,7 +16,7 @@ abstract class CommonAssignments(BossModule module) : BossComponent(module)
     {
         var ps = PlayerStates[slot];
         if (ps.Order != 0)
-            hints.Add($"Order: {ps.Order}, group: {ps.Group}", false);
+            hints.Add($"순서: {ps.Order}, group: {ps.Group}", false);
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)
