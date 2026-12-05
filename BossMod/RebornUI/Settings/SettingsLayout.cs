@@ -46,7 +46,7 @@ internal static class SettingsLayout
     ];
 
     private const string ThemeSection = "Theme";
-    private const string AIMovementSection = "Automovement";
+    private const string AIMovementSection = "자동 이동";
     private const string AIFollowingSection = "Following";
     private const string AIPresetSection = "AI autorotation";
 
@@ -339,7 +339,7 @@ internal static class SettingsLayout
 
         [typeof(AutorotationConfig)] = new()
         {
-            Name = "Autorotation",
+            Name = "자동 전투",
             Icon = FontAwesomeIcon.Bolt,
             Description = "BossMod 자동 전투의 시작과 중단 조건입니다. Combat Reborn에서는 지원되지 않습니다.",
             Tags = ["unsupported", "rotation"],
@@ -369,7 +369,7 @@ internal static class SettingsLayout
             Tags = ["full duty automation", "zone", "quest"],
             Sections =
             [
-                new("General", FontAwesomeIcon.None, [nameof(ZoneModuleConfig.MinMaturity), nameof(ZoneModuleConfig.EnableQuestBattles), nameof(ZoneModuleConfig.UseDash)]),
+                new("일반", FontAwesomeIcon.None, [nameof(ZoneModuleConfig.MinMaturity), nameof(ZoneModuleConfig.EnableQuestBattles), nameof(ZoneModuleConfig.UseDash)]),
                 new("Display", FontAwesomeIcon.WindowMaximize, [nameof(ZoneModuleConfig.ShowWaypoints), nameof(ZoneModuleConfig.Lock), nameof(ZoneModuleConfig.TransparentMode)]),
             ],
             Fields = new() { [nameof(ZoneModuleConfig.MinMaturity)] = new(Options: _maturityOptions) },
