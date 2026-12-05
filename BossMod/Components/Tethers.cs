@@ -105,7 +105,7 @@ public class TankbusterTether(BossModule module, uint aid, uint tetherID, AOESha
             }
             if (_inAnyAOE[slot])
             {
-                hints.Add("GTFO from tankbuster!");
+                hints.Add("탱크 버스터 범위에서 벗어나세요!");
             }
         }
     }
@@ -372,11 +372,11 @@ public class InterceptTetherAOE(BossModule module, uint aid, uint tetherID, floa
 
         if (_tetheredPlayers[slot])
         {
-            hints.Add("Hit by baited AOE");
+            hints.Add("유도 장판 피격");
         }
         if (_inAnyAOE[slot])
         {
-            hints.Add("GTFO from baited AOE!");
+            hints.Add("유도된 장판에서 벗어나세요!");
         }
     }
 
@@ -902,7 +902,7 @@ StretchTetherDuo(module, minimumDistance, activationDelay, tetherID, tetherID, s
 
         if (needToKite && TetherOnActor.Contains((actor, TIDBad)))
         {
-            hints.Add("Kite the add!");
+            hints.Add("쫄을 유도하세요!");
         }
         else
         {
@@ -1011,7 +1011,7 @@ public class InterceptTetherStatus(BossModule module, uint aid, uint tetherID, u
 
         if (_tetheredPlayers[slot] && !_hasStatus[slot])
         {
-            hints.Add("Hit by baited AOE");
+            hints.Add("유도 장판 피격");
         }
 
         if (_tetheredPlayers[slot] && _hasStatus[slot])
@@ -1021,7 +1021,7 @@ public class InterceptTetherStatus(BossModule module, uint aid, uint tetherID, u
 
         if (_inAnyAOE[slot])
         {
-            hints.Add("GTFO from baited AOE!");
+            hints.Add("유도된 장판에서 벗어나세요!");
         }
     }
 
