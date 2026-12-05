@@ -78,7 +78,7 @@ sealed class P5WrathOfTheHeavensChainLightning(BossModule module) : Components.U
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Spreads.Count == 0 && Targets[slot])
-            hints.Add("Prepare for lightning!", false);
+            hints.Add("번개 공격에 대비하세요!", false);
         base.AddHints(slot, actor, hints);
     }
 
@@ -160,7 +160,7 @@ sealed class P5WrathOfTheHeavensCauterizeBait(BossModule module) : BossComponent
     {
         if (_target != actor)
             return;
-        hints.Add("Prepare for divebomb!", false);
+        hints.Add("다이브봄에 대비하세요!", false);
     }
 
     public override void AddMovementHints(int slot, Actor actor, MovementHints movementHints)
