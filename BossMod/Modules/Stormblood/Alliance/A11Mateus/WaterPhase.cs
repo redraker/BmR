@@ -68,7 +68,7 @@ class Froth(BossModule module) : Components.GenericAOEs(module)
         var status = actor.FindStatus((uint)SID.Breathless);
         if (status is ActorStatus breathless && breathless.Extra >= 0x5)
         {
-            hints.Add("Stand in an air bubble!");
+            hints.Add("공기 방울 안에 서세요!");
         }
     }
 }
@@ -116,7 +116,7 @@ class Snowpierce(BossModule module) : Components.BaitAwayChargeCast(module, (uin
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away, avoid intersecting bubble hitboxes!");
+            hints.Add("떨어져서 유도하고 거품 판정끼리 겹치지 않게 하세요!");
         }
     }
 }
