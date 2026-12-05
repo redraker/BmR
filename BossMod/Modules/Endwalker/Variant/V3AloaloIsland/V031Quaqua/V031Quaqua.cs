@@ -124,9 +124,9 @@ sealed class ArcanePursuit(BossModule module) : Components.GenericAOEs(module)
     {
         var charges = Charges;
         if (charges.AnyInRadius(actor.Position, KeepAway))
-            hints.Add("Away from orb!");
+            hints.Add("구슬에서 떨어지세요!");
         else if (_lasers.Count > 0 && charges.Count != 0)
-            hints.Add("Lead orb into statue laser!", false);
+            hints.Add("구슬을 유도해 석상 레이저에 맞히세요!", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
