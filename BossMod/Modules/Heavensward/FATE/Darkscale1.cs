@@ -62,7 +62,7 @@ sealed class DragonBabysitter(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Vedrfolnir() is Actor ved)
-            hints.Add($"Vedrfolnir HP: {ved.PendingHPRatio * 100f:f1}% (minimum 20)", ved.PendingHPRatio < 0.3f);
+            hints.Add($"베드르폴니르 체력: {ved.PendingHPRatio * 100f:f1}% (최소 20%)", ved.PendingHPRatio < 0.3f);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
