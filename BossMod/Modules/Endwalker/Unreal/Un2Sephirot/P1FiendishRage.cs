@@ -15,12 +15,12 @@ sealed class P1FiendishRage(BossModule module) : Components.CastCounter(module, 
             {
                 if (numClips > 0)
                 {
-                    hints.Add("GTFO from marked players!");
+                    hints.Add("표식 대상에게서 떨어지세요!");
                 }
             }
             else if (numClips != 1)
             {
-                hints.Add("Stack with single group!");
+                hints.Add("한 그룹과 쉐어하세요!");
             }
         }
     }
