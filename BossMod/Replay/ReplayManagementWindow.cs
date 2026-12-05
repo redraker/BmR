@@ -95,7 +95,7 @@ public sealed class ReplayManagementWindow : UIWindow
 
     public override void Draw()
     {
-        if (ImGui.Button(!IsRecording() ? "Start recording" : "Stop recording"))
+        if (ImGui.Button(!IsRecording() ? "녹화 시작" : "녹화 중지"))
         {
             if (!IsRecording())
             {
@@ -107,10 +107,10 @@ public sealed class ReplayManagementWindow : UIWindow
             }
         }
         ImGui.SameLine();
-        if (ImGui.Button("Select replay folder"))
+        if (ImGui.Button("리플레이 폴더 선택"))
         {
             _folderDialog.OpenFolderDialog(
-                "Select replay folder",
+                "리플레이 폴더 선택",
                 (success, path) =>
                 {
                     if (success)
@@ -128,7 +128,7 @@ public sealed class ReplayManagementWindow : UIWindow
         {
             ImGui.InputText("###msg", ref _message, 1024);
             ImGui.SameLine();
-            if (ImGui.Button("Add log marker") && _message.Length > 0)
+            if (ImGui.Button("로그 표시 추가") && _message.Length > 0)
             {
                 _ws.Execute(new WorldState.OpUserMarker(_message));
                 _message = "";
@@ -136,7 +136,7 @@ public sealed class ReplayManagementWindow : UIWindow
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Open replay folder") && _logDir != null)
+        if (ImGui.Button("리플레이 폴더 열기") && _logDir != null)
         {
             _lastErrorMessage = OpenDirectory(_logDir);
         }
