@@ -301,7 +301,7 @@ abstract class StagingAssignment<TRole>(
 
         var p = PlayersBySlot[slot];
         if (p != null)
-            yield return $"Position: {p.Clock}, role: {RoleReadable(p.WantedRole)}";
+            yield return $"위치: {p.Clock}, role: {RoleReadable(p.WantedRole)}";
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
