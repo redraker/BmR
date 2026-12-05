@@ -30,13 +30,13 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
                     break;
                 case PlayerRole.RemoteTether:
                     if (CountNearby(party, actor, 20f, PlayerRole.Defamation) > 0)
-                        hints.Add("GTFO from defamation!");
+                        hints.Add("데포메이션 대상에게서 떨어지세요!");
                     if (CountNearby(party, actor, 5f, PlayerRole.Stack) != 1)
                         hints.Add("Stay near one stack!");
                     break;
                 case PlayerRole.Stack:
                     if (CountNearby(party, actor, 20f, PlayerRole.Defamation) > 0)
-                        hints.Add("GTFO from defamation!");
+                        hints.Add("데포메이션 대상에게서 떨어지세요!");
                     if (CountNearby(party, actor, 5f, PlayerRole.RemoteTether) != 1)
                         hints.Add("Stay near one tether!");
                     break;
@@ -49,7 +49,7 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
                     else
                     {
                         if (CountNearby(party, actor, 20f, PlayerRole.Defamation) > 0)
-                            hints.Add("GTFO from defamation!");
+                            hints.Add("데포메이션 대상에게서 떨어지세요!");
                         // TODO: they don't have to share the stack, right?
                     }
                     break;
