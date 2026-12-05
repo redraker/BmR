@@ -5,12 +5,13 @@ public class Ex6GuardianArkveldConfig : ConfigNode
 {
     public enum LimitCutStrategy
     {
-        [PropertyDisplay("Take turns at cardinals (1 W/E)")]
+        [PropertyDisplay("????? ?? (1?? ??/??)")]
         Circle,
-        [PropertyDisplay("Even numbers north, odd numbers south")]
+        [PropertyDisplay("??? ??, ??? ??")]
         EvenNorth,
     }
 
-    [PropertyDisplay("Limit cut positioning hints")]
+    [PropertyDisplay("?? ? ?? ??")]
     public LimitCutStrategy LimitCutHints = LimitCutStrategy.Circle;
 }
+
