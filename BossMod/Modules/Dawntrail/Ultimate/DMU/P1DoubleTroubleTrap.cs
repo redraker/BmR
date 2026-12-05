@@ -80,7 +80,7 @@ class DoubleTroubleTrapStacks(BossModule module) : Components.UniformStackSpread
 
         if (dmuConfig.P1DoubleTrouble != DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
         {
-            hints.Add(IsStackTarget(actor) ? "Confetti debuff: stand OUTSIDE to bait KB" : "Helper: stand INSIDE to get knocked across", false);
+            hints.Add(IsStackTarget(actor) ? "색종이 디버프: 넉백 유도를 위해 바깥에 서세요" : "보조 담당: 반대편으로 넉백되도록 안쪽에 서세요", false);
         }
     }
 
