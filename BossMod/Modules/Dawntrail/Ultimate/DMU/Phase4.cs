@@ -630,12 +630,12 @@ sealed class ForkedWater(BossModule module) : Components.UniformStackSpread(modu
         if (isSpread)
         {
             var side = actor.Class.IsSupport() ? "서쪽" : "동쪽";
-            hints.Add(active ? $"산개 {side} (최대 근접 거리)!" : $"Next: 산개 {side} (Max Melee)", active);
+            hints.Add(active ? $"산개 {side} (최대 근접 거리)!" : $"다음: 산개 {side} (최대 근접 거리)", active);
         }
         else
         {
             var side = actor.Class.IsSupport() ? "북쪽" : "남쪽";
-            hints.Add(active ? $"쉐어 {side}!" : $"Next: 쉐어 {side}", false);
+            hints.Add(active ? $"쉐어 {side}!" : $"다음: 쉐어 {side}", false);
         }
     }
 }
