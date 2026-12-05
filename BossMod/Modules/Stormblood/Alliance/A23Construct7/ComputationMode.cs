@@ -170,6 +170,6 @@ sealed class ComputationMode(BossModule module) : Components.GenericAOEs(module)
         if (!Applies(slot, actor))
             return;
         if (!Ok(slot, actor, _hpBoost[slot]))
-            hints.Add(Ok(slot, actor, 0) ? "Move out of math circles!" : "Move into safe math circle!");
+            hints.Add(Ok(slot, actor, 0) ? "수학 원 밖으로 이동하세요!" : "안전한 수학 원 안으로 이동하세요!");
     }
 }
