@@ -65,7 +65,7 @@ class RestraintCollar(BossModule module) : BossComponent(module)
         if (chaintarget != null && !chainsactive)
             hints.Add($"{chaintarget.Name} is about to be fettered!");
         else if (chaintarget != null && chainsactive)
-            hints.Add($"Destroy fetters on {chaintarget.Name}!");
+            hints.Add($"{chaintarget.Name}의 사슬을 파괴하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
