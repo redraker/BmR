@@ -115,7 +115,7 @@ sealed class AddEnrage(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_enrage != default)
-            hints.Add($"Kill all adds before Flaming Sword enrage in {Math.Max(0d, (_enrage - WorldState.CurrentTime).TotalSeconds):f1}s");
+            hints.Add($"{Math.Max(0d, (_enrage - WorldState.CurrentTime).TotalSeconds):f1}초 안에 화염검 격노가 오기 전에 쫄을 모두 처치하세요");
     }
 
     public override void Update()
@@ -145,7 +145,7 @@ sealed class AddLink(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_links > 0)
-            hints.Add("Pull the tethered adds apart!");
+            hints.Add("연결된 쫄을 서로 멀리 떨어뜨리세요!");
     }
 
     public override void OnTethered(Actor source, in ActorTetherInfo tether)
@@ -284,7 +284,7 @@ sealed class DuelDescentTether(BossModule module) : Components.BaitAwayTethers(m
     {
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
-            hints.Add("Run to the far edge, away from the other sword's path!", false);
+            hints.Add("다른 검의 경로에서 벗어나 가장 먼 가장자리로 달리세요!", false);
     }
 }
 
