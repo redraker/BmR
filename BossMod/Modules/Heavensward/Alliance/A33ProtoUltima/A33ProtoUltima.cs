@@ -107,7 +107,7 @@ class AetherCollectorTether(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_tethers.Count > 0)
-            hints.Add("Kill tethered Aether Collectors!");
+            hints.Add("줄로 연결된 에테르 수집기를 처치하세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
