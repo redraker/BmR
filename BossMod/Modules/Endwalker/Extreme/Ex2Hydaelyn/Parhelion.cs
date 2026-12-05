@@ -15,7 +15,7 @@ sealed class Parhelion(BossModule module) : BossComponent(module)
         {
             if (_beacon.Check(actor.Position, active[i]))
             {
-                hints.Add("GTFO from aoe!");
+                hints.Add("장판에서 벗어나세요!);
                 return;
             }
         }
