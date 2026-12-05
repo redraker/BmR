@@ -1,4 +1,4 @@
-﻿using BossMod.RDM;
+using BossMod.RDM;
 using FFXIVClientStructs.FFXIV.Client.Game.Gauge;
 using static BossMod.AIHints;
 
@@ -30,21 +30,21 @@ public sealed class RDM(RotationModuleManager manager, Actor player) : Castxan<A
 
     public enum MeleeStrategy
     {
-        [PropertyDisplay("Use at full mana, if needed for movement, or during burst")]
+        [PropertyDisplay("??? ?? ?? ?, ??? ??? ? ?? ??? ? ??")]
         Automatic,
         [PropertyDisplay("사용 안 함")]
         Delay,
-        [PropertyDisplay("Use ASAP, break combos if necessary")]
+        [PropertyDisplay("??? ? ?? ?????. ???? ??? ????.")]
         Force
     }
 
     public enum ComboStrategy
     {
-        [PropertyDisplay("Always complete combo (hold if target moves out of range)")]
+        [PropertyDisplay("?? ??? ?????. ??? ??? ??? ??? ?????.")]
         Preserve,
-        [PropertyDisplay("Always complete combo; use Reprise as fallback if enough mana (NOT IMPLEMENTED, this is a placeholder option)")]
+        [PropertyDisplay("?? ??? ?????. ??? ???? ???? ?????? ?????. (???? ?? ??? ??)")]
         Reprise,
-        [PropertyDisplay("Break combo if target is out of range")]
+        [PropertyDisplay("??? ??? ?? ??? ??? ????.")]
         Break
     }
 
@@ -380,3 +380,4 @@ public sealed class RDM(RotationModuleManager manager, Actor player) : Castxan<A
             PushOGCD(AID.Swiftcast, Player);
     }
 }
+
