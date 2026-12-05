@@ -145,7 +145,7 @@ sealed class GreatestLabyrinth(BossModule module) : Components.GenericAOEs(modul
         {
             return;
         }
-        hints.Add("Walk onto safe square!", !_aoes[1].Check(actor.Position));
+        hints.Add("안전한 사각형으로 이동하세요!", !_aoes[1].Check(actor.Position));
     }
 }
 
