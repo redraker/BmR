@@ -36,7 +36,7 @@ sealed class ThunderPlatform(BossModule module) : Components.GenericAOEs(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (RequireHint[slot])
-            hints.Add(RequireLevitating[slot] ? "Levitate" : "Stay on ground", RequireLevitating[slot] != _levitating[slot]);
+            hints.Add(RequireLevitating[slot] ? "부유하세요" : "지면에 머무르세요", RequireLevitating[slot] != _levitating[slot]);
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
