@@ -28,7 +28,7 @@ sealed class TaintedFlood : Components.CastCounter
             {
                 if (!_ignoredTargets[s] && p.Position.InCircle(actor.Position, _radius))
                 {
-                    hints.Add("GTFO from flood!");
+                    hints.Add("범람 공격에서 벗어나세요!");
                     break;
                 }
             }
