@@ -114,7 +114,7 @@ public sealed class UIRotationWindow : UIWindow
             }
         }
 
-        ImGui.TextUnformatted($"GCD={_mgr.WorldState.Client.Cooldowns[ActionDefinitions.GCDGroup].Remaining:f3}, AnimLock={_amex.EffectiveAnimationLock:f3}+{_amex.AnimationLockDelayEstimate:f3}, Combo={_amex.ComboTimeLeft:f3}, RBIn={_mgr.Bossmods.RaidCooldowns.NextDamageBuffIn():f3}");
+        ImGui.TextUnformatted($"재사용 대기시간={_mgr.WorldState.Client.Cooldowns[ActionDefinitions.GCDGroup].Remaining:f3}, 애니메이션 잠금={_amex.EffectiveAnimationLock:f3}+{_amex.AnimationLockDelayEstimate:f3}, 콤보={_amex.ComboTimeLeft:f3}, 전체 공격까지={_mgr.Bossmods.RaidCooldowns.NextDamageBuffIn():f3}");
         foreach (var a in _mgr.Hints.ActionsToExecute.Entries)
         {
             ImGui.TextUnformatted($"> {a.Action} ({a.Priority:f2}) @ ({a.Target?.Name ?? "<none>"})");
