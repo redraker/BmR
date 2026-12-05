@@ -49,7 +49,7 @@ class Spotlights1(BossModule module) : Components.GenericTowers(module)
     {
         if (_orders[slot] > 0)
         {
-            hints.Add($"Spotlight order: {_orders[slot]}", false);
+            hints.Add($"스포트라이트 순서: {_orders[slot]}", false);
         }
     }
 
