@@ -33,7 +33,7 @@ sealed class P6CosmoArrow(BossModule module) : Components.GenericAOEs(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (CurPattern != Pattern.Unknown)
-            hints.Add($"Pattern: {(CurPattern == Pattern.InOut ? "in -> out" : "out -> in")}");
+            hints.Add($"패턴: {(CurPattern == Pattern.InOut ? "안쪽 → 바깥쪽" : "바깥쪽 → 안쪽")}");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
