@@ -24,7 +24,7 @@ sealed class ColorRiot(BossModule module) : Components.GenericBaitAway(module, d
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (warmClose != null)
-            hints.Add($"Proximity tankbusters");
+            hints.Add($"근접 탱크 버스터");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -39,12 +39,12 @@ sealed class ColorRiot(BossModule module) : Components.GenericBaitAway(module, d
         {
             if (actor == closest)
             {
-                hints.Add("Move further away from boss!");
+                hints.Add("보스에게서 더 멀리 이동하세요!");
                 return;
             }
             if (actor == furthest)
             {
-                hints.Add("Move closer to boss!");
+                hints.Add("보스에게 더 가까이 이동하세요!");
                 return;
             }
             return;
@@ -52,7 +52,7 @@ sealed class ColorRiot(BossModule module) : Components.GenericBaitAway(module, d
 
         if (!warmPlayers.Any() && !coolPlayers.Any())
         {
-            hints.Add("Bait close or far!", actor != closest && actor != furthest);
+            hints.Add("가깝거나 멀리 장판을 유도하세요!", actor != closest && actor != furthest);
             return;
         }
 
@@ -66,15 +66,15 @@ sealed class ColorRiot(BossModule module) : Components.GenericBaitAway(module, d
 
         if (isWarm)
         {
-            hints.Add(isWarmClose ? "Bait far!" : "Bait close!", isWarmClose ? !isFurthest : !isClosest);
+            hints.Add(isWarmClose ? "멀리 장판을 유도하세요!" : "가까이 장판을 유도하세요!", isWarmClose ? !isFurthest : !isClosest);
         }
         else if (isCool)
         {
-            hints.Add(isWarmClose ? "Bait close!" : "Bait far!", isWarmClose ? !isClosest : !isFurthest);
+            hints.Add(isWarmClose ? "가까이 장판을 유도하세요!" : "멀리 장판을 유도하세요!", isWarmClose ? !isClosest : !isFurthest);
         }
         else
         {
-            hints.Add("Go opposite distance of co-tank!");
+            hints.Add("서브 탱커와 반대 거리로 이동하세요!");
         }
     }
 
