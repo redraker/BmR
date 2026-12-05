@@ -105,7 +105,7 @@ sealed class MotionTracker(BossModule module) : Components.StayMove(module)
     {
         if (TrackingBeam != null)
         {
-            hints.Add("Stop everything while in beam!");
+            hints.Add("광선 안에서는 모든 행동을 멈추세요!");
         }
     }
 
