@@ -59,7 +59,7 @@ sealed class ScarletPlumeTailFeather(BossModule module) : Components.GenericAOEs
             {
                 if (feathers[i].IsTargetable)
                 {
-                    hints.Add("Kill birds outside of AOEs!");
+                    hints.Add("장판 밖에서 새를 처치하세요!");
                     return;
                 }
             }
