@@ -35,7 +35,7 @@ sealed class Lightwave2(BossModule module) : LightwaveCommon(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if ((Module.PrimaryActor.CastInfo?.IsSpell(AID.HerosGlory) ?? false) && _gloryAOE.Check(actor.Position, Module.PrimaryActor))
-            hints.Add("GTFO from glory aoe!");
+            hints.Add("영광 장판에서 벗어나세요!");
 
         (var inWave, var inSafeCone) = NumCasts < 4
             ? (WaveAOE.Check(actor.Position, Wave1Pos(), default) || WaveAOE.Check(actor.Position, Wave2Pos(), default), InSafeCone(NextSideCrystal(), _crystalCenter, actor.Position))
