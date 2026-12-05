@@ -232,7 +232,7 @@ sealed class MaleficPortent(BossModule module) : Components.CastCounter(module, 
     {
         if (_targets.Any() && _forceOfWillTargets.Any() && !HasCorrectTether(slot))
         {
-            hints.Add(_targets[slot] ? "Pass tether!" : "Take tether!");
+            hints.Add(_targets[slot] ? "줄을 넘기세요!" : "줄을 받으세요!");
         }
     }
 
