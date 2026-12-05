@@ -16,7 +16,7 @@ sealed class P5SolarRay(BossModule module) : Components.GenericBaitAway(module, 
                 ref var b = ref baits[i];
                 if (b.Source.TargetID == b.Target.InstanceID)
                 {
-                    hints.Add(b.Source.TargetID != actor.InstanceID ? "도발하세요! : "적개심을 넘기세요!);
+                    hints.Add(b.Source.TargetID != actor.InstanceID ? "도발하세요!" : "적개심을 넘기세요!");
                     break;
                 }
             }
