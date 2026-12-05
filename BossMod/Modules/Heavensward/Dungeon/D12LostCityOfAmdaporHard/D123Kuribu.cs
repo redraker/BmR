@@ -54,7 +54,7 @@ sealed class Puttos(BossModule module) : Components.AddsMulti(module, [(uint)OID
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Kill the Putto!");
+            hints.Add("푸토를 처치하세요!");
         }
     }
 }
@@ -104,7 +104,7 @@ sealed class RegenHeal(BossModule module) : BossComponent(module)
             {
                 if (Module.PrimaryActor.Position.InCircle(zones[i].Position, 8f))
                 {
-                    hints.Add("Pull Kuribu out of the Regen circle!");
+                    hints.Add("쿠리부를 재생 원 밖으로 유인하세요!");
                     return;
                 }
             }
@@ -161,7 +161,7 @@ sealed class CureIVLight(BossModule module) : Components.CastCounter(module, (ui
     {
         if (_caster != null)
         {
-            hints.Add("Stand next to Kuribu to block Cure IV!");
+            hints.Add("케알가를 막으려면 쿠리부 옆에 서세요!");
         }
     }
 
