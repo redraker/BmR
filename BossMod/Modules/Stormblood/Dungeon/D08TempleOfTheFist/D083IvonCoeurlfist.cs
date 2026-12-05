@@ -72,7 +72,7 @@ sealed class SpiritOrbs(BossModule module) : BossComponent(module)
     {
         if (AnyAlive())
         {
-            hints.Add("Collect the chakra orbs to weaken Furious Fists!");
+            hints.Add("차크라 구슬을 모아 맹렬한 주먹을 약화시키세요!");
         }
     }
 
