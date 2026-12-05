@@ -430,19 +430,19 @@ public abstract class QuestBattle : ZoneModule
         ImGui.SameLine();
         UIMisc.HelpMarker("Attempt to leave duty by directly sending the \"abandon duty\" packet, which may be able to bypass the out-of-combat restriction. Only works in some duties.");
 
-        ImGui.Text($"Module: {GetType().Name}");
+        ImGui.Text($"모듈: {GetType().Name}");
         DrawObjectives();
 
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.Spacing();
 
-        ImGui.TextUnformatted($"Zone: {World.CurrentZone} / CFC: {World.CurrentCFCID}");
+        ImGui.TextUnformatted($"구역: {World.CurrentZone} / CFC: {World.CurrentCFCID}");
         ImGui.SameLine();
         DrawGenerateModule();
         if (World.Party.Player() is Actor player)
         {
-            ImGui.TextUnformatted($"Position: {Utils.Vec3String(player.PosRot.XYZ())}");
+            ImGui.TextUnformatted($"위치: {Utils.Vec3String(player.PosRot.XYZ())}");
             ImGui.SameLine();
             if (ImGui.Button("좌표 복사"))
             {
@@ -461,9 +461,9 @@ public abstract class QuestBattle : ZoneModule
             }
             if (World.Actors.Find(player.TargetID) is Actor tar)
             {
-                ImGui.TextUnformatted($"Target: {tar.Name} ({tar.Type}; {tar.OID:X}) (hb={tar.HitboxRadius})");
-                ImGui.TextUnformatted($"Distance: {player.DistanceToHitbox(tar)}");
-                ImGui.TextUnformatted($"Angle: {player.AngleTo(tar)}");
+                ImGui.TextUnformatted($"대상: {tar.Name} ({tar.Type}; {tar.OID:X}) (hb={tar.HitboxRadius})");
+                ImGui.TextUnformatted($"거리: {player.DistanceToHitbox(tar)}");
+                ImGui.TextUnformatted($"각도: {player.AngleTo(tar)}");
             }
 
             ImGui.Spacing();
