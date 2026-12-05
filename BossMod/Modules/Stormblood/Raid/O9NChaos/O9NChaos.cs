@@ -113,7 +113,7 @@ sealed class KnockDownFlare(BossModule module) : Components.BaitAwayIcon(module,
     {
         base.AddHints(slot, actor, hints);
         if (ActiveBaitsOn(actor).Count != 0 && (actor.Position - Arena.Center).LengthSq() < 17.5f * 17.5f)
-            hints.Add("Bait to the edge!");
+            hints.Add("장판을 가장자리에 유도하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
