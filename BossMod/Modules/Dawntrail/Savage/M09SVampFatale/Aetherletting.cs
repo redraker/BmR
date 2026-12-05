@@ -56,7 +56,7 @@ sealed class AetherlettingPuddle(BossModule module) : Components.SpreadFromCastT
         for (var i = 0; i < len; ++i)
         {
             if (spreads[i].Target.InstanceID == actor.InstanceID)
-                hints.Add("Bait puddle to edge", false);
+                hints.Add("장판을 가장자리로 유도하세요.", false);
         }
     }
     public override void DrawArenaForeground(int pcSlot, Actor pc)
