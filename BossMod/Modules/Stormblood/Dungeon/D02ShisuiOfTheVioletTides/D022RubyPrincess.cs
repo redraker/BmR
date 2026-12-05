@@ -167,12 +167,12 @@ class SeduceOld(BossModule module) : Components.GenericAOEs(module)
             ref readonly var aoe = ref aoes[0];
             if (aoe.Color != Colors.SafeFromAOE && aoe.Check(actor.Position))
             {
-                hints.Add("GTFO from chests!");
+                hints.Add("보물상자에서 벗어나세요!");
             }
         }
         else if (!isOld && active)
         {
-            hints.Add("Get morphed!");
+            hints.Add("변신하세요!");
         }
     }
 }
