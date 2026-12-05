@@ -28,12 +28,12 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
         if (order == NextTowersOrder())
             hints.Add("다음 기둥을 밟으세요", !soakingTower);
         else if (soakingTower)
-            hints.Add("기둥에서 벗어나세요!);
+            hints.Add("기둥에서 벗어나세요!");
 
         if (order != NextTethersOrder())
         {
             if (_tethers[slot])
-                hints.Add("연결선을 넘기세요!);
+                hints.Add("연결선을 넘기세요!");
             if (Raid.WithSlot(false, true, true).AnyInRadius(_tethers, actor.Position, _tetherRadius, actor))
                 hints.Add("연결선 대상에게서 떨어지세요!");
         }
@@ -42,7 +42,7 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
             if (!_tethers[slot])
                 hints.Add("연결선을 가져가세요!");
             else if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _tetherRadius))
-                hints.Add("파티에서 멀리 떨어지세요!);
+                hints.Add("파티에서 멀리 떨어지세요!");
         }
     }
 
