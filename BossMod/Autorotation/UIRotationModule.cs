@@ -10,12 +10,12 @@ public sealed class UIRotationModule
         ImGui.TextUnformatted(definition.DisplayName);
         ImGui.TextUnformatted(definition.Description);
         ImGui.TextUnformatted($"L{definition.MinLevel}-{definition.MaxLevel} {string.Join(" ", GetClasses(definition))}");
-        ImGui.TextUnformatted($"Author/contributors: {definition.Author}");
+        ImGui.TextUnformatted($"제작자/기여자: {definition.Author}");
         ImGui.TextUnformatted($"Quality: {(int)definition.Quality}/{(int)RotationModuleQuality.Count - 1} {GeneratedEnumMetadata.For(definition.Quality).Attribute<PropertyDisplayAttribute>()?.Label ?? ""}");
         using (ImRaii.Disabled())
         {
-            ImGui.TextUnformatted($"Class: {type.FullName}");
-            ImGui.TextUnformatted($"Order group: {definition.Order}");
+            ImGui.TextUnformatted($"직업: {type.FullName}");
+            ImGui.TextUnformatted($"정렬 그룹: {definition.Order}");
         }
     }
 
