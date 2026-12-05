@@ -74,11 +74,11 @@ sealed class TippedScales(BossModule module) : Components.GenericAOEs(module, (u
 
         if (Math.Abs(westWeight - eastWeight) < 3)
         {
-            hints.Add($"Suggestion: Stay! (Total weight west: {westWeight}, total weight east: {eastWeight})");
+            hints.Add($"제안: 대기! (서쪽 총 무게: {westWeight}, 동쪽 총 무게: {eastWeight})");
         }
         else
         {
-            hints.Add($"Suggestion: Move {(westWeight > eastWeight ? "동쪽" : "서쪽")!} (Total weight west: {westWeight}, total weight east: {eastWeight})");
+            hints.Add($"제안: {(westWeight > eastWeight ? "동쪽" : "서쪽")}으로 이동 (서쪽 총 무게: {westWeight}, 동쪽 총 무게: {eastWeight})");
         }
     }
 
