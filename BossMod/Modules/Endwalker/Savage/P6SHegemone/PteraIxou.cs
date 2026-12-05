@@ -10,7 +10,7 @@ sealed class PteraIxou(BossModule module) : Components.CastCounter(module, (uint
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_vulnSnake[slot] && _shape.Check(actor.Position, Arena.Center, 90f.Degrees()) || _vulnWing[slot] && _shape.Check(actor.Position, Arena.Center, -90f.Degrees()))
-            hints.Add("GTFO from aoe!");
+            hints.Add("장판에서 벗어나세요!);
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
