@@ -62,7 +62,7 @@ sealed class IceMissile(BossModule module) : Components.SpreadFromIcon(module, (
     {
         base.AddHints(slot, actor, hints);
         if (IsSpreadTarget(actor) && Module.Enemies((uint)OID.Waterspout).Count != 0)
-            hints.Add("Freeze the waterspout!", false);
+            hints.Add("물기둥을 얼리세요!", false);
     }
 }
 
