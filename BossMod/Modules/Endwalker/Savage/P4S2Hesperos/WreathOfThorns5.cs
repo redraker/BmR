@@ -18,7 +18,7 @@ sealed class WreathOfThorns5(BossModule module) : BossComponent(module)
 
             if (order >= _castsDone && order < _towersOrder.Count)
             {
-                hints.Add("Soak tower!", !actor.Position.InCircle(_towersOrder[order].Position, P4S2.WreathTowerRadius));
+                hints.Add("기둥을 밟으세요!", !actor.Position.InCircle(_towersOrder[order].Position, P4S2.WreathTowerRadius));
             }
         }
 
