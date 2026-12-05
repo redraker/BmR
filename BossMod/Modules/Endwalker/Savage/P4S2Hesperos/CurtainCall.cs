@@ -54,7 +54,7 @@ sealed class CurtainCall(BossModule module) : BossComponent(module)
                     sb.Append(" -> ");
                 sb.Append(OrderTextForPlayer(_playersInBreakOrder[i]));
             }
-            hints.Add($"Order: {sb}");
+            hints.Add($"순서: {sb}");
         }
     }
 
