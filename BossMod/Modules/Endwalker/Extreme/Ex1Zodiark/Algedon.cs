@@ -12,7 +12,7 @@ sealed class Algedon(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_shape.Check(actor.Position, _caster))
-            hints.Add("GTFO from diagonal aoe!");
+            hints.Add("대각선 장판에서 벗어나세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
