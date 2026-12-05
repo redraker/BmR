@@ -228,7 +228,7 @@ sealed class CrushAccessory(BossModule module) : Components.GenericAOEs(module)
             {
                 if (_aoes[i].Check(actor.Position))
                 {
-                    hints.Add("Get off the ice!");
+                    hints.Add("얼음판에서 벗어나세요!");
                     return;
                 }
             }
