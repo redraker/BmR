@@ -45,9 +45,9 @@ sealed class Ozmaspheres(BossModule module) : Components.GenericAOEs(module)
         if (orbs.Count != 0)
         {
             if (actor.Role == Role.Tank)
-                hints.Add("Soak the orbs (with mitigations)!");
+                hints.Add("피해 완화기를 사용하고 구체를 받으세요!");
             else
-                hints.Add("Avoid the orbs!");
+                hints.Add("구체를 피하세요!");
         }
     }
 
