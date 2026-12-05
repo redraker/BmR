@@ -97,13 +97,13 @@ sealed class Adds(BossModule module) : BossComponent(module)
             if (windtether == default)
                 return;
             var tether = windtether[slot] ? "Earth" : "Wind";
-            hints.Add($"Target: {tether} wolf", false);
+            hints.Add($"대상: {tether} 늑대", false);
         }
         else if (actor.Role == Role.Tank)
         {
             var badOrb = Windpack[slot] ? "wind" : "earth";
             var goodWolf = Windpack[slot] ? "earth" : "wind";
-            hints.Add($"Don't let the {badOrb} orb catch the {goodWolf} wolf", false);
+            hints.Add($"{badOrb} 구슬이 {goodWolf} 늑대를 잡지 못하게 하세요.", false);
         }
     }
 }
@@ -120,7 +120,7 @@ sealed class EarthWindborneEnd(BossModule module) : BossComponent(module)
         ref readonly var player = ref expirationBySlot[slot];
         if (player != default)
         {
-            hints.Add($"Order: {player.Order} - {(player.wind ? "wind" : "earth")}", Math.Max(0d, (player.Expiration - WorldState.CurrentTime).TotalSeconds) < 9d);
+            hints.Add($"순서: {player.Order} - {(player.wind ? "바람" : "땅")}", Math.Max(0d, (player.Expiration - WorldState.CurrentTime).TotalSeconds) < 9d);
         }
     }
 
