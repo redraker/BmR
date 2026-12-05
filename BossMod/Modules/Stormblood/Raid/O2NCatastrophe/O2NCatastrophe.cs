@@ -76,9 +76,9 @@ sealed class AntiGravityGimbal(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (MustLevitate(actor))
-            hints.Add("Levitate!");
+            hints.Add("부유하세요!");
         else if (!Levitating(actor) && GoldOrbs)
-            hints.Add("Don't levitate", false);
+            hints.Add("부유하지 마세요.", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -191,7 +191,7 @@ sealed class MainQuake(BossModule module) : Components.GenericAOEs(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_activation != default && !_resolved)
-            hints.Add("Watch the tentacles");
+            hints.Add("촉수를 조심하세요.");
     }
 
     public override void OnActorModelStateChange(Actor actor, byte modelState, byte animState1, byte animState2)
