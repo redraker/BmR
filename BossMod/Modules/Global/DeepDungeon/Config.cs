@@ -10,55 +10,55 @@ public sealed class AutoDDConfig : ConfigNode
 {
     public enum ClearBehavior
     {
-        [PropertyDisplay("?? ?? ?? ? ?")]
+        [PropertyDisplay("자동 대상 지정 안 함")]
         None,
-        [PropertyDisplay("??? ??? ??")]
+        [PropertyDisplay("통로가 열리면 중지")]
         Passage,
-        [PropertyDisplay("?? ?? ??? ?? ?? ???? ????, ?? ?? ??? ??? ??? ??")]
+        [PropertyDisplay("레벨 상한 전에는 모든 적을 대상으로 지정하고, 상한 달성 후에는 통로가 열리면 중지")]
         Leveling,
-        [PropertyDisplay("?? ?? ???? ??")]
+        [PropertyDisplay("모든 적을 대상으로 지정")]
         All,
     }
 
-    [PropertyDisplay("?? ???", tooltip: "WARNING: This feature is very experimental and most likely will contain bugs or unintended behavior.\nTo enable this feature in its current state, you must activate 'Work-in-Progress' maturity modules in the `Full Duty Automation` tab.")]
+    [PropertyDisplay("모듈 활성화", tooltip: "경고: 이 기능은 실험 단계이며 버그나 예상하지 못한 동작이 발생할 수 있습니다.\n현재 상태에서 기능을 사용하려면 '임무 완전 자동화' 탭에서 '개발 중' 완성도 모듈을 활성화해야 합니다.")]
     public bool Enable = true;
 
-    [PropertyDisplay("??? ???")]
+    [PropertyDisplay("미니맵 활성화")]
     public bool EnableMinimap = true;
 
-    [PropertyDisplay("??? ??")]
+    [PropertyDisplay("미니맵 크기")]
     [PropertySlider(min: 0.2f, max: 3, Speed = 0.05f)]
     public float MinimapScale = 1.0f;
 
-    [PropertyDisplay("?? ?? ??", tooltip: "PalacePal ???? ???? ??? ?? ??? ????. ???? BMR? ???? ?? PalacePal ??? ???? ????. (??? ??? ??? ??? ? ??? ???? ?? ????.)")]
+    [PropertyDisplay("함정 회피 시도", tooltip: "PalacePal 데이터를 기반으로 알려진 함정 위치를 피합니다. 데이터가 BMR에 포함되어 있어 PalacePal 설치는 필요하지 않습니다. (시야의 향로로 드러난 함정은 이 설정과 관계없이 항상 피합니다.)")]
     public bool TrapHints = true;
-    [PropertyDisplay("??? ???? ?? ??")]
+    [PropertyDisplay("전송의 비석으로 자동 이동")]
     public bool AutoPassage = true;
 
-    [PropertyDisplay("? ?? ?? ?? ??")]
+    [PropertyDisplay("적 자동 대상 지정 방식")]
     public ClearBehavior AutoClear = ClearBehavior.Leveling;
 
-    [PropertyDisplay("?? ?? ?? ??? ?? ?? ?? ???? (BMR ?? ???? ??)")]
+    [PropertyDisplay("보스 층이 아닌 곳에서 지속 피해 기술 비활성화 (BMR 자동 전투에만 적용)")]
     public bool ForbidDOTs = false;
 
-    [PropertyDisplay("??? ??? ??? ??? ?? ? ? (0 = ?? ? ?? ? ?)")]
+    [PropertyDisplay("이동을 멈추기 전까지 끌어올 최대 적 수 (0 = 전투 중 이동 안 함)")]
     [PropertySlider(0, 15)]
     public int MaxPull = 0;
-    [PropertyDisplay("??? ??? ??? ?? ?? ??")]
+    [PropertyDisplay("지형을 이용해 공격의 시야 차단 시도")]
     public bool AutoLOS = false;
 
-    [PropertyDisplay("????? ?? ??")]
+    [PropertyDisplay("보물상자로 자동 이동")]
     public bool AutoMoveTreasure = true;
-    [PropertyDisplay("??? ???? ???? ??? ??")]
+    [PropertyDisplay("전송의 비석보다 보물상자 열기를 우선")]
     public bool OpenChestsFirst = false;
-    [PropertyDisplay("? ???? ??")]
+    [PropertyDisplay("금 보물상자 열기")]
     public bool GoldCoffer = true;
-    [PropertyDisplay("? ???? ??")]
+    [PropertyDisplay("은 보물상자 열기")]
     public bool SilverCoffer = true;
-    [PropertyDisplay("? ???? ??")]
+    [PropertyDisplay("동 보물상자 열기")]
     public bool BronzeCoffer = true;
 
-    [PropertyDisplay("?? ??? ???? ?? ?? ? ??")]
+    [PropertyDisplay("다음 층으로 이동하기 전에 모든 방 탐색")]
     public bool FullClear = false;
 
     public BitMask AutoPoms;
