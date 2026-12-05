@@ -126,13 +126,13 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
             UpdateSelectedPlan(plans, DrawPlanSelector(_moduleInfo.ModuleType, plans, _selectedPlan));
             if (_planner != null)
             {
-                ImGui.TextUnformatted($"GUID: {_planner.Plan.Guid}");
+                ImGui.TextUnformatted($"계획 GUID: {_planner.Plan.Guid}");
                 _planner.DrawCommonControls();
 
                 var haveDifferentPhaseTimes = false;
                 for (var i = 0; i < _tree.Phases.Count; ++i)
                 {
-                    _planner.Modified |= ImGui.SliderFloat($"{_tree.Phases[i].Name}###phase-duration-{i}", ref _planner.Plan.PhaseDurations.Ref(i), 0, _tree.Phases[i].MaxTime, $"%.1f (replay: {_tree.Phases[i].Duration:f1} / {_tree.Phases[i].MaxTime:f1})");
+                    _planner.Modified |= ImGui.SliderFloat($"{_tree.Phases[i].Name}###phase-duration-{i}", ref _planner.Plan.PhaseDurations.Ref(i), 0, _tree.Phases[i].MaxTime, $"%.1f (리플레이: {_tree.Phases[i].Duration:f1} / {_tree.Phases[i].MaxTime:f1})");
                     haveDifferentPhaseTimes |= _planner.Plan.PhaseDurations[i] != _tree.Phases[i].Duration;
                 }
 
