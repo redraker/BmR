@@ -26,7 +26,7 @@ public enum AID : uint
     Pinax = 27087, // Boss->self, 5.0s cast, single-target
     BeloneBursts = 27097, // Boss->self, 5.0s cast, single-target
     BeloneCoils = 27101, // Boss->self, 4.0s cast, single-target
-    AcidMekhane = 27192, // Helper->players, 5.0s cast, range 5 circle 산개
+    AcidMekhane = 27192, // Helper->players, 5.0s cast, range 5 circle spread
     LavaMekhane = 27193, // Helper->players, 5.0s cast, range 6 circle, not seen yet
     WellMekhane = 27194, // Helper->self, 1.0s cast, range 60 circle, knockback 15 from center
     LevinstrikeMekhane = 27195, // Helper->self, 2.0s cast, range 60 circle, damage falls off with distance from center
@@ -59,7 +59,7 @@ public enum AID : uint
 public enum SID : uint
 {
     OrbRole = 2056, // none->ExplosiveAether, extra=0x13A tank, 0x13B dps, 0x13C healer
-    ThriceComeRuin = 2530, // ExplosiveAether->player, extra=쉐어s
+    ThriceComeRuin = 2530, // ExplosiveAether->player, extra=stacks
 }
 
 public enum IconID : uint
@@ -112,12 +112,12 @@ sealed class ShiftDirection(BossModule module) : BossComponent(module)
         {
             (uint)AID.NortherlyShiftSword => "Sword cleave from the north",
             (uint)AID.SoutherlyShiftSword => "Sword cleave from the south",
-            (uint)AID.EasterlyShiftSword => "Sword cleave from the 동쪽",
-            (uint)AID.WesterlyShiftSword => "Sword cleave from the 서쪽",
+            (uint)AID.EasterlyShiftSword => "Sword cleave from the east",
+            (uint)AID.WesterlyShiftSword => "Sword cleave from the west",
             (uint)AID.NortherlyShiftCloak => "Knockback from the north",
             (uint)AID.SoutherlyShiftCloak => "Knockback from the south",
-            (uint)AID.EasterlyShiftCloak => "Knockback from the 동쪽",
-            (uint)AID.WesterlyShiftCloak => "Knockback from the 서쪽",
+            (uint)AID.EasterlyShiftCloak => "Knockback from the east",
+            (uint)AID.WesterlyShiftCloak => "Knockback from the west",
             _ => null
         };
         if (hint != null)
@@ -293,7 +293,7 @@ sealed class BeloneBursts(BossModule module) : BossComponent(module)
         else if (_ruin[slot] < 2)
             hints.Add("다른 역할의 구슬을 가로채세요", false);
         else
-            hints.Add("구슬을 피하세요, false);
+            hints.Add("구슬을 피하세요", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
