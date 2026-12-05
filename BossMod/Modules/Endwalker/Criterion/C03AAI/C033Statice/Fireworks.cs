@@ -70,7 +70,7 @@ sealed class BurningChains(BossModule module) : BossComponent(module)
     {
         if (_chains[slot])
         {
-            hints.Add("Break chains!");
+            hints.Add("사슬을 끊으세요!");
         }
     }
 
@@ -288,7 +288,7 @@ sealed class Fireworks1Hints(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_pattern.Any())
-            hints.Add($"Pattern: {_pattern}");
+            hints.Add($"패턴: {_pattern}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
