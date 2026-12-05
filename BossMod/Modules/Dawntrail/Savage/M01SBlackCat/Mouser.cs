@@ -173,7 +173,7 @@ sealed class SplinteringNails(BossModule module) : Components.CastCounter(module
                 var a = party[i];
                 if (a != jumpTarget && EffectiveRole(a) != pcRole && _shape.Check(a.Position, _source.Position, pcDir))
                 {
-                    hints.Add("Spread by roles!");
+                    hints.Add("역할별로 산개하세요!");
                     break;
                 }
             }
