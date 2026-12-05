@@ -247,7 +247,7 @@ sealed class HpChecker(YoungerTablitaurPiece module) : BossComponent(module)
 
         var younger = Module.PrimaryActor;
         var difference = (int)(younger.HPMP.CurHP - elder.HPMP.CurHP) * 100f / younger.HPMP.MaxHP;
-        hints.Add($"Younger Tablitaur HP difference: {difference:f1}%");
+        hints.Add($"어린 타블리타우르 체력 차이: {difference:f1}%");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
