@@ -48,7 +48,7 @@ sealed class PredatoryAvarice(BossModule module) : BossComponent(module)
         {
             if (_playersInTides[slot])
             {
-                hints.Add("GTFO from avarice!");
+                hints.Add("탐욕 공격에서 벗어나세요!");
             }
 
             var warnToStack = _playersWithDepths[slot]
