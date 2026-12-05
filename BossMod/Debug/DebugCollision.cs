@@ -1078,7 +1078,7 @@ public sealed unsafe class DebugCollision() : IDisposable
         ImGui.Checkbox("Show objects with zero layer", ref _showZeroLayer);
         {
             var shownLayers = _availableLayers & _shownLayers;
-            using var layers = ImRaii.Combo("Shown layers", shownLayers == _availableLayers ? "All" : shownLayers.None() ? "None" : string.Join(", ", shownLayers.SetBits()));
+            using var layers = ImRaii.Combo("Shown layers", shownLayers == _availableLayers ? "모두" : shownLayers.None() ? "None" : string.Join(", ", shownLayers.SetBits()));
             if (layers)
             {
                 foreach (var i in _availableLayers.SetBits())
