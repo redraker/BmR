@@ -199,7 +199,7 @@ sealed class GaleSphere(BossModule module) : Components.GenericAOEs(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_sides.Count != 0)
-            hints.Add($"Order: {string.Join(" -> ", _sides)}");
+            hints.Add($"순서: {string.Join(" → ", _sides)}");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
