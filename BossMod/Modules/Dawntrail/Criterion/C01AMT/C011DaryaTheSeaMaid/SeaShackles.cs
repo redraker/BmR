@@ -92,13 +92,13 @@ sealed class SeaShackles(BossModule module) : Components.StretchTetherDuo(module
         switch (tetherID)
         {
             case (uint)TetherID.Safe:
-                hints.Add("Tether distance is correct", false);
+                hints.Add("줄 길이가 적절합니다.", false);
                 break;
             case (uint)TetherID.Far:
-                hints.Add("Move closer to tether partner!");
+                hints.Add("줄 파트너에게 더 가까이 이동하세요!");
                 break;
             case (uint)TetherID.Near:
-                hints.Add("Move away from tether partner!");
+                hints.Add("줄 파트너에게서 더 멀리 이동하세요!");
                 break;
         }
     }
