@@ -42,7 +42,7 @@ public sealed class BossModuleConfigWindow : UIWindow
         if (_node != null)
             ConfigUI.DrawNode(_node, Service.Config, _tree, _ws);
         else if (!_info.HasPrePullHints)
-            ImGui.TextUnformatted("This module does not expose any additional configuration");
+            ImGui.TextUnformatted("이 모듈에는 추가 설정이 없습니다.");
     }
 
     private void DrawPartyRolesAssignmentsTab()
