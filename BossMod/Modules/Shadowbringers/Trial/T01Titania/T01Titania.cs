@@ -231,7 +231,7 @@ sealed class WaterPuddles(BossModule module) : BossComponent(module)
         var count = orbs.Count;
 
         if (count != 0 && _fireCasting)
-            hints.Add("Stand in puddles to get fire resist.");
+            hints.Add("불 저항을 얻으려면 웅덩이 안에 서세요.");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
