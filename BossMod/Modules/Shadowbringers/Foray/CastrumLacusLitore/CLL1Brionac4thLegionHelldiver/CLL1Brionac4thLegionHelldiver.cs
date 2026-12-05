@@ -19,7 +19,7 @@ sealed class BossHealths(CLL1Brionac4thLegionHelldiver module) : BossComponent(m
 {
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Top: {Module.PrimaryActor.HPRatio * 100f:f1}%, Bottom: {module.BossHellDiver?.HPRatio * 100f:f1}%");
+        hints.Add($"위: {Module.PrimaryActor.HPRatio * 100f:f1}%, 아래: {module.BossHellDiver?.HPRatio * 100f:f1}%");
     }
 }
 
