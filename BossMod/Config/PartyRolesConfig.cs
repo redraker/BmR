@@ -394,9 +394,9 @@ public class PartyRolesConfig : ConfigNode
 
         foreach (var _ in tree.Node("Tank auto-assign priority (drag to reorder, highest to lowest)"))
         {
-            ImGui.TextColored(ImGuiColors.TankBlue, "Main Tank:");
+            ImGui.TextColored(ImGuiColors.TankBlue, "주 탱커:");
             DrawTankPriority("mt", MainTankPriority);
-            ImGui.TextColored(ImGuiColors.TankBlue, "Off Tank:");
+            ImGui.TextColored(ImGuiColors.TankBlue, "부 탱커:");
             DrawTankPriority("ot", OffTankPriority);
         }
 
@@ -417,7 +417,7 @@ public class PartyRolesConfig : ConfigNode
                     ImGui.TableSetupColumn(name, ImGuiTableColumnFlags.WidthFixed, size);
                 }
 
-                ImGui.TableSetupColumn("Name");
+                ImGui.TableSetupColumn("이름");
                 ImGui.TableHeadersRow();
 
                 List<(ulong cid, string name, char role, Assignment assignment)> party = [with(PartyState.MaxPartySize)];
