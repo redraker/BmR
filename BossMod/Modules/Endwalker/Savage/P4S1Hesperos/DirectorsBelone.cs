@@ -90,7 +90,7 @@ sealed class DirectorsBelone(BossModule module) : BossComponent(module)
         var forbidden = _debuffForbidden.Any() ? Raid[_debuffForbidden.LowestSetBit()] : null;
         if (forbidden != null)
         {
-            hints.Add($"Stack: {(forbidden.Role is Role.Tank or Role.Healer ? "Tanks/Healers" : "DD")}");
+            hints.Add($"Stack: {(forbidden.Role is Role.Tank or Role.Healer ? "탱커/힐러" : "딜러")}");
         }
     }
 
