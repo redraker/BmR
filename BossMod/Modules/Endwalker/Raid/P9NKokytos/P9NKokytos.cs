@@ -140,7 +140,7 @@ sealed class GluttonousRampageTethers(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_tethers.TryGetValue(actor.InstanceID, out var t))
-            hints.Add(t.stretched ? "Tankbuster on you (tether)" : "Stretch the tether!", !t.stretched);
+            hints.Add(t.stretched ? "Tankbuster on you (tether)" : "연결선을 늘리세요!, !t.stretched);
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
