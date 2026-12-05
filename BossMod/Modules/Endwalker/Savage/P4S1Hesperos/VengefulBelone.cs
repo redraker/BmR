@@ -47,7 +47,7 @@ sealed class VengefulBelone(BossModule module) : BossComponent(module)
         }
         else if (ruinCount == 2 && _playerActingRole[slot] == Role.None)
         {
-            hints.Add($"구슬을 피하세요, false);
+            hints.Add($"구슬을 피하세요", false);
         }
     }
 
