@@ -35,7 +35,7 @@ sealed class DispersedCondensedAero(BossModule module) : BossComponent(module)
                 var tank = WorldState.Actors.Find(Module.PrimaryActor.TargetID);
                 if (tank != null && actor.Position.InCircle(tank.Position, _radiusCondensed))
                 {
-                    hints.Add("GTFO from tank!");
+                    hints.Add("탱커에게서 떨어지세요!);
                 }
             }
         }
@@ -43,11 +43,11 @@ sealed class DispersedCondensedAero(BossModule module) : BossComponent(module)
         {
             if (actor.Role == Role.Tank)
             {
-                hints.Add("GTFO from raid!", Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radiusDispersed));
+                hints.Add("파티에서 멀리 떨어지세요!, Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radiusDispersed));
             }
             else if (Raid.WithoutSlot(false, true, true).CountInRadius(actor.Position, _radiusDispersed, Role.Tank) != 0)
             {
-                hints.Add("GTFO from tanks!");
+                hints.Add("탱커들에게서 떨어지세요!);
             }
         }
     }
