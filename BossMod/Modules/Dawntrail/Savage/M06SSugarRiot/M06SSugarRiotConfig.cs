@@ -5,10 +5,10 @@ namespace BossMod.Dawntrail.Savage.M06SSugarRiot;
 [ConfigDisplay(Order = 0x110, Parent = typeof(DawntrailConfig))]
 public sealed class M06SSugarRiotConfig() : ConfigNode
 {
-    [PropertyDisplay("??? ?? ???? ?? ???", tooltip: "?? ??? ?? ??? ???? ??? ???? ????.")]
+    [PropertyDisplay("사용자 지정 우선순위 목록 활성화", tooltip: "끄면 아래의 추가 페이즈 우선순위 목록을 사용하지 않습니다.")]
     public bool EnablePriorityList = true;
 
-    [PropertyDisplay("?? ??? ?? ??? ???? (?? ?)")]
+    [PropertyDisplay("자동 전투용 추가 페이즈 우선순위 (높은 순)")]
     [PropertyStringOrder(["Sugar Riot", "Mu P1", "Yan P1", "Gimme Cat P1", "Mu P2", "Feather Ray NW", "Feather Ray NE", "Yan P3", "Gimme Cat P3", "Jabberwock P3",
         "Feather Ray SW", "Feather Ray SE", "Mu P4", "Gimme Cat P4", "Jabberwock P4", "Yan P4"])]
     public int[] AddsPriorityOrder = [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
