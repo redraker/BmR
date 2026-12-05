@@ -72,7 +72,7 @@ class TrashSpawning(BossModule module) : BossComponent(module)
     {
         if (ActiveRipples.Any())
         {
-            hints.Add("Adds spawning soon!");
+            hints.Add("쫄이 곧 나타납니다!");
         }
     }
 
