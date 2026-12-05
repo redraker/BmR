@@ -82,7 +82,7 @@ sealed class CantTouchThis(BossModule module) : Components.GenericStackSpread(mo
             var stackPos = stack.Target.Position;
             if (stack.IsInside(stackPos))
             {
-                hints.Add("Touch bomb when ready to resolve stack!");
+                hints.Add("쉐어를 처리할 준비가 되면 폭탄을 만지세요!");
                 return;
             }
         }
