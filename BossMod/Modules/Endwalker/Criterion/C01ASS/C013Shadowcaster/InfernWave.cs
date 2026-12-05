@@ -79,7 +79,7 @@ abstract class InfernWave(BossModule module, bool savage, bool showHints, int ma
         if (numBaits > 1)
             hints.Add("여러 개의 부채꼴 공격을 유도하세요!");
         if (clipping)
-            hints.Add("파티에서 멀리 떨어지세요!);
+            hints.Add("파티에서 멀리 떨어지세요!");
         if (clipped)
             hints.Add("다른 유도 대상에게서 떨어지세요!");
     }
