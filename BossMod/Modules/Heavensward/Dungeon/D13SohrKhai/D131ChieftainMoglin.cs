@@ -167,7 +167,7 @@ class PomPraise(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (RelevantMoogles.Count != 0)
-            hints.Add("Push defeated moogles out of circles!");
+            hints.Add("쓰러진 무글들을 원 밖으로 밀어내세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
