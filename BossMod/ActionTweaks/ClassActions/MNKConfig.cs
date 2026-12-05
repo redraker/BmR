@@ -4,6 +4,7 @@ namespace BossMod;
 class MNKConfig : ConfigNode
 {
     // TODO re add to actionqueue/mnk
-    //[PropertyDisplay("Delay Thunderclap if already in melee range of target")]
+    //[PropertyDisplay("?? ??? ?? ?? ?? ??? ??? ?? ??")]
     //public bool PreventCloseDash = true;
 }
+
