@@ -1,4 +1,4 @@
-﻿using Dalamud.Bindings.ImGui;
+using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility;
@@ -12,10 +12,10 @@ public class PartyRolesConfig : ConfigNode
 {
     public enum Assignment { MT, OT, H1, H2, M1, M2, R1, R2, Unassigned }
 
-    [PropertyDisplay("Automatically assign roles on zone change")]
+    [PropertyDisplay("지역 변경 시 역할 자동 배정")]
     public bool AutoAssignOnDutyEnter = false;
 
-    [PropertyDisplay("Preferred auto-assigned role", tooltip: "Only applied when auto-assigning roles (via the 'Auto-Assign Roles' button or on zone change when that option is enabled). Biases the player toward the chosen slot when their job matches the role; otherwise it falls back to the default logic.")]
+    [PropertyDisplay("선호 자동 배정 역할", tooltip: "역할 자동 배정 버튼을 누르거나 해당 설정을 켠 상태에서 지역이 바뀔 때만 적용됩니다. 직업이 역할에 맞으면 플레이어를 선택한 역할에 우선 배정하고, 그렇지 않으면 기본 규칙을 따릅니다.")]
     public Assignment PreferredAutoAssignedRole = Assignment.Unassigned;
 
     public Dictionary<ulong, Assignment> Assignments = [];
@@ -464,12 +464,12 @@ public class PartyRolesConfig : ConfigNode
         if (AssignmentsPerSlot(ws.Party).Length == 0)
         {
             using var color = ImRaii.PushColor(ImGuiCol.Text, Colors.TextColor2);
-            ImGui.TextUnformatted("역할마다 파티원이 정확히 한 명씩 배정되어야 합니다.");
+        ImGui.TextUnformatted("역할마다 파티원이 정확히 한 명씩 배정되어야 합니다.");
         }
         else
         {
             using var color = ImRaii.PushColor(ImGuiCol.Text, Colors.TextColor4);
-            ImGui.TextUnformatted("문제없습니다!");
+        ImGui.TextUnformatted("문제없습니다!");
         }
 
         if (ImGui.Button("모든 배정 지우기"))
