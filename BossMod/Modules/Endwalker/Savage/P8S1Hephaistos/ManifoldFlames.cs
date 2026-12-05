@@ -20,7 +20,7 @@ abstract class NestOfFlamevipersCommon(BossModule module) : Components.CastCount
         {
             if (BaitingPlayers[s] && p != actor && _shape.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(p.Position - Module.PrimaryActor.Position)))
             {
-                hints.Add("GTFO from baited aoe!");
+                hints.Add("유도된 장판에서 벗어나세요!");
                 break;
             }
         }
