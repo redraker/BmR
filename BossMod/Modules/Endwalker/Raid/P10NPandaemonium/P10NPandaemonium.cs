@@ -15,7 +15,7 @@ public enum OID : uint
 public enum AID : uint
 {
     Silkspit = 33369, // Boss->self, 3.0s cast, single-target
-    SilkspitAOE = 33370, // Helper->player, no cast, range 7 circle 산개, 속박s the target
+    SilkspitAOE = 33370, // Helper->player, no cast, range 7 circle spread, binds the target
     EntanglingWebPoint = 33371, // Helper->location, 3.5s cast, range 10 circle
     EntanglingWebPlayer = 33372, // Helper->location, 3.5s cast, range 5 circle
     PandaemoniacPillars = 33373, // Boss->self, 5.5+1.2s cast, single-target
@@ -43,7 +43,7 @@ public enum AID : uint
     WickedStepAOE2 = 33396, // Helper->self, 9.5s cast, range 4 circle, tank tower
     WickedStepUnmitigatedExplosion = 33397, // Helper->self, 1.0s cast, range 70 circle, empty tank tower
     PandaemoniacMeltdown = 33398, // Boss->self, 5.5+0.6s cast, single-target
-    PandaemoniacMeltdownAOE = 33399, // Helper->self, no cast, range 50 width 6 rect, line 쉐어
+    PandaemoniacMeltdownAOE = 33399, // Helper->self, no cast, range 50 width 6 rect, line stack
     SoulGrasp = 33400, // Boss->self, 5.0+0.6s cast, single-target
     SoulGraspAOE = 33401, // Helper->players, no cast, range 4 circle, shared tankbuster x4
     AutoAttack = 33402, // Boss->player, no cast, single-target
@@ -59,7 +59,7 @@ public enum AID : uint
 public enum SID : uint
 {
     Bind = 2518, // Helper->player, from silkspit or a web
-    BindingSoulSnare = 3547, // none->player, 쉐어s while held in a web
+    BindingSoulSnare = 3547, // none->player, stacks while held in a web
     Heavy = 1595, // crossing a web line, which also breaks it
     ConcentratedPoison = 3692, // standing off the platforms
 }
