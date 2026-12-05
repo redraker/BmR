@@ -55,7 +55,7 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
                 ref var other = ref baitsNotOn[i];
                 if (other.Target != partner && IsClippedBy(actor, ref other))
                 {
-                    hints.Add("GTFO from baited aoe!");
+                    hints.Add("유도된 장판에서 벗어나세요!");
                     break;
                 }
             }
