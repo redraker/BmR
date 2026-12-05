@@ -42,9 +42,9 @@ sealed class Lightwave2(BossModule module) : LightwaveCommon(module)
             : (WaveAOE.Check(actor.Position, Wave3Pos(), default), _safeCrystal == default || InSafeCone(_crystalCenter, _safeCrystal, actor.Position));
 
         if (inWave)
-            hints.Add("파도에서 벗어나세요!);
+            hints.Add("파도에서 벗어나세요!");
         if (!inSafeCone)
-            hints.Add("수정 뒤에 숨으세요!);
+            hints.Add("수정 뒤에 숨으세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
