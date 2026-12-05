@@ -199,7 +199,7 @@ public sealed class CooldownPlannerColumns : Timeline.ColumnGroup
         }
 
         ImGui.SameLine();
-        ImGui.TextUnformatted($"Current phase: {selectedPhase + 1}/{_tree.Phases.Count}");
+        ImGui.TextUnformatted($"현재 페이즈: {selectedPhase + 1}/{_tree.Phases.Count}");
         ImGui.SameLine();
         if (ImGui.Button(">##Phase") && selectedPhase < _tree.Phases.Count - 1)
         {
@@ -234,7 +234,7 @@ public sealed class CooldownPlannerColumns : Timeline.ColumnGroup
         }
 
         ImGui.SameLine();
-        ImGui.TextUnformatted($"Current branch: {_phaseBranches[selectedPhase] + 1}/{selPhase.StartingNode.NumBranches}");
+        ImGui.TextUnformatted($"현재 분기: {_phaseBranches[selectedPhase] + 1}/{selPhase.StartingNode.NumBranches}");
         ImGui.SameLine();
         if (ImGui.Button(">##Branch") && _phaseBranches[selectedPhase] < selPhase.StartingNode.NumBranches - 1)
         {
