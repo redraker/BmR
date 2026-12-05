@@ -113,7 +113,7 @@ class GallowsMarch(BossModule module) : Components.StatusDrivenForcedMarch(modul
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (Module.PrimaryActor.CastInfo?.IsSpell(AID.GallowsMarch) ?? false)
-            hints.Add("Apply doom & march debuffs");
+            hints.Add("죽음의 선고와 행진 디버프를 받으세요");
     }
 }
 
