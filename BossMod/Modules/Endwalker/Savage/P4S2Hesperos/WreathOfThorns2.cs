@@ -45,7 +45,7 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
             else if (curFirePair.Item1 != null && !isTowerSoaker)
             {
                 var nearFire = actor.Position.InCircle(curFirePair.Item1!.Position, _fireExplosionRadius) || actor.Position.InCircle(curFirePair.Item2!.Position, _fireExplosionRadius);
-                hints.Add("Stack with breaking tether!", !nearFire);
+                hints.Add("연결선을 끊는 대상과 쉐어하세요!", !nearFire);
             }
 
             if (CurState != State.Done)
