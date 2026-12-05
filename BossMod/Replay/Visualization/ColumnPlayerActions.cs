@@ -126,7 +126,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
                                 var duration = (float)((status?.Time.End ?? a.Timestamp) - a.Timestamp).TotalSeconds;
                                 var delay = ((status?.Time.Start ?? a.Timestamp) - a.Timestamp).TotalSeconds;
                                 effectDuration = Math.Max(effectDuration, duration);
-                                effectTooltip.Add($"- effect: {Utils.StatusString(eff.Value)}, duration={(status != null ? status.Time : "???")}s, start-delay={delay:f3}s");
+                                effectTooltip.Add($"- 효과: {Utils.StatusString(eff.Value)}, 지속 시간={(status != null ? status.Time : "???")}s, 시작 지연={delay:f3}s");
                             }
                         }
                     }
@@ -168,7 +168,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
                         }
                     }
                 }
-                data.Column?.AddHistoryEntryDot(enc.Time.Start, a.Timestamp, $"CD reduced by {actualReduction:f1}/{cdr.cd:f1}s: {actionName}", actualReduction < cdr.cd ? Colors.TextColor2 : Colors.TextColor11).AddActionTooltip(a);
+                data.Column?.AddHistoryEntryDot(enc.Time.Start, a.Timestamp, $"재사용 대기시간 감소량 {actualReduction:f1}/{cdr.cd:f1}s: {actionName}", actualReduction < cdr.cd ? Colors.TextColor2 : Colors.TextColor11).AddActionTooltip(a);
             }
         }
 
@@ -358,7 +358,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
             // already at max charges, assume previous cooldown is slightly smaller than expected
             var deficit = (data.ChargeCooldownEnd - data.Cursor).TotalSeconds;
             var e = data.Column!.AddHistoryEntryLine(encStart, timestamp, aid.ToString(), Colors.TextColor1);
-            e.TooltipExtra = (res, _) => res.Add($"- cooldown {deficit:f1}s smaller than expected");
+            e.TooltipExtra = (res, _) => res.Add($"- 재사용 대기시간 {deficit:f1}s 예상보다 짧음");
             data.ChargeCooldownEnd = data.Cursor.AddSeconds(actionDef.Cooldown);
         }
         data.ChargeCooldown = actionDef.Cooldown;
