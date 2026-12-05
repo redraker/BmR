@@ -255,7 +255,7 @@ public static class ConfigConverter
                     jplan.WriteStartObject();
                     jplan.WriteNumber("version", 0);
                     jplan.WriteStartObject("payload");
-                    jplan.WriteString("Name", plan!["Name"]!.GetValue<string>());
+                    jplan.WriteString("이름", plan!["이름"]!.GetValue<string>());
                     jplan.WriteString("Encounter", t);
                     jplan.WriteString("Class", cls);
                     jplan.WriteNumber("Level", moduleInfo?.PlanLevel ?? 0);
@@ -272,7 +272,7 @@ public static class ConfigConverter
                     jplan.WriteEndObject();
                     if (oplan.TryGetPropertyValue("Targets", out var jtargets))
                     {
-                        jplan.WriteStartArray("Targeting");
+                        jplan.WriteStartArray("대상 지정");
                         foreach (var target in jtargets!.AsArray())
                         {
                             var jt = target!.AsObject();
