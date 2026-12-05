@@ -16,11 +16,11 @@ sealed class Planets(BossModule module) : BossComponent(module)
     {
         if (_aoeHead.Check(actor.Position, _head))
         {
-            hints.Add("GTFO from head aoe!");
+            hints.Add("머리 장판에서 벗어나세요!");
         }
         if (_planetsFiery.Count > 0 && _aoePlanet.Check(actor.Position, _planetsFiery[0]))
         {
-            hints.Add("GTFO from planet aoe!");
+            hints.Add("행성 장판에서 벗어나세요!");
         }
         if (_planetsAzure.Count > 0)
         {
