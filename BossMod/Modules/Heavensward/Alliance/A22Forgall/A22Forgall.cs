@@ -63,7 +63,7 @@ class ShriveledTalonTether(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_tethers.Count > 0)
-            hints.Add("Kill tethered Shriveled Talons!");
+            hints.Add("줄로 연결된 시든 발톱들을 처치하세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -162,7 +162,7 @@ class MegaDeathPuddles(BossModule module) : Components.GenericAOEs(module)
             }
             if (any)
             {
-                hints.Add(inside ? "Stay in puddle" : "Stand in a puddle!", !inside);
+                hints.Add(inside ? "장판 안에 머무르세요." : "장판 안에 서세요!", !inside);
                 return;
             }
         }
@@ -314,7 +314,7 @@ class PunishingRay(BossModule module) : Components.GenericTowers(module)
         {
             if (towers[i].IsInside(actor))
             {
-                hints.Add("Soak the puddle!", false);
+                hints.Add("장판을 받아내세요!", false);
                 return;
             }
         }
@@ -322,7 +322,7 @@ class PunishingRay(BossModule module) : Components.GenericTowers(module)
         {
             if (!IsSoaked(towers[i]))
             {
-                hints.Add("Soak an empty puddle!");
+                hints.Add("비어 있는 장판을 받아내세요!");
                 return;
             }
         }
