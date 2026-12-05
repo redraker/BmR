@@ -68,7 +68,7 @@ sealed class AlexandrianThunderII(BossModule module) : Components.GenericRotatin
         if (NumCasts != 0)
             return;
         if (clockwise != null)
-            hints.Add("Go to marked area for rotation start!");
+            hints.Add("회전을 시작할 표식된 구역으로 이동하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
