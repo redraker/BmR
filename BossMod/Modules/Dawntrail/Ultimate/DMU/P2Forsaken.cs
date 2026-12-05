@@ -115,14 +115,14 @@ sealed class AllThingsEnding(BossModule module) : Components.GenericBaitAway(mod
             dmuConfig.P2ForsakenFinalBait == DMUConfig.P2ForsakenFinalBaitStrategy.AtWaymarkA))
         {
             hints.Add(currentBait == BaitType.Close
-                ? "Past's End: Bait CLOSE at A (stay)"
-                : "Future's End: Bait FAR at A (cross over)");
+                ? "과거의 끝: A에서 가까운 쪽 유도 (자리 유지)"
+                : "미래의 끝: A에서 먼 쪽 유도 (가로질러 이동)");
             return;
         }
 
         hints.Add(currentBait == BaitType.Close
-            ? "Past's End: Bait CLOSE (between towers)"
-            : "Future's End: Bait FAR (away from towers)");
+            ? "과거의 끝: 기둥 사이에서 가까운 쪽 유도"
+            : "미래의 끝: 기둥에서 떨어져 먼 쪽 유도");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
