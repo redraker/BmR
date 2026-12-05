@@ -299,7 +299,7 @@ sealed class MortalSlayer(BossModule module) : Components.GenericAOEs(module)
         if (playerOnPurpleSide != shouldBeOnPurpleSide)
         {
             var targetIsLeft = shouldBeOnPurpleSide ? _purpleSideIsLeft.Value : !_purpleSideIsLeft.Value;
-            hints.Add($"Go {(targetIsLeft ? "왼쪽" : "오른쪽")}!", true);
+            hints.Add(targetIsLeft ? "왼쪽으로 이동하세요!" : "오른쪽으로 이동하세요!", true);
             return;
         }
 
