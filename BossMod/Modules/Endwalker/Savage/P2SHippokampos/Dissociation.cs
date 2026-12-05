@@ -13,7 +13,7 @@ sealed class Dissociation(BossModule module) : BossComponent(module)
 
         if (_shape.Check(actor.Position, head))
         {
-            hints.Add("GTFO from dissociation!");
+            hints.Add("분리 공격에서 벗어나세요!");
         }
     }
 
