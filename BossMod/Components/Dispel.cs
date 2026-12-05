@@ -23,7 +23,7 @@ public class Dispel(BossModule module, uint statusID, uint action = default) : C
     {
         if (Targets.Count != 0)
         {
-            hints.Add($"Dispel {Targets[0].Name}!");
+            hints.Add($"{Targets[0].Name}의 약화 효과를 해제하세요!");
         }
     }
 
