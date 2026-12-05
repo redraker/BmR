@@ -188,7 +188,7 @@ sealed class TrickReload(BossModule module) : BossComponent(module)
         for (var i = 0; i < chars.Length; ++i)
             chars[i] = i >= NumLoads ? '?' : SafeLoads[i] ? 'X' : 'O';
         var pattern = new string(chars);
-        hints.Add($"Reload: {pattern} (X = safe)");
+        hints.Add($"탄창 재장전: {pattern} (X = 안전)");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -489,7 +489,7 @@ sealed class SurprisingMissile(BossModule module) : Components.GenericAOEs(modul
             var dir = TravelDir(m, target);
             if (actor.Position.InRect(m.Position, dir, ForwardExtend + r, r, r))
             {
-                hints.Add("Away from missile!");
+                hints.Add("미사일에서 멀어지세요!");
                 return;
             }
         }
@@ -586,7 +586,7 @@ sealed class SurprisingWeapon(BossModule module) : Components.GenericAOEs(module
             var dir = TravelDir(w, target);
             if (actor.Position.InRect(w.Position, dir, ForwardExtend + KeepAway, KeepAway, KeepAway))
             {
-                hints.Add("Away from surprising weapon!");
+                hints.Add("기습 무기에서 멀어지세요!");
                 return;
             }
         }
