@@ -76,7 +76,7 @@ internal static class SettingsLayout
         [typeof(InterfaceConfig)] = new()
         {
             Icon = FontAwesomeIcon.PaintBrush,
-            Description = "Accent color, sizes, spacing, animations and layout of the BossMod Reborn windows",
+            Description = "BossMod Reborn 창의 강조 색상, 크기, 간격, 애니메이션 및 배치",
             Sections =
             [
                 new(ThemeSection, FontAwesomeIcon.Palette,
@@ -106,7 +106,7 @@ internal static class SettingsLayout
         {
             Name = "Radar and hints",
             Icon = FontAwesomeIcon.Bullseye,
-            Description = "The radar window, the hints shown with it, and what boss modules are allowed to do",
+            Description = "레이더 창, 레이더에 표시되는 힌트 및 보스 모듈 동작 설정",
             Tags = ["boss modules and radar", "radar", "hints", "arena", "3d"],
             Sections =
             [
@@ -164,7 +164,7 @@ internal static class SettingsLayout
                 else if (section == "Hints")
                 {
                     var config = (BossModuleConfig)node;
-                    ImGui.TextUnformatted("Hint preview");
+                    ImGui.TextUnformatted("힌트 미리보기");
                     using (ImRaii.PushColor(ImGuiCol.Text, Colors.TextColor11))
                         UIText.DrawHint("Raidwide damage incoming", config);
                     using (ImRaii.PushColor(ImGuiCol.Text, Colors.Danger))
@@ -179,7 +179,7 @@ internal static class SettingsLayout
         {
             Name = "Encounter settings",
             Icon = FontAwesomeIcon.SlidersH,
-            Description = "Strategies, assignments and hints for individual fights",
+            Description = "개별 전투의 전략, 역할 배정 및 힌트",
             Tags = ["encounter-specific settings", "strategy"],
             Notice = (M3Severity.Info, FontAwesomeIcon.InfoCircle, "Strategies and hints for individual encounters. The same settings open from the cog button next to each fight in Supported fights."),
         },
@@ -188,7 +188,7 @@ internal static class SettingsLayout
         {
             Name = "Party roles",
             Icon = FontAwesomeIcon.Users,
-            Description = "Which party member plays which role, for encounter strategies that need it",
+            Description = "전투 전략에 필요한 파티원의 역할 지정",
             Tags = ["party roles assignment", "mt", "ot", "h1", "h2"],
             Custom = static (node, _, ws) => PartyRolesPanel.Draw((PartyRolesConfig)node, ws),
         },
@@ -197,7 +197,7 @@ internal static class SettingsLayout
         {
             Name = "Colors",
             Icon = FontAwesomeIcon.Palette,
-            Description = "Colors used on the radar, in the cooldown planner and in debug views. Every color can be reset to its default",
+            Description = "레이더, 재사용 대기시간 계획표 및 디버그 화면에 사용할 색상입니다. 각 색상을 기본값으로 되돌릴 수 있습니다.",
             Tags = ["color scheme", "colour"],
             Sections =
             [
@@ -236,7 +236,7 @@ internal static class SettingsLayout
         [typeof(ActionTweaksConfig)] = new()
         {
             Icon = FontAwesomeIcon.Wrench,
-            Description = "Changes to how actions are queued, targeted and executed, for manual play and autorotation alike",
+            Description = "수동 플레이와 자동 전투에서 기술을 예약하고 대상을 지정하며 실행하는 방식을 설정합니다.",
             Sections =
             [
                 new("Actions", FontAwesomeIcon.Bolt,
@@ -249,12 +249,12 @@ internal static class SettingsLayout
                     nameof(ActionTweaksConfig.PreventMovingWhileCasting), nameof(ActionTweaksConfig.MoveEscapeHatch), nameof(ActionTweaksConfig.PyreticThreshold),
                     nameof(ActionTweaksConfig.MisdirectionThreshold), nameof(ActionTweaksConfig.RestoreRotation), nameof(ActionTweaksConfig.DashSafety), nameof(ActionTweaksConfig.DashSafetyExtra),
                 ]),
-                new("Targeting", FontAwesomeIcon.Crosshairs, [nameof(ActionTweaksConfig.PreferMouseover), nameof(ActionTweaksConfig.PreventForbiddenTargets), nameof(ActionTweaksConfig.GTMode)]),
+                new("대상 지정", FontAwesomeIcon.Crosshairs, [nameof(ActionTweaksConfig.PreferMouseover), nameof(ActionTweaksConfig.PreventForbiddenTargets), nameof(ActionTweaksConfig.GTMode)]),
             ],
             Fields = new()
             {
                 [nameof(ActionTweaksConfig.AnimationLockDelayMax)] = new(Depends: nameof(ActionTweaksConfig.RemoveAnimationLockDelay)),
-                [nameof(ActionTweaksConfig.MoveEscapeHatch)] = new(Tooltip: "While this is held, you can move even though movement while casting is prevented.", Depends: nameof(ActionTweaksConfig.PreventMovingWhileCasting)),
+                [nameof(ActionTweaksConfig.MoveEscapeHatch)] = new(Tooltip: "이 키를 누르고 있으면 시전 중 이동이 제한되는 상황에서도 이동할 수 있습니다.", Depends: nameof(ActionTweaksConfig.PreventMovingWhileCasting)),
                 [nameof(ActionTweaksConfig.PyreticThreshold)] = new("Pyretic safety threshold", "Prevents movement and action execution when pyretic-like mechanics are imminent. Set to 0 to disable, otherwise increase the threshold depending on your ping.", Format: "%.2f s"),
                 [nameof(ActionTweaksConfig.MisdirectionThreshold)] = new("Auto misdirection threshold", "Prevents movement under misdirection if the angle between normal and misdirected movement is greater than this threshold. Set to 180 to disable.", Format: "%.0f°"),
                 [nameof(ActionTweaksConfig.DashSafetyExtra)] = new(Depends: nameof(ActionTweaksConfig.DashSafety)),
@@ -263,7 +263,7 @@ internal static class SettingsLayout
             Custom = NoCustom,
             SectionExtras = static (node, section, _, _) =>
             {
-                if (section == "Targeting")
+                if (section == "대상 지정")
                 {
                     SmartTargetingRow((ActionTweaksConfig)node);
                 }
@@ -281,7 +281,7 @@ internal static class SettingsLayout
         [typeof(AIConfig)] = new()
         {
             Icon = FontAwesomeIcon.Robot,
-            Description = "The AI that follows a party member, moves to the safe spots the boss modules find, or only handles positionals",
+            Description = "파티원을 따라가거나 보스 모듈이 찾은 안전 지점으로 이동하거나 위치 조건만 처리하는 AI",
             Tags = ["ai", "follow", "positional", "movement"],
             Sections =
             [
@@ -341,7 +341,7 @@ internal static class SettingsLayout
         {
             Name = "Autorotation",
             Icon = FontAwesomeIcon.Bolt,
-            Description = "When BossMod's own autorotation runs and stops. Unsupported by Combat Reborn",
+            Description = "BossMod 자동 전투의 시작과 중단 조건입니다. Combat Reborn에서는 지원되지 않습니다.",
             Tags = ["unsupported", "rotation"],
             Notice = (M3Severity.Warning, FontAwesomeIcon.ExclamationTriangle, "BossMod's own autorotation is not supported by Combat Reborn. Please don't ask for help with it on the Combat Reborn Discord."),
             Sections =
@@ -365,7 +365,7 @@ internal static class SettingsLayout
         {
             Name = "Duty automation",
             Icon = FontAwesomeIcon.Route,
-            Description = "Zone modules that can play through quest battles and solo duties",
+            Description = "퀘스트 전투와 1인 임무를 진행하는 구역 모듈",
             Tags = ["full duty automation", "zone", "quest"],
             Sections =
             [
@@ -378,7 +378,7 @@ internal static class SettingsLayout
         [typeof(ReplayManagementConfig)] = new()
         {
             Icon = FontAwesomeIcon.Film,
-            Description = "Recording fights for bug reports, module development and cooldown planning",
+            Description = "버그 제보, 모듈 개발 및 재사용 대기시간 계획을 위한 전투 기록",
             Tags = ["record", "log"],
             Sections =
             [
@@ -395,7 +395,7 @@ internal static class SettingsLayout
             ],
             Fields = new()
             {
-                [nameof(ReplayManagementConfig.MaxReplays)] = new(Tooltip: "0 keeps every replay."),
+                [nameof(ReplayManagementConfig.MaxReplays)] = new(Tooltip: "0으로 설정하면 모든 리플레이를 보관합니다."),
                 [nameof(ReplayManagementConfig.FilterNoisyServerPackets)] = new(Depends: nameof(ReplayManagementConfig.RecordServerPackets)),
                 [nameof(ReplayManagementConfig.DumpServerPacketsPlayerOnly)] = new(Depends: nameof(ReplayManagementConfig.DumpServerPackets)),
             },
@@ -405,7 +405,7 @@ internal static class SettingsLayout
         {
             Name = "Developer",
             Icon = FontAwesomeIcon.Code,
-            Description = "Settings for people working on BossMod Reborn itself",
+            Description = "BossMod Reborn 개발자를 위한 설정",
             Tags = ["developer settings", "obstacle"],
             Fields = new() { [nameof(DeveloperConfig.MapSourcePath)] = new(Depends: nameof(DeveloperConfig.MapLoadFromSource)) },
         },
