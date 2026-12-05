@@ -19,10 +19,10 @@ sealed class FlukeGale(BossModule module) : Components.GenericKnockback(module)
     {
         base.AddHints(slot, actor, hints);
         if (_debuffs[slot] != Debuff.None)
-            hints.Add($"디버프: {(_debuffs[slot] == Debuff.BubbleWeave ? "물방울" : "속박")}", false);
+            hints.Add($"Debuff: {(_debuffs[slot] == Debuff.BubbleWeave ? "bubble" : "bind")}", false);
         if (_resolution != Resolve.None && _debuffs[slot] != Debuff.None && Gales.Count == 4 && _crystals != null)
         {
-            var movements = Calculate이동ments(slot, actor);
+            var movements = CalculateMovements(slot, actor);
             var finalPos = movements.Count != 0 ? movements[^1].to : actor.Position;
             var inSafeZone = false;
             foreach (var c in SafeZones(slot))
@@ -91,7 +91,7 @@ sealed class FlukeGale(BossModule module) : Components.GenericKnockback(module)
         _safeZonesBuffer.Clear();
         if (_resolution == Resolve.None || _debuffs[slot] == Debuff.None || Gales.Count < 4 || _crystals == null)
             return _safeZonesBuffer;
-        // 속박 will stay, 물방울 will always end in '1', so 속박 has to end in '1' or '2' depending on 쉐어/산개
+        // bind will stay, bubble will always end in '1', so bind has to end in '1' or '2' depending on stack/spread
         var wantedOrder = _debuffs[slot] == Debuff.FoamyFetters && _resolution == Resolve.Spread ? 2 : 0;
         foreach (var c in _crystals.SafeZoneCenters)
         {
