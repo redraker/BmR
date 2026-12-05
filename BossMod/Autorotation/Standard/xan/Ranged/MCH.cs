@@ -45,7 +45,7 @@ public sealed class MCH(RotationModuleManager manager, Actor player) : Attackxan
     {
         [Option("Use ASAP; delay in opener until tools are used", Targets = ActionTargets.Hostile)]
         ASAP,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay,
         [Option("Delay until Hypercharge window", Targets = ActionTargets.Hostile)]
         Hypercharge
@@ -55,7 +55,7 @@ public sealed class MCH(RotationModuleManager manager, Actor player) : Attackxan
     {
         [Option("Use ASAP", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
