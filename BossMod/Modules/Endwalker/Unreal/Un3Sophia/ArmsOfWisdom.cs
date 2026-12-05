@@ -23,9 +23,9 @@ sealed class ArmsOfWisdom(BossModule module) : Components.GenericKnockback(modul
         {
             // tank swap hints
             if (_caster.TargetID == actor.InstanceID)
-                hints.Add("Pass aggro to co-tank!");
+                hints.Add("부탱에게 적개심을 넘기세요!);
             else if (actor.Role == Role.Tank)
-                hints.Add("Taunt!");
+                hints.Add("도발하세요!);
         }
     }
 
