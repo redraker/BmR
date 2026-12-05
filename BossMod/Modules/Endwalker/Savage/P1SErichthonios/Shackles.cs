@@ -71,7 +71,7 @@ sealed class Shackles(BossModule module) : BossComponent(module)
     {
         if (_blueTetherMatrix[slot].Any() && _redTetherMatrix[slot].Any())
         {
-            hints.Add("Target of two tethers!");
+            hints.Add("연결선 두 개의 대상입니다!");
         }
         if (_blueExplosionMatrix[slot].Any() || _redExplosionMatrix[slot].Any())
         {
