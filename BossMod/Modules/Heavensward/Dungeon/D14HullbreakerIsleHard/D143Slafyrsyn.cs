@@ -242,13 +242,13 @@ sealed class TreasureChests(BossModule module) : BossComponent(module)
         {
             if (actor.Position.InCircle(bombs[i].Position, BombRadius))
             {
-                hints.Add("Avoid bomb chest!");
+                hints.Add("폭탄 상자를 피하세요!");
                 break;
             }
         }
         if (actor.FindStatus((uint)SID.DirtyVenom) != null && Active(_potions).Count != 0)
         {
-            hints.Add("Touch a potion chest to cure the poison, avoid the bomb chests!");
+            hints.Add("독을 치료하려면 물약 상자를 여세요. 폭탄 상자는 피하세요!");
         }
     }
 
