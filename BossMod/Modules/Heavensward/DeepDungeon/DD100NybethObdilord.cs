@@ -27,7 +27,7 @@ class Catapult(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Cata
 class CorseAdds(BossModule module) : Components.AddsMulti(module, [(uint)OID.BicephalicCorse, (uint)OID.GiantCorse, (uint)OID.IronCorse]);
 class Doom(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Doom, new AOEShapeCone(47.4f, 60f.Degrees()));
 class Shackle(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Shackle, new AOEShapeRect(52.4f, 4f));
-class SummonDarkness(BossModule module) : Components.CastHint(module, (uint)AID.SummonDarkness, "Summoning the corse, incoming Adds! \nRemember to use a resolution to make them permanently disappear");
+class SummonDarkness(BossModule module) : Components.CastHint(module, (uint)AID.SummonDarkness, "부하를 소환합니다! 추가 적이 곧 등장합니다! \n결의 기술을 사용하면 부하를 영구적으로 제거할 수 있습니다.");
 
 class EncounterHints(BossModule module) : BossComponent(module)
 {
