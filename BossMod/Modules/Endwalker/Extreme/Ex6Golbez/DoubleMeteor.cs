@@ -58,7 +58,7 @@ sealed class Explosion(BossModule module) : BossComponent(module)
     {
         var tower = _forbidden[slot] ? null : actor.Class.IsSupport() ? _towerTH : _towerDD;
         if (tower != null)
-            hints.Add("기둥을 밟으세요!, !actor.Position.InCircle(tower.Position, 4f));
+            hints.Add("기둥을 밟으세요!", !actor.Position.InCircle(tower.Position, 4f));
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
