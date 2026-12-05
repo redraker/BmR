@@ -32,7 +32,7 @@ sealed class ElementalBelone : BossComponent
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Safe square: {_safeElement}");
+        hints.Add($"안전한 칸: {_safeElement}");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
