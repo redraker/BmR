@@ -135,7 +135,7 @@ sealed class ConvenientSelfDestruction(BossModule module) : Components.BaitAwayT
             {
                 if (NonTankBaitsOnPlatform(actor).Count != 0)
                 {
-                    hints.Add("Take tethers from party!");
+                    hints.Add("파티원에게서 연결선을 가져가세요!");
                     return;
                 }
             }
