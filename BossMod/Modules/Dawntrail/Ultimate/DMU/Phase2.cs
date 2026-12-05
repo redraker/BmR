@@ -449,11 +449,11 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
             return;
         }
 
-        var swapPrefix = currentTowerSet is 4 or 8 ? "SWAP! " : "";
+        var swapPrefix = currentTowerSet is 4 or 8 ? "교대! " : "";
         if (swSoakers[slot] || seSoakers[slot])
         {
-            var side = swSoakers[slot] ? "SW" : "SE";
-            var flexSuffix = isFlexing[slot] ? " [FLEX]" : "";
+            var side = swSoakers[slot] ? "남서" : "남동";
+            var flexSuffix = isFlexing[slot] ? " [유동 담당]" : "";
             hints.Add($"{swapPrefix}Tower {currentTowerSet}/8: TAKER ({side}, {shapes[slot]}){flexSuffix}", false);
             return;
         }
@@ -465,15 +465,15 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
             if ((currentTowerSet & 1) != 0)
             {
                 job = supportHelpers[slot]
-                    ? (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 ? "Bait SW Cone" : "Help SW Stack")
-                    : "Help SE Stack";
+                    ? (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 ? "남서 부채꼴 유도" : "남서 쉐어 보조")
+                    : "남동 쉐어 보조";
             }
             else
             {
                 job = assignment switch
                 {
-                    PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.OT => "Bait Left Clone",
-                    PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2 => "Bait Right Clone",
+                    PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.OT => "왼쪽 복제체 유도",
+                    PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2 => "오른쪽 복제체 유도",
                     PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 => "Bait Left Cone",
                     _ => "Bait Right Cone",
                 };
@@ -1232,7 +1232,7 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
 
         if (NumCasts < 9)
         {
-            hints.Add("Wait mid -> dodge into 1st Trine (red preview)", false);
+            hints.Add("중앙에서 대기 → 빨간 예고가 나온 첫 번째 트라인으로 피하세요", false);
             return;
         }
 
