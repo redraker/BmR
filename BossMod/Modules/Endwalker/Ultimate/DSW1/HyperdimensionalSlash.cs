@@ -44,14 +44,14 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
             return;
 
         var tearIndex = _tears.FindIndex(t => t.Source == actor);
-        hints.Add(tearIndex >= 0 ? "Next: laser" : "Next: cone", false);
+        hints.Add(tearIndex >= 0 ? "다음: 레이저" : "다음: 부채꼴", false);
         if (tearIndex >= 0)
         {
             // make sure actor's tear placement is good
             if (_riskyTears[tearIndex])
-                hints.Add("Aim away from other tears!");
+                hints.Add("다른 눈물에서 멀어지도록 유도하세요!");
             if (actor.Position.InCircle(_tears[tearIndex].Pos, _linkRadius))
-                hints.Add("Stay closer to center!");
+                hints.Add("중앙에 더 가까이 머무르세요!");
         }
 
         // make sure actor is not clipped by any lasers
@@ -61,7 +61,7 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
         {
             if (otherLasers[s] && _aoeLaser.Check(actor.Position, Arena.Center, Angle.FromDirection(target.Position - Arena.Center)))
             {
-                hints.Add("GTFO from laser aoe!");
+                hints.Add("레이저 장판에서 벗어나세요!");
                 break;
             }
         }
@@ -69,9 +69,9 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
         // make sure actor is either not hit by cone (if is target of a laser) or is hit by a cone (otherwise)
         var hitByCone = _aoeCone.Check(actor.Position, Arena.Center, _coneDir);
         if (tearIndex >= 0 && hitByCone)
-            hints.Add("GTFO from cone aoe!");
+            hints.Add("부채꼴 장판에서 벗어나세요!");
         else if (tearIndex < 0 && !hitByCone)
-            hints.Add("Stack with others!");
+            hints.Add("다른 플레이어와 쉐어하세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
