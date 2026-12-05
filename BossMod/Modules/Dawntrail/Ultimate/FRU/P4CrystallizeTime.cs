@@ -707,11 +707,11 @@ sealed class P4CrystallizeTimeRewind(BossModule module) : Components.GenericKnoc
                 var isFirst = xOrder == 0 || zOrder == 0;
                 var isTank = actor.Role == Role.Tank;
                 if (isFirst != isTank)
-                    hints.Add(isTank ? "Stay in front of the group!" : "Hide behind tank!");
+                    hints.Add(isTank ? "그룹 앞에 서세요!" : "탱커 뒤에 숨으세요!");
                 var isFirstX = xOrder < 4;
                 var isFirstZ = zOrder < 4;
                 if (isFirstX == isFirstZ)
-                    hints.Add("Position in group properly!");
+                    hints.Add("그룹 안에서 올바른 위치에 서세요!");
             }
         }
     }
