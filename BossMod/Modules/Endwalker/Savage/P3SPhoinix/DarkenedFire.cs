@@ -22,11 +22,11 @@ sealed class DarkenedFire(BossModule module) : BossComponent(module)
 
         if (haveTooClose)
         {
-            hints.Add("Too close to other players!");
+            hints.Add("다른 플레이어와 너무 가깝습니다!");
         }
         else if (numInRange < 2)
         {
-            hints.Add("Too far from other players!");
+            hints.Add("다른 플레이어와 너무 멉니다!");
         }
     }
 
