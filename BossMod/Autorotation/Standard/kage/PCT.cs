@@ -58,7 +58,7 @@ public sealed class KagePCT(RotationModuleManager manager, Actor player) : KageS
         Automatic,
         [Option("Only out of combat and in downtime")]
         Downtime,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -68,7 +68,7 @@ public sealed class KagePCT(RotationModuleManager manager, Actor player) : KageS
         Automatic,
         [Option("Only Tempera Coat, no Grassa")]
         Self,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
