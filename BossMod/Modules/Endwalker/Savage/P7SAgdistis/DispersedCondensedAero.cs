@@ -28,7 +28,7 @@ sealed class DispersedCondensedAero(BossModule module) : BossComponent(module)
         {
             if (Module.PrimaryActor.TargetID == actor.InstanceID)
             {
-                hints.Add("Stack with other tank or press invuln!", AnyInRadius(actor, _radiusCondensed, false));
+                hints.Add("다른 탱커와 쉐어하거나 무적기를 사용하세요!", AnyInRadius(actor, _radiusCondensed, false));
             }
             else
             {
