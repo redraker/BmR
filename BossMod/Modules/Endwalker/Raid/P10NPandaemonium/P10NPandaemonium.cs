@@ -15,7 +15,7 @@ public enum OID : uint
 public enum AID : uint
 {
     Silkspit = 33369, // Boss->self, 3.0s cast, single-target
-    SilkspitAOE = 33370, // Helper->player, no cast, range 7 circle spread, binds the target
+    SilkspitAOE = 33370, // Helper->player, no cast, range 7 circle 산개, 속박s the target
     EntanglingWebPoint = 33371, // Helper->location, 3.5s cast, range 10 circle
     EntanglingWebPlayer = 33372, // Helper->location, 3.5s cast, range 5 circle
     PandaemoniacPillars = 33373, // Boss->self, 5.5+1.2s cast, single-target
@@ -43,7 +43,7 @@ public enum AID : uint
     WickedStepAOE2 = 33396, // Helper->self, 9.5s cast, range 4 circle, tank tower
     WickedStepUnmitigatedExplosion = 33397, // Helper->self, 1.0s cast, range 70 circle, empty tank tower
     PandaemoniacMeltdown = 33398, // Boss->self, 5.5+0.6s cast, single-target
-    PandaemoniacMeltdownAOE = 33399, // Helper->self, no cast, range 50 width 6 rect, line stack
+    PandaemoniacMeltdownAOE = 33399, // Helper->self, no cast, range 50 width 6 rect, line 쉐어
     SoulGrasp = 33400, // Boss->self, 5.0+0.6s cast, single-target
     SoulGraspAOE = 33401, // Helper->players, no cast, range 4 circle, shared tankbuster x4
     AutoAttack = 33402, // Boss->player, no cast, single-target
@@ -59,7 +59,7 @@ public enum AID : uint
 public enum SID : uint
 {
     Bind = 2518, // Helper->player, from silkspit or a web
-    BindingSoulSnare = 3547, // none->player, stacks while held in a web
+    BindingSoulSnare = 3547, // none->player, 쉐어s while held in a web
     Heavy = 1595, // crossing a web line, which also breaks it
     ConcentratedPoison = 3692, // standing off the platforms
 }
@@ -90,7 +90,7 @@ sealed class HarrowingHell(BossModule module) : Components.CastCounter(module, (
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_active)
-            hints.Add("8x raidwide, then knockback");
+            hints.Add("전체 공격 8회 후 넉백");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -216,7 +216,7 @@ sealed class Silkspit(BossModule module) : Components.UniformStackSpread(module,
     {
         base.AddHints(slot, actor, hints);
         if (IsSpreadTarget(actor) && AnyPointInRadius(actor.Position))
-            hints.Add("GTFO from web points!");
+            hints.Add("거미줄 표시에서 벗어나세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -292,9 +292,9 @@ sealed class WebLines(BossModule module) : Components.GenericAOEs(module, defaul
     {
         base.AddHints(slot, actor, hints);
         if (Held(actor))
-            hints.Add("Wait for someone to break your web", false);
+            hints.Add("누군가 거미줄을 끊어줄 때까지 기다리세요", false);
         else if (FirstHeld() is { } held)
-            hints.Add($"Run through the web to free {held.Name}", false);
+            hints.Add($"거미줄을 지나 {held.Name}님을 풀어주세요", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
