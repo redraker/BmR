@@ -6,14 +6,14 @@ public static class ReplayUtils
     {
         if (p == null)
         {
-            return "<none>";
+            return "<없음>";
         }
 
         var name = p.NameAt(t);
         return $"{p.Type} {p.InstanceID:X} ({p.OID:X}/{name.id}) '{name.name}' {p.LayoutID:X}";
     }
 
-    public static string ParticipantPosRotString(Replay.Participant? p, DateTime t) => p != null ? $"{ParticipantString(p, t)} {Utils.PosRotString(p.PosRotAt(t))}" : "<none>";
+    public static string ParticipantPosRotString(Replay.Participant? p, DateTime t) => p != null ? $"{ParticipantString(p, t)} {Utils.PosRotString(p.PosRotAt(t))}" : "<없음>";
 
     public static string ActionEffectString(ActionEffect eff)
     {
