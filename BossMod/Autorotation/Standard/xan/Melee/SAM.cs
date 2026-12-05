@@ -42,7 +42,7 @@ public sealed class SAM(RotationModuleManager manager, Actor player) : Attackxan
     {
         [Option("Use if Enhanced Enpi is active", Targets = ActionTargets.Hostile)]
         Enhanced,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         None,
         [Option("Use when out of range", Targets = ActionTargets.Hostile)]
         Ranged
