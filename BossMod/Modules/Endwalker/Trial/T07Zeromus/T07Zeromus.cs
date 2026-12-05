@@ -411,10 +411,10 @@ sealed class MeteorImpactCharge(BossModule module) : Components.GenericAOEs(modu
             if (!state.NonClipping)
                 hints.Add("Avoid placed meteors!");
             if (!state.Stretched)
-                hints.Add("Stretch the tether!");
+                hints.Add("연결선을 늘리세요!);
         }
         if (IsClippedByOthers(actor))
-            hints.Add("GTFO from charges!");
+            hints.Add("돌진 경로에서 벗어나세요!);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
