@@ -228,7 +228,7 @@ public abstract class GenericStackSpread(BossModule module, bool raidwideOnResol
                         break;
                     }
                 }
-                hints.Add("Spread!", inDanger);
+                hints.Add("산개하세요!", inDanger);
                 goto done;
             }
         }
@@ -336,7 +336,7 @@ public abstract class GenericStackSpread(BossModule module, bool raidwideOnResol
             var t = s.Target;
             if (t != actor && actor.Position.InCircle(t.Position.Quantized(), s.Radius))
             {
-                hints.Add("GTFO from spreads!");
+                hints.Add("산개 장판에서 벗어나세요!");
                 return;
             }
         }
@@ -353,7 +353,7 @@ public abstract class GenericStackSpread(BossModule module, bool raidwideOnResol
             var t = s.Target;
             if (t != actor && s.ForbiddenPlayers[slot] && actor.Position.InCircle(t.Position.Quantized(), s.Radius))
             {
-                hints.Add("GTFO from forbidden stacks!");
+                hints.Add("쉐어 금지 구역에서 벗어나세요!");
                 return;
             }
         }
