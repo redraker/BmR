@@ -55,12 +55,12 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
                 ++ZoomLevel;
             }
 
-            if (ImGui.Button("Save"))
+            if (ImGui.Button("저장"))
             {
                 Bitmap.Save(owner.Obstacles.RootPath + e.Filename);
             }
             ImGui.SameLine();
-            if (ImGui.Button("Reload"))
+            if (ImGui.Button("다시 불러오기"))
             {
                 using var stream = File.OpenRead(owner.Obstacles.RootPath + e.Filename);
                 CheckpointNoClone(new(stream));
@@ -237,14 +237,14 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
             ImGui.SameLine();
             using (ImRaii.Disabled(!_dbModified))
             {
-                if (ImGui.Button("Save"))
+                if (ImGui.Button("저장"))
                 {
                     SaveDatabase();
                 }
             }
 
             ImGui.SameLine();
-            if (ImGui.Button(_dbModified ? "Revert" : "Reload"))
+            if (ImGui.Button(_dbModified ? "Revert" : "다시 불러오기"))
             {
                 ReloadDatabase();
             }
@@ -304,7 +304,7 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("Delete"))
+            if (ImGui.Button("삭제"))
             {
                 modifications += () => DeleteMap(entries, index);
             }
