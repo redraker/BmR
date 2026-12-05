@@ -83,7 +83,7 @@ sealed class Hydrobullet(BossModule module) : Components.SpreadFromCastTargets(m
                 continue;
 
             var player = partyWS[i].Item2;
-            hints.Add("Spread!", actor.DistanceToPoint(player.Position) <= SpreadRadius);
+            hints.Add("산개하세요!", actor.DistanceToPoint(player.Position) <= SpreadRadius);
         }
     }
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
