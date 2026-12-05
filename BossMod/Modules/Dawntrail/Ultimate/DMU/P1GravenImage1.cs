@@ -174,11 +174,11 @@ class FlagrantFire(BossModule module) : Components.UniformStackSpread(module, 6.
 
         if (mechanic == SpreadStack.Stack)
         {
-            hints.Add("Fire: Stack (Supports W / DPS E)");
+            hints.Add("불: 쉐어 (지원 역할 서쪽 / 딜러 동쪽)");
         }
         else if (mechanic == SpreadStack.Spread)
         {
-            hints.Add("Fire: Spread");
+            hints.Add("불: 산개");
         }
     }
 
@@ -188,7 +188,7 @@ class FlagrantFire(BossModule module) : Components.UniformStackSpread(module, 6.
 
         if (PulseWave != null && PulseWave.affectedPlayers[slot] && dmuConfig.P1GravenImage1KnockbackAdditionalHints && SafeSpot(slot, actor) != default)
         {
-            hints.Add("Stand on green circle to KB into safe spot", false);
+            hints.Add("초록 원에 서서 안전 지대로 넉백되세요", false);
         }
     }
 
