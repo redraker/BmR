@@ -37,7 +37,7 @@ sealed class VengefulBelone(BossModule module) : BossComponent(module)
 
         if (NearLethalOrb(slot, actor))
         {
-            hints.Add("GTFO from wrong orb!");
+            hints.Add("잘못된 구슬에서 벗어나세요!");
         }
 
         if (ruinCount < 2)
