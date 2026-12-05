@@ -27,7 +27,7 @@ sealed class Planets(BossModule module) : BossComponent(module)
             var offsetLocation = Components.GenericKnockback.AwayFromSource(actor.Position, _planetsAzure[0], _knockbackDistance);
             if (!Arena.InBounds(offsetLocation))
             {
-                hints.Add("넉백으로 벽에 부딪힙니다!);
+                hints.Add("넉백으로 벽에 부딪힙니다!");
             }
         }
     }
