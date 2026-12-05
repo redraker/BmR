@@ -1,4 +1,4 @@
-﻿namespace BossMod.Global.CrucibleOfTheUnbroken.ThirdBoard.CatoblepasPiece;
+namespace BossMod.Global.CrucibleOfTheUnbroken.ThirdBoard.CatoblepasPiece;
 
 public enum OID : uint
 {
@@ -409,6 +409,7 @@ public sealed class CatoblepasPiece(WorldState ws, Actor primary) : BossModule(w
 [ConfigDisplay(Order = 0x10, Parent = typeof(GlobalConfig))]
 public sealed class CatoblepasPieceConfig : ConfigNode
 {
-    [PropertyDisplay("Try to pop donut AOEs early by running into it")]
+    [PropertyDisplay("??? ?? ?? ??? ???? ?? ?????")]
     public bool PopDonut = false;
 }
+
