@@ -69,7 +69,7 @@ sealed class StrixPlume(BossModule module) : Components.Adds(module, (uint)OID.S
             return;
         }
 
-        hints.Add("Kill the Plume!");
+        hints.Add("깃털을 처치하세요!");
     }
 }
 
