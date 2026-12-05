@@ -157,7 +157,7 @@ sealed class EventList(Replay r, Action<DateTime> scrollTo, PlanDatabase planDB,
         {
             if (haveMapEffects)
             {
-                foreach (var n2 in _tree.Node("All"))
+                foreach (var n2 in _tree.Node("모두"))
                 {
                     _tree.LeafNodes(mapEffects, ec => $"{tp(ec.Timestamp)}: {ec.Index:X2} = {ec.State:X8}");
                 }
@@ -193,7 +193,7 @@ sealed class EventList(Replay r, Action<DateTime> scrollTo, PlanDatabase planDB,
         {
             if (haveDirus)
             {
-                foreach (var n2 in _tree.Node("All"))
+                foreach (var n2 in _tree.Node("모두"))
                 {
                     _tree.LeafNodes(dirus, d => $"{tp(d.Timestamp)}: {d.UpdateID:X8} [0x{d.Param1:X}, 0x{d.Param2:X}, 0x{d.Param3:X}, 0x{d.Param4:X}]");
                 }
@@ -369,7 +369,7 @@ sealed class EventList(Replay r, Action<DateTime> scrollTo, PlanDatabase planDB,
 
             ImGui.SameLine();
         }
-        if (ImGui.Button("All"))
+        if (ImGui.Button("모두"))
         {
             OpenTimeline(enc, new((1u << enc.PartyMembers.Count) - 1));
         }
