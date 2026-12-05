@@ -1,29 +1,30 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class PLDConfig : ConfigNode
 {
-    [PropertyDisplay("Prevent use of 'Holy Spirit' too early when in pre-pull")]
+    [PropertyDisplay("?? ?? '??'? ?? ?? ???? ??")]
     public bool ForbidEarlyHolySpirit = true;
 
-    [PropertyDisplay("Prevent use of 'Shield Lob' too early when in pre-pull (if Holy Spirit is not unlocked)")]
+    [PropertyDisplay("?? ?? '?? ???'? ?? ?? ???? ?? (??? ???? ?? ??)")]
     public bool ForbidEarlyShieldLob = true;
 
     public enum WingsBehavior : uint
     {
-        [PropertyDisplay("Game default (character-relative, backwards)")]
+        [PropertyDisplay("?? ??? (??? ??, ??)")]
         Default = 0,
 
-        [PropertyDisplay("Character-relative, forwards")]
+        [PropertyDisplay("??? ??, ??")]
         CharacterForward = 1,
 
-        [PropertyDisplay("Camera-relative, backwards")]
+        [PropertyDisplay("??? ??, ??")]
         CameraBackward = 2,
 
-        [PropertyDisplay("Camera-relative, forwards")]
+        [PropertyDisplay("??? ??, ??")]
         CameraForward = 3,
     }
 
-    [PropertyDisplay("Passage of Arms direction")]
+    [PropertyDisplay("?? ??? ??")]
     public WingsBehavior Wings = WingsBehavior.Default;
 }
+
