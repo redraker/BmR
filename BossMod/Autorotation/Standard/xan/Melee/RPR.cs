@@ -69,7 +69,7 @@ public sealed class RPR(RotationModuleManager manager, Actor player) : Attackxan
         ReserveGluttony,
         [Option("Use Stalk/Gluttony ASAP, ignoring timers", Targets = ActionTargets.Hostile, MinLevel = 76)]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
