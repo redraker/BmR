@@ -26,7 +26,7 @@ sealed class EndOfDaysTethered(BossModule module) : BossComponent(module)
         if (Raid.WithoutSlot(false, true, true).AnyInShape(_shape, tetheredCaster.Position, tetheredCaster.Rotation, actor))
             hints.Add("파티에서 떨어져 유도하세요!);
         if (inOtherBait)
-            hints.Add("Move away from other baits!");
+            hints.Add("다른 유도 대상에게서 떨어지세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
