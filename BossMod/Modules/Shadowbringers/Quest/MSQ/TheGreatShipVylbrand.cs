@@ -116,7 +116,7 @@ class Breakthrough(BossModule module) : Components.GenericAOEs(module)
                 break;
             }
         }
-        hints.Add("Share damage inside wildcharge!", risky);
+        hints.Add("와일드 차지 안에서 피해를 함께 받으세요!", risky);
     }
 }
 
