@@ -29,7 +29,7 @@ sealed class P5Sigma(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (ActiveGlitch != Glitch.Unknown)
-            hints.Add($"Glitch: {ActiveGlitch}");
+            hints.Add($"글리치: {ActiveGlitch}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
