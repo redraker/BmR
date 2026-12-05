@@ -52,13 +52,13 @@ public class M10STheXtremesConfig : ConfigNode
 
             if (playerAssignment == PartyRolesConfig.Assignment.Unassigned)
             {
-                ImGui.TextColoredWrapped(Colors.TextColor2, "Set player role under Party Roles Assignment for selected option(s) to work!");
+                ImGui.TextColoredWrapped(Colors.TextColor2, "선택한 옵션을 사용하려면 파티 역할 지정에서 플레이어 역할을 설정하세요!");
             }
         }
 
         if (!WaterAlleyOopAssignment.Validate())
         {
-            ImGui.TextColoredWrapped(Colors.TextColor2, "Invalid role assignments for Double/Reverse Alley-Oop!");
+            ImGui.TextColoredWrapped(Colors.TextColor2, "더블/리버스 앨리웁 역할 배정이 올바르지 않습니다!");
         }
     }
 }
