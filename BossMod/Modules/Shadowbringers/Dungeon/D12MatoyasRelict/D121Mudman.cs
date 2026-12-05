@@ -171,7 +171,7 @@ sealed class RockyRoll(BossModule module) : Components.GenericBaitAway(module)
     {
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
-            hints.Add("Bait into a hole!");
+            hints.Add("구멍으로 유도하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
