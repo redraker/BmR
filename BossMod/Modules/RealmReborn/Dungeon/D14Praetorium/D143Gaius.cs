@@ -71,7 +71,7 @@ class AddEnrage(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_enrage != default)
-            hints.Add($"Enrage in {(_enrage - WorldState.CurrentTime).TotalSeconds:f1}s");
+            hints.Add($"격노까지 {(_enrage - WorldState.CurrentTime).TotalSeconds:f1}초");
     }
 
     public override void Update()
