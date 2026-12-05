@@ -120,7 +120,7 @@ public class CastInterruptHint : CastHint
             return;
         }
 
-        var actionStr = !CanBeStunned ? "Interrupt" : !CanBeInterrupted ? "Stun" : "Interrupt/stun";
+        var actionStr = !CanBeStunned ? "차단" : !CanBeInterrupted ? "기절" : "차단/기절";
         var nameStr = ShowNameInHint && Casters.Count == 1 ? " " + Casters[0].Name : "";
         Hint = $"{actionStr}{nameStr}!";
         if (HintExtra.Length > 0)
