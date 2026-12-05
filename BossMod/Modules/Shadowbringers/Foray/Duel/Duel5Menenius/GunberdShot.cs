@@ -23,7 +23,7 @@ sealed class GunberdShot(BossModule module) : BossComponent(module)
             if (DarkShotLoaded)
                 hints.Add("암흑 장전");
             if (WindslicerLoaded)
-                hints.Add("Windslicer Loaded");
+                hints.Add("바람칼 장전");
         }
     }
 
