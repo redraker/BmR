@@ -124,7 +124,7 @@ sealed class Lanterns(BossModule module) : Components.GenericAOEs(module)
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add("To unlock path 12, pull the ghosts to the marked spots\nand kill them one at a time while they face a lantern.");
+        hints.Add("12번 경로를 열려면 유령을 표시된 위치로 유인한 뒤, 등불을 바라보게 하고 한 번에 하나씩 처치하세요.");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints) { }
