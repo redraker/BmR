@@ -139,7 +139,7 @@ sealed class Megavolt(BossModule module) : BossComponent(module)
     {
         if (_targets[slot] && actor.FindStatus((uint)SID.Fetters) == null)
         {
-            hints.Add("Stand in a slime puddle!");
+            hints.Add("슬라임 장판 안에 서세요!");
         }
     }
 
