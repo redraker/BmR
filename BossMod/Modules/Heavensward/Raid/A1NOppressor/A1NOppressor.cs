@@ -66,7 +66,7 @@ sealed class Prey(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.Prey) != null)
-            hints.Add("Targeted by missiles!", false);
+            hints.Add("미사일 대상입니다!", false);
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)
@@ -78,7 +78,7 @@ sealed class DamageUp(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (Module.PrimaryActor.FindStatus((uint)SID.DamageUp) != null && !Module.PrimaryActor.IsDead)
-            hints.Add("Move the bosses apart!");
+            hints.Add("보스들을 서로 떨어뜨리세요!");
     }
 }
 
