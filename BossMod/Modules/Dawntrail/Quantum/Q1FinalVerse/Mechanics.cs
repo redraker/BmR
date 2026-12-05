@@ -127,12 +127,12 @@ sealed class Spinelash(BossModule module) : Components.GenericAOEs(module)
         if (_target == null)
             return;
         if (_target == actor)
-            hints.Add("Aim for a window!", !AimedAtWindow(actor.Position));
+            hints.Add("창문 쪽을 조준하세요!", !AimedAtWindow(actor.Position));
         else
         {
             var aoes = ActiveAOEs(slot, actor);
             if (aoes.Length != 0)
-                hints.Add("Share the charge!", !aoes[0].Check(actor.Position));
+                hints.Add("돌진 공격을 함께 맞으세요!", !aoes[0].Check(actor.Position));
         }
     }
 
@@ -233,7 +233,7 @@ sealed class ShackleHint(BossModule module) : BossComponent(module)
             if (p != actor && p.Position.InCircle(actor.Position, 21f))
                 ++count;
         }
-        hints.Add($"Allies in radius: {count}", false);
+        hints.Add($"범위 내 아군: {count}명", false);
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)
@@ -276,11 +276,11 @@ sealed class HellishEarthPull(BossModule module) : Components.GenericKnockback(m
         if (actor == _target)
         {
             if (actor.Role != Role.Tank)
-                hints.Add("Too far from boss!");
+                hints.Add("보스에게서 너무 멀리 떨어졌습니다!");
         }
         else if (_target != null && actor.Role == Role.Tank)
         {
-            hints.Add("Go far to bait tether!");
+            hints.Add("줄을 유도하려면 멀리 떨어지세요!");
         }
     }
 
@@ -428,7 +428,7 @@ sealed class SinBearer(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor == _bearer && _stacks >= 10)
-            hints.Add("Pass the debuff to someone without it!");
+            hints.Add("디버프가 없는 대상에게 넘기세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -460,7 +460,7 @@ sealed class Doom(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_victim is Actor t && t.PendingDispels.Count == 0 && actor.Class.CanEsuna())
-            hints.Add($"Cleanse {t.Name}!");
+            hints.Add($"{t.Name}의 디버프를 해제하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
