@@ -138,7 +138,7 @@ sealed class Ascension(BossModule module) : Components.GenericAOEs(module)
     {
         if (_aoe.Length != 0)
         {
-            hints.Add("Pillar of Severity 시전 전에 승천 원 안으로 들어가세요!", !actor.Position.InCircle(_aoe[0].Origin, Radius));
+            hints.Add("엄정의 기둥 시전 전에 승천 원 안으로 들어가세요!", !actor.Position.InCircle(_aoe[0].Origin, Radius));
         }
     }
 }
