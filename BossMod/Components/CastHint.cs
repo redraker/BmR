@@ -14,7 +14,7 @@ public class CastHint(BossModule module, uint aid, string hint, bool showCastTim
     {
         if (Active && Hint.Length > 0)
         {
-            hints.Add(ShowCastTimeLeft ? $"{Hint} {Casters[0].CastInfo?.NPCRemainingTime ?? 0:f1}s left" : Hint);
+            hints.Add(ShowCastTimeLeft ? $"{Hint} {Casters[0].CastInfo?.NPCRemainingTime ?? 0:f1}초 남음" : Hint);
         }
     }
 
