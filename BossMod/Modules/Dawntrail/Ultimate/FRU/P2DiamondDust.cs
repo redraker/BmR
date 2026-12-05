@@ -126,18 +126,18 @@ sealed class P2DiamondDustHouseOfLight(BossModule module) : Components.GenericBa
         if (ForbiddenPlayers[slot])
         {
             if (baitIndex >= 0)
-                hints.Add("Stay farther away!");
+                hints.Add("더 멀리 떨어지세요!");
         }
         else
         {
             if (baitIndex < 0)
-                hints.Add("Stay closer to bait!");
+                hints.Add("유도 대상에게 더 가까이 가세요!");
             else if (PlayersClippedBy(ref CurrentBaits.Ref(baitIndex)).Count != 0)
-                hints.Add("Bait cone away from raid!");
+                hints.Add("파티에서 떨어진 곳에 원뿔 장판을 유도하세요!");
         }
 
         if (IsClippedByOthers(actor))
-            hints.Add("GTFO from baited cone!");
+            hints.Add("유도된 원뿔 장판에서 벗어나세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) { }
