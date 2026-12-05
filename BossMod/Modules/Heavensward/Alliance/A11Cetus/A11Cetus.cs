@@ -167,7 +167,7 @@ class HydrosphereTether(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_tethers.Count > 0)
-            hints.Add("Kill tethered Hydrospheres!");
+            hints.Add("줄로 연결된 하이드로스피어를 처치하세요!");
     }
 }
 
