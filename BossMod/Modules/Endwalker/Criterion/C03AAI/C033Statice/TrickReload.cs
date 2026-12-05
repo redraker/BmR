@@ -9,9 +9,9 @@ sealed class TrickReload(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (SafeSlice > 0)
-            hints.Add($"Order: {(FirstStack ? "쉐어" : "산개")} -> {SafeSlice} -> {(FirstStack ? "산개" : "쉐어")}");
+            hints.Add($"순서: {(FirstStack ? "쉐어" : "산개")} → {SafeSlice} → {(FirstStack ? "산개" : "쉐어")}");
         else if (NumLoads > 0)
-            hints.Add($"Order: {(FirstStack ? "쉐어" : "산개")} -> ???");
+            hints.Add($"순서: {(FirstStack ? "쉐어" : "산개")} → ???");
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
