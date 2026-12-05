@@ -313,12 +313,12 @@ class TheHandOfTime(BossModule module) : BossComponent(module)
         {
             var (source, target, active, _) = _tethers[i];
             if (target == actor)
-                hints.Add("Stretch tether away from nail!", actor.Position.InCircle(source.Position, StretchDistance));
+                hints.Add("못에서 멀어지도록 연결선을 늘리세요!", actor.Position.InCircle(source.Position, StretchDistance));
             else if (active && actor.Position.InRect(source.Position, target.Position, TetherHalfWidth))
                 touching = true;
         }
         if (touching)
-            hints.Add("Avoid nail tethers!");
+            hints.Add("못 연결선을 피하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -428,7 +428,7 @@ class GigasTether(BossModule module) : BossComponent(module)
             var (a, b) = _tethers[i];
             if (a.TargetID == actor.InstanceID || b.TargetID == actor.InstanceID)
             {
-                hints.Add("Separate tethered adds!");
+                hints.Add("연결된 쫄을 서로 떨어뜨리세요!");
                 return;
             }
         }
