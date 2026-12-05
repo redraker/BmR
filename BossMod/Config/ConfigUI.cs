@@ -136,24 +136,24 @@ public sealed class ConfigUI : IDisposable
 
     private static readonly (string, string)[] _autorotationCommands =
     [
-        ( "ar clear", "Clear current preset; autorotation will do nothing unless plan is active" ),
-        ( "ar disable", "Force disable autorotation; no actions will be executed automatically even if plan is active." ),
-        ( "ar set Preset", "Start executing specified preset." ),
-        ( "ar toggle", "Force disable autorotation if not already; otherwise clear overrides." ),
-        ( "ar toggle Preset", "Start executing specified preset unless it's already active; clear otherwise" ),
-        ( "ar ui", "Toggle autorotation ui." ),
+        ( "ar clear", "현재 프리셋을 초기화합니다. 계획이 활성화되지 않으면 자동 전투를 수행하지 않습니다." ),
+        ( "ar disable", "자동 전투를 강제로 끕니다. 계획이 활성화되어도 기술을 자동 실행하지 않습니다." ),
+        ( "ar set Preset", "지정한 프리셋 실행을 시작합니다." ),
+        ( "ar toggle", "자동 전투가 켜져 있으면 강제로 끄고, 이미 꺼져 있으면 재정의를 초기화합니다." ),
+        ( "ar toggle Preset", "지정한 프리셋이 활성화되어 있지 않으면 실행하고, 이미 활성화되어 있으면 초기화합니다." ),
+        ( "ar ui", "자동 전투 창 표시를 전환합니다." ),
     ];
 
     private static readonly (string, string)[] _availableOtherCommands =
     [
-        ( "restorerotation", "Toggle restore character orientation after action use setting." ),
-        ( "resetcolors", "Resets all colors to their default values." ),
-        ( "d", "Opens the debug menu." ),
-        ( "r", "Opens the replay menu." ),
-        ( "r on/off", "Starts/stops recording a replay." ),
-        ( "gc", "Triggers the garbage collection." ),
+        ( "restorerotation", "기술 사용 후 캐릭터 방향 복원 설정을 전환합니다." ),
+        ( "resetcolors", "모든 색상을 기본값으로 되돌립니다." ),
+        ( "d", "디버그 메뉴를 엽니다." ),
+        ( "r", "리플레이 메뉴를 엽니다." ),
+        ( "r on/off", "리플레이 기록을 시작하거나 중지합니다." ),
+        ( "gc", "가비지 컬렉션을 실행합니다." ),
         ( "radar", "toggles radar display" ),
-        ( "radar on/off", "Sets radar display to on or off." ),
+        ( "radar on/off", "레이더 표시를 켜거나 끕니다." ),
         ( "cfg", "Lists all configs." )
     ];
 
