@@ -98,7 +98,7 @@ class FireballBait(BossModule module) : Components.GenericBaitAway(module, cente
         if (CurrentBaits[0].Target != actor)
             base.AddHints(slot, actor, hints);
         else
-            hints.Add("Bait away! (3 times)");
+            hints.Add("떨어져서 3회 유도하세요!");
     }
 }
 
