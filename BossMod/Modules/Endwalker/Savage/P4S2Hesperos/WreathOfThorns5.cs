@@ -14,7 +14,7 @@ sealed class WreathOfThorns5(BossModule module) : BossComponent(module)
         var order = _playersOrder.IndexOf(actor.InstanceID);
         if (order >= 0)
         {
-            hints.Add($"Order: {order + 1}", false);
+            hints.Add($"순서: {order + 1}", false);
 
             if (order >= _castsDone && order < _towersOrder.Count)
             {
