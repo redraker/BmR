@@ -37,7 +37,7 @@ sealed class WaveCannon : Components.BaitAwayEveryone
 
         var assignment = partyConfig[Raid.Members[slot].ContentId];
         var order = dmuConfig.P1WaveCannonAssignment[assignment];
-        hints.Add($"Wave Cannon conga spot #{order + 1} (W->E)", false);
+        hints.Add($"파동포 일렬 위치 #{order + 1} (서→동)", false);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -211,7 +211,7 @@ sealed class WaveCannonTowers(BossModule module) : Components.CastTowers(module,
 
         if (debuffs[slot] > Towers[0].Activation)
         {
-            hints.Add("Magic Vuln - avoid towers", false);
+            hints.Add("마법 취약: 기둥을 피하세요", false);
             return;
         }
 
@@ -233,7 +233,7 @@ sealed class WaveCannonTowers(BossModule module) : Components.CastTowers(module,
 
         if (hasAssigned && !insideAssigned)
         {
-            hints.Add("Soak your assigned tower");
+            hints.Add("담당 기둥을 밟으세요");
         }
     }
 
