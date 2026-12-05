@@ -55,7 +55,7 @@ internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, Worl
         }
         else if (!_info.HasPrePullHints)
         {
-            M3Widgets.EmptyState("##nosettings", "No settings", "This module does not expose any additional configuration.", FontAwesomeIcon.SlidersH);
+            M3Widgets.EmptyState("##nosettings", "설정 없음", "이 모듈에는 추가로 설정할 항목이 없습니다.", FontAwesomeIcon.SlidersH);
         }
     }
 
@@ -67,7 +67,7 @@ internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, Worl
         }
         else
         {
-            M3Widgets.EmptyState("##noplayer", "Not logged in", "Party roles can be assigned once you're logged in.", FontAwesomeIcon.Users);
+            M3Widgets.EmptyState("##noplayer", "로그인되지 않음", "로그인하면 파티 역할을 지정할 수 있습니다.", FontAwesomeIcon.Users);
         }
     }
 }
