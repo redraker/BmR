@@ -145,7 +145,7 @@ sealed class Fetters(BossModule module) : BossComponent(module)
     {
         var shackle = Module.Enemies((uint)OID.FilthyShackle);
         if (shackle.Count != 0 && !shackle[0].IsDead)
-            hints.Add($"Destroy fetters on Kuiyki!");
+            hints.Add($"쿠이키의 사슬을 파괴하세요!");
     }
 }
 
