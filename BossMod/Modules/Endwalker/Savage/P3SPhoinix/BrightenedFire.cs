@@ -16,13 +16,13 @@ sealed class BrightenedFire(BossModule module) : Components.CastCounter(module, 
         var pos = PositionForOrder(_playerOrder[slot]);
         if (!actor.Position.InCircle(pos, 5))
         {
-            hints.Add($"Get to correct position {_playerOrder[slot]}!");
+            hints.Add($"올바른 위치 {_playerOrder[slot]}로 이동하세요!");
         }
 
         var numHitAdds = Module.Enemies((uint)OID.DarkenedFire).CountInRadius(actor.Position, _aoeRange);
         if (numHitAdds < 2)
         {
-            hints.Add("Get closer to adds!");
+            hints.Add("쫄에게 더 가까이 이동하세요!");
         }
     }
 
