@@ -37,9 +37,9 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
                 swap = true;
         }
         if (mitigate)
-            hints.Add("Mitigate NOW!");
+            hints.Add("지금 피해 감소기를 사용하세요!");
         if (swap)
-            hints.Add("Swap target!");
+            hints.Add("대상을 교대하세요!");
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
@@ -51,11 +51,11 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
                 ++inactive;
         }
         if (inactive == 2 && _adds[0].actor.Position.InCircle(_adds[1].actor.Position, 10f)) // TODO: verify range
-            hints.Add("Separate adds!");
+            hints.Add("쫄을 서로 떨어뜨리세요!");
 
         var focus = _adds.Find(a => a.buff == Buff.Sword);
         if (focus.actor != null)
-            hints.Add($"Focus on {focus.actor.Name}!");
+            hints.Add($"{focus.actor.Name}을(를) 집중 공격하세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
