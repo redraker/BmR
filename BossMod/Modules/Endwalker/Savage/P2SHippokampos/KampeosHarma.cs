@@ -12,7 +12,7 @@ sealed class KampeosHarma(BossModule module) : Components.CastCounter(module, (u
         var safePos = GetSafeZone(slot);
         if (safePos != null && !actor.Position.InCircle(safePos.Value, 2))
         {
-            hints.Add("안전 지대로 이동하세요!);
+            hints.Add("안전 지대로 이동하세요!");
         }
     }
 
