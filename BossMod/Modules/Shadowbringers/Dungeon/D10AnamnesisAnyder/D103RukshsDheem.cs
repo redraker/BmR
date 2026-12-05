@@ -266,7 +266,7 @@ class Drains(BossModule module) : Components.GenericAOEs(module)
                 break;
             }
         }
-        hints.Add("Block a drain!", isBlocking);
+        hints.Add("배수구를 막으세요!", isBlocking);
     }
 }
 
