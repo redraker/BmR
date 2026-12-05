@@ -25,7 +25,7 @@ sealed class Pinax(BossModule module) : BossComponent(module)
             {
                 hints.Add("산성 칸에서 벗어나세요!");
             }
-            hints.Add("산개하세요!, Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _acidAOERadius));
+            hints.Add("산개하세요!", Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _acidAOERadius));
         }
         if (_fire != null)
         {
@@ -33,7 +33,7 @@ sealed class Pinax(BossModule module) : BossComponent(module)
             {
                 hints.Add("불 칸에서 벗어나세요!");
             }
-            hints.Add("4인 쉐어하세요!, Raid.WithoutSlot(false, true, true).CountInRadius(actor.Position, _fireAOERadius, Role.Healer) != 1);
+            hints.Add("4인 쉐어하세요!", Raid.WithoutSlot(false, true, true).CountInRadius(actor.Position, _fireAOERadius, Role.Healer) != 1);
         }
         if (_water != null)
         {
@@ -43,7 +43,7 @@ sealed class Pinax(BossModule module) : BossComponent(module)
             }
             if (!Arena.InBounds(Components.GenericKnockback.AwayFromSource(actor.Position, Arena.Center, _knockbackRadius)))
             {
-                hints.Add("넉백으로 벽에 부딪힙니다!);
+                hints.Add("넉백으로 벽에 부딪힙니다!");
             }
         }
         if (_lighting != null)
