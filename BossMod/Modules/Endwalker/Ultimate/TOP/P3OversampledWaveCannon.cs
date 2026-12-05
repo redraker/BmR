@@ -18,7 +18,7 @@ sealed class P3OversampledWaveCannon(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_playerOrder[slot] != 0)
-            hints.Add($"Order: {(IsMonitor(slot) != default ? "M" : "N")}{_playerOrder[slot]}", false);
+            hints.Add($"순서: {(IsMonitor(slot) != default ? "M" : "N")}{_playerOrder[slot]}", false);
 
         var aoes = AOEs(slot);
         var numHitBy = 0;
@@ -29,7 +29,7 @@ sealed class P3OversampledWaveCannon(BossModule module) : BossComponent(module)
                 ++numHitBy;
         }
         if (numHitBy != 1)
-            hints.Add($"Hit by {numHitBy} monitors!");
+            hints.Add($"모니터 공격 {numHitBy}회에 맞았습니다!");
     }
 
     public override void AddMovementHints(int slot, Actor actor, MovementHints movementHints)
