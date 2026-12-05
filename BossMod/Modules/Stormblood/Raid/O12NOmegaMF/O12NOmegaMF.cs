@@ -212,7 +212,7 @@ sealed class OptimizedMeteor(BossModule module) : Components.BaitAwayCast(module
         if (ActiveBaitsOn(actor).Count != 0)
         {
             if ((actor.Position - Arena.Center).LengthSq() < 16 * 16)
-                hints.Add("Bait meteor to the edge!");
+                hints.Add("메테오를 가장자리로 유도하세요!");
         }
         else
             base.AddHints(slot, actor, hints);
@@ -251,9 +251,9 @@ sealed class PacketFilter(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_attack == Attack.M)
-            hints.Add("Attack Omega-M!");
+            hints.Add("오메가 M을 공격하세요!");
         else if (_attack == Attack.F)
-            hints.Add("Attack Omega-F!");
+            hints.Add("오메가 F를 공격하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -269,7 +269,7 @@ sealed class LocalResonance(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Active)
-            hints.Add("Move bosses apart!");
+            hints.Add("보스들을 서로 떨어뜨리세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
