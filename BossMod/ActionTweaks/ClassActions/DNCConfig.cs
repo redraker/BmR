@@ -1,8 +1,9 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class DNCConfig : ConfigNode
 {
-    [PropertyDisplay("Align En Avant with camera direction")]
+    [PropertyDisplay("? ??? ??? ??? ??? ??")]
     public bool AlignDashToCamera = false;
 }
+
