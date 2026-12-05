@@ -280,7 +280,7 @@ sealed class ManaSphere(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_playerAssignments[slot].L != Letter.None)
-            hints.Add($"Debuff: {_playerAssignments[slot].L}", false);
+            hints.Add($"디버프: {_playerAssignments[slot].L}", false);
     }
 }
 sealed class BloodWakeningReplay(BossModule module) : Components.GenericAOEs(module)
