@@ -72,7 +72,7 @@ sealed class NunyenuncsShadow(BossModule module) : Components.Adds(module, (uint
     {
         if (ActiveShadow() != null)
         {
-            hints.Add("Find and kill Nunyenunc's Shadow!");
+            hints.Add("눈예눈크의 그림자를 찾아 처치하세요!");
         }
     }
 
@@ -105,7 +105,7 @@ sealed class NunyenuncsFeather(BossModule module) : Components.Adds(module, (uin
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Kill the feathers before they explode!");
+            hints.Add("깃털이 폭발하기 전에 파괴하세요!");
         }
     }
 }
