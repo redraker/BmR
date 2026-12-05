@@ -37,7 +37,7 @@ sealed class Knockback : BossComponent
     {
         if (Module.PrimaryActor.CastInfo != null && actor == _knockbackTarget && !Arena.InBounds(_knockbackPos))
         {
-            hints.Add("About to be knocked into wall!");
+            hints.Add("넉백으로 벽에 부딪힙니다!);
         }
 
         var aoeRange = _isFlare ? _flareRange : _holyRange;
@@ -53,7 +53,7 @@ sealed class Knockback : BossComponent
                 }
                 if (Raid.WithoutSlot(false, true, true).CountInRadius(actor.Position, aoeRange) - 1 < 7 /* minus self */)
                 {
-                    hints.Add("Stack with raid!");
+                    hints.Add("파티와 쉐어하세요!);
                 }
             }
             else
@@ -61,11 +61,11 @@ sealed class Knockback : BossComponent
                 // check that raid is spread from actor
                 if (actor == _knockbackTarget)
                 {
-                    hints.Add("Press invul!");
+                    hints.Add("무적기를 사용하세요!);
                 }
                 if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, aoeRange))
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("파티에서 멀리 떨어지세요!);
                 }
             }
         }
