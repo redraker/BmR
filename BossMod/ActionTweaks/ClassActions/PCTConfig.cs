@@ -1,8 +1,9 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class PCTConfig : ConfigNode
 {
-    [PropertyDisplay("Align Smudge with camera direction")]
+    [PropertyDisplay("??? ??? ??? ??? ??")]
     public bool AlignDashToCamera = false;
 }
+
