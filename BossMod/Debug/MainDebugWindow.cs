@@ -114,7 +114,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         {
             _debugMapEffect.Draw();
         }
-        if (ImGui.CollapsingHeader("Autorotation"))
+        if (ImGui.CollapsingHeader("자동 전투"))
         {
             _debugAutorot.Draw();
         }
