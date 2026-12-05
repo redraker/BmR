@@ -293,7 +293,7 @@ sealed class BeloneBursts(BossModule module) : BossComponent(module)
         else if (_ruin[slot] < 2)
             hints.Add("Intercept an orb of another role", false);
         else
-            hints.Add("Avoid orbs", false);
+            hints.Add("구슬을 피하세요, false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
