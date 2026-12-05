@@ -99,7 +99,7 @@ sealed class LighterNoteBait(BossModule module) : BossComponent(module)
     {
         if (targets[slot])
         {
-            hints.Add("Bait exaflare away from raid!");
+            hints.Add("엑사플레어를 파티에서 떨어뜨려 유도하세요!");
         }
     }
 }
