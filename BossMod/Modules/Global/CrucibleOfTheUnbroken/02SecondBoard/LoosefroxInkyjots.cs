@@ -74,7 +74,7 @@ sealed class Quicksand(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.SixFulmsUnder) != null)
         {
-            hints.Add("Leave the quicksand!");
+            hints.Add("유사에서 빠져나오세요!");
         }
     }
 
