@@ -515,7 +515,7 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
         if (!ForbiddenPlayers[slot])
         {
             var idx = Wave2BaitIndex(slot);
-            var side = idx switch { 0 => "Left", 1 => "Mid", 2 => "Right", _ => "Close" };
+            var side = idx switch { 0 => "왼쪽", 1 => "중앙", 2 => "오른쪽", _ => "가까운 쪽" };
             hints.Add($"가까운 쪽으로 유도 ({side})!", !IsBaitTarget(actor));
         }
         else
