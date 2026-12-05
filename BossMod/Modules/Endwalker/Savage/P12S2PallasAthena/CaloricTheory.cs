@@ -75,7 +75,7 @@ sealed class CaloricTheory1Part3(BossModule module) : Components.UniformStackSpr
         }
         else
         {
-            hints.Add(IsStackTarget(actor) ? "Stack with non-debuffed!" : "Stack with fire!", false);
+            hints.Add(IsStackTarget(actor) ? "디버프가 없는 플레이어와 쉐어하세요!" : "불 속성 대상과 쉐어하세요!", false);
             base.AddHints(slot, actor, hints);
         }
     }
