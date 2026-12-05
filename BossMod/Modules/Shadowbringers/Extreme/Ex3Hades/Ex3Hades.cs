@@ -258,7 +258,7 @@ sealed class AncientCircle(BossModule module) : Components.GenericAOEs(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_circles.Count != 0 && actor.FindStatus((uint)SID.BeyondDeath) != null)
-            hints.Add("Get hit by one Ancient Circle!");
+            hints.Add("고대의 원 하나에 맞으세요!");
         else
             base.AddHints(slot, actor, hints);
     }
