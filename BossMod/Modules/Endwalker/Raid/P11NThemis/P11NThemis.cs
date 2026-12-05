@@ -21,7 +21,7 @@ public enum AID : uint
     DivineRuination = 33206, // Helper->self, 8.8s cast, range 46 width 26 rect
     RipplesOfGloomR = 33207, // Helper->self, 8.8s cast, range 46 width 16 rect
     RipplesOfGloomL = 33208, // Helper->self, 8.8s cast, range 46 width 16 rect
-    UpheldRulingLightAOE = 33209, // Boss->players, no cast, range 6 circle, 쉐어
+    UpheldRulingLightAOE = 33209, // Boss->players, no cast, range 6 circle, stack
     UpheldRulingDarkAOE = 33210, // Boss->player, no cast, range 13 circle, tankbuster
     LightburstAOE = 33213, // Helper->self, 5.0s cast, range 13 circle
     DarkPerimeterAOE = 33214, // Helper->self, 6.0s cast, range 8-50 donut
@@ -37,10 +37,10 @@ public enum AID : uint
     DivineRuinationClone = 33240, // Helper->self, 11.4s cast, range 46 width 26 rect
     RipplesOfGloomCloneR = 33241, // Helper->self, 11.4s cast, range 46 width 16 rect
     RipplesOfGloomCloneL = 33242, // Helper->self, 11.4s cast, range 46 width 16 rect
-    Styx = 33243, // Boss->players, 5.0s cast, range 6 circle, 쉐어, then 4 more hits
+    Styx = 33243, // Boss->players, 5.0s cast, range 6 circle, stack, then 4 more hits
     StyxRepeat = 33244, // Boss->players, no cast, range 6 circle
     BlindingLight = 33248, // Boss->self, 3.0s cast, single-target
-    BlindingLightAOE = 33249, // Helper->player, 5.2s cast, range 6 circle 산개
+    BlindingLightAOE = 33249, // Helper->player, 5.2s cast, range 6 circle spread
     Eunomia = 33250, // Boss->self, 5.0s cast, range 50 circle
     Dike = 33251, // Boss->self, 5.0s cast, single-target
     DikeAOE1 = 33252, // Helper->player, 5.2s cast, single-target
@@ -64,8 +64,8 @@ public enum SID : uint
 {
     LightsAccord = 3553, // none->player
     DarksAccord = 3554, // none->player
-    LightsDiscord = 3555, // none->player, balanced by standing on the 서쪽 half
-    DarksDiscord = 3556, // none->player, balanced by standing on the 동쪽 half
+    LightsDiscord = 3555, // none->player, balanced by standing on the west half
+    DarksDiscord = 3556, // none->player, balanced by standing on the east half
 }
 
 public enum IconID : uint
