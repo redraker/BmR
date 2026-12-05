@@ -103,7 +103,7 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
                 {
                     if (IsClippedBy(actor, ref baits[i]))
                     {
-                        hints.Add("GTFO from baited aoe!");
+                        hints.Add("유도된 장판에서 벗어나세요!");
                         break;
                     }
                 }
