@@ -97,7 +97,7 @@ class SplitTether(BossModule module) : BossComponent(module)
             var (a, b) = _tethers[i];
             if (a.TargetID == actor.InstanceID || b.TargetID == actor.InstanceID)
             {
-                hints.Add("Separate tethered adds!");
+                hints.Add("줄로 연결된 부하들을 서로 떨어뜨리세요!");
                 return;
             }
         }
