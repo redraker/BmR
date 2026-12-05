@@ -122,7 +122,7 @@ public sealed class BossModuleMainWindow : UIWindow
                 _dragInput.SetRegion(new(ImGui.GetItemRectMin(), ImGui.GetItemRectMax()));
                 if (ImGui.BeginPopupContextWindow("RadarZoneMenu"u8))
                 {
-                    if (ImGui.MenuItem("Recenter and Resize Radar"u8))
+                    if (ImGui.MenuItem("레이더 위치와 크기 초기화"u8))
                         RecenterWindow();
                     ImGui.EndPopup();
                 }
