@@ -108,7 +108,7 @@ sealed class MirroredIncantation(BossModule module) : BossComponent(module)
     {
         if (numMirrorStacks > 0)
         {
-            hints.Add($"The next {numMirrorStacks} interments will be mirrored!");
+            hints.Add($"다음 {numMirrorStacks}회의 매장 공격이 반전됩니다!");
         }
     }
 }
