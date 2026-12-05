@@ -66,9 +66,9 @@ sealed class Flails : BossComponent
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_first?.Check(actor.Position, Module.PrimaryActor) ?? false)
-            hints.Add("Hit by first flail!");
+            hints.Add("첫 번째 도리깨 공격에 맞습니다!");
         if (_showSecond && _second != null && _second.Check(actor.Position, Module.PrimaryActor))
-            hints.Add("Hit by second flail!");
+            hints.Add("두 번째 도리깨 공격에 맞습니다!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
