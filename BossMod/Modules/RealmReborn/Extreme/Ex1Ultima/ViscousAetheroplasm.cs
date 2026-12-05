@@ -16,7 +16,7 @@ sealed class ViscousAetheroplasm(BossModule module) : Components.Cleave(module, 
         base.AddHints(slot, actor, hints);
 
         if (NeedTankSwap && actor.Role == Role.Tank)
-            hints.Add(Module.PrimaryActor.TargetID == actor.InstanceID ? "Pass aggro to co-tank!" : "Taunt boss!");
+            hints.Add(Module.PrimaryActor.TargetID == actor.InstanceID ? "부탱에게 적개심을 넘기세요!" : "보스를 도발하세요!");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
