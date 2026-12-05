@@ -39,11 +39,11 @@ sealed class BlazingLariat(BossModule module) : Components.CastCounter(module, d
             }
             if (_stack)
             {
-                hints.Add("Stack in pairs!", match != 0 || mismatch != 1);
+                hints.Add("두 명씩 함께 모이세요!", match != 0 || mismatch != 1);
             }
             else
             {
-                hints.Add("Spread!", match + mismatch != 0);
+                hints.Add("산개하세요!", match + mismatch != 0);
             }
         }
     }
