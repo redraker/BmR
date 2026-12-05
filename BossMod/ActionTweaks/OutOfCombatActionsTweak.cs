@@ -6,7 +6,7 @@ class OutOfCombatActionsConfig : ConfigNode
     [PropertyDisplay("사용")]
     public bool Enabled = false;
 
-    [PropertyDisplay("??? ? ??? ? ??? ???? ??")]
+    [PropertyDisplay("비전투 중 이동할 때 질주를 자동으로 사용")]
     public bool AutoPeloton = false;
 }
 
