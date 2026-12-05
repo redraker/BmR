@@ -43,7 +43,7 @@ sealed class VengefulBelone(BossModule module) : BossComponent(module)
         if (ruinCount < 2)
         {
             // TODO: stack check...
-            hints.Add($"Pop next orb {ruinCount + 1}/2!", false);
+            hints.Add($"다음 구슬을 터뜨리세요 {ruinCount + 1}/2!", false);
         }
         else if (ruinCount == 2 && _playerActingRole[slot] == Role.None)
         {
