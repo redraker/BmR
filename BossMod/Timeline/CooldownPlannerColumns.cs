@@ -43,7 +43,7 @@ public sealed class CooldownPlannerColumns : Timeline.ColumnGroup
 
     public void DrawCommonControls()
     {
-        if (ImGui.Button("Modules"))
+        if (ImGui.Button("모듈"))
         {
             ImGui.OpenPopup("modules");
         }
