@@ -8,7 +8,7 @@ sealed class Silkspit(BossModule module) : Components.UniformStackSpread(module,
     {
         base.AddHints(slot, actor, hints);
         if (IsSpreadTarget(actor) && _pillars.AnyInRadius(actor.Position, SpreadRadius))
-            hints.Add("GTFO from pillars!");
+            hints.Add("기둥에서 벗어나세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
