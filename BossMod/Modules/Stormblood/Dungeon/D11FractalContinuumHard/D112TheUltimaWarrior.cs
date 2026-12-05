@@ -243,7 +243,7 @@ sealed class InfiniteElements(BossModule module) : BossComponent(module)
         {
             if (actor.Position.InCircle(wrong[i].Actor.Position, 2f))
             {
-                hints.Add("Wrong star!");
+                hints.Add("잘못된 별입니다!");
                 return;
             }
         }
@@ -253,7 +253,7 @@ sealed class InfiniteElements(BossModule module) : BossComponent(module)
         for (var i = 0; i < own.Count; ++i)
             if (actor.Position.InCircle(own[i].Actor.Position, 2f))
                 return;
-        hints.Add(isFire ? "Soak fire star!" : "Soak ice star!");
+        hints.Add(isFire ? "불 별을 밟으세요!" : "얼음 별을 밟으세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
