@@ -208,7 +208,7 @@ public sealed class MapVisualizer
             if (pfNode.OpenHeapIndex != 0)
             {
                 var (parentX, parentY) = Map.IndexToGrid(pfNode.ParentIndex);
-                ImGui.TextUnformatted($"경로 탐색: g={pfNode.GScore:f3}, h={pfNode.HScore:f3}, g+h={pfNode.FScore:f3}, score={pfNode.Score}, parent={parentX}x{parentY}, index={pfNode.OpenHeapIndex}, leeway={pfNode.PathLeeway}");
+                ImGui.TextUnformatted($"경로 탐색: g={pfNode.GScore:f3}, h={pfNode.HScore:f3}, g+h={pfNode.FScore:f3}, 점수={pfNode.Score}, 부모={parentX}x{parentY}, 인덱스={pfNode.OpenHeapIndex}, 허용 오차={pfNode.PathLeeway}");
                 //if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
                 //{
                 //    var res = _pathfind.IsLeftBetter(ref _pathfind.NodeByIndex(hoverNode), ref Map.Pixels[hoverNode], ref _pathfind.NodeByIndex(_pathfind.BestIndex), ref Map.Pixels[_pathfind.BestIndex]);
@@ -219,7 +219,7 @@ public sealed class MapVisualizer
                 var gpGScore = _pathfind.NodeByIndex(pfParent.ParentIndex).GScore;
 
                 var canSee = _pathfind.LineOfSight(grandParentX, grandParentY, x, y, gpGScore, out var gpLineOfSightLeeway, out var gpLineOfSightDist, out var gpLineOfSightMinG);
-                ImGui.TextUnformatted($"경로 탐색: 조부모={grandParentX}x{grandParentY}, 시야 확보={canSee}, dist={gpLineOfSightDist:F2}, leeway={gpLineOfSightLeeway:F2}, 최소 비용={gpLineOfSightMinG:F2}");
+                ImGui.TextUnformatted($"경로 탐색: 조부모={grandParentX}x{grandParentY}, 시야 확보={canSee}, 거리={gpLineOfSightDist:F2}, 허용 오차={gpLineOfSightLeeway:F2}, 최소 비용={gpLineOfSightMinG:F2}");
             }
         }
 
@@ -288,7 +288,7 @@ public sealed class MapVisualizer
         if (pfRes >= 0)
         {
             ref var node = ref _pathfind.NodeByIndex(pfRes);
-            ImGui.TextUnformatted($"경로 길이: {node.GScore:f3} to {_pathfind.CellCenter(pfRes)}, leeway={node.PathLeeway}");
+            ImGui.TextUnformatted($"경로 길이: {node.GScore:f3} to {_pathfind.CellCenter(pfRes)}, 허용 오차={node.PathLeeway}");
         }
 
         // teleporter UI
@@ -421,7 +421,7 @@ public sealed class MapVisualizer
             var curCenter = _pathfind.CellCenter(startingIndex);
             var prevCenter = _pathfind.CellCenter(node.ParentIndex);
             var turn = (curCenter - prevCenter).OrthoL().Dot(futureCenter - curCenter);
-            using var n = ImRaii.TreeNode($"Waypoint: {x1}x{y1} ({Map.GridToWorld(x1, y1, 0.5f, 0.5f)}), 최소 비용={node.PathMinG}, leeway={node.PathLeeway}, turn={turn}", ImGuiTreeNodeFlags.Leaf);
+            using var n = ImRaii.TreeNode($"Waypoint: {x1}x{y1} ({Map.GridToWorld(x1, y1, 0.5f, 0.5f)}), 최소 비용={node.PathMinG}, 허용 오차={node.PathLeeway}, turn={turn}", ImGuiTreeNodeFlags.Leaf);
             startingIndex = nextIndex;
             nextIndex = _pathfind.NodeByIndex(node.ParentIndex).ParentIndex;
             (x1, y1) = (x2, y2);
