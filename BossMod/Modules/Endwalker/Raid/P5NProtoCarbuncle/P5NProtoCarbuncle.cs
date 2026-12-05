@@ -270,7 +270,7 @@ sealed class PoisonStones(BossModule module) : Components.GenericAOEs(module)
             var s = _stones[i];
             if (actor.Position.InCircle(s.stone.Position, LeadRadius(s.activation)))
             {
-                hints.Add("Poison spreads here, move away!");
+                hints.Add("여기서 독이 퍼집니다. 멀리 이동하세요!");
                 return;
             }
         }
