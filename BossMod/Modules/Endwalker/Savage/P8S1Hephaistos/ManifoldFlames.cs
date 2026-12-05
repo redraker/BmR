@@ -59,7 +59,7 @@ sealed class NestOfFlamevipersBaited(BossModule module) : NestOfFlamevipersCommo
         if (Active)
         {
             var shouldBait = !_forbiddenPlayers[slot];
-            hints.Add(shouldBait ? "Move closer to bait" : "GTFO to avoid baits", shouldBait != BaitingPlayers[slot]);
+            hints.Add(shouldBait ? "유도 대상에 더 가까이 이동하세요" : "유도 장판을 피하도록 멀리 이동하세요", shouldBait != BaitingPlayers[slot]);
         }
     }
 
