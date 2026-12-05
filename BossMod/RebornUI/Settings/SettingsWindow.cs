@@ -335,7 +335,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
             var button = M3Widgets.IconButtonSize;
             ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (inner - button) * 0.5f));
             var open = RailSearchOpen;
-            if (M3Widgets.IconToggle("##bmr_search_toggle", FontAwesomeIcon.Search, ref open, open ? "Close search" : "설정 검색"))
+            if (M3Widgets.IconToggle("##bmr_search_toggle", FontAwesomeIcon.Search, ref open, open ? "검색 닫기" : "설정 검색"))
             {
                 if (open)
                 {
@@ -478,7 +478,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
                 _loggedPageError = error;
                 Service.Logger.Error(ex, $"[RebornUI] Exception while drawing page {name}");
             }
-            M3Widgets.Banner("##bmr_page_error", $"Something went wrong while drawing this page: {ex.Message}", M3Severity.Error, FontAwesomeIcon.Bug);
+            M3Widgets.Banner("##bmr_page_error", $"페이지를 표시하는 중 오류가 발생했습니다: {ex.Message}", M3Severity.Error, FontAwesomeIcon.Bug);
         }
     }
 
