@@ -29,7 +29,7 @@ sealed class MeteorImpactCharge(BossModule module) : Components.GenericAOEs(modu
             ref var state = ref _playerStates[slot];
             if (!state.NonClipping)
             {
-                hints.Add("Avoid other meteors!");
+                hints.Add("다른 운석을 피하세요!");
             }
             if (!state.Stretched)
             {
