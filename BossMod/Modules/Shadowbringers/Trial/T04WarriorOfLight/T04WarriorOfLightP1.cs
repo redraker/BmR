@@ -221,7 +221,7 @@ class ElementStayMove(BossModule module) : Components.StayMove(module)
             case Requirement.Move:
                 if (state.Activation <= WorldState.CurrentTime && WorldState.CurrentTime <= state.Finish)
                 {
-                    hints.Add("Move!", actor.PrevPosition == actor.PrevPosition && actor.PosRot.Y == actor.PrevPosRot.Y);
+                    hints.Add("이동하세요!, actor.PrevPosition == actor.PrevPosition && actor.PosRot.Y == actor.PrevPosRot.Y);
                 }
                 break;
 
