@@ -283,7 +283,7 @@ sealed class FarBurst(BossModule module) : Components.GenericAOEs(module)
         {
             if (_eyes.Far.Length != 0)
             {
-                hints.Add("Run to donut orb to pop early!", false);
+                hints.Add("도넛 구슬로 달려가 일찍 터뜨리세요!", false);
             }
         }
     }
