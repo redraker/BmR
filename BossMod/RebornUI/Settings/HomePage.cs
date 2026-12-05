@@ -35,7 +35,7 @@ internal sealed class HomePage(DirectoryInfo? replayDir, Action<string> navigate
             "Creates cooldown plans for supported bosses.",
             "Times specific abilities to be used at specific moments with special compatibility with Rotation Solver Reborn.",
         ]),
-        new("Automovement", FontAwesomeIcon.Robot, nameof(AI.AIConfig), "Automovement settings",
+        new("자동 이동", FontAwesomeIcon.Robot, nameof(AI.AIConfig), "Automovement settings",
         [
             "Moves your character to the safe spots that a fight module shows on the radar.",
             "Positional only mode just moves you to your target's flank or rear and ignores mechanics.",
