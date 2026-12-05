@@ -64,7 +64,7 @@ sealed class P4WaveCannonStack : BossComponent
                 ++clips;
         }
         if (clips != 1)
-            hints.Add(clips == 0 ? "Share the stack!" : "GTFO from second stack!");
+            hints.Add(clips == 0 ? "쉐어 대상과 함께 서세요!" : "두 번째 쉐어 대상에게서 떨어지세요!");
     }
 
     public override void AddMovementHints(int slot, Actor actor, MovementHints movementHints)
