@@ -77,7 +77,7 @@ sealed class WreathOfThorns3(BossModule module) : BossComponent(module)
         }
         if (NumCones != NumJumps && actor == _jumpTarget && _coneTargets[slot])
         {
-            hints.Add("GTFO from boss!");
+            hints.Add("보스에게서 떨어지세요!");
         }
     }
 
