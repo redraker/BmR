@@ -97,7 +97,7 @@ sealed class WaterPuddles : Components.PersistentInvertibleVoidzone
 
         if (BusterActivation(actor) != default)
         {
-            hints.Add("Bait the buster away from puddles!");
+            hints.Add("탱크버스터를 웅덩이에서 멀리 유도하세요!");
             return;
         }
 
