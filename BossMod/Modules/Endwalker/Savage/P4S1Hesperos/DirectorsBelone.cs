@@ -43,19 +43,19 @@ sealed class DirectorsBelone(BossModule module) : BossComponent(module)
             {
                 // debuffs not assigned yet => spread and prepare to grab
                 var stacked = Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _debuffPassRange);
-                hints.Add("Debuffs: spread and prepare to handle!", stacked);
+                hints.Add("디버프: 산개하고 처리 준비!", stacked);
             }
             else if (_debuffImmune[slot])
             {
-                hints.Add("Debuffs: failed to handle");
+                hints.Add("디버프: 처리 실패");
             }
             else if (_debuffTargets[slot])
             {
-                hints.Add("Debuffs: OK", false);
+                hints.Add("디버프: 완료", false);
             }
             else
             {
-                hints.Add("Debuffs: grab!");
+                hints.Add("디버프: 가져가세요!");
             }
         }
         else
@@ -72,15 +72,15 @@ sealed class DirectorsBelone(BossModule module) : BossComponent(module)
                         break;
                     }
                 }
-                hints.Add("Debuffs: stack and prepare to pass!", badStack);
+                hints.Add("디버프: 쉐어하고 넘길 준비!", badStack);
             }
             else if (_debuffTargets[slot])
             {
-                hints.Add("Debuffs: pass!");
+                hints.Add("디버프: 넘기세요!");
             }
             else
             {
-                hints.Add("Debuffs: avoid", false);
+                hints.Add("디버프: 피하세요", false);
             }
         }
     }
