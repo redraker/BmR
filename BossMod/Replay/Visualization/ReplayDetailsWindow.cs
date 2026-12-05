@@ -483,7 +483,7 @@ sealed class ReplayDetailsWindow : UIWindow
         }
 
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted($"{(actor.IsDead ? "(Dead) " : "")}{actor} (r={actor.HitboxRadius:f2}, s={(actor.Position - actor.PrevPosition).Length() / _player.WorldState.Frame.Duration:f3})");
+        ImGui.TextUnformatted($"{(actor.IsDead ? "(사망) " : "")}{actor} (r={actor.HitboxRadius:f2}, s={(actor.Position - actor.PrevPosition).Length() / _player.WorldState.Frame.Duration:f3})");
 
         ImGui.TableNextColumn();
         var target = _player.WorldState.Actors.Find(actor.TargetID);
@@ -518,7 +518,7 @@ sealed class ReplayDetailsWindow : UIWindow
             }
         }
 
-        ImGui.TextUnformatted($"{(actor.PendingKnockbacks.Count > 0 ? "Knockbacks pending, " : "")}{(actor.MountId != 0 ? $"Mounted ({actor.MountId}), " : "")}{numRealStatuses} + {actor.PendingStatuses.Count} 상태 효과, {actor.PendingDispels.Count} 해제, {numIncoming} 예정된 효과");
+        ImGui.TextUnformatted($"{(actor.PendingKnockbacks.Count > 0 ? "넉백 예정, " : "")}{(actor.MountId != 0 ? $"탈것 탑승 ({actor.MountId}), " : "")}{numRealStatuses} + {actor.PendingStatuses.Count} 상태 효과, {actor.PendingDispels.Count} 해제, {numIncoming} 예정된 효과");
         if (ImGui.IsItemHovered() && numRealStatuses + actor.PendingStatuses.Count + actor.PendingDispels.Count + numIncoming > 0)
         {
             using var tooltip = ImRaii.Tooltip();
@@ -531,16 +531,16 @@ sealed class ReplayDetailsWindow : UIWindow
                     ref var s = ref actor.Statuses[i];
                     if (s.ID != default)
                     {
-                        ImGui.TextUnformatted($"[{i}] {Utils.StatusString(s.ID)} ({s.Extra}): {Utils.StatusTimeString(s.ExpireAt, _player.WorldState.CurrentTime)}{fromString("from", s.SourceID)}");
+                        ImGui.TextUnformatted($"[{i}] {Utils.StatusString(s.ID)} ({s.Extra}): {Utils.StatusTimeString(s.ExpireAt, _player.WorldState.CurrentTime)}{fromString("출처", s.SourceID)}");
                     }
                 }
                 foreach (ref var s in actor.PendingStatuses.AsSpan())
                 {
-                    ImGui.TextUnformatted($"[pending] {Utils.StatusString(s.StatusId)} ({s.ExtraLo}){fromString("from", s.Effect.SourceInstanceID)}");
+                    ImGui.TextUnformatted($"[대기 중] {Utils.StatusString(s.StatusId)} ({s.ExtraLo}){fromString("출처", s.Effect.SourceInstanceID)}");
                 }
                 foreach (ref var s in actor.PendingDispels.AsSpan())
                 {
-                    ImGui.TextUnformatted($"[dispel] {Utils.StatusString(s.StatusId)}{fromString("by", s.Effect.SourceInstanceID)}");
+                    ImGui.TextUnformatted($"[해제] {Utils.StatusString(s.StatusId)}{fromString("시전자", s.Effect.SourceInstanceID)}");
                 }
                 var lenE = actor.IncomingEffectSlots.Length;
                 for (var i = 0; i < lenE; ++i)
@@ -548,7 +548,7 @@ sealed class ReplayDetailsWindow : UIWindow
                     ref readonly var inc = ref actor.IncomingEffectSlots[i];
                     if (inc.GlobalSequence != default)
                     {
-                        ImGui.TextUnformatted($"[incoming {i}] {inc.GlobalSequence}/{inc.TargetIndex} {inc.Action}{fromString("from", inc.SourceInstanceID)}");
+                        ImGui.TextUnformatted($"[예정 공격 {i}] {inc.GlobalSequence}/{inc.TargetIndex} {inc.Action}{fromString("출처", inc.SourceInstanceID)}");
                     }
                 }
             }
@@ -644,7 +644,7 @@ sealed class ReplayDetailsWindow : UIWindow
     {
         var moduleInfo = _mgr.ActiveModule != null ? BossModuleRegistry.FindByOID(_mgr.ActiveModule.PrimaryActor.OID) : null;
         var oidName = moduleInfo?.ObjectIDType?.GeneratedEnumName(oid);
-        if (!ImGui.CollapsingHeader($"Enemy {oid:X} {oidName ?? ""}") || actors.Count == 0)
+        if (!ImGui.CollapsingHeader($"적 {oid:X} {oidName ?? ""}") || actors.Count == 0)
         {
             return;
         }
