@@ -638,7 +638,7 @@ static class Extendxan
 
     public static RotationModuleDefinition DefineSharedTA(this RotationModuleDefinition def)
     {
-        def.Define(SharedTrack.Targeting).As<Targeting>("Targeting", uiPriority: 500, renderer: typeof(TargetingRenderer))
+        def.Define(SharedTrack.Targeting).As<Targeting>("대상 지정", uiPriority: 500, renderer: typeof(TargetingRenderer))
             .AddOption(Autorotation.Targeting.Manual, "Use player's current target for all actions")
             .AddOption(Autorotation.Targeting.Auto, "Automatically select best target (highest number of nearby targets) for AOE actions")
             .AddOption(Autorotation.Targeting.AutoPrimary, "Automatically select best target for AOE actions - ensure player target is hit")
