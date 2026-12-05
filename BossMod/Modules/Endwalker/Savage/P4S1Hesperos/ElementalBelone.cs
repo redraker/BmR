@@ -24,7 +24,7 @@ sealed class ElementalBelone : BossComponent
         {
             if (actor.Position.InRect(_imminentExplodingCorners[i], new WDir(1f, default), 10f, 10f, 10f))
             {
-                hints.Add("GTFO from exploding square");
+                hints.Add("폭발하는 칸에서 벗어나세요");
                 break;
             }
         }
