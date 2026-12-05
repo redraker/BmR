@@ -127,7 +127,7 @@ sealed class TangleLeash(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (TangleFor(slot) is Actor tangle)
-            hints.Add("Stay near tangle!", !actor.Position.InCircle(tangle.Position, Radius));
+            hints.Add("덩굴 근처에 머무르세요!", !actor.Position.InCircle(tangle.Position, Radius));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -230,7 +230,7 @@ sealed class KnuckleDrum(BossModule module) : Components.CastCounter(module, (ui
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_firstHit != default)
-            hints.Add("Raidwide x11");
+            hints.Add("전체 공격 11회");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
