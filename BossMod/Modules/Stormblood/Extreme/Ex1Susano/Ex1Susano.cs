@@ -109,7 +109,7 @@ sealed class DarkLevin(BossModule module) : Components.GenericAOEs(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (Module.Enemies((uint)OID.DarkLevin).Exists(static o => !o.IsDead))
-            hints.Add("Off-tank bursts the Dark Levin orbs (NE, SE, SW, NW)");
+            hints.Add("부 탱커는 어둠의 레빈 구체를 처리하세요 (북동, 남동, 남서, 북서)");
     }
 }
 
@@ -118,7 +118,7 @@ sealed class RaidwideDamage(BossModule module) : Components.CastCounterMulti(mod
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (Module.FindComponent<AmeNoMurakumoWipe>()?.Active ?? false)
-            hints.Add("Raidwide damage every 5s during the clash");
+            hints.Add("대결 중 5초마다 전체 공격이 발생합니다");
     }
 }
 
