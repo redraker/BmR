@@ -3,7 +3,7 @@ namespace BossMod.Endwalker.Alliance.A14Naldthal;
 sealed class TippedScales(BossModule module) : Components.GenericAOEs(module, (uint)AID.TippedScalesAOE)
 {
     private readonly List<(Actor, int weight)> weightsByActor = [with(27)];
-    private readonly WDir eastBoundary = new(50f, default), dir = new(1f, default);
+    private readonly WDir 동쪽Boundary = new(50f, default), dir = new(1f, default);
     private readonly AOEShapeRect rect = new(50f, 50f);
     private readonly Angle a90 = 90f.Degrees();
     private DateTime activation;
@@ -16,32 +16,32 @@ sealed class TippedScales(BossModule module) : Components.GenericAOEs(module, (u
         {
             return [];
         }
-        int westWeight = 0, eastWeight = 0;
+        int 서쪽Weight = 0, 동쪽Weight = 0;
 
         var actors = CollectionsMarshal.AsSpan(weightsByActor);
         for (var i = 0; i < count; ++i)
         {
             ref var a = ref actors[i];
             {
-                if (a.Item1.Position.InRect(Arena.Center, eastBoundary, 50f))
+                if (a.Item1.Position.InRect(Arena.Center, 동쪽Boundary, 50f))
                 {
-                    eastWeight += a.weight;
+                    동쪽Weight += a.weight;
                 }
                 else
                 {
-                    westWeight += a.weight;
+                    서쪽Weight += a.weight;
                 }
             }
         }
 
-        if (Math.Abs(westWeight - eastWeight) < 3)
+        if (Math.Abs(서쪽Weight - 동쪽Weight) < 3)
         {
             return [];
         }
         else
         {
             {
-                _oneAOEInstance[0] = new(rect, Arena.Center, westWeight > eastWeight ? a90 : -a90, activation, Colors.SafeFromAOE, false);
+                _oneAOEInstance[0] = new(rect, Arena.Center, 서쪽Weight > 동쪽Weight ? a90 : -a90, activation, Colors.SafeFromAOE, false);
                 return _oneAOEInstance;
             }
         }
@@ -54,31 +54,31 @@ sealed class TippedScales(BossModule module) : Components.GenericAOEs(module, (u
         {
             return;
         }
-        int westWeight = 0, eastWeight = 0;
+        int 서쪽Weight = 0, 동쪽Weight = 0;
 
         var actors = CollectionsMarshal.AsSpan(weightsByActor);
         for (var i = 0; i < count; ++i)
         {
             ref var a = ref actors[i];
             {
-                if (a.Item1.Position.InRect(Arena.Center, eastBoundary, 50f))
+                if (a.Item1.Position.InRect(Arena.Center, 동쪽Boundary, 50f))
                 {
-                    eastWeight += a.weight;
+                    동쪽Weight += a.weight;
                 }
                 else
                 {
-                    westWeight += a.weight;
+                    서쪽Weight += a.weight;
                 }
             }
         }
 
-        if (Math.Abs(westWeight - eastWeight) < 3)
+        if (Math.Abs(서쪽Weight - 동쪽Weight) < 3)
         {
-            hints.Add($"Suggestion: Stay! (Total weight west: {westWeight}, total weight east: {eastWeight})");
+            hints.Add($"제안: 대기! (서쪽 총 무게: {서쪽Weight}, 동쪽 총 무게: {동쪽Weight})");
         }
         else
         {
-            hints.Add($"Suggestion: Move {(westWeight > eastWeight ? "east" : "west")!} (Total weight west: {westWeight}, total weight east: {eastWeight})");
+            hints.Add($"제안: 이동 {(서쪽Weight > 동쪽Weight ? "동쪽" : "서쪽")!} (서쪽 총 무게: {서쪽Weight}, 동쪽 총 무게: {동쪽Weight})");
         }
     }
 
