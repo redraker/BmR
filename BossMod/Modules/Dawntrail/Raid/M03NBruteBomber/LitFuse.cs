@@ -82,6 +82,6 @@ sealed class LitFuse(BossModule module) : Components.GenericAOEs(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_aoes.Count != 0 && _tower!.Towers.Count != 0)
-            hints.Add("Don't panic! AOEs start resolving 3.8s after towers.");
+            hints.Add("당황하지 마세요! 탑 기믹이 끝난 뒤 3.8초 후 장판이 발동합니다.");
     }
 }
