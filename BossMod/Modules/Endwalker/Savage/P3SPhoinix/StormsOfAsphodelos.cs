@@ -73,18 +73,18 @@ sealed class StormsOfAsphodelos(BossModule module) : BossComponent(module)
         {
             if (!_tetherTargets[slot])
             {
-                hints.Add("Intercept tether!");
+                hints.Add("연결선을 가로채세요!);
             }
             if (_hitByMultipleAOEs[slot])
             {
-                hints.Add("Press invul!");
+                hints.Add("무적기를 사용하세요!);
             }
         }
         else
         {
             if (_tetherTargets[slot])
             {
-                hints.Add("Pass the tether!");
+                hints.Add("연결선을 넘기세요!);
             }
             if (_hitByMultipleAOEs[slot])
             {
