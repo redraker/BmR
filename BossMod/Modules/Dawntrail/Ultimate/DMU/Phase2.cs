@@ -454,7 +454,8 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
         {
             var side = swSoakers[slot] ? "남서" : "남동";
             var flexSuffix = isFlexing[slot] ? " [유동 담당]" : "";
-            hints.Add($"{swapPrefix}기둥 {currentTowerSet}/8: 인계 담당 ({side}, {shapes[slot]}){flexSuffix}", false);
+            var shapeName = shapes[slot] switch { ForsakenShapes.Shape.Spread => "산개", ForsakenShapes.Shape.Cone => "부채꼴", ForsakenShapes.Shape.Stack => "쉐어", _ => "없음" };
+            hints.Add($"{swapPrefix}기둥 {currentTowerSet}/8: 인계 담당 ({side}, {shapeName}){flexSuffix}", false);
             return;
         }
 
