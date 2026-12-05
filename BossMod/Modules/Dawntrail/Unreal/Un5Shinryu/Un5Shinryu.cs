@@ -22,7 +22,7 @@ abstract class ArmsLengthKnockback(BossModule module, uint aid, float distance, 
         if (Casters.Count != 0)
         {
             var left = (Casters.Ref(0).Activation - WorldState.CurrentTime).TotalSeconds;
-            hints.Add(left > 2d ? $"Arm's length at 2s ({left:f1}s)" : "ARM'S LENGTH NOW", left <= 2d);
+            hints.Add(left > 2d ? $"넉백 방지 기술까지 2초 ({left:f1}초)" : "지금 넉백 방지 기술을 사용하세요!", left <= 2d);
         }
     }
 }
@@ -84,7 +84,7 @@ class ThinIce(BossModule module) : Components.ThinIce(module, 30f, stopAtWall: f
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Mask[slot])
-            hints.Add("DO NOT MOVE UNLESS H2 TETHER");
+            hints.Add("H2 줄 대상이 아니면 움직이지 마세요");
     }
 }
 // the reiryu have to be HEALED to full before dragonflight resolves, so they are drawn but never a target
@@ -148,9 +148,9 @@ class TailMarker(BossModule module) : BossComponent(module)
         var left = Math.Max(0d, (_snapshot - WorldState.CurrentTime).TotalSeconds);
         var (name, _, _) = Drop(_target);
         if (actor == _target)
-            hints.Add($"TAIL MARKER: drop at {name} ({left:f0}s)");
+            hints.Add($"꼬리 표식: {name}에 유도하세요 ({left:f0}초)");
         else
-            hints.Add($"Tail on {_target.Name}: stay off {name} tile", false);
+            hints.Add($"{_target.Name}에게 꼬리 표식: {name} 타일에서 벗어나세요", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -380,11 +380,11 @@ sealed class WaterPuddles(BossModule module) : BossComponent(module)
             }
         }
         if (_avoid != default && inWater)
-            hints.Add("Get out of water!");
+            hints.Add("물 밖으로 나오세요!");
         else if (_stack != default && Closest(puddles, Arena.Center) is Actor puddle && !actor.Position.InCircle(puddle.Position, Radius))
-            hints.Add("Stack in the water!");
+            hints.Add("물 안에 모이세요!");
         else if (_seek != default && !inWater)
-            hints.Add("Stand in water!");
+            hints.Add("물 안에 서세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -416,7 +416,7 @@ sealed class Paralysis(BossModule module) : BossComponent(module)
         {
             var member = party[i];
             if (member.FindStatus((uint)SID.Paralysis) != null && member.PendingDispels.Count == 0)
-                hints.Add($"Cleanse {member.Name}!");
+                hints.Add($"{member.Name}의 디버프를 해제하세요!");
         }
     }
 
@@ -441,7 +441,7 @@ sealed class DarkMatterPush(BossModule module) : BossComponent(module)
             return;
         var pct = 100f * hp.CurHP / hp.MaxHP;
         if (pct > 45f)
-            hints.Add($"Push to 45% for Dark Matter (now {pct:f1}%)");
+            hints.Add($"암흑물질 기믹을 위해 체력을 45%까지 낮추세요 (현재 {pct:f1}%)");
     }
 }
 
@@ -465,7 +465,7 @@ sealed class TouchdownSpot(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (!_done && !actor.Position.InCircle(spot, 2f))
-            hints.Add("Go to the north edge, Touchdown throws you onto the platform!");
+            hints.Add("북쪽 가장자리로 이동하세요. 터치다운에 맞으면 발판으로 날아갑니다!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -490,7 +490,7 @@ sealed class TailSpitKnockback(BossModule module) : Components.SimpleKnockbacks(
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Casters.Count != 0 && !actor.Position.InCircle(spot, 1.5f))
-            hints.Add("Stand north-west of the center, the knockback throws you onto the tail!");
+            hints.Add("중앙의 북서쪽에 서세요. 넉백에 맞으면 꼬리 위로 날아갑니다!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -549,9 +549,9 @@ sealed class IceStormFreeze(BossModule module) : Components.StayMove(module)
     {
         base.AddHints(slot, actor, hints);
         if (PlayerStates[slot].Requirement == Requirement.Stay2)
-            hints.Add("Stand still for Ice Storm, Hypernova thaws you", false);
+            hints.Add("얼음 폭풍 중에는 움직이지 마세요. 초신성이 얼음을 녹여줍니다.", false);
         else if (PlayerStates[slot].Requirement == Requirement.Move)
-            hints.Add("Keep moving through Ice Storm, Levinbolt drops under you", false);
+            hints.Add("얼음 폭풍 중에는 계속 움직이세요. 낙뢰가 발밑에 떨어집니다.", false);
     }
 }
 
@@ -673,9 +673,9 @@ sealed class DoomPuddle(BossModule module) : BossComponent(module)
         if (OnBack(actor))
             return;
         if (actor.FindStatus((uint)SID.Doom) != null)
-            hints.Add("Doom: get out of the puddle!");
+            hints.Add("죽음의 선고: 장판에서 벗어나세요!");
         if (ClosestPad(actor) != null)
-            hints.Add("Jump onto Shinryu's back from a pad!");
+            hints.Add("발판에서 뛰어올라 신룡의 등에 올라타세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
