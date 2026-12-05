@@ -151,7 +151,7 @@ sealed class TeleTrouncing : Components.GenericAOEs
             return;
         }
 
-        hints.Add(arrowHints[slot].Count >= 2 ? "Arrow 1 (green) -> Arrow 2 (red)" : "Arrow 2 (green)", false);
+        hints.Add(arrowHints[slot].Count >= 2 ? "화살표 1회차(초록) → 2회차(빨강)" : "화살표 2회차(초록)", false);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
