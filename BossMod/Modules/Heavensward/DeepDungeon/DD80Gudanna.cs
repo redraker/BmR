@@ -104,28 +104,28 @@ class EncounterHints(BossModule module) : BossComponent(module)
         switch (NumCast)
         {
             case 0:
-                hints.Add("Thunderbolt -> Charybdis -> Thunderbolt -> Trounce from East Wall");
+                hints.Add("번개 → 차리브디스 → 번개 → 동쪽 벽에서 트라운스");
                 break;
             case 1:
-                hints.Add("Charybdis -> Thunderbolt -> Trounce from East Wall");
+                hints.Add("차리브디스 → 번개 → 동쪽 벽에서 트라운스");
                 break;
             case 2:
-                hints.Add("Thunderbolt -> Trounce from East Wall");
+                hints.Add("번개 → 동쪽 벽에서 트라운스");
                 break;
             case 3:
-                hints.Add("Trounce from East Wall");
+                hints.Add("동쪽 벽에서 트라운스");
                 break;
             case 4:
-                hints.Add("Charybdis -> Thunderbolt -> Charybdis -> Trounce from West Wall.");
+                hints.Add("차리브디스 → 번개 → 차리브디스 → 서쪽 벽에서 트라운스.");
                 break;
             case 5:
-                hints.Add("Thunderbolt -> Charybdis -> Trounce from West Wall.");
+                hints.Add("번개 → 차리브디스 → 서쪽 벽에서 트라운스.");
                 break;
             case 6:
-                hints.Add("Charybdis -> Trounce from West Wall!");
+                hints.Add("차리브디스 → 서쪽 벽에서 트라운스!");
                 break;
             case 7:
-                hints.Add("Trounce from West Wall!");
+                hints.Add("서쪽 벽에서 트라운스!");
                 break;
             default:
                 break;
