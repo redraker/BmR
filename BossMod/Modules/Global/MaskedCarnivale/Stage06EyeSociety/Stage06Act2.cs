@@ -95,11 +95,11 @@ sealed class TearyTwirl(BossModule module) : Components.StackWithCastTargets(mod
     {
         if (_blinded[slot])
         {
-            hints.Add("Kill mandragoras last incase you need to get blinded again.", false);
+            hints.Add("다시 실명해야 할 수도 있으니 만드라고라를 마지막에 처치하세요.", false);
         }
         else
         {
-            hints.Add("Stack to get blinded!", false);
+            hints.Add("실명하려면 함께 서세요!", false);
         }
     }
 }
