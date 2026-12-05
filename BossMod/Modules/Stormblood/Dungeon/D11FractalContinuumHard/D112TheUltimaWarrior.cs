@@ -146,11 +146,11 @@ sealed class Sophia(BossModule module) : BossComponent(module)
         {
             if (mask[i] && Raid[i] is Actor partner && actor.Position.InCircle(partner.Position, 1f))
             {
-                hints.Add($"Stack with {label}!", false);
+                hints.Add($"{label} 대상과 쉐어하세요!", false);
                 return;
             }
         }
-        hints.Add($"Stack with {label}!");
+        hints.Add($"{label} 대상과 쉐어하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
