@@ -35,7 +35,7 @@ class Hints(BossModule module) : BossComponent(module)
         }
         if (_nailSpawn != default && nailsActive)
         {
-            hints.Add($"Nail enrage in: {Math.Max(55 - (WorldState.CurrentTime - _nailSpawn).TotalSeconds, 0.0f):f1}s");
+            hints.Add($"못 광폭화까지 남은 시간: {Math.Max(55 - (WorldState.CurrentTime - _nailSpawn).TotalSeconds, 0.0f):f1}초");
         }
     }
 }
