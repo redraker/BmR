@@ -136,7 +136,7 @@ sealed class VrilOrbs(BossModule module) : BossComponent(module)
         var orbs = GetOrbs(Module);
         var count = orbs.Count;
         if (count != 0)
-            hints.Add("One Vril orb if Vril action not charged.");
+            hints.Add("브릴 기술이 충전되지 않았다면 브릴 구슬 하나를 받으세요.");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
