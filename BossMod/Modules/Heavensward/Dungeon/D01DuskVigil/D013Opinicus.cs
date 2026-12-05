@@ -48,7 +48,7 @@ sealed class Freefall(BossModule module) : Components.SpreadFromCastTargets(modu
                 var r = rubble[i];
                 if (!r.IsDeadOrDestroyed && actor.Position.InCircle(r.Position, SpreadRadius + r.HitboxRadius))
                 {
-                    hints.Add("Move away from rubble!");
+                    hints.Add("잔해에서 떨어지세요!");
                     return;
                 }
             }
