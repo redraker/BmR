@@ -38,12 +38,12 @@ sealed class FledglingFlight(BossModule module) : BossComponent(module)
         var eyePos = GetEyePlacementPosition(slot, actor);
         if (eyePos != null && !actor.Position.InCircle(eyePos.Value, 5))
         {
-            hints.Add("Get closer to eye placement position!");
+            hints.Add("눈 배치 위치에 더 가까이 이동하세요!");
         }
 
         if (_playerAOECount[slot] < _playerDeathTollStacks[slot])
         {
-            hints.Add($"Enter more aoes ({_playerAOECount[slot]}/{_playerDeathTollStacks[slot]})!");
+            hints.Add($"장판을 더 밟으세요 ({_playerAOECount[slot]}/{_playerDeathTollStacks[slot]})!");
         }
         else if (_playerAOECount[slot] > _playerDeathTollStacks[slot])
         {
