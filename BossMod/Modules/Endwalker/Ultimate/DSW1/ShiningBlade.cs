@@ -19,9 +19,9 @@ sealed class ShiningBladeKnockback(BossModule module) : Components.SimpleKnockba
             if (!Arena.InBounds(e.to))
                 hints.Add("넉백으로 벽에 부딪힙니다!);
             if (_tears.AnyInRadius(e.to, _tearRadius))
-                hints.Add("About to be knocked into tear!");
+                hints.Add("넉백으로 눈물 장판에 부딪힙니다!");
             if (_dirToAdelphel.Dot(e.to - Arena.Center) > 0)
-                hints.Add("Aim away from boss!");
+                hints.Add("보스 반대 방향으로 유도하세요!");
         }
     }
 
