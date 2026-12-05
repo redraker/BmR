@@ -90,7 +90,7 @@ public sealed class UIPresetEditor
     {
         using (ImRaii.Disabled(_sourcePresetDefault))
         {
-            if (ImGui.InputText("Name", ref Preset.Name, 256))
+            if (ImGui.InputText("이름", ref Preset.Name, 256))
             {
                 Modified = true;
                 NameConflict = CheckNameConflict();
@@ -228,7 +228,7 @@ public sealed class UIPresetEditor
     {
         if (_selectedModuleIndex < 0)
         {
-            ImGui.TextUnformatted("Add or select rotation module to configure its strategies");
+            ImGui.TextUnformatted("전략을 설정할 자동 전투 모듈을 추가하거나 선택하세요");
             return;
         }
 
@@ -237,7 +237,7 @@ public sealed class UIPresetEditor
         var width = new Vector2(ImGui.GetContentRegionAvail().X, 0);
         var ms = Preset.Modules[_selectedModuleIndex];
 
-        ImGui.Checkbox("Show hidden tracks", ref _showHiddenTracks);
+        ImGui.Checkbox("숨겨진 트랙 표시", ref _showHiddenTracks);
 
         using var _ = ImRaii.PushStyle(ImGuiStyleVar.CellPadding, new Vector2(5, 5));
         using var table = ImRaii.Table("preset_options", 2, ImGuiTableFlags.BordersInnerH);
@@ -292,7 +292,7 @@ public sealed class UIPresetEditor
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
         ImGui.Dummy(new(1, 27));
-        ImGui.Text("Hotkey overrides");
+        ImGui.Text("단축키 재정의");
         ImGui.TableNextColumn();
         ImGui.Dummy(new(1, 24));
         ImGui.SetNextItemWidth(200 * ImGuiHelpers.GlobalScale);
@@ -326,7 +326,7 @@ public sealed class UIPresetEditor
             ImGui.SameLine();
             Modified |= DrawModifier(ref val.Mod, Preset.Modifier.Alt, "Alt");
             ImGui.SameLine();
-            if (ImGui.Button("Delete override"))
+            if (ImGui.Button("재정의 삭제"))
                 ms.SerializedSettings.RemoveAt(i);
         }
     }
@@ -337,10 +337,10 @@ public sealed class UIPresetEditor
         {
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
-            ImGui.TextUnformatted("Auto-heal/auto-raise");
+            ImGui.TextUnformatted("자동 치유/자동 부활");
             ImGui.TableNextColumn();
-            ImGui.TextUnformatted("Not part of the standard rotation. Use the Healer AI module instead.");
-            if (ImGui.Button("Add Healer AI"))
+            ImGui.TextUnformatted("기본 자동 전투에 포함되지 않습니다. 대신 힐러 AI 모듈을 사용하세요.");
+            if (ImGui.Button("힐러 AI 추가"))
             {
                 var rot = RotationModuleRegistry.Modules[THealerAI];
                 var index = Preset.AddModule(THealerAI, rot.Definition, rot.Builder);
@@ -350,7 +350,7 @@ public sealed class UIPresetEditor
                 return true;
             }
             ImGui.SameLine();
-            if (ImGui.Button("Don't show this suggestion again"))
+            if (ImGui.Button("이 제안 다시 표시하지 않기"))
             {
                 _autorotConfig.SuggestHealerAI = false;
                 _autorotConfig.Modified.Fire();
