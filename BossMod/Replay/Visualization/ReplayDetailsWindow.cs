@@ -572,7 +572,7 @@ sealed class ReplayDetailsWindow : UIWindow
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200f);
-        ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthFixed, 100f);
+        ImGui.TableSetupColumn("이름", ImGuiTableColumnFlags.WidthFixed, 100f);
         ImGui.TableSetupColumn("Target", ImGuiTableColumnFlags.WidthFixed, 100f);
         ImGui.TableSetupColumn("Cast", ImGuiTableColumnFlags.WidthFixed, 100f);
         ImGui.TableSetupColumn("Statuses", ImGuiTableColumnFlags.WidthFixed, 100f);
@@ -655,7 +655,7 @@ sealed class ReplayDetailsWindow : UIWindow
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200f);
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableSetupColumn("Target");
         ImGui.TableSetupColumn("Cast");
         ImGui.TableSetupColumn("Statuses");
@@ -683,7 +683,7 @@ sealed class ReplayDetailsWindow : UIWindow
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200f);
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableSetupColumn("Target");
         ImGui.TableSetupColumn("Cast");
         ImGui.TableSetupColumn("Statuses");
