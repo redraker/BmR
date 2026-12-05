@@ -15,7 +15,7 @@ sealed class WavelengthAlphaBeta(BossModule module) : BossComponent(module)
             var inRisk = false;
             if (player != default)
             {
-                hints.Add($"Order: {player.Order} -", false);
+                hints.Add($"순서: {player.Order} -", false);
             }
             for (var i = 0; i < 8; ++i)
             {
@@ -29,7 +29,7 @@ sealed class WavelengthAlphaBeta(BossModule module) : BossComponent(module)
                 var partner = exp.Actor;
                 if (exp.Order == player.Order)
                 {
-                    hints.Add($"Partner: {partner.Name} in {remaining:f0}s", check);
+                    hints.Add($"파트너: {partner.Name} ({remaining:f0}초 후)", check);
                 }
                 else if (check)
                 {
@@ -41,7 +41,7 @@ sealed class WavelengthAlphaBeta(BossModule module) : BossComponent(module)
             }
             if (inRisk)
             {
-                hints.Add($"GTFO from incorrect stacks!");
+                hints.Add($"잘못된 쉐어 위치에서 벗어나세요!");
             }
         }
     }
