@@ -22,7 +22,7 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
             {
                 if (IsClippedBy(actor, ref baits[i]))
                 {
-                    hints.Add("GTFO from baits!");
+                    hints.Add("유도 장판에서 벗어나세요!");
                     break;
                 }
             }
@@ -65,7 +65,7 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (Glows.Any())
-            hints.Add(Glows.Raw == 3ul ? "Tankbuster: shared" : "Tankbuster: solo");
+            hints.Add(Glows.Raw == 3ul ? "탱크버스터: 쉐어" : "탱크버스터: 개인 대상");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
