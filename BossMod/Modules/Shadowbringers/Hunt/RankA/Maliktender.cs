@@ -36,7 +36,7 @@ class Haste(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (HasteB)
-            hints.Add("Getting hit by the needle attack will instantly kill you from now on!");
+            hints.Add("이제부터 바늘 공격에 맞으면 즉사합니다!");
     }
 }
 
