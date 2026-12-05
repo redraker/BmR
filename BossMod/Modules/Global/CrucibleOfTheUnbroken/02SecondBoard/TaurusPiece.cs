@@ -123,7 +123,7 @@ sealed class Doom(BossModule module) : BossComponent(module)
     {
         if (_active)
         {
-            hints.Add("Cleanse Doom!", false);
+            hints.Add("죽음의 선고를 해제하세요!", false);
         }
     }
 
