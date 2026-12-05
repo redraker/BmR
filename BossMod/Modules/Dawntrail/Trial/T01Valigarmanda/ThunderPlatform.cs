@@ -80,7 +80,7 @@ sealed class ThunderPlatform(BossModule module) : Components.GenericAOEs(module)
     {
         if (requireHint[slot])
         {
-            hints.Add(requireLevitating[slot] ? "Levitate" : "Stay on ground", requireLevitating[slot] != levitating[slot]);
+            hints.Add(requireLevitating[slot] ? "부유하세요" : "지면에 머무르세요", requireLevitating[slot] != levitating[slot]);
         }
     }
 
