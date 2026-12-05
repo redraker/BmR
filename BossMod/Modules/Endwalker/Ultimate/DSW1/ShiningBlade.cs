@@ -17,7 +17,7 @@ sealed class ShiningBladeKnockback(BossModule module) : Components.SimpleKnockba
         {
             var e = movements[i];
             if (!Arena.InBounds(e.to))
-                hints.Add("넉백으로 벽에 부딪힙니다!);
+                hints.Add("넉백으로 벽에 부딪힙니다!");
             if (_tears.AnyInRadius(e.to, _tearRadius))
                 hints.Add("넉백으로 눈물 장판에 부딪힙니다!");
             if (_dirToAdelphel.Dot(e.to - Arena.Center) > 0)
@@ -36,7 +36,7 @@ sealed class ShiningBladeKnockback(BossModule module) : Components.SimpleKnockba
     }
 }
 
-sealed class ShiningBladeFlares(BossModule module) : Components.GenericAOEs(module, (uint)AID.BrightFlare, "폭발 범위에서 벗어나세요!)
+sealed class ShiningBladeFlares(BossModule module) : Components.GenericAOEs(module, (uint)AID.BrightFlare, "폭발 범위에서 벗어나세요!")
 {
     private readonly List<WDir> _flares = []; // [0] = initial boss offset from center, [2] = first charge offset, [5] = second charge offset, [7] = third charge offset, [10] = fourth charge offset == [0]
 
@@ -123,12 +123,12 @@ sealed class ShiningBladeExecution(BossModule module) : Components.CastCounter(m
         if (_target == actor)
         {
             if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(_target, _executionRadius))
-                hints.Add("파티에서 멀리 떨어지세요!);
+                hints.Add("파티에서 멀리 떨어지세요!");
         }
         else if (_target != null)
         {
             if (actor.Position.InCircle(_target.Position, _executionRadius))
-                hints.Add("탱커에게서 떨어지세요!);
+                hints.Add("탱커에게서 떨어지세요!");
         }
     }
 
