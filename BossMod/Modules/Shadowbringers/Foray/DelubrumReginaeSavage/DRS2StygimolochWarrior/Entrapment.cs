@@ -84,7 +84,7 @@ class Entrapment : Components.CastCounter
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Matching patterns: {(_possiblePatterns.Any() ? string.Join(", ", _possiblePatterns.SetBits()) : "none")}");
+        hints.Add($"Matching patterns: {(_possiblePatterns.Any() ? string.Join(", ", _possiblePatterns.SetBits()) : "없음")}");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
