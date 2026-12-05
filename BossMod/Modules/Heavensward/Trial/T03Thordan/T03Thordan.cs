@@ -196,7 +196,7 @@ sealed class LightOfAscalonHits(BossModule module) : Components.CastCounter(modu
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_remaining > 0)
-            hints.Add($"Raidwide x{_remaining}");
+            hints.Add($"광역 공격 x{_remaining}");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
