@@ -81,7 +81,7 @@ class MagneticLysisPolarity(BossModule module) : Components.GenericAOEs(module)
     {
         var aoes = ActiveAOEs(slot, actor);
         if (aoes.Length > 0 && aoes[0].Check(actor.Position))
-            hints.Add("Move to opposite polarity!");
+            hints.Add("반대 극성으로 이동하세요!");
     }
 }
 
@@ -164,7 +164,7 @@ class WindAzerTether(BossModule module) : BossComponent(module)
         {
             if (_tethers[i].target == actor)
             {
-                hints.Add("Bait Wind Azer away from raid!", false);
+                hints.Add("윈드 에이저를 파티에서 멀리 유도하세요!", false);
                 return;
             }
         }
@@ -233,7 +233,7 @@ class ArchaeodemonTether(BossModule module) : BossComponent(module)
             var (a, b) = _tethers[i];
             if (a.TargetID == actor.InstanceID || b.TargetID == actor.InstanceID)
             {
-                hints.Add("Separate tethered adds!");
+                hints.Add("연결된 쫄을 서로 떨어뜨리세요!");
                 return;
             }
         }
