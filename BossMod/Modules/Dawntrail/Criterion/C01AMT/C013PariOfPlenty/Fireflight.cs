@@ -114,11 +114,11 @@ sealed class EmberPyre(BossModule module) : Components.UniformStackSpread(module
     {
         if (_next == 1)
         {
-            hints.Add("Next: stack");
+            hints.Add("다음: 모이기");
         }
         else if (_next == 2)
         {
-            hints.Add("Next: spread");
+            hints.Add("다음: 산개");
         }
     }
 
