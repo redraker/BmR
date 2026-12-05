@@ -135,7 +135,7 @@ sealed class LightAndDark(Q1FinalVerse module) : DeepDungeon.PilgrimsTraverse.Li
             }
             else
             {
-                hints.Add($"Target {(darkBuff[slot] ? module.BossEater?.Name : Module.PrimaryActor.Name)}!", false);
+                hints.Add($"대상: {(darkBuff[slot] ? module.BossEater?.Name : Module.PrimaryActor.Name)}!", false);
             }
         }
     }
