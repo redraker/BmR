@@ -79,7 +79,7 @@ abstract class InfernWave(BossModule module, bool savage, bool showHints, int ma
         if (numBaits > 1)
             hints.Add("Baiting mulitple cones!");
         if (clipping)
-            hints.Add("GTFO from raid!");
+            hints.Add("파티에서 멀리 떨어지세요!);
         if (clipped)
             hints.Add("GTFO from other bait!");
     }
