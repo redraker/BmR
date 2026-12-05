@@ -80,7 +80,7 @@ sealed class InfraredBlast(CLL1Brionac4thLegionHelldiver module) : Components.In
             }
             else if (fire[slot])
             {
-                hints.Add("Avoid taking tether!");
+                hints.Add("연결선을 받지 마세요!");
             }
         }
     }
