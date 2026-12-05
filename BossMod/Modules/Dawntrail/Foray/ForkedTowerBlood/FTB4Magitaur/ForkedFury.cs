@@ -115,7 +115,7 @@ sealed class ForkedFury(BossModule module) : Components.GenericAOEs(module)
     {
         if (active)
         {
-            hints.Add($"Targets closest and farthest player per square!");
+            hints.Add($"각 칸에서 가장 가까운 플레이어와 가장 먼 플레이어를 대상으로 삼습니다!");
         }
     }
 
@@ -199,7 +199,7 @@ sealed class ForkedFury(BossModule module) : Components.GenericAOEs(module)
             var isNonTankClose = targetClose.Role != Role.Tank;
             var isNonTankFar = targetFar.Role != Role.Tank;
 
-            hints.Add(isNonTankClose ? "Bait close!" : isNonTankFar ? "Bait far!" : "Bait tankbusters!", !isTarget && (isNonTankClose || isNonTankFar));
+            hints.Add(isNonTankClose ? "가까이 장판을 유도하세요!" : isNonTankFar ? "멀리 장판을 유도하세요!" : "탱크 버스터를 유도하세요!", !isTarget && (isNonTankClose || isNonTankFar));
         }
         else
         {
@@ -212,7 +212,7 @@ sealed class ForkedFury(BossModule module) : Components.GenericAOEs(module)
                     isTarget = true;
                 }
             }
-            hints.Add("Stay between tanks!", isTarget);
+            hints.Add("두 탱커 사이에 있으세요!", isTarget);
         }
     }
 
