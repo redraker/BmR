@@ -158,7 +158,7 @@ class BlackPhlegm(BossModule module) : Components.GenericTowers(module)
         {
             if (towers[i].IsInside(actor))
             {
-                hints.Add("Soak the tower!", false);
+                hints.Add("탑 기믹을 처리하세요!", false);
                 return;
             }
         }
@@ -166,7 +166,7 @@ class BlackPhlegm(BossModule module) : Components.GenericTowers(module)
         {
             if (towers[i].NumInside(Module) == 0)
             {
-                hints.Add("Soak an empty tower!");
+                hints.Add("비어 있는 탑 기믹을 처리하세요!");
                 return;
             }
         }

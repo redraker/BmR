@@ -61,7 +61,7 @@ public sealed class QuestObjective(WorldState ws)
                 return Utils.Vec3String(Connections[^1].Position);
             }
 
-            return "<none>";
+            return "<없음>";
         }
     }
 
@@ -430,21 +430,21 @@ public abstract class QuestBattle : ZoneModule
         ImGui.SameLine();
         UIMisc.HelpMarker("Attempt to leave duty by directly sending the \"abandon duty\" packet, which may be able to bypass the out-of-combat restriction. Only works in some duties.");
 
-        ImGui.Text($"Module: {GetType().Name}");
+        ImGui.Text($"모듈: {GetType().Name}");
         DrawObjectives();
 
         ImGui.Spacing();
         ImGui.Separator();
         ImGui.Spacing();
 
-        ImGui.TextUnformatted($"Zone: {World.CurrentZone} / CFC: {World.CurrentCFCID}");
+        ImGui.TextUnformatted($"구역: {World.CurrentZone} / CFC: {World.CurrentCFCID}");
         ImGui.SameLine();
         DrawGenerateModule();
         if (World.Party.Player() is Actor player)
         {
-            ImGui.TextUnformatted($"Position: {Utils.Vec3String(player.PosRot.XYZ())}");
+            ImGui.TextUnformatted($"위치: {Utils.Vec3String(player.PosRot.XYZ())}");
             ImGui.SameLine();
-            if (ImGui.Button("Copy vec"))
+            if (ImGui.Button("좌표 복사"))
             {
                 var x = player.PosRot.X;
                 var y = player.PosRot.Y;
@@ -452,7 +452,7 @@ public abstract class QuestBattle : ZoneModule
                 ImGui.SetClipboardText($"new Vector3({x:F2}f, {y:F2}f, {z:F2}f)");
             }
             ImGui.SameLine();
-            if (ImGui.Button("Copy moveto"))
+            if (ImGui.Button("이동 명령 복사"))
             {
                 var x = player.PosRot.X;
                 var y = player.PosRot.Y;
@@ -461,21 +461,21 @@ public abstract class QuestBattle : ZoneModule
             }
             if (World.Actors.Find(player.TargetID) is Actor tar)
             {
-                ImGui.TextUnformatted($"Target: {tar.Name} ({tar.Type}; {tar.OID:X}) (hb={tar.HitboxRadius})");
-                ImGui.TextUnformatted($"Distance: {player.DistanceToHitbox(tar)}");
-                ImGui.TextUnformatted($"Angle: {player.AngleTo(tar)}");
+                ImGui.TextUnformatted($"대상: {tar.Name} ({tar.Type}; {tar.OID:X}) (hb={tar.HitboxRadius})");
+                ImGui.TextUnformatted($"거리: {player.DistanceToHitbox(tar)}");
+                ImGui.TextUnformatted($"각도: {player.AngleTo(tar)}");
             }
 
             ImGui.Spacing();
             ImGui.Separator();
             ImGui.Spacing();
 
-            if (ImGui.Button("Record position"))
+            if (ImGui.Button("위치 기록"))
             {
                 _debugWaymarks.Add(player.Position);
             }
 
-            if (ImGui.Button("Copy all"))
+            if (ImGui.Button("모두 복사"))
             {
                 var sb = new StringBuilder();
                 for (var i = 0; i < _debugWaymarks.Count; ++i)
@@ -738,20 +738,20 @@ public abstract class QuestBattle : ZoneModule
 
     private void DrawObjectives()
     {
-        if (ImGui.Button(Paused ? "Resume" : "Pause"))
+        if (ImGui.Button(Paused ? "계속" : "일시 정지"))
         {
             Paused ^= true;
         }
 
         ImGui.SameLine();
 
-        if (ImGui.Button("Skip current step"))
+        if (ImGui.Button("현재 단계 건너뛰기"))
         {
             ++CurrentObjectiveIndex;
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Restart from step 1"))
+        if (ImGui.Button("1단계부터 다시 시작"))
         {
             CurrentObjectiveIndex = 0;
         }
@@ -788,7 +788,7 @@ public abstract class QuestBattle : ZoneModule
             return;
         }
 
-        if (ImGui.Button("Generate module stub"))
+        if (ImGui.Button("모듈 뼈대 생성"))
         {
             var cfc = Service.LuminaRow<Lumina.Excel.Sheets.ContentFinderCondition>(World.CurrentCFCID);
             if (cfc == null)

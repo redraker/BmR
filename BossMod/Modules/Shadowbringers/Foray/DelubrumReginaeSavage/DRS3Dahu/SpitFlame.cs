@@ -16,9 +16,9 @@ sealed class SpitFlame(BossModule module) : Components.UniformStackSpread(module
         base.AddHints(slot, actor, hints);
         if (Array.IndexOf(_targets, actor) is var order && order >= 0)
         {
-            hints.Add($"Order: {order + 1}", false);
+            hints.Add($"순서: {order + 1}", false);
             if (!_adds.AnyInRadius(actor.Position, SpreadRadius))
-                hints.Add("Hit at least one add!");
+                hints.Add("쫄 하나 이상을 맞히세요!");
         }
     }
 

@@ -8,7 +8,7 @@ namespace BossMod;
 public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
 {
     private const string WindowID = "###Boss module pre-pull hints";
-    private const string NeverShowTooltip = "You can turn this popup back on in this encounter's settings.";
+    private const string NeverShowTooltip = "이 팝업은 이 전투의 설정에서 다시 켤 수 있습니다.";
 
     private readonly BossModuleManager _mgr;
     private BossModule? _displayedModule;
@@ -80,13 +80,13 @@ public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
 
         M3Widgets.Divider(6f);
 
-        if (M3Widgets.Button("##dismiss", "Dismiss for now", M3ButtonStyle.Filled, FontAwesomeIcon.Check))
+        if (M3Widgets.Button("##dismiss", "이번에는 닫기", M3ButtonStyle.Filled, FontAwesomeIcon.Check))
         {
             Dismiss(module);
         }
 
         ImGui.SameLine(0f, M3.Space2);
-        if (M3Widgets.Button("##never", "Never show again", M3ButtonStyle.Text, FontAwesomeIcon.EyeSlash, tooltip: NeverShowTooltip))
+        if (M3Widgets.Button("##never", "다시 표시하지 않기", M3ButtonStyle.Text, FontAwesomeIcon.EyeSlash, tooltip: NeverShowTooltip))
         {
             NeverShowAgain(module);
         }
@@ -94,7 +94,7 @@ public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
 
     private void DrawClassic(BossModule module)
     {
-        ImGui.TextWrapped("Before the pull:");
+        ImGui.TextWrapped("전투 시작 전:");
         ImGui.Separator();
         using (ImRaii.TextWrapPos(0f))
         {
@@ -111,13 +111,13 @@ public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
         ImGui.Spacing();
         ImGui.Separator();
 
-        if (ImGui.Button("Dismiss for now"))
+        if (ImGui.Button("이번에는 닫기"))
         {
             Dismiss(module);
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Never show again"))
+        if (ImGui.Button("다시 표시하지 않기"))
         {
             NeverShowAgain(module);
         }
@@ -146,7 +146,7 @@ public sealed class BossModulePrePullHintsWindow : RebornUI.RebornWindow
     public override void PostDraw()
     {
         base.PostDraw();
-        // Closing with the title-bar X should behave like "Dismiss for now" rather than reopening next frame.
+        // Closing with the title-bar X should behave like "이번에는 닫기" rather than reopening next frame.
         if (!IsOpen && _displayedModule != null && !_permanentlySuppressing)
         {
             _dismissedModule = _displayedModule;

@@ -123,7 +123,7 @@ sealed class AggravatedAssault(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_targets[slot])
-            hints.Add("Stay away from the stack!", false);
+            hints.Add("쉐어 대상에서 떨어지세요!", false);
     }
 }
 

@@ -322,7 +322,7 @@ sealed class VacuumWaveHint(BossModule module) : Components.GenericAOEs(module)
         if (_aoe.Length != 0)
         {
             ref var aoe = ref _aoe[0];
-            hints.Add("Use safewalls for knockback!", !aoe.Check(actor.Position));
+            hints.Add("넉백에 안전한 벽을 이용하세요!", !aoe.Check(actor.Position));
         }
     }
 }
@@ -378,7 +378,7 @@ sealed class RottenRampageSpread(BossModule module) : Components.SpreadFromCastT
     {
         if (IsSpreadTarget(actor))
         {
-            hints.Add("Spread, avoid intersecting wall hitboxes!");
+            hints.Add("산개하고 벽 판정끼리 겹치지 않게 하세요!");
         }
     }
 }

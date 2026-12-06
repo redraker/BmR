@@ -67,7 +67,7 @@ sealed class BattleCoeurl(BossModule module) : Components.Adds(module, (uint)OID
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Kill the Battle Coeurl tethered to the healer!");
+            hints.Add("힐러와 연결된 전투 쿠얼을 처치하세요!");
         }
     }
 

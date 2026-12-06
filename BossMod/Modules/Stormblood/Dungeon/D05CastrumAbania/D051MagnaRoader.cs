@@ -84,7 +84,7 @@ sealed class MagitekPulsePlayer(BossModule module) : BossComponent(module)
         {
             if (turrets[i].IsTargetable)
             {
-                hints.Add("Use the turrets to stun the boss!");
+                hints.Add("포탑을 사용해 보스를 기절시키세요!");
                 return;
             }
         }

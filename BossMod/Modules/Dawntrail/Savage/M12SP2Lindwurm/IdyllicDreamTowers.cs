@@ -826,7 +826,7 @@ sealed class IdyllicDreamElementalMeteor(BossModule module) : Components.Generic
 
             if (!inAssignedTower && tower.Activation > WorldState.CurrentTime)
             {
-                hints.Add($"Go to {meteor.Element} tower!");
+                hints.Add($"{meteor.Element} 속성 탑으로 이동하세요!");
             }
 
             // Warn if in wrong tower
@@ -834,7 +834,7 @@ sealed class IdyllicDreamElementalMeteor(BossModule module) : Components.Generic
             {
                 if (i != assignedTower && Towers[i].IsInside(actor))
                 {
-                    hints.Add("Wrong tower!");
+                    hints.Add("잘못된 탑입니다!");
                     break;
                 }
             }
@@ -1065,7 +1065,7 @@ sealed class IdyllicDreamDoom(BossModule module) : BossComponent(module)
             if (target == null || target.PendingDispels.Count != 0)
                 continue;
 
-            hints.Add($"Cleanse {target.Name}!");
+            hints.Add($"{target.Name}의 디버프를 해제하세요!");
             break; // only need one warning
         }
     }
@@ -1387,7 +1387,7 @@ sealed class LindwurmsPortent(BossModule module) : Components.GenericBaitAway(mo
         {
             var dist = (actor.Position - assignedPos).Length();
             if (dist > 1.5f)
-                hints.Add($"Go to assigned position!");
+                hints.Add($"배정된 위치로 이동하세요!");
         }
     }
 

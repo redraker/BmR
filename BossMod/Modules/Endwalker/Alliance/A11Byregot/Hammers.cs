@@ -183,7 +183,7 @@ sealed class HammersSpire(BossModule module) : Components.SimpleAOEs(module, (ui
     {
         if (_safespot != null)
         {
-            hints.Add("Prepare to go to upcoming safespot!");
+            hints.Add("곧 나타날 안전 지점으로 이동할 준비를 하세요!");
         }
     }
 }

@@ -17,7 +17,7 @@ sealed class P2PartySynergy(BossModule module) : CommonAssignments(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (ActiveGlitch != Glitch.Unknown)
-            hints.Add($"Glitch: {ActiveGlitch}");
+            hints.Add($"글리치: {ActiveGlitch}");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -28,9 +28,9 @@ sealed class P2PartySynergy(BossModule module) : CommonAssignments(module)
             var distSq = (partner.Position - actor.Position).LengthSq();
             var range = DistanceRange;
             if (distSq < range.min * range.min)
-                hints.Add("Move away from partner!");
+                hints.Add("파트너에게서 멀리 이동하세요!");
             else if (distSq > range.max * range.max)
-                hints.Add("Move closer to partner!");
+                hints.Add("파트너에게 가까이 이동하세요!");
         }
     }
 
@@ -269,7 +269,7 @@ class P2PartySynergyEfficientBladework : Components.GenericAOEs
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_swaps.Length > 0)
-            hints.Add($"Swaps: {_swaps}");
+            hints.Add($"교대 횟수: {_swaps}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

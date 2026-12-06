@@ -62,7 +62,7 @@ public sealed class KageWHM(RotationModuleManager manager, Actor player) : KageS
         TargetOnly,
         [Option("Refresh on the current target now", Context = StrategyContext.Plan)]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 

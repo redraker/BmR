@@ -14,7 +14,7 @@ sealed class FlamespireClaw(BossModule module) : Components.GenericBaitAway(modu
         var order = _order[slot];
         if (order != 0 && NumCasts < 8)
         {
-            hints.Add($"Order: {order}", false);
+            hints.Add($"순서: {order}", false);
             var shouldBeTethered = order switch
             {
                 1 => NumCasts is 1 or 2,
@@ -27,7 +27,7 @@ sealed class FlamespireClaw(BossModule module) : Components.GenericBaitAway(modu
                 _ => NumCasts is 0 or 1,
             };
             if (shouldBeTethered != _tethers[slot])
-                hints.Add(shouldBeTethered ? "Intercept tether!" : "Pass the tether!");
+                hints.Add(shouldBeTethered ? "연결선을 가로채세요!" : "연결선을 넘기세요!");
         }
     }
 

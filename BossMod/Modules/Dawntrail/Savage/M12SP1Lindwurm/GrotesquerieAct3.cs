@@ -214,7 +214,7 @@ sealed class GrotesquerieAct3(BossModule module) : Components.GenericAOEs(module
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_pattern != Pattern.Unknown)
-            hints.Add(_pattern == Pattern.CardinalSafe ? "Cardinals Safe" : "Intercardinals Safe");
+            hints.Add(_pattern == Pattern.CardinalSafe ? "주방위가 안전" : "간방위가 안전");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -318,6 +318,6 @@ sealed class GrotesquerieAct3(BossModule module) : Components.GenericAOEs(module
 
         var isSupport = actor.Class.IsSupport();
         var role = isSupport ? "Support" : "DPS";
-        hints.Add($"Add facing {dirName}, {role}", false);
+        hints.Add($"부하가 바라볼 방향: {dirName}, 역할: {role}", false);
     }
 }

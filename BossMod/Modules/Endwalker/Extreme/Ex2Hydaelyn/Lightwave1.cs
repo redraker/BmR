@@ -45,7 +45,7 @@ sealed class Lightwave1(BossModule module) : LightwaveCommon(module)
         {
             if (WaveAOE.Check(actor.Position, Waves[i]))
             {
-                hints.Add("GTFO from wave!");
+                hints.Add("파도에서 벗어나세요!");
                 break;
             }
         }
@@ -58,7 +58,7 @@ sealed class Lightwave1(BossModule module) : LightwaveCommon(module)
             _ => true
         };
         if (!safe)
-            hints.Add("Hide behind crystal!");
+            hints.Add("수정 뒤에 숨으세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

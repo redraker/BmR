@@ -28,7 +28,7 @@ sealed class TaintedFlood : Components.CastCounter
             {
                 if (!_ignoredTargets[s] && p.Position.InCircle(actor.Position, _radius))
                 {
-                    hints.Add("GTFO from flood!");
+                    hints.Add("범람 공격에서 벗어나세요!");
                     break;
                 }
             }
@@ -37,7 +37,7 @@ sealed class TaintedFlood : Components.CastCounter
         {
             // player is target of flood => make sure no one is in range
             if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radius))
-                hints.Add("Spread!");
+                hints.Add("산개하세요!");
         }
     }
 

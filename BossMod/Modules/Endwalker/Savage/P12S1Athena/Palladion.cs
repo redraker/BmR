@@ -14,7 +14,7 @@ sealed class Palladion(BossModule module) : BossComponent(module)
     {
         var order = Array.IndexOf(JumpTargets, actor);
         if (order >= 0)
-            hints.Add($"Order: {order + 1}", false);
+            hints.Add($"순서: {order + 1}", false);
     }
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)
@@ -106,7 +106,7 @@ sealed class PalladionShockwave(BossModule module) : Components.GenericAOEs(modu
     {
         base.AddHints(slot, actor, hints);
         if (_palladion != null && NumCasts < _palladion.JumpTargets.Length && _palladion.JumpTargets[NumCasts] is var target && (target == actor || target == _palladion.Partners[NumCasts]) && actor.Position.InCircle(_origin, 23))
-            hints.Add("Too close!");
+            hints.Add("너무 가깝습니다!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -228,7 +228,7 @@ sealed class PalladionWhiteFlame : Components.GenericBaitAway
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (NumCasts < 4 && !ForbiddenPlayers[slot])
-            hints.Add("Bait next aoe", CurrentBaits.Count != 0 && !IsBaitTarget(actor));
+            hints.Add("다음 장판을 유도하세요", CurrentBaits.Count != 0 && !IsBaitTarget(actor));
         base.AddHints(slot, actor, hints);
     }
 

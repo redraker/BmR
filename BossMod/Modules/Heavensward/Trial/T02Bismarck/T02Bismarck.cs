@@ -100,14 +100,14 @@ sealed class SanuwaSeparation(BossModule module) : BossComponent(module)
         var dry = Dry;
         var wet = Wet;
         if (OtherSanuwa(actor, dry, wet) != null && (dry!.Tether.ID == (uint)TetherID.SanuwaLink || dry.Position.InCircle(wet!.Position, MinDistance)))
-            hints.Add("Pull the Sanuwas apart!");
+            hints.Add("사누와들을 서로 떨어뜨리세요!");
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         var dry = Dry;
         if (dry != null && Wet != null)
-            hints.Add(dry.Tether.ID == (uint)TetherID.SanuwaLink ? "Sanuwas linked: they take less damage!" : "Keep the Sanuwas apart");
+            hints.Add(dry.Tether.ID == (uint)TetherID.SanuwaLink ? "사누와들이 연결되어 받는 피해가 감소합니다!" : "사누와들을 계속 떨어뜨려 두세요.");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -142,7 +142,7 @@ sealed class Whaleback(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.Whaleback) == null && ShellUp)
-            hints.Add("Get on Bismarck's back!");
+            hints.Add("비스마르크의 등에 올라타세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -193,9 +193,9 @@ sealed class Interactables(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (FirstTargetable((uint)OID.FieldGeneratorSwitch) != null)
-            hints.Add("Use the field generator!");
+            hints.Add("야전 발전기를 사용하세요!");
         if (FirstTargetable((uint)OID.DragonkillerNorth) != null || FirstTargetable((uint)OID.DragonkillerSouth) != null)
-            hints.Add("Fire the Dragonkiller cannons!");
+            hints.Add("드래곤킬러 대포를 발사하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

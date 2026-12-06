@@ -136,7 +136,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isBuffed)
         {
-            hints.Add($"Dispel {Module.PrimaryActor.Name} with Eerie Soundwave!");
+            hints.Add($"기묘한 음파로 {Module.PrimaryActor.Name}의 강화 효과를 해제하세요!");
         }
     }
 
@@ -144,7 +144,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isElectrocuted)
         {
-            hints.Add("Electrocution on you! Cleanse it with Exuviation.");
+            hints.Add("자신에게 감전이 걸렸습니다! 정화의 비약으로 해제하세요.");
         }
     }
 }

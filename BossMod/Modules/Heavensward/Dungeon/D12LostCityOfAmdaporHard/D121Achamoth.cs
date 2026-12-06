@@ -65,7 +65,7 @@ sealed class NeuroSquamaFacing(BossModule module) : Components.CastCounter(modul
     {
         if (_activation != default)
         {
-            hints.Add("Face a wall so your ghost's cone points outward!");
+            hints.Add("유령의 원뿔 공격이 바깥을 향하도록 벽을 바라보세요!");
         }
     }
 
@@ -110,7 +110,7 @@ sealed class ToxicCloud(BossModule module) : BossComponent(module)
             var c = _clouds[i];
             if (!c.IsDead && _targets.TryGetValue(c.InstanceID, out var target) && target == actor.InstanceID)
             {
-                hints.Add("Kite the toxic cloud away!");
+                hints.Add("독성 구름을 멀리 유도하세요!");
                 return;
             }
         }

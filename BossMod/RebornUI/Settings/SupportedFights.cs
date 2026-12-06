@@ -141,7 +141,7 @@ public sealed partial class ModuleViewer
         {
             action = enabled ? MaterialFilterAction.Enable : MaterialFilterAction.Disable;
         }
-        M3Tooltip.Hovered(anyEnabled != allEnabled ? $"Some modules in this {kind} are disabled. Click to enable all." : allEnabled ? $"Disable all modules in this {kind}." : $"Enable all modules in this {kind}.");
+        M3Tooltip.Hovered(anyEnabled != allEnabled ? $"이 {kind}의 일부 모듈이 비활성화되어 있습니다. 클릭하면 모두 활성화합니다." : allEnabled ? $"이 {kind}의 모든 모듈 비활성화" : $"이 {kind}의 모든 모듈 활성화");
 
         ImGui.SetCursorScreenPos(new(start.X + hit + M3.Space1, start.Y));
         var texture = GetIconWrap(icon);
@@ -238,7 +238,7 @@ public sealed partial class ModuleViewer
         {
             _moduleConfig.SetModulesEnabled(moduleOIDs, enabled);
         }
-        M3Tooltip.Hovered(anyEnabled != allEnabled ? "Some modules in this group are disabled. Click to enable all." : enabled ? "Disable all modules in this group." : "Enable all modules in this group.");
+        M3Tooltip.Hovered(anyEnabled != allEnabled ? "이 그룹의 일부 모듈이 비활성화되어 있습니다. 클릭하면 모두 활성화합니다." : enabled ? "이 그룹의 모든 모듈 비활성화" : "이 그룹의 모든 모듈 활성화");
         x += hit + M3.Space1;
 
         ImGui.SetCursorScreenPos(new(x, start.Y));
@@ -274,7 +274,7 @@ public sealed partial class ModuleViewer
         {
             _moduleConfig.SetModuleEnabled(mod.Info.PrimaryActorOID, moduleEnabled);
         }
-        M3Tooltip.Hovered(moduleEnabled ? "Disable this module." : "Enable this module.");
+        M3Tooltip.Hovered(moduleEnabled ? "이 모듈 비활성화" : "이 모듈 활성화");
 
         var x = start.X + hit + M3.Space1;
         ImGui.SetCursorScreenPos(new(x, start.Y));
@@ -319,7 +319,7 @@ public sealed partial class ModuleViewer
         if (ImGui.IsWindowHovered() && ImGui.IsMouseHoveringRect(textPos, hoverMax))
         {
             var description = GeneratedEnumMetadata.For(maturity).Attribute<PropertyDisplayAttribute>()?.Label ?? maturity.ToString();
-            M3Tooltip.Show($"Maturity: {description}\n{mod.HelpText.TrimEnd()}");
+            M3Tooltip.Show($"완성도: {description}\n{mod.HelpText.TrimEnd()}");
         }
 
         ImGui.SetCursorScreenPos(new(start.X, start.Y + height));

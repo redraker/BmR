@@ -17,7 +17,7 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_initialRoles[slot] != PlayerRole.None && NumCasts < 16)
-            hints.Add($"Next role: {RoleForNextTowers(slot)}", false);
+            hints.Add($"다음 역할: {RoleForNextTowers(slot)}", false);
 
         if (Towers.Count == 4)
         {
@@ -26,30 +26,30 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
             {
                 case PlayerRole.Defamation:
                     if (CountNearby(party, actor, 20f, PlayerRole.LocalTether, true) > 0)
-                        hints.Add("GTFO from others!");
+                        hints.Add("다른 플레이어에게서 떨어지세요!");
                     break;
                 case PlayerRole.RemoteTether:
                     if (CountNearby(party, actor, 20f, PlayerRole.Defamation) > 0)
-                        hints.Add("GTFO from defamation!");
+                        hints.Add("데포메이션 대상에게서 떨어지세요!");
                     if (CountNearby(party, actor, 5f, PlayerRole.Stack) != 1)
-                        hints.Add("Stay near one stack!");
+                        hints.Add("쉐어 대상 하나 가까이에 머무르세요!");
                     break;
                 case PlayerRole.Stack:
                     if (CountNearby(party, actor, 20f, PlayerRole.Defamation) > 0)
-                        hints.Add("GTFO from defamation!");
+                        hints.Add("데포메이션 대상에게서 떨어지세요!");
                     if (CountNearby(party, actor, 5f, PlayerRole.RemoteTether) != 1)
-                        hints.Add("Stay near one tether!");
+                        hints.Add("연결선 하나 가까이에 머무르세요!");
                     break;
                 case PlayerRole.LocalTether:
                     if (NumCasts < 12)
                     {
                         if (CountNearby(party, actor, 20f, PlayerRole.Defamation) != 1)
-                            hints.Add("Stay inside one defamation!");
+                            hints.Add("데포메이션 하나 안에 머무르세요!");
                     }
                     else
                     {
                         if (CountNearby(party, actor, 20f, PlayerRole.Defamation) > 0)
-                            hints.Add("GTFO from defamation!");
+                            hints.Add("데포메이션 대상에게서 떨어지세요!");
                         // TODO: they don't have to share the stack, right?
                     }
                     break;
@@ -60,7 +60,7 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
             if (PendingRot(slot))
             {
                 if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, 5))
-                    hints.Add("GTFO from raid!");
+                    hints.Add("파티에서 멀리 떨어지세요!");
             }
             else
             {
@@ -69,7 +69,7 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
                 {
                     if (PendingRot(s) && p.Position.InCircle(actor.Position, 5f))
                     {
-                        hints.Add("GTFO from rots!");
+                        hints.Add("부패 대상에게서 떨어지세요!");
                         break;
                     }
                 }
@@ -82,7 +82,7 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_defamationTowerColor != TowerColor.None && NumCasts < 16)
-            hints.Add($"Defamation color: {_defamationTowerColor}");
+            hints.Add($"데포메이션 색상: {_defamationTowerColor}");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

@@ -383,7 +383,7 @@ public abstract unsafe class PacketDecoder
                         craftingNode.AddChild($"Step #{cp->OpAdvanceStep.StepIndex}, condition={cp->OpAdvanceStep.Condition} ({cp->OpAdvanceStep.ConditionParam}), delta-cp={cp->OpAdvanceStep.DeltaCP}");
                         craftingNode.AddChild($"Action: {cp->OpAdvanceStep.LastActionId} '{actionName}' ({((cp->OpAdvanceStep.Flags & EventPlayN.PayloadCrafting.StepFlags.LastActionSucceeded) != 0 ? "succeeded" : "failed")})");
                         craftingNode.AddChild($"Progress: {cp->OpAdvanceStep.CurProgress} (delta={cp->OpAdvanceStep.DeltaProgress})");
-                        craftingNode.AddChild($"Quality: {cp->OpAdvanceStep.CurQuality} (delta={cp->OpAdvanceStep.DeltaQuality}, hq={cp->OpAdvanceStep.HQChance}, u38={cp->OpAdvanceStep.u38})");
+                        craftingNode.AddChild($"완성도: {cp->OpAdvanceStep.CurQuality} (delta={cp->OpAdvanceStep.DeltaQuality}, hq={cp->OpAdvanceStep.HQChance}, u38={cp->OpAdvanceStep.u38})");
                         craftingNode.AddChild($"Durability: {cp->OpAdvanceStep.CurDurability} (delta={cp->OpAdvanceStep.DeltaDurability})");
                         craftingNode.AddChild($"Flags: {cp->OpAdvanceStep.Flags}");
                         craftingNode.AddChild($"u44: {cp->OpAdvanceStep.u44}");

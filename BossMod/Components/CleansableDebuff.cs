@@ -64,18 +64,18 @@ public abstract class CleansableDebuff(BossModule module, uint statusID, string 
             {
                 if (!(actor.Role == Role.Healer || actor.Class == Class.BRD))
                 {
-                    hints.Add($"You were {Adjective}! Get cleansed fast.");
+                    hints.Add($"{Adjective} 상태입니다! 빠르게 해제하세요.");
                 }
                 else
                 {
-                    hints.Add($"Cleanse yourself! ({Noun}).");
+                    hints.Add($"자신의 상태 이상을 해제하세요! ({Noun})");
                 }
             }
             else if (actor.Role == Role.Healer || actor.Class == Class.BRD)
             {
                 for (var i = 0; i < count; ++i)
                 {
-                    hints.Add($"Cleanse {_affected[i].Name}! ({Noun})");
+                    hints.Add($"{_affected[i].Name}의 상태 이상을 해제하세요! ({Noun})");
                 }
             }
         }

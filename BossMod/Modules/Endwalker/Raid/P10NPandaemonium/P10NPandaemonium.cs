@@ -90,7 +90,7 @@ sealed class HarrowingHell(BossModule module) : Components.CastCounter(module, (
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_active)
-            hints.Add("8x raidwide, then knockback");
+            hints.Add("전체 공격 8회 후 넉백");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -216,7 +216,7 @@ sealed class Silkspit(BossModule module) : Components.UniformStackSpread(module,
     {
         base.AddHints(slot, actor, hints);
         if (IsSpreadTarget(actor) && AnyPointInRadius(actor.Position))
-            hints.Add("GTFO from web points!");
+            hints.Add("거미줄 표시에서 벗어나세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -292,9 +292,9 @@ sealed class WebLines(BossModule module) : Components.GenericAOEs(module, defaul
     {
         base.AddHints(slot, actor, hints);
         if (Held(actor))
-            hints.Add("Wait for someone to break your web", false);
+            hints.Add("누군가 거미줄을 끊어줄 때까지 기다리세요", false);
         else if (FirstHeld() is { } held)
-            hints.Add($"Run through the web to free {held.Name}", false);
+            hints.Add($"거미줄을 지나 {held.Name}님을 풀어주세요", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

@@ -278,7 +278,7 @@ sealed class DarkAndLight(BossModule module) : BossComponent(module)
             return;
         var (center, radius) = SigilAt(_side[slot]);
         var inside = actor.Position.InCircle(center, radius - SafeMargin);
-        hints.Add(_side[slot] < 0 ? "Stand in the west (light) circle!" : "Stand in the east (dark) circle!", !inside);
+        hints.Add(_side[slot] < 0 ? "서쪽(빛) 원 안에 서세요!" : "동쪽(어둠) 원 안에 서세요!", !inside);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

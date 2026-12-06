@@ -348,10 +348,10 @@ sealed class WhatreYouBuying(BossModule module) : Components.GenericAOEs(module)
         {
             var delta = data.required - data.current;
             if (delta <= 0)
-                hints.Add("Deliver the coins!", false);
+                hints.Add("동전을 전달하세요!", false);
             else
             {
-                hints.Add($"Fetch {delta} more coin{(delta == 1 ? "" : "s")}!");
+                hints.Add($"동전 {delta}개를 더 가져오세요!");
             }
         }
     }

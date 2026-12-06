@@ -157,7 +157,7 @@ sealed class BossHitbox(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_active && actor.FindStatus((uint)SID.OutOfTheAction) != null)
-            hints.Add("Stand inside boss hitbox to use actions!");
+            hints.Add("기술을 사용하려면 보스의 공격 범위 안에 들어가세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

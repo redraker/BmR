@@ -1,29 +1,30 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class PLDConfig : ConfigNode
 {
-    [PropertyDisplay("Prevent use of 'Holy Spirit' too early when in pre-pull")]
+    [PropertyDisplay("풀링 전에 '성령'을 너무 일찍 사용하지 않음")]
     public bool ForbidEarlyHolySpirit = true;
 
-    [PropertyDisplay("Prevent use of 'Shield Lob' too early when in pre-pull (if Holy Spirit is not unlocked)")]
+    [PropertyDisplay("풀링 전에 '방패 던지기'를 너무 일찍 사용하지 않음 (성령을 습득하지 않은 경우)")]
     public bool ForbidEarlyShieldLob = true;
 
     public enum WingsBehavior : uint
     {
-        [PropertyDisplay("Game default (character-relative, backwards)")]
+        [PropertyDisplay("게임 기본값 (캐릭터 기준, 뒤쪽)")]
         Default = 0,
 
-        [PropertyDisplay("Character-relative, forwards")]
+        [PropertyDisplay("캐릭터 기준, 앞쪽")]
         CharacterForward = 1,
 
-        [PropertyDisplay("Camera-relative, backwards")]
+        [PropertyDisplay("카메라 기준, 뒤쪽")]
         CameraBackward = 2,
 
-        [PropertyDisplay("Camera-relative, forwards")]
+        [PropertyDisplay("카메라 기준, 앞쪽")]
         CameraForward = 3,
     }
 
-    [PropertyDisplay("Passage of Arms direction")]
+    [PropertyDisplay("무기 기술의 방향")]
     public WingsBehavior Wings = WingsBehavior.Default;
 }
+

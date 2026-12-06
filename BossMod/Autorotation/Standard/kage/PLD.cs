@@ -50,7 +50,7 @@ public sealed class KagePLD(RotationModuleManager manager, Actor player) : KageS
         Knockback,
         [Option("Use in rotation, gap close and knockback", Targets = ActionTargets.Hostile)]
         Both,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -70,7 +70,7 @@ public sealed class KagePLD(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Spend Oath at 95+ while being hit")]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 

@@ -280,7 +280,7 @@ sealed class HeartOfTural : Components.SimpleAOEs
         {
             return;
         }
-        hints.Add("Wait in safe area!", !Casters.Ref(0).Check(actor.Position));
+        hints.Add("안전 지대에서 대기하세요!", !Casters.Ref(0).Check(actor.Position));
     }
 }
 

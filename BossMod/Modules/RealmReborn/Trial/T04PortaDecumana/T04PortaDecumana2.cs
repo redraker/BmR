@@ -56,7 +56,7 @@ sealed class AethericBoom(BossModule module) : Components.SimpleKnockbacks(modul
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (Casters.Count > 0)
-            hints.Add("Prepare to soak the orbs!");
+            hints.Add("구슬 기믹에 대비하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -92,7 +92,7 @@ sealed class Aetheroplasm(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (GetOrbs(Module).Count != 0)
-            hints.Add("Soak the orbs!");
+            hints.Add("구슬 기믹을 처리하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

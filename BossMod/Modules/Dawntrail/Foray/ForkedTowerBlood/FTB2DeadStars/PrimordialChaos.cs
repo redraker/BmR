@@ -106,7 +106,7 @@ sealed class PrimordialChaos(BossModule module) : Components.GenericAOEs(module)
     {
         if (slot < PartyState.MaxPartySize && playerTemperatures[slot] != 0 && _aoesPerPlayer[slot] is var aoe && aoe != default)
         {
-            hints.Add("Get hit by AOE of correct temperature!", !aoe[0].Check(actor.Position));
+            hints.Add("알맞은 온도의 장판을 맞으세요!", !aoe[0].Check(actor.Position));
         }
         else
         {

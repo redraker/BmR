@@ -74,7 +74,7 @@ sealed class Buffet(BossModule module) : Components.GenericKnockback(module, (ui
         base.AddHints(slot, actor, hints);
         if (target == actor)
         {
-            hints.Add("Bait away!");
+            hints.Add("떨어져서 유도하세요!");
         }
     }
 

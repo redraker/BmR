@@ -153,7 +153,7 @@ sealed class SpearpointPushBait(BossModule module) : Components.GenericBaitAway(
         var count = baits.Count;
         if (count != 0)
         {
-            hints.Add("Bait away at marked spot!");
+            hints.Add("표식된 위치에서 장판을 유도하세요!");
         }
     }
 }

@@ -81,7 +81,7 @@ sealed class QuicksandDoubleStylePaintBomb(BossModule module) : BossComponent(mo
     {
         if (Targets[slot])
         {
-            hints.Add("Place bomb inside quicksand");
+            hints.Add("폭탄을 유사 안에 설치하세요.");
         }
     }
 }
@@ -124,7 +124,7 @@ sealed class QuicksandDoubleStyleHeavenBomb(BossModule module) : Components.Gene
         if (movements.Length != 0)
         {
             ref var m = ref movements[0];
-            hints.Add("Aim bomb into quicksand!", DestinationUnsafe(slot, actor, m.to));
+            hints.Add("폭탄을 유사 안으로 유도하세요!", DestinationUnsafe(slot, actor, m.to));
         }
     }
 

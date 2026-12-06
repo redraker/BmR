@@ -98,7 +98,7 @@ sealed class WideningNarrowingWitchHuntBait(BossModule module) : Components.Gene
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (CurMechanic != Mechanic.None)
-            hints.Add($"Next bait: {CurMechanic}");
+            hints.Add($"다음 장판 유도: {CurMechanic}");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

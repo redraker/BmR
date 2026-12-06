@@ -37,7 +37,7 @@ class DeathSentence(BossModule module) : Components.CastCounter(module, (uint)AI
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Next death sentence in ~{(NextCastStart - WorldState.CurrentTime).TotalSeconds:f1}s");
+        hints.Add($"다음 죽음의 선고까지 약 {(NextCastStart - WorldState.CurrentTime).TotalSeconds:f1}초");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

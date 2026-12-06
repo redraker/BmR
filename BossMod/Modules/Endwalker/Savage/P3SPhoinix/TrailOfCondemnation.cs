@@ -15,7 +15,7 @@ sealed class TrailOfCondemnation(BossModule module) : BossComponent(module)
         {
             if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _aoeRadius))
             {
-                hints.Add("Spread!");
+                hints.Add("산개하세요!");
             }
         }
         else
@@ -32,11 +32,11 @@ sealed class TrailOfCondemnation(BossModule module) : BossComponent(module)
             }
             if (numStacked != 1)
             {
-                hints.Add("Stack in pairs!");
+                hints.Add("2인 쉐어하세요!");
             }
             else if (!goodPair)
             {
-                hints.Add("Incorrect pairing!");
+                hints.Add("잘못된 짝입니다!");
             }
         }
     }

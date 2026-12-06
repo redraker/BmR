@@ -23,12 +23,12 @@ sealed class Hints(Stage17Act1 module) : BossComponent(module)
         var primary = Module.PrimaryActor;
         if (!primary.IsDeadOrDestroyed)
         {
-            hints.Add($"{primary.Name} counters magical damage!");
+            hints.Add($"{primary.Name}은(는) 마법 피해로 공략하세요!");
         }
 
         if (module.RightClaw is Actor rightclaw && !rightclaw.IsDeadOrDestroyed)
         {
-            hints.Add($"{rightclaw.Name} counters physical damage!");
+            hints.Add($"{rightclaw.Name}은(는) 물리 피해로 공략하세요!");
         }
     }
 }

@@ -119,7 +119,7 @@ sealed class CitadelSiegeHint(BossModule module) : Components.GenericAOEs(module
     {
         if (active && actor.PosRot.X > 780f)
         {
-            hints.Add("Go towards edge to escape platform!", false);
+            hints.Add("발판을 벗어나려면 가장자리로 이동하세요!", false);
         }
     }
 

@@ -36,12 +36,12 @@ sealed class ReplayTimelineWindow : UIWindow
 
     public override void Draw()
     {
-        if (ImGui.Button("Config"))
+        if (ImGui.Button("설정"))
         {
             ImGui.OpenPopup("config");
         }
         ImGui.SameLine();
-        if (ImGui.Button($"Save {(_colPlayers.AnyPlanModified ? "all changes" : "(no changes)")}"))
+        if (ImGui.Button($"저장 {(_colPlayers.AnyPlanModified ? "모든 변경 사항 저장" : "(변경 사항 없음)")}"))
         {
             _colPlayers.SaveAll();
         }

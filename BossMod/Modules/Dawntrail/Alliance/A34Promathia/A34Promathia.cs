@@ -184,7 +184,7 @@ sealed class FalseGenesis(BossModule module) : BossComponent(module)
                 return;
             }
         }
-        hints.Add("Move to platform spawn!");
+        hints.Add("발판이 생성될 위치로 이동하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

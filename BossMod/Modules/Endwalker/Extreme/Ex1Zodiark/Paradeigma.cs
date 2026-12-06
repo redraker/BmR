@@ -28,13 +28,13 @@ sealed class Paradeigma(BossModule module) : BossComponent(module)
         for (var i = 0; i < _behemoths.Count && !inBirdBehemoth; ++i)
             inBirdBehemoth = _behemothAOE.Check(pos, RotatedPosition(_behemoths[i]));
         if (inBirdBehemoth)
-            hints.Add("GTFO from bird/behemoth aoe!");
+            hints.Add("새/베히모스 장판에서 벗어나세요!");
         for (var i = 0; i < _snakes.Count; ++i)
         {
             var (p, r) = RotatedPosRot(_snakes[i]);
             if (_snakeAOE.Check(pos, p, r))
             {
-                hints.Add("GTFO from snake aoe!");
+                hints.Add("뱀 장판에서 벗어나세요!");
                 break;
             }
         }
@@ -42,7 +42,7 @@ sealed class Paradeigma(BossModule module) : BossComponent(module)
         {
             if (InFireAOE(_fireLine[i], pos))
             {
-                hints.Add("GTFO from fire aoe!");
+                hints.Add("화염 장판에서 벗어나세요!");
                 break;
             }
         }

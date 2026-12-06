@@ -17,13 +17,13 @@ sealed class Garuda(BossModule module) : BossComponent(module)
         {
             var adjPos = _vulcanBurstImminent ? Arena.ClampToBounds(Components.GenericKnockback.AwayFromSource(actor.Position, _mistralSong, 30)) : actor.Position;
             if (_aoeMistralSong.Check(adjPos, _mistralSong))
-                hints.Add("GTFO from aoe!");
+                hints.Add("장판에서 벗어나세요!");
         }
 
         if (_eots != null)
-            hints.Add("Stand near inner edge", _aoeEOTS.Check(actor.Position, _eots));
+            hints.Add("안쪽 가장자리에 서세요", _aoeEOTS.Check(actor.Position, _eots));
         else if (_aoeGeocrush.Check(actor.Position, _geocrush))
-            hints.Add("Go to edge!");
+            hints.Add("가장자리로 이동하세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

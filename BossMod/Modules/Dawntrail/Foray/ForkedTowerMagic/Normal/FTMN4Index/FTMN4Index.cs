@@ -61,7 +61,7 @@ sealed class Bombs(BossModule module) : Components.Adds(module, (uint)OID.Summon
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Kill the Bombs!");
+            hints.Add("폭탄을 처치하세요!");
         }
     }
 

@@ -15,11 +15,11 @@ public sealed class StateMachineWindow : UIWindow
 
     public override void Draw()
     {
-        if (ImGui.CollapsingHeader("Settings"))
+        if (ImGui.CollapsingHeader("설정"))
         {
-            ImGui.Checkbox("Draw unnamed nodes", ref _col.DrawUnnamedNodes);
-            ImGui.Checkbox("Draw tankbuster nodes only", ref _col.DrawTankbusterNodesOnly);
-            ImGui.Checkbox("Draw raidwide nodes only", ref _col.DrawRaidwideNodesOnly);
+            ImGui.Checkbox("이름 없는 노드 표시", ref _col.DrawUnnamedNodes);
+            ImGui.Checkbox("탱크 버스터 노드만 표시", ref _col.DrawTankbusterNodesOnly);
+            ImGui.Checkbox("광역 공격 노드만 표시", ref _col.DrawRaidwideNodesOnly);
         }
 
         _timeline.CurrentTime = null;

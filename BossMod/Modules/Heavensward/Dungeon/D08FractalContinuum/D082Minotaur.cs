@@ -93,7 +93,7 @@ sealed class OneOneOneOneTonzeSwing(BossModule module) : BossComponent(module)
         {
             if (_incubators[i].IsTargetable)
             {
-                hints.Add("Use an incubator to stun the boss!");
+                hints.Add("부화기를 사용해 보스를 기절시키세요!");
                 return;
             }
         }

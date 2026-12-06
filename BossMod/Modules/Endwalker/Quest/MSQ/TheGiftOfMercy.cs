@@ -23,7 +23,7 @@ public enum AID : uint
     FulminousTorment = 26685, // Boss->FordolaLupis, 5.0s cast, single-target
     FulminousTormentHit = 26686, // Helper->FordolaLupis, no cast, single-target, applies esunable Electrocution
     LethalLevin = 26689, // Boss->self, 5.0s cast, single-target
-    LethalLevinStack = 26690, // Helper->FordolaLupis, 5.0s cast, range 6 circle stack
+    LethalLevinStack = 26690, // Helper->FordolaLupis, 5.0s cast, range 6 circle 쉐어
     Shock = 26691, // Boss->self, 6.0s cast, single-target
     ShockTower = 26692, // Helper->self, 7.0s cast, range 4 circle tower
     Electrify = 26693, // Helper->self, no cast, range 40 circle, unsoaked tower
@@ -63,7 +63,7 @@ sealed class Electrocution(BossModule module) : BossComponent(module)
         {
             if (party[i].FindStatus((uint)SID.Electrocution) != null)
             {
-                hints.Add("Esuna Fordola!");
+                hints.Add("포르돌라에게 에스나를 사용하세요!");
                 return;
             }
         }

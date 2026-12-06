@@ -194,7 +194,7 @@ sealed class PetrifyingRegardBait(BossModule module) : Components.BaitAwayIcon(m
             return;
         }
 
-        hints.Add("Avoid hitting LamiaPieces with the bait, while hitting the CyclopsPieces");
+        hints.Add("유도 공격으로 라미아 조각은 피하고 사이클롭스 조각을 맞히세요");
     }
 }
 

@@ -168,7 +168,7 @@ sealed class Steelstrike(BossModule module) : Components.GenericAOEs(module)
     {
         if (nextRaidwide is bool next)
         {
-            hints.Add(!next ? "Next raidwide: Fire" : "Next raidwide: Ice");
+            hints.Add(!next ? "다음 전체 공격: 화염" : "다음 전체 공격: 얼음");
         }
     }
 
@@ -179,11 +179,11 @@ sealed class Steelstrike(BossModule module) : Components.GenericAOEs(module)
         {
             if (soulOfIce[slot] && next)
             {
-                hints.Add("Get hit by a fire blade!");
+                hints.Add("화염 칼날에 맞으세요!");
             }
             else if (soulOfFire[slot] && !next)
             {
-                hints.Add("Get hit by a single ice blade!");
+                hints.Add("얼음 칼날 하나에 맞으세요!");
             }
         }
     }
@@ -383,7 +383,7 @@ sealed class ThermalDivideSides(BossModule module) : Components.GenericAOEs(modu
                 break;
             }
         }
-        hints.Add("Go to safe side!", isRisky);
+        hints.Add("안전한 쪽으로 이동하세요!", isRisky);
     }
 }
 

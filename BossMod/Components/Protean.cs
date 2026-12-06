@@ -21,7 +21,7 @@ public abstract class GenericProtean(BossModule module, uint aid, AOEShape shape
         {
             if (target != actor && IsPlayerClipped(source, target, actor))
             {
-                hints.Add("GTFO from protean!");
+                hints.Add("개인 표식 공격 범위에서 벗어나세요!");
                 break;
             }
         }

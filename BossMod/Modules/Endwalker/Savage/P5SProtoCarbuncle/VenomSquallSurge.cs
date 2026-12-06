@@ -17,18 +17,18 @@ sealed class VenomSquallSurge(BossModule module) : BossComponent(module)
         {
             case Mechanic.Rain:
                 if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radius))
-                    hints.Add("Spread!");
+                    hints.Add("산개하세요!");
                 break;
             case Mechanic.Pool:
                 if (Raid.WithoutSlot(false, true, true).CountInRadius(actor.Position, _radius, Role.Healer) != 1)
-                    hints.Add("Stack with healer!");
+                    hints.Add("힐러와 쉐어하세요!");
                 break;
         }
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add(_reverse ? "Order: stack -> mid -> spread" : "Order: spread -> mid -> stack");
+        hints.Add(_reverse ? "순서: 쉐어 → 중앙 → 산개" : "순서: 산개 → 중앙 → 쉐어");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor) => NextMechanic == Mechanic.Pool && player.Role == Role.Healer ? PlayerPriority.Interesting : PlayerPriority.Irrelevant;

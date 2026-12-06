@@ -74,7 +74,7 @@ sealed class DivineMist(BossModule module) : Components.Adds(module, (uint)OID.D
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Kill the Divine Mist first!");
+            hints.Add("신성한 안개를 먼저 처치하세요!");
         }
     }
 }
@@ -85,7 +85,7 @@ sealed class DivineGale(BossModule module) : Components.Adds(module, (uint)OID.D
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Kill the Divine Gales to remove Windwall!");
+            hints.Add("바람 장벽을 해제하려면 신성한 돌풍을 처치하세요!");
         }
     }
 

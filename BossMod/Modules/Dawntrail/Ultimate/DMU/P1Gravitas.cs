@@ -71,13 +71,13 @@ sealed class Gravitas(BossModule module) : Components.UniformStackSpread(module,
 
         if (Stacks.Count != 0)
         {
-            hints.Add(side == P1GravitasData.Side.NORTH ? "Stack NORTH for puddles" : "Stack SOUTH for puddles", false);
+            hints.Add(side == P1GravitasData.Side.NORTH ? "북쪽에서 웅덩이 쉐어" : "남쪽에서 웅덩이 쉐어", false);
             return;
         }
 
         if (Spreads.Count != 0)
         {
-            hints.Add(spreadTethers[slot] ? "Spread (G1 Left / G2 Right)" : "Stay Center", false);
+            hints.Add(spreadTethers[slot] ? "산개 (1그룹 왼쪽 / 2그룹 오른쪽)" : "중앙에 머무르세요", false);
         }
     }
 
@@ -409,7 +409,7 @@ sealed class GravitasPuddles : Components.PersistentInvertibleVoidzone
 
         if (hasMatching)
         {
-            hints.Add(soakNorth ? "Soak NORTH puddles!" : "Soak SOUTH puddles!", !inside);
+            hints.Add(soakNorth ? "북쪽 웅덩이를 밟으세요!" : "남쪽 웅덩이를 밟으세요!", !inside);
         }
     }
 

@@ -247,7 +247,7 @@ sealed class RushingRumbleRampage(BossModule module) : Components.GenericAOEs(mo
         {
             return;
         }
-        hints.Add("Follow the charge!");
+        hints.Add("돌진 공격을 따라가세요!");
     }
 }
 

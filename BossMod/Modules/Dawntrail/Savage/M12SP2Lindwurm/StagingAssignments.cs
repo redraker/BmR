@@ -301,7 +301,7 @@ abstract class StagingAssignment<TRole>(
 
         var p = PlayersBySlot[slot];
         if (p != null)
-            yield return $"Position: {p.Clock}, role: {RoleReadable(p.WantedRole)}";
+            yield return $"위치: {p.Clock}, role: {RoleReadable(p.WantedRole)}";
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -334,10 +334,10 @@ abstract class StagingAssignment<TRole>(
         }
 
         if (correctExists)
-            hints.Add("Grab correct tether!");
+            hints.Add("올바른 줄을 잡으세요!");
 
         if (wrongGrab)
-            hints.Add("Pass tether!");
+            hints.Add("줄을 넘기세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

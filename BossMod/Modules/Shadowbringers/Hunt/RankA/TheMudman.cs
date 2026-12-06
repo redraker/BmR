@@ -26,7 +26,7 @@ class GravityForce(BossModule module) : Components.BaitAwayCast(module, (uint)AI
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away or interrupt!");
+            hints.Add("떨어져서 유도하거나 시전을 차단하세요!");
         }
     }
 }

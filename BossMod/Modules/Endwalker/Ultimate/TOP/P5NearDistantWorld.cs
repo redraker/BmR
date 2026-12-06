@@ -27,7 +27,7 @@ abstract class NearDistantWorld(BossModule module) : Components.GenericStackSpre
         base.AddHints(slot, actor, hints);
 
         if (_risky[slot])
-            hints.Add("Avoid baiting jump!");
+            hints.Add("유도 도약을 피하세요!");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

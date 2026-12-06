@@ -17,30 +17,30 @@ internal static class AIControls
     {
         if (ai.Beh == null)
         {
-            return ("Off", null);
+            return ("꺼짐", null);
         }
 
         if (_config.ForbidMovement)
         {
-            return ("On, movement paused", M3Severity.Warning);
+            return ("켜짐, 이동 일시 정지", M3Severity.Warning);
         }
 
         if (_config.MovementMode == AIMovementMode.PositionalOnly)
         {
-            return ("On, positional only", M3Severity.Success);
+            return ("켜짐, 방향 맞춤 전용", M3Severity.Success);
         }
 
         if (ai.MasterSlot == PartyState.PlayerSlot)
         {
-            return ("On, following you", M3Severity.Success);
+            return ("켜짐, 플레이어 추적 중", M3Severity.Success);
         }
 
         var master = ai.WorldState.Party[ai.MasterSlot];
-        return (master != null ? $"On, following {master.Name} (slot {ai.MasterSlot + 1})" : "On", M3Severity.Success);
+        return (master != null ? $"켜짐, {master.Name} 추적 중 (슬롯 {ai.MasterSlot + 1})" : "켜짐", M3Severity.Success);
     }
 
     public static string ShortStatus(AIManager ai)
-        => ai.Beh == null ? "Off" : _config.ForbidMovement ? "Paused" : _config.MovementMode == AIMovementMode.PositionalOnly ? "Positional" : "On";
+        => ai.Beh == null ? "꺼짐" : _config.ForbidMovement ? "일시 정지" : _config.MovementMode == AIMovementMode.PositionalOnly ? "방향 맞춤 전용" : "켜짐";
 
     public static void SetEnabled(AIManager ai, bool enabled)
     {
@@ -58,11 +58,11 @@ internal static class AIControls
     {
         if (slot == PartyState.PlayerSlot)
         {
-            return $"Slot {slot + 1}: You";
+            return $"슬롯 {slot + 1}: 나";
         }
 
         var name = ws.Party[slot]?.Name;
-        return name == null ? $"Slot {slot + 1}: empty" : $"Slot {slot + 1}: {name}";
+        return name == null ? $"슬롯 {slot + 1}: 비어 있음" : $"슬롯 {slot + 1}: {name}";
     }
 
     public static int FollowedSlot(AIConfig config)
@@ -113,8 +113,8 @@ internal static class AIControls
     public static void EnabledRow(AIManager ai, bool showStatus)
     {
         var on = ai.Beh != null;
-        var supporting = !showStatus ? null : on ? Status(ai).Text : "Turn on to start following the selected party member. Also /bmrai on, or click the entry in the server info bar.";
-        if (M3Widgets.RowSwitch("Automovement###ai_enabled", ref on, supporting))
+        var supporting = !showStatus ? null : on ? Status(ai).Text : "선택한 파티원을 따라가려면 켜세요. /bmrai on 명령을 사용하거나 서버 정보 표시줄의 항목을 클릭해도 됩니다.";
+        if (M3Widgets.RowSwitch("자동 이동###ai_enabled", ref on, supporting))
         {
             SetEnabled(ai, on);
         }
@@ -123,7 +123,7 @@ internal static class AIControls
     public static void PresetRow(AIManager ai, string? supporting)
     {
         var (names, index) = PresetChoices(ai);
-        if (M3Widgets.RowCombo("AI autorotation preset###ai_preset", ref index, names, supporting, search: names.Count > 12))
+        if (M3Widgets.RowCombo("AI 자동 전투 프리셋###ai_preset", ref index, names, supporting, search: names.Count > 12))
         {
             SelectPreset(ai, names, index);
         }
@@ -132,7 +132,7 @@ internal static class AIControls
     public static void ClassicPresetCombo(AIManager ai)
     {
         var (names, index) = PresetChoices(ai);
-        if (ImGui.Combo("AI autorotation preset###ai_preset", ref index, [.. names], names.Count))
+        if (ImGui.Combo("AI 자동 전투 프리셋###ai_preset", ref index, [.. names], names.Count))
         {
             SelectPreset(ai, names, index);
         }
@@ -144,7 +144,7 @@ internal static class AIControls
         var current = _config.AIAutorotPresetName;
         var count = presets.Count;
         List<string> names = [with(count + 2)];
-        names.Add("None");
+        names.Add("없음");
         var index = 0;
         for (var i = 0; i < count; ++i)
         {

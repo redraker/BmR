@@ -147,7 +147,7 @@ sealed class DryIceBait(BossModule module) : Components.BaitAwayIcon(module, new
     {
         base.AddHints(slot, actor, hints);
         if (ActiveBaitsOn(actor).Count != 0 && (actor.Position - Arena.Center).LengthSq() < 16 * 16)
-            hints.Add("Drop ice at the edge!");
+            hints.Add("얼음 장판을 가장자리에 유도하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -302,7 +302,7 @@ sealed class ThinIce(BossModule module) : Components.GenericKnockback(module)
     {
         if (SlideDistance(actor) <= 0)
             return;
-        hints.Add("Slippery floor", false);
+        hints.Add("미끄러운 바닥", false);
         base.AddHints(slot, actor, hints);
     }
 }

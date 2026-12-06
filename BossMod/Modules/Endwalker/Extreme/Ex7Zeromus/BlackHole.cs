@@ -22,7 +22,7 @@ sealed class BlackHole(BossModule module) : BossComponent(module)
                 var p = party[i];
                 if (p != actor && p.Position.InCircle(actor.Position, _startingRadius))
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("파티에서 멀리 떨어지세요!");
                     break;
                 }
             }
@@ -30,7 +30,7 @@ sealed class BlackHole(BossModule module) : BossComponent(module)
         else if (Baiter != null)
         {
             if (actor.Position.InCircle(Baiter.Position, _startingRadius))
-                hints.Add("GTFO from black hole baiter!");
+                hints.Add("블랙홀 유도 대상에게서 떨어지세요!");
         }
     }
 

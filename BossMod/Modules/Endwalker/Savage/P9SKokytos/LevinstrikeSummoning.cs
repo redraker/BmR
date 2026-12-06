@@ -116,7 +116,7 @@ sealed class LevinstrikeSummoningShock(BossModule module) : Components.GenericAO
             var inTower = actor.Position.InCircle(_explodeOrder[NumTowers], 3f);
             var shouldSoak = _soakerOrder[NumTowers] == actor;
             if (shouldSoak != inTower)
-                hints.Add(shouldSoak ? "Soak the tower!" : "GTFO from tower!");
+                hints.Add(shouldSoak ? "기둥을 밟으세요!" : "기둥에서 벗어나세요!");
         }
 
         base.AddHints(slot, actor, hints);

@@ -103,7 +103,7 @@ sealed class EliteOnmitsuClone(BossModule module) : Components.Adds(module, (uin
     {
         if (ActiveActorsCount != 0)
         {
-            hints.Add("Kill the clones quickly!");
+            hints.Add("분신을 빠르게 처치하세요!");
         }
     }
 }

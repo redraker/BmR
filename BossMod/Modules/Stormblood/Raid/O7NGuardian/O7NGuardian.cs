@@ -137,7 +137,7 @@ sealed class PreyMarker(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_until > WorldState.CurrentTime)
-            hints.Add("Prey. Incoming damage and dot.");
+            hints.Add("표식 대상입니다. 피해와 지속 피해가 들어옵니다.");
     }
 }
 
@@ -263,7 +263,7 @@ sealed class DemonPads(BossModule module) : BossComponent(module)
             if (actor.Position.InCircle(_pads[i], SoakerRadius))
                 return;
         }
-        hints.Add("Seal the pad");
+        hints.Add("발판을 봉인하세요.");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -342,7 +342,7 @@ sealed class Bombs(BossModule module) : BossComponent(module)
             if (_brightX.TryGetValue(b.InstanceID, out var x) && actor.Position.InCircle(Wire(b, x), Radius))
                 return;
         }
-        hints.Add("Defuse the brighter wire");
+        hints.Add("더 밝게 빛나는 전선을 해제하세요.");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

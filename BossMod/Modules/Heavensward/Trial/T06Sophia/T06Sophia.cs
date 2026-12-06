@@ -225,7 +225,7 @@ sealed class Pairs(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if ((_players1 | _players2)[slot] && AtRisk(slot, actor))
-            hints.Add("Stack with opposite color!");
+            hints.Add("반대 색상 대상과 함께 모이세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

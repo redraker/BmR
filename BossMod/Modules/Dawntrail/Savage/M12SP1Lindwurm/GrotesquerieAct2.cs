@@ -241,9 +241,9 @@ sealed class GrotesquerieAct2(BossModule module) : Components.GenericTowers(modu
             return;
 
         var towerNum = (spawnIndex % 4) + 1;
-        var towerType = spawnIndex < 4 ? "Boss" : "Chain";
+        var towerType = spawnIndex < 4 ? "보스" : "사슬";
 
-        hints.Add($"Soak {towerType} Tower #{towerNum}", false);
+        hints.Add($"{towerType} 탑 #{towerNum}을 처리하세요.", false);
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

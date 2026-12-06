@@ -79,7 +79,7 @@ sealed class Intemperance(BossModule module) : BossComponent(module)
         }
         if (inDelimiter)
         {
-            hints.Add("GTFO from delimiter!");
+            hints.Add("구분선에서 벗어나세요!");
         }
         else
         {
@@ -89,12 +89,12 @@ sealed class Intemperance(BossModule module) : BossComponent(module)
                 var expectedCell = NumExplosions == 1 ? Position2(_playerAssignment[slot]) : Position3(_playerAssignment[slot]);
                 if (actorCell != expectedCell)
                 {
-                    hints.Add("Go to assigned cell!");
+                    hints.Add("지정된 칸으로 이동하세요!");
                 }
             }
             else if (AnyoneElseInCell(actor, actorCell))
             {
-                hints.Add("Stand in own cell!");
+                hints.Add("자신의 칸에 서세요!");
             }
         }
     }
@@ -108,7 +108,7 @@ sealed class Intemperance(BossModule module) : BossComponent(module)
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Order: {_curState}, pattern: {_pattern}.");
+        hints.Add($"순서: {_curState}, 패턴: {_pattern}.");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

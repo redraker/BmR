@@ -22,19 +22,19 @@ sealed class Ania(BossModule module) : BossComponent(module)
                 var p = party[i];
                 if (p != actor && p.Position.InCircle(actor.Position, _aoeRadius))
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("파티에서 멀리 떨어지세요!");
                     break;
                 }
             }
             if (Module.PrimaryActor.TargetID == _target.InstanceID)
-                hints.Add("Pass aggro!");
+                hints.Add("적개심을 넘기세요!");
         }
         else
         {
             if (actor.Position.InCircle(_target.Position, _aoeRadius))
-                hints.Add("GTFO from tank!");
+                hints.Add("탱커에게서 떨어지세요!");
             if (actor.Role == Role.Tank && Module.PrimaryActor.TargetID != actor.InstanceID)
-                hints.Add("Taunt!");
+                hints.Add("도발하세요!");
         }
     }
 

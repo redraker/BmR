@@ -51,7 +51,7 @@ sealed class Phase2InnerCells(BossModule module) : Components.GenericAOEs(module
         if (breakTime != default)
         {
             var remaining = Math.Max(0d, (breakTime - WorldState.CurrentTime).TotalSeconds);
-            hints.Add($"Cell breaks in {remaining:f1}s", remaining < 10d);
+            hints.Add($"결계 파괴까지 {remaining:f1}초", remaining < 10d);
         }
     }
 

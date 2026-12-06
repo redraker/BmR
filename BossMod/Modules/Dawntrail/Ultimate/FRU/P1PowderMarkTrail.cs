@@ -45,7 +45,7 @@ sealed class P1PowderMarkTrail(BossModule module) : Components.GenericBaitAway(m
         if (actor.Role == Role.Tank)
         {
             if (actor != _closest && actor != _target)
-                hints.Add("Get closer to co-tank!");
+                hints.Add("서브 탱커에게 더 가까이 가세요!");
             else
             {
                 var party = Raid.WithoutSlot(false, true, true);
@@ -54,7 +54,7 @@ sealed class P1PowderMarkTrail(BossModule module) : Components.GenericBaitAway(m
                     var p = party[i];
                     if (p != actor && p.Position.InCircle(actor.Position, _shape.Radius) && (!AllowTankStacking || p.Role != Role.Tank))
                     {
-                        hints.Add("Bait away from raid!");
+                        hints.Add("파티에서 떨어진 곳에 장판을 유도하세요!");
                         break;
                     }
                 }
@@ -62,7 +62,7 @@ sealed class P1PowderMarkTrail(BossModule module) : Components.GenericBaitAway(m
         }
         else if (actor == _closest || actor.Position.InCircle(_target.Position, _shape.Radius) || actor.Position.InCircle(_closest.Position, _shape.Radius))
         {
-            hints.Add("GTFO from tanks!");
+            hints.Add("탱커에게서 떨어지세요!");
         }
     }
 

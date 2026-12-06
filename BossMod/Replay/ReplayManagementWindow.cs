@@ -31,7 +31,7 @@ public sealed class ReplayManagementWindow : UIWindow
     private DalamudLinkPayload? _uploadLinkPayload;
     private DalamudLinkPayload? _disableAlertLinkPayload;
 
-    private const string _windowID = "###Replay recorder";
+    private const string _windowID = "###리플레이 녹화";
 
     public ReplayManagementWindow(WorldState ws, BossModuleManager bmm, RotationDatabase rotationDB, DirectoryInfo logDir) : base(_windowID, false, new(300f, 200f))
     {
@@ -95,7 +95,7 @@ public sealed class ReplayManagementWindow : UIWindow
 
     public override void Draw()
     {
-        if (ImGui.Button(!IsRecording() ? "Start recording" : "Stop recording"))
+        if (ImGui.Button(!IsRecording() ? "녹화 시작" : "녹화 중지"))
         {
             if (!IsRecording())
             {
@@ -107,10 +107,10 @@ public sealed class ReplayManagementWindow : UIWindow
             }
         }
         ImGui.SameLine();
-        if (ImGui.Button("Select replay folder"))
+        if (ImGui.Button("리플레이 폴더 선택"))
         {
             _folderDialog.OpenFolderDialog(
-                "Select replay folder",
+                "리플레이 폴더 선택",
                 (success, path) =>
                 {
                     if (success)
@@ -128,7 +128,7 @@ public sealed class ReplayManagementWindow : UIWindow
         {
             ImGui.InputText("###msg", ref _message, 1024);
             ImGui.SameLine();
-            if (ImGui.Button("Add log marker") && _message.Length > 0)
+            if (ImGui.Button("로그 표시 추가") && _message.Length > 0)
             {
                 _ws.Execute(new WorldState.OpUserMarker(_message));
                 _message = "";
@@ -136,7 +136,7 @@ public sealed class ReplayManagementWindow : UIWindow
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Open replay folder") && _logDir != null)
+        if (ImGui.Button("리플레이 폴더 열기") && _logDir != null)
         {
             _lastErrorMessage = OpenDirectory(_logDir);
         }
@@ -156,7 +156,7 @@ public sealed class ReplayManagementWindow : UIWindow
 
     public override void OnClose() => SetVisible(false);
 
-    private void UpdateTitle() => WindowName = $"Replay recording: {(_recorder != null ? "in progress..." : "idle")}{_windowID}";
+    private void UpdateTitle() => WindowName = $"리플레이 녹화: {(_recorder != null ? "녹화 중..." : "대기")}{_windowID}";
 
     public bool ShouldAutoRecord => _config.AutoRecord && (_config.AutoARR || !Service.Condition[Dalamud.Game.ClientState.Conditions.ConditionFlag.DutyRecorderPlayback]);
 
@@ -169,7 +169,7 @@ public sealed class ReplayManagementWindow : UIWindow
                 if (id == default)
                 {
                     StartRecording("", true);
-                    Service.ChatGui.Print("[BMR] Replay recording started");
+                    Service.ChatGui.Print("[BMR] 리플레이 녹화가 시작되었습니다.");
                 }
             });
             _disableAlertLinkPayload ??= Service.ChatGui.AddChatLinkHandler(2u, (id, str) =>
@@ -178,13 +178,13 @@ public sealed class ReplayManagementWindow : UIWindow
                 {
                     _config.ImportantDutyAlert = false;
                     _config.Modified.Fire();
-                    Service.ChatGui.Print("[BMR] Important duty alert disabled");
+                    Service.ChatGui.Print("[BMR] 주요 콘텐츠 알림이 비활성화되었습니다.");
                 }
             });
             var alertPayload =
-                new TextPayload("[BMR] This duty does not yet have a complete module. Recording and uploading a replay will help enable module creation. ");
-            var linkTextPayload = new TextPayload("[Start replay recording]");
-            var disableTextPayload = new TextPayload("[Permanently disable these alerts]");
+                new TextPayload("[BMR] 이 콘텐츠에는 완성된 모듈이 아직 없습니다. 리플레이를 녹화하고 업로드하면 모듈 제작에 도움이 됩니다. ");
+            var linkTextPayload = new TextPayload("[리플레이 녹화 시작]");
+            var disableTextPayload = new TextPayload("[이 알림을 영구적으로 끄기]");
 
             var seString = new SeStringBuilder()
                 .Add(alertPayload)
@@ -394,13 +394,13 @@ public sealed class ReplayManagementWindow : UIWindow
                             UseShellExecute = true
                         });
                     });
-                    Service.ChatGui.Print($"[BMR] The path to your replay is: {_lastRecordedLogPath}");
+                    Service.ChatGui.Print($"[BMR] 리플레이 파일 경로: {_lastRecordedLogPath}");
                 }
             });
             var alertPayload =
                 new TextPayload(
-                    "[BMR] You recorded a duty without a complete module. Uploading this replay helps with module development. ");
-            var linkTextPayload = new TextPayload("[Upload the replay]");
+                    "[BMR] 완성된 모듈이 없는 콘텐츠를 기록했습니다. 이 리플레이를 업로드하면 모듈 개발에 도움이 됩니다. ");
+            var linkTextPayload = new TextPayload("[리플레이 업로드]");
             var seString = new SeStringBuilder().Add(alertPayload).Add(_uploadLinkPayload).Add(linkTextPayload).Add(RawPayload.LinkTerminator).Build();
             Service.ChatGui.Print(seString);
         }
@@ -507,7 +507,7 @@ public sealed class ReplayManagementWindow : UIWindow
     {
         if (!dir.Exists)
         {
-            return $"Directory '{dir}' not found.";
+            return $"폴더 '{dir}'을(를) 찾을 수 없습니다.";
         }
 
         try

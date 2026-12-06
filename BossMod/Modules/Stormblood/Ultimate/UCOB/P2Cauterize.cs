@@ -32,7 +32,7 @@ sealed class P2Cauterize(BossModule module) : Components.GenericAOEs(module)
     {
         if (BaitOrder[slot].Order >= NextBaitOrder)
         {
-            hints.Add($"Bait {BaitOrder[slot].Order}", false);
+            hints.Add($"장판 유도 {BaitOrder[slot].Order}", false);
         }
         base.AddHints(slot, actor, hints);
     }

@@ -99,7 +99,7 @@ sealed class RemedyBomb(BossModule module) : Components.Adds(module, (uint)OID.R
     {
         if (_tethers.Count != 0)
         {
-            hints.Add("Knock Remedy Bombs away from Grey Bombs!");
+            hints.Add("치료 폭탄을 회색 폭탄에서 멀리 밀어내세요!");
         }
     }
 
@@ -124,7 +124,7 @@ sealed class GreyBombs(BossModule module) : Components.AddsMulti(module, [(uint)
     {
         if (ActiveActors.Count != 0)
         {
-            hints.Add("Kill the Grey Bombs first!");
+            hints.Add("회색 폭탄을 먼저 처치하세요!");
         }
     }
 }

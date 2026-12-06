@@ -219,7 +219,7 @@ sealed class PalladionJumps(BossModule module) : Components.GenericAOEs(module, 
         base.AddHints(slot, actor, hints);
         var order = _targets.IndexOf(actor);
         if (_active && order >= 0)
-            hints.Add(order == 0 ? "Jump on you: move away from the party!" : $"Jump order: {order + 1}", order == 0 && Raid.WithoutSlot().AnyInRadiusExcluding(actor, _landing.Radius));
+            hints.Add(order == 0 ? "자신에게 도약하면 파티에서 멀리 이동하세요!" : $"도약 순서: {order + 1}", order == 0 && Raid.WithoutSlot().AnyInRadiusExcluding(actor, _landing.Radius));
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -368,7 +368,7 @@ sealed class PalladionArenaEdge(BossModule module) : Components.GenericAOEs(modu
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_active && _activation > WorldState.CurrentTime)
-            hints.Add("Raidwide, then the floor outside the octagon is lethal");
+            hints.Add("전체 공격 후 팔각형 바깥 바닥은 즉사 영역입니다");
     }
 
     public override void OnMapEffect(byte index, uint state)

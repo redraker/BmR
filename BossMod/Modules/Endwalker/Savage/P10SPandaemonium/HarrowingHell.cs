@@ -36,7 +36,7 @@ sealed class HarrowingHell(BossModule module) : BossComponent(module)
         var soaking = _closestTargets[slot];
         var shouldSoak = actor.Role == Role.Tank;
         if (soaking != shouldSoak)
-            hints.Add(shouldSoak ? "Stay in front of the raid!" : "Go behind tanks!");
+            hints.Add(shouldSoak ? "파티 앞에 서세요!" : "탱커 뒤로 이동하세요!");
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)

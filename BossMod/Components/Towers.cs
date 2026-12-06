@@ -106,7 +106,7 @@ public class GenericTowers(BossModule module, uint aid = default, bool prioritiz
 
         if (gtfoFromTower)
         {
-            hints.Add("GTFO from tower!");
+            hints.Add("탑에서 벗어나세요!");
         }
         else // Find index of a tower that is not forbidden and the actor is inside
         {
@@ -132,15 +132,15 @@ public class GenericTowers(BossModule module, uint aid = default, bool prioritiz
                 var count2 = t.NumInside(Module);
                 if (count2 < t.MinSoakers)
                 {
-                    hints.Add("Too few soakers in the tower!");
+                    hints.Add("탑 기믹 처리 인원이 부족합니다!");
                 }
                 else if (count2 > t.MaxSoakers)
                 {
-                    hints.Add("Too many soakers in the tower!");
+                    hints.Add("탑 기믹 처리 인원이 너무 많습니다!");
                 }
                 else
                 {
-                    hints.Add("Soak the tower!", false);
+                    hints.Add("탑 기믹을 처리하세요!", false);
                 }
             }
             else // Check if any tower has insufficient soakers
@@ -161,7 +161,7 @@ public class GenericTowers(BossModule module, uint aid = default, bool prioritiz
                 }
                 if (insufficientSoakers)
                 {
-                    hints.Add("Soak the tower!");
+                    hints.Add("탑 기믹을 처리하세요!");
                 }
             }
         }
@@ -548,7 +548,7 @@ public class GenericTowersOpenWorld(BossModule module, uint aid = default, bool 
 
         if (gtfoFromTower)
         {
-            hints.Add("GTFO from tower!");
+            hints.Add("탑에서 벗어나세요!");
         }
         else // Find index of a tower that is not forbidden and the actor is inside
         {
@@ -573,15 +573,15 @@ public class GenericTowersOpenWorld(BossModule module, uint aid = default, bool 
                 var count2 = t.NumInside(Module);
                 if (count2 < t.MinSoakers)
                 {
-                    hints.Add("Too few soakers in the tower!");
+                    hints.Add("탑 기믹 처리 인원이 부족합니다!");
                 }
                 else if (count2 > t.MaxSoakers)
                 {
-                    hints.Add("Too many soakers in the tower!");
+                    hints.Add("탑 기믹 처리 인원이 너무 많습니다!");
                 }
                 else
                 {
-                    hints.Add("Soak the tower!", false);
+                    hints.Add("탑 기믹을 처리하세요!", false);
                 }
             }
             else // Check if any tower has insufficient soakers
@@ -602,7 +602,7 @@ public class GenericTowersOpenWorld(BossModule module, uint aid = default, bool 
                 }
                 if (insufficientSoakers)
                 {
-                    hints.Add("Soak the tower!");
+                    hints.Add("탑 기믹을 처리하세요!");
                 }
             }
         }

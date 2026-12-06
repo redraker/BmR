@@ -32,7 +32,7 @@ sealed class ExplosiveDehiscence(BossModule module) : Components.CastGaze(module
     {
         if (Eyes.Count != 0 && !_blinded[slot])
         {
-            hints.Add("Cast Ink Jet on boss to get blinded!");
+            hints.Add("보스에게 먹물 분사를 맞혀 실명시키세요!");
         }
     }
 
@@ -84,11 +84,11 @@ sealed class Reflect(BossModule module) : BossComponent(module)
     {
         if (casting)
         {
-            hints.Add("Boss will reflect all magic damage!");
+            hints.Add("보스가 모든 마법 피해를 반사합니다!");
         }
         else if (reflect)
         {
-            hints.Add("Boss reflects all magic damage!"); // TODO: could use an AI hint to never use magic abilities after this is casted
+            hints.Add("보스가 모든 마법 피해를 반사합니다!"); // TODO: could use an AI hint to never use magic abilities after this is casted
         }
     }
 }

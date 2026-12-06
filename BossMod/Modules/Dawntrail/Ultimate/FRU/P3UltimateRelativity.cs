@@ -368,11 +368,11 @@ sealed class P3UltimateRelativitySinboundMeltdownBait(BossModule module) : Compo
         var isBaiting = baitIndex >= 0;
         if (isBaiting != shouldBait)
         {
-            hints.Add(shouldBait ? "Bait laser!" : "GTFO from hourglass!");
+            hints.Add(shouldBait ? "레이저를 유도하세요!" : "모래시계에서 벗어나세요!");
         }
 
         if (IsClippedByOthers(actor))
-            hints.Add("GTFO from baited aoe!");
+            hints.Add("유도된 장판에서 벗어나세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) { } // handled by main component

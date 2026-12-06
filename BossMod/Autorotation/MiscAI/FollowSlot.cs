@@ -10,7 +10,7 @@ public sealed class FollowSlot(RotationModuleManager manager, Actor player) : Ty
 
     public struct Strategy
     {
-        [Number(DisplayName = "Slot", MinValue = -1, MaxValue = 7)]
+        [Number(DisplayName = "슬롯", MinValue = -1, MaxValue = 7)]
         public Track<long> Master;
     }
 

@@ -329,7 +329,7 @@ sealed class MaleficPortent(BossModule module) : Components.CastCounter(module, 
         {
             if (_tethers.TryGetValue(actor, out var ownTether) && !IsPlayerSafe(actor, ownTether))
             {
-                hints.Add("Pass tether to another player!");
+                hints.Add("다른 플레이어에게 줄을 넘기세요!");
             }
         }
         else
@@ -338,7 +338,7 @@ sealed class MaleficPortent(BossModule module) : Components.CastCounter(module, 
             {
                 if (!IsPlayerSafe(player, tether) && IsPlayerSafe(actor, tether))
                 {
-                    hints.Add("Grab the tether!");
+                    hints.Add("줄을 잡으세요!");
                     break;
                 }
             }

@@ -90,7 +90,7 @@ sealed class P2SanctityOfTheWard2Towers1(BossModule module) : Components.CastTow
         // note: we're not showing standard 'soak/gtfo' hints, they are useless - player should know where to go based on other hints...
         if (_players[slot].PreyDistance is var dist && dist > 0)
         {
-            hints.Add($"Prey distance: {dist}deg", false);
+            hints.Add($"먹잇감 거리: {dist}deg", false);
         }
     }
 
@@ -121,7 +121,7 @@ sealed class P2SanctityOfTheWard2Towers1(BossModule module) : Components.CastTow
     {
         if (Active)
         {
-            hints.Add($"Prey: {(_preyOnTH ? "T/H" : "DD")}, swap {_preySwap}, prey towers {_preyHint}");
+            hints.Add($"먹잇감: {(_preyOnTH ? "탱커/힐러" : "딜러")}, swap {_preySwap}, prey towers {_preyHint}");
         }
     }
 
@@ -332,7 +332,7 @@ sealed class P2SanctityOfTheWard2Towers1(BossModule module) : Components.CastTow
         }
         else
         {
-            _preySwap = "none";
+            _preySwap = "없음";
         }
     }
 

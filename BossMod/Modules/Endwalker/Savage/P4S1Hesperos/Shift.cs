@@ -13,11 +13,11 @@ sealed class Shift(BossModule module) : BossComponent(module)
     {
         if (_swordAOE.Check(actor.Position, _swordCaster))
         {
-            hints.Add("GTFO from sword!");
+            hints.Add("검 공격에서 벗어나세요!");
         }
         else if (_cloakCaster != null && !Arena.InBounds(Components.GenericKnockback.AwayFromSource(actor.Position, _cloakCaster, _knockbackRange)))
         {
-            hints.Add("About to be knocked into wall!");
+            hints.Add("넉백으로 벽에 부딪힙니다!");
         }
     }
 

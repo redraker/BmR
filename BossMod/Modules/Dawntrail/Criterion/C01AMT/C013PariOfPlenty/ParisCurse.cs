@@ -121,7 +121,7 @@ sealed class ChillingGleam(BossModule module) : Components.GenericAOEs(module, (
         var inside = _aoe[0].Check(actor.Position);
         if (_immolation[slot])
         {
-            hints.Add("Get hit by ice cross!", !inside);
+            hints.Add("얼음 십자 장판을 맞으세요!", !inside);
         }
         else if (inside)
         {

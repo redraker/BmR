@@ -125,7 +125,7 @@ public abstract class DuelFarm<Duel> : ZoneModule where Duel : struct, Enum
         modified |= ImGui.DragFloat("Max distance to look for new mobs", ref globalConfig.MaxPullDistance, 1, 20, 120);
         ImGui.SetNextItemWidth(200);
         modified |= ImGui.DragInt("Max mobs to pull (set to 0 for no limit)", ref globalConfig.MaxPullCount, 1, 0, 30);
-        modified |= ImGui.Checkbox("Assist mode (only attack mobs that are already in combat)", ref globalConfig.AssistMode);
+        modified |= ImGui.Checkbox("지원 모드 (이미 전투 중인 적만 공격)", ref globalConfig.AssistMode);
 
         if (modified)
             globalConfig.Modified.Fire();

@@ -62,7 +62,7 @@ sealed class ShardstrikeCrystals(BossModule module) : Components.GenericAOEs(mod
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_st.Spreads.Count != 0)
-            hints.Add("Avoid clipping crystals!");
+            hints.Add("결정을 겹치지 않게 유도하세요!");
     }
 }
 
@@ -144,7 +144,7 @@ sealed class Hailfire(BossModule module) : Components.GenericAOEs(module)
                     break;
                 }
             }
-            hints.Add("Hide behind crystal!", isRisky);
+            hints.Add("결정 뒤에 숨으세요!", isRisky);
         }
         else
         {

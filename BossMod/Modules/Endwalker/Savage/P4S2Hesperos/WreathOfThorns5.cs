@@ -14,17 +14,17 @@ sealed class WreathOfThorns5(BossModule module) : BossComponent(module)
         var order = _playersOrder.IndexOf(actor.InstanceID);
         if (order >= 0)
         {
-            hints.Add($"Order: {order + 1}", false);
+            hints.Add($"순서: {order + 1}", false);
 
             if (order >= _castsDone && order < _towersOrder.Count)
             {
-                hints.Add("Soak tower!", !actor.Position.InCircle(_towersOrder[order].Position, P4S2.WreathTowerRadius));
+                hints.Add("기둥을 밟으세요!", !actor.Position.InCircle(_towersOrder[order].Position, P4S2.WreathTowerRadius));
             }
         }
 
         if (_playersOrder.Count < 8)
         {
-            hints.Add("Spread!", Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _impulseAOERadius));
+            hints.Add("산개하세요!", Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _impulseAOERadius));
         }
     }
 
@@ -37,7 +37,7 @@ sealed class WreathOfThorns5(BossModule module) : BossComponent(module)
                 sb.Append(" -> ");
             sb.Append(WorldState.Actors.Find(_playersOrder[i])?.Name ?? "???");
         }
-        hints.Add($"Order: {sb}");
+        hints.Add($"순서: {sb}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

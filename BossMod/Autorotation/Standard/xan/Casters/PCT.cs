@@ -46,7 +46,7 @@ public sealed class PCT(RotationModuleManager manager, Actor player) : Castxan<A
     {
         [Option("Use for movement or for multiple targets; always use Comet in burst", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay,
         [Option("Use on primary target ASAP", Targets = ActionTargets.Hostile)]
         Force
@@ -56,7 +56,7 @@ public sealed class PCT(RotationModuleManager manager, Actor player) : Castxan<A
     {
         [Option("Use for movement, to weave in burst, or to hit multiple targets", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay,
         [Option("Use on primary target ASAP", Targets = ActionTargets.Hostile)]
         Force
@@ -66,7 +66,7 @@ public sealed class PCT(RotationModuleManager manager, Actor player) : Castxan<A
     {
         [Option("Use when available; save a charge for burst window", Targets = ActionTargets.Hostile)]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay,
         [Option("Use on primary target ASAP (do not hold any charges)", Targets = ActionTargets.Hostile)]
         Force

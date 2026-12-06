@@ -1,11 +1,12 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class RPRConfig : ConfigNode
 {
-    [PropertyDisplay("Forbid Harpe too early in prepull")]
+    [PropertyDisplay("풀링 전에 하르페를 너무 일찍 사용하지 않음")]
     public bool ForbidEarlyHarpe = true;
 
-    [PropertyDisplay("Align Hell's Egress/Ingress with camera direction")]
+    [PropertyDisplay("헬스 이그레스/인그레스 방향을 카메라 방향에 맞춤")]
     public bool AlignDashToCamera = false;
 }
+

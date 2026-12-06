@@ -488,7 +488,7 @@ class NA03TetherIntercept(BossModule module) : BossComponent(module)
     {
         if (!Active)
             return;
-        hints.Add("Grab the tether!");
+        hints.Add("연결선을 가져가세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

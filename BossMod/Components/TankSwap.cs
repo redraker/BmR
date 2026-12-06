@@ -39,7 +39,7 @@ public class TankSwap(BossModule module, uint bossCast, uint firstCast, uint sub
     {
         if (_source?.TargetID == _prevTarget && actor.Role == Role.Tank)
         {
-            hints.Add(_prevTarget != actor.InstanceID ? "Provoke!" : "Pass aggro!");
+            hints.Add(_prevTarget != actor.InstanceID ? "도발하세요!" : "적개심을 넘기세요!");
         }
         base.AddHints(slot, actor, hints);
     }

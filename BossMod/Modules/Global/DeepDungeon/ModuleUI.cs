@@ -24,7 +24,7 @@ abstract partial class AutoClear : ZoneModule
         if (targetRoom >= 0)
             DesiredRoom = targetRoom;
 
-        ImGui.Text($"Kills: {Kills}");
+        ImGui.Text($"처치 수: {Kills}");
 
         var maxPull = Config.MaxPull;
         ImGui.SetNextItemWidth(200);
@@ -42,7 +42,7 @@ abstract partial class AutoClear : ZoneModule
             Config.Modified.Fire();
         }
 
-        if (ImGui.Button("Reload obstacles"))
+        if (ImGui.Button("장애물 다시 불러오기"))
         {
             _obstacles.Dispose();
             _obstacles = new(World);
@@ -64,7 +64,7 @@ abstract partial class AutoClear : ZoneModule
             UIMisc.HelpMarker(() => $"Wrong resolution for map; should be 0.5, got {data.PixelSize}", Dalamud.Interface.FontAwesomeIcon.ExclamationTriangle);
         }
 
-        if (ImGui.Button("Set closest trap location as ignored"))
+        if (ImGui.Button("가장 가까운 함정 위치를 무시하도록 설정"))
         {
             WPos? pos = null;
             var minDistanceSq = float.MaxValue;

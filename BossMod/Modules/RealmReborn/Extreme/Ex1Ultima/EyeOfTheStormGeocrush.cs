@@ -13,9 +13,9 @@ sealed class EyeOfTheStormGeocrush(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_eotsCaster != null)
-            hints.Add("Stand near inner edge", _aoeEOTS.Check(actor.Position, _eotsCaster));
+            hints.Add("안쪽 가장자리에 서세요", _aoeEOTS.Check(actor.Position, _eotsCaster));
         else if (_aoeGeocrush.Check(actor.Position, _geocrushCaster))
-            hints.Add("Go to edge!");
+            hints.Add("가장자리로 이동하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

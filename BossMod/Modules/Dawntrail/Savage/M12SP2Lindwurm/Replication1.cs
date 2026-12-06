@@ -128,7 +128,7 @@ class Replication1SecondBait(BossModule module) : BossComponent(module)
     {
         var assignment = _assignments[slot];
         if (assignment != Assignment.None)
-            hints.Add($"Assignment: {assignment}", false);
+            hints.Add($"배정: {assignment}", false);
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -443,10 +443,10 @@ class MightyMagicTopTierSlamSecondBait(BossModule module)
         base.AddHints(slot, actor, hints);
 
         if (_fireVuln[slot] && IsStackTarget(actor))
-            hints.Add("Avoid baiting fire!");
+            hints.Add("불 장판을 유도하지 마세요!");
 
         if (_darkVuln[slot] && IsSpreadTarget(actor))
-            hints.Add("Avoid baiting dark!");
+            hints.Add("어둠 장판을 유도하지 마세요!");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
@@ -1148,7 +1148,7 @@ sealed class Replication1Guidance : BossComponent
             return;
 
         var mech = BaitType(actor);
-        hints.Add($"Bait {mech}", false);
+        hints.Add($"{mech}을 유도하세요", false);
     }
 
     bool DebuffsAssigned()

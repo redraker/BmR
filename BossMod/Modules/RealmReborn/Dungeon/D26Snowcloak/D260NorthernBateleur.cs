@@ -111,11 +111,11 @@ sealed class Frostbite(BossModule module) : Components.GenericAOEs(module)
             {
                 if (aoe.Risky)
                 {
-                    hints.Add("GTFO from wind area!");
+                    hints.Add("바람 구역에서 벗어나세요!");
                 }
                 else
                 {
-                    hints.Add("Leave unsafe area!" + $" {(aoe.Activation - WorldState.CurrentTime).TotalSeconds:F1}s until activation.");
+                    hints.Add("위험 구역에서 벗어나세요!" + $" {(aoe.Activation - WorldState.CurrentTime).TotalSeconds:F1}s until activation.");
                 }
                 return;
             }

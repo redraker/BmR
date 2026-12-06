@@ -6,7 +6,7 @@ namespace BossMod.Components;
 // TODO: typically sources are either eventobj's with eventstate != 7 or normal actors that are non dead; other conditions are much rarer
 
 public class Voidzone(BossModule module, float radius, Func<BossModule, IEnumerable<Actor>> sources, float moveHintLength = default,
-    int? arenaProjectionLayer = null, bool? restrictToArenaProjectionLayer = false) : GenericAOEs(module, default, "GTFO from voidzone!")
+    int? arenaProjectionLayer = null, bool? restrictToArenaProjectionLayer = false) : GenericAOEs(module, default, "보이드존에서 벗어나세요!")
 {
     public readonly float MovementHintLength = moveHintLength;
     public readonly AOEShape Shape = moveHintLength == default ? new AOEShapeCircle(radius) : new AOEShapeCapsule(radius, moveHintLength);
@@ -104,7 +104,7 @@ public class Voidzone(BossModule module, float radius, Func<BossModule, IEnumera
 // TODO: this has problems when target moves - castevent and spawn position could be quite different
 // TODO: this has problems if voidzone never actually spawns after castevent, eg because of phase changes
 public class VoidzoneAtCastTarget(BossModule module, float radius, uint aid, Func<BossModule, IEnumerable<Actor>> sources, double castEventToSpawn = default,
-    int? arenaProjectionLayer = null, bool? restrictToArenaProjectionLayer = false) : GenericAOEs(module, aid, "GTFO from voidzone!")
+    int? arenaProjectionLayer = null, bool? restrictToArenaProjectionLayer = false) : GenericAOEs(module, aid, "보이드존에서 벗어나세요!")
 {
     public readonly AOEShapeCircle Shape = new(radius);
     public readonly Func<BossModule, IEnumerable<Actor>> Sources = sources;
@@ -290,11 +290,11 @@ public class PersistentInvertibleVoidzone(BossModule module, float radius, Func<
 
         if (Inverted)
         {
-            hints.Add(inVoidzone ? "Stay in voidzone" : "Go to voidzone!", !inVoidzone);
+            hints.Add(inVoidzone ? "보이드존 안에 머무세요" : "보이드존으로 이동하세요!", !inVoidzone);
         }
         else if (inVoidzone)
         {
-            hints.Add("GTFO from voidzone!");
+            hints.Add("보이드존에서 벗어나세요!");
         }
     }
 

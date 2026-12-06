@@ -584,7 +584,7 @@ sealed class UnyieldingWill(BossModule module) : Components.GenericBaitAway(modu
 
                 if (!safe)
                 {
-                    hints.Add("Face safe side to AOE!");
+                    hints.Add("장판의 안전한 방향을 바라보세요!");
                 }
             }
         }

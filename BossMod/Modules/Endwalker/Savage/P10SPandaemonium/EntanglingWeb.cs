@@ -15,13 +15,13 @@ sealed class EntanglingWebHints(BossModule module) : BossComponent(module)
         {
             var overlapCount = _targets.CountInRadius(actor.Position, _radius * 2f) - 1; // minus self
             if (overlapCount < 2 && !_pillars.AnyInRadius(actor.Position, _radius))
-                hints.Add("Stand near pillar!");
+                hints.Add("기둥 근처에 서세요!");
             if (overlapCount == 0)
-                hints.Add("Overlap with other web!");
+                hints.Add("다른 거미줄과 겹치세요!");
         }
         else if (_targets.AnyInRadius(actor.Position, _radius))
         {
-            hints.Add("GTFO from webs!");
+            hints.Add("거미줄에서 벗어나세요!");
         }
     }
 

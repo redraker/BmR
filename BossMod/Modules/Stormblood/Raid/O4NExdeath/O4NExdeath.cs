@@ -61,7 +61,7 @@ sealed class Doom(BossModule module) : BossComponent(module)
             return;
         foreach (var member in Raid.WithoutSlot())
             if (!member.IsDead && member.FindStatus((uint)SID.Doom) != null && member.PendingDispels.Count == 0)
-                hints.Add($"Cleanse {member.Name}!");
+                hints.Add($"{member.Name}의 디버프를 해제하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -143,7 +143,7 @@ sealed class Flare(BossModule module) : Components.BaitAwayIcon(module, new AOES
     {
         base.AddHints(slot, actor, hints);
         if (ActiveBaitsOn(actor).Count != 0 && (actor.Position - Arena.Center).LengthSq() < 17.5f * 17.5f)
-            hints.Add("Bait to the edge!");
+            hints.Add("장판을 가장자리에 유도하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -205,11 +205,11 @@ sealed class DecisiveBattle(BossModule module) : Components.GenericAOEs(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_count >= 2 && (_meteor != null || Module.PrimaryActor.CastInfo?.Action.ID == (uint)AID.TheDecisiveBattle))
-            hints.Add("Stand in the vine gap");
+            hints.Add("덩굴 사이의 틈에 서세요.");
         else if (_meteor != null)
-            hints.Add("Go to the edge");
+            hints.Add("가장자리로 이동하세요.");
         else if (_breath != null)
-            hints.Add("Behind the head");
+            hints.Add("머리 뒤로 이동하세요.");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

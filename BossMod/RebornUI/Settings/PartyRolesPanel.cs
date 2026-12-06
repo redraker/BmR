@@ -88,7 +88,7 @@ internal static class PartyRolesPanel
                     ImGui.TableSetupColumn(name, ImGuiTableColumnFlags.WidthFixed, MathF.Max(radio, ImGui.CalcTextSize(name).X));
                 }
 
-                ImGui.TableSetupColumn("Name");
+                ImGui.TableSetupColumn("이름");
                 ImGui.TableHeadersRow();
 
                 party.Sort(static (a, b) => a.role.CompareTo(b.role));

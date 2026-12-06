@@ -21,7 +21,7 @@ class BlasphemousHowl(BossModule module) : Components.BaitAwayCast(module, (uint
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away + look away!");
+            hints.Add("떨어져서 유도하고 시선을 돌리세요!");
         }
     }
 }

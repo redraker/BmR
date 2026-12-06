@@ -498,20 +498,20 @@ sealed class P5DeltaOversampledWaveCannon(BossModule module) : Components.Unifor
                     break;
                 }
             }
-            hints.Add("Aim monitor!", badAim);
+            hints.Add("모니터 방향을 유도하세요!", badAim);
         }
         else if (_player != null)
         {
             var hit = _shape.Check(actor.Position, _player.Position, _player.Rotation + _playerAngle);
             if (hit != _playerIntendedTargets[slot])
-                hints.Add(hit ? "GTFO from player monitor!" : "Soak player monitor!");
+                hints.Add(hit ? "플레이어 모니터에서 벗어나세요!" : "플레이어 모니터를 밟으세요!");
         }
 
         if (_boss != null)
         {
             var hit = _shape.Check(actor.Position, _boss.Position, _boss.Rotation + _bossAngle);
             if (hit != _bossIntendedTargets[slot])
-                hints.Add(hit ? "GTFO from boss monitor!" : "Soak boss monitor!");
+                hints.Add(hit ? "보스 모니터에서 벗어나세요!" : "보스 모니터를 밟으세요!");
         }
     }
 

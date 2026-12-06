@@ -41,14 +41,14 @@ sealed class PredatoryAvarice(BossModule module) : BossComponent(module)
         {
             if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _tidesRadius))
             {
-                hints.Add("GTFO from raid!");
+                hints.Add("파티에서 멀리 떨어지세요!");
             }
         }
         else
         {
             if (_playersInTides[slot])
             {
-                hints.Add("GTFO from avarice!");
+                hints.Add("탐욕 공격에서 벗어나세요!");
             }
 
             var warnToStack = _playersWithDepths[slot]
@@ -56,7 +56,7 @@ sealed class PredatoryAvarice(BossModule module) : BossComponent(module)
                 : !_playersInDepths[slot];
             if (warnToStack)
             {
-                hints.Add("Stack with raid!");
+                hints.Add("파티와 쉐어하세요!");
             }
         }
     }

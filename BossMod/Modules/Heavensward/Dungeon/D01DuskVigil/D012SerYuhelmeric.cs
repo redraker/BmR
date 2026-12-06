@@ -67,7 +67,7 @@ sealed class BuffCircles(BossModule module) : BossComponent(module)
         {
             if (Module.PrimaryActor.Position.InCircle(_casters[i].Position, 10f))
             {
-                hints.Add("Move the boss out of the circles!");
+                hints.Add("보스를 원형 장판 밖으로 유인하세요!");
                 return;
             }
         }

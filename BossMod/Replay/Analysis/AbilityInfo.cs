@@ -590,7 +590,7 @@ sealed class AbilityInfo : CommonEnumInfo
             {
                 if (ImGui.BeginPopupContextItem("casts-ctx"))
                 {
-                    if (ImGui.MenuItem("Copy (WPos, Angle) array"))
+                    if (ImGui.MenuItem("좌표(WPos, Angle) 배열 복사"))
                     {
                         data.Casts.Sort(static (a, b) => a.Item3.Time.Start.CompareTo(b.Item3.Time.Start));
                         var inv = CultureInfo.InvariantCulture;
@@ -679,12 +679,12 @@ sealed class AbilityInfo : CommonEnumInfo
 
     public void DrawContextMenu()
     {
-        if (ImGui.MenuItem("Generate enum for boss module"))
+        if (ImGui.MenuItem("보스 모듈 열거형 생성"))
         {
             ImGui.SetClipboardText(EnumText("AID", EnumMembers(false)));
         }
 
-        if (ImGui.MenuItem("Generate merged enum for boss module (keeps existing values)"))
+        if (ImGui.MenuItem("보스 모듈 통합 열거형 생성 (기존 값 유지)"))
         {
             var seen = new HashSet<ulong>();
             foreach (var aid in _data.Keys)
@@ -697,7 +697,7 @@ sealed class AbilityInfo : CommonEnumInfo
             ImGui.SetClipboardText(EnumText("AID", EnumMembers(false), _aidType, seen));
         }
 
-        if (ImGui.MenuItem("Generate missing enum values for boss module"))
+        if (ImGui.MenuItem("보스 모듈에 누락된 열거형 값 생성"))
         {
             ImGui.SetClipboardText(MemberLinesText(EnumMembers(true)));
         }

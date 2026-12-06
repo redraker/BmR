@@ -243,7 +243,7 @@ sealed class SwiftSlaughterCharges(BossModule module) : Components.GenericAOEs(m
                 break;
             }
         }
-        hints.Add($"Charge #{_charges[own].Order}: go to the edge, away from the raid!", hitsOthers);
+        hints.Add($"돌진 #{_charges[own].Order}: 파티와 떨어져 전장 가장자리로 이동하세요!", hitsOthers);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -306,7 +306,7 @@ sealed class BladesOfCarnageCombo(BossModule module) : Components.CastCounter(mo
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (WorldState.CurrentTime < _hintUntil)
-            hints.Add("Out → star → cross → stack center");
+            hints.Add("바깥 → 별 → 십자 → 중앙에 모이기");
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)

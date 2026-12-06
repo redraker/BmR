@@ -18,7 +18,7 @@ sealed class HellsSting(BossModule module) : BossComponent(module)
         {
             if (actor.Position.InCone(Module.PrimaryActor.Position, _directions[i] + offset, _cone.HalfAngle))
             {
-                hints.Add("GTFO from cone!");
+                hints.Add("부채꼴 공격에서 벗어나세요!");
                 break;
             }
         }

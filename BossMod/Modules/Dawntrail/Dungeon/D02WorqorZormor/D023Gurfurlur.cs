@@ -96,7 +96,7 @@ sealed class AuraSphere(BossModule module) : BossComponent(module)
         {
             if (!orbs[i].IsDead)
             {
-                hints.Add("Soak the orbs!");
+                hints.Add("구슬 기믹을 처리하세요!");
                 return;
             }
         }
@@ -251,7 +251,7 @@ sealed class Allfire(BossModule module) : Components.GenericAOEs(module)
             return;
         }
         ref var aoe = ref AOEs.Ref(0);
-        hints.Add("Wait inside safespot for knockback!", !aoe.Check(actor.Position));
+        hints.Add("넉백에 대비해 안전 지대 안에 머무르세요!", !aoe.Check(actor.Position));
     }
 }
 

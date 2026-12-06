@@ -14,7 +14,7 @@ sealed class Elenchos(BossModule module) : BossComponent(module)
         for (var i = 0; i < _sides.Count && !inAOE; ++i)
             inAOE = _aoeSides.Check(actor.Position, _sides[i]);
         if (inAOE)
-            hints.Add("GTFO from aoe!");
+            hints.Add("장판에서 벗어나세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

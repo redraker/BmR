@@ -136,7 +136,7 @@ sealed class BreakdownWing(BossModule module) : Components.GenericAOEs(module)
 
         if (actor.DistanceToPoint(tethered.Position) > _vampRadius)
         {
-            hints.Add("Too far from bat!");
+            hints.Add("박쥐에게서 너무 멀리 떨어졌습니다!");
         }
     }
 

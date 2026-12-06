@@ -449,12 +449,13 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
             return;
         }
 
-        var swapPrefix = currentTowerSet is 4 or 8 ? "SWAP! " : "";
+        var swapPrefix = currentTowerSet is 4 or 8 ? "교대! " : "";
         if (swSoakers[slot] || seSoakers[slot])
         {
-            var side = swSoakers[slot] ? "SW" : "SE";
-            var flexSuffix = isFlexing[slot] ? " [FLEX]" : "";
-            hints.Add($"{swapPrefix}Tower {currentTowerSet}/8: TAKER ({side}, {shapes[slot]}){flexSuffix}", false);
+            var side = swSoakers[slot] ? "남서" : "남동";
+            var flexSuffix = isFlexing[slot] ? " [유동 담당]" : "";
+            var shapeName = shapes[slot] switch { ForsakenShapes.Shape.Spread => "산개", ForsakenShapes.Shape.Cone => "부채꼴", ForsakenShapes.Shape.Stack => "쉐어", _ => "없음" };
+            hints.Add($"{swapPrefix}기둥 {currentTowerSet}/8: 인계 담당 ({side}, {shapeName}){flexSuffix}", false);
             return;
         }
 
@@ -465,21 +466,21 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
             if ((currentTowerSet & 1) != 0)
             {
                 job = supportHelpers[slot]
-                    ? (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 ? "Bait SW Cone" : "Help SW Stack")
-                    : "Help SE Stack";
+                    ? (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 ? "남서 부채꼴 유도" : "남서 쉐어 보조")
+                    : "남동 쉐어 보조";
             }
             else
             {
                 job = assignment switch
                 {
-                    PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.OT => "Bait Left Clone",
-                    PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2 => "Bait Right Clone",
-                    PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 => "Bait Left Cone",
-                    _ => "Bait Right Cone",
+                    PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.OT => "왼쪽 복제체 유도",
+                    PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2 => "오른쪽 복제체 유도",
+                    PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 => "왼쪽 부채꼴 유도",
+                    _ => "오른쪽 부채꼴 유도",
                 };
             }
 
-            hints.Add($"{swapPrefix}Tower {currentTowerSet}/8: HELPER ({job})", false);
+            hints.Add($"{swapPrefix}기둥 {currentTowerSet}/8: 보조 담당 ({job})", false);
         }
     }
 
@@ -1153,9 +1154,9 @@ sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAwa
         var assignment = partyConfig[Raid.Members[slot].ContentId];
         var msg = assignment switch
         {
-            PartyRolesConfig.Assignment.MT => "MT: Bait NEAR TB",
-            PartyRolesConfig.Assignment.OT => "OT: Bait FAR TB (outer edge)",
-            _ => "Party: Stay mid-range (2 rings from edge)"
+            PartyRolesConfig.Assignment.MT => "주탱: 가까운 탱크버스터 유도",
+            PartyRolesConfig.Assignment.OT => "부탱: 먼 탱크버스터 유도 (외곽)",
+            _ => "파티: 중간 거리 대기 (가장자리에서 두 겹 안쪽)"
         };
         hints.Add(msg, false);
     }
@@ -1232,7 +1233,7 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
 
         if (NumCasts < 9)
         {
-            hints.Add("Wait mid -> dodge into 1st Trine (red preview)", false);
+            hints.Add("중앙에서 대기 → 빨간 예고가 나온 첫 번째 트라인으로 피하세요", false);
             return;
         }
 
@@ -1245,9 +1246,9 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
         var assignment = partyConfig[Raid.Members[slot].ContentId];
         var msg = assignment switch
         {
-            PartyRolesConfig.Assignment.MT => "MT: Dodge CCW from 1 (near boss)",
-            PartyRolesConfig.Assignment.OT => "OT: Dodge CCW from 1 (outer edge)",
-            _ => "Party: Dodge CW from A (mid-range)"
+            PartyRolesConfig.Assignment.MT => "주탱: 1번부터 반시계 방향으로 회피 (보스 근처)",
+            PartyRolesConfig.Assignment.OT => "부탱: 1번부터 반시계 방향으로 회피 (외곽)",
+            _ => "파티: A부터 시계 방향으로 회피 (중간 거리)"
         };
         hints.Add(msg, false);
     }

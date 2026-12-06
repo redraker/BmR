@@ -827,7 +827,7 @@ public sealed partial class RegistryGenerator : IIncrementalGenerator
             var category = compilation.GetTypeByMetadataName(CategoryMetadataName);
             var groupType = compilation.GetTypeByMetadataName(GroupTypeMetadataName);
             return new RegistryFrameworkState(GetMissingRequiredSymbols(compilation), [.. sourcePaths], EnumValueOrDefault(maturity, "WIP"),
-                EnumValueOrDefault(expansion, "Count"), EnumValueOrDefault(expansion, "Global"), EnumValueOrDefault(category, "Count"),
+                EnumValueOrDefault(expansion, "Count"), EnumValueOrDefault(expansion, "전역"), EnumValueOrDefault(category, "Count"),
                 EnumValueOrDefault(category, "Uncategorized"), EnumValueOrDefault(groupType, "None"), EnumValueMap.Create(expansion), EnumValueMap.Create(category));
         }
 

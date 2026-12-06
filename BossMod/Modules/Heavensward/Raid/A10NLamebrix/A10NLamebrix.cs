@@ -74,7 +74,7 @@ sealed class GobslashSlicetops(BossModule module) : Components.BaitAwayTethers(m
     {
         base.AddHints(slot, actor, hints);
         if (CurrentBaits.Count != 0 && actor.Role == Role.Tank && CurrentBaits.Ref(0).Target != actor)
-            hints.Add("Intercept the dash!", false);
+            hints.Add("돌진을 가로막으세요!", false);
     }
 }
 

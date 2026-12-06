@@ -34,7 +34,7 @@ sealed class P1JagdDolls(BossModule module) : BossComponent(module)
     {
         if (NumExhausts < 2 && ActiveDolls.CountInRadius(actor.Position, _exhaustRadius) > 1)
         {
-            hints.Add("GTFO from exhaust intersection");
+            hints.Add("배기 교차 지점에서 벗어나세요");
         }
     }
 

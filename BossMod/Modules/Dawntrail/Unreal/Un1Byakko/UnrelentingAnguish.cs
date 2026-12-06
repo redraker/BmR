@@ -38,7 +38,7 @@ sealed class OminousWind(BossModule module) : BossComponent(module)
                     continue;
                 if (Targets[i] && p.Item2.Position.InCircle(actor.Position, 6f))
                 {
-                    hints.Add("GTFO from other bubble!");
+                    hints.Add("다른 거품 장판에서 벗어나세요!");
                     return;
                 }
             }

@@ -285,7 +285,7 @@ sealed class TargetedLight(BossModule module) : Components.GenericGaze(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (slot is >= 0 and < PartyState.MaxPartySize && _rotation[slot] != default)
-            hints.Add($"Rotation: {(_rotation[slot].Rad < 0 ? "CW" : "CCW")}", false);
+            hints.Add($"회전 방향: {(_rotation[slot].Rad < 0 ? "시계 방향" : "반시계 방향")}", false);
         if (!Active)
             return;
         base.AddHints(slot, actor, hints);
@@ -372,7 +372,7 @@ sealed class CalculatedTrajectory : Components.GenericForcedMarch
         if (!_armed)
             return;
         if (slot is >= 0 and < PartyState.MaxPartySize && _rotation[slot] != default)
-            hints.Add($"Rotation: {(_rotation[slot].Rad < 0 ? "CW" : "CCW")}", false);
+            hints.Add($"회전 방향: {(_rotation[slot].Rad < 0 ? "시계 방향" : "반시계 방향")}", false);
         base.AddHints(slot, actor, hints);
     }
 

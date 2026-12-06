@@ -229,7 +229,7 @@ sealed class P3TempestWing(BossModule module) : Components.TankbusterTether(modu
         {
             if (!_tetheredPlayers[slot])
             {
-                hints.Add("Grab the tether!");
+                hints.Add("줄을 잡으세요!");
                 return;
             }
             if (!EnableRaidHints)
@@ -249,7 +249,7 @@ sealed class P3TempestWing(BossModule module) : Components.TankbusterTether(modu
 
                 if (pos.InCircle(p.Position, 5f))
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("파티원에게서 떨어지세요!");
                     return;
                 }
             }
@@ -258,7 +258,7 @@ sealed class P3TempestWing(BossModule module) : Components.TankbusterTether(modu
         {
             if (Targets[slot])
             {
-                hints.Add("Hit by tankbuster");
+                hints.Add("탱크 버스터 대상입니다");
             }
             var party = Raid.WithSlot(false, true, true);
             var len = party.Length;
@@ -270,7 +270,7 @@ sealed class P3TempestWing(BossModule module) : Components.TankbusterTether(modu
                 {
                     if (pos.InCircle(p.Item2.Position.Quantized(), 5f))
                     {
-                        hints.Add("GTFO from tankbuster!");
+                        hints.Add("탱크 버스터 범위에서 벗어나세요!");
                         break;
                     }
                 }

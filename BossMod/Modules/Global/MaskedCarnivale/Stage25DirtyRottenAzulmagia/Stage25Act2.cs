@@ -71,14 +71,14 @@ sealed class Hints(BossModule module) : BossComponent(module)
                 var angon = angons[i];
                 if (!angon.IsDead)
                 {
-                    hints.Add($"Kill {angon.Name}! Use physical attacks except fire aspected.");
+                    hints.Add($"{angon.Name}을(를) 처치하세요! 불 속성을 제외한 물리 공격을 사용하세요.");
                     break;
                 }
             }
         }
         if (repellingSprayActive)
         {
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all magic damage!");
+            hints.Add($"{Module.PrimaryActor.Name}이(가) 모든 마법 피해를 반사합니다!");
         }
     }
 
@@ -86,7 +86,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isDoomed)
         {
-            hints.Add("You were doomed! Cleanse it with Exuviation or finish the act fast.");
+            hints.Add("죽음의 선고에 걸렸습니다! 정화의 비약으로 해제하거나 빠르게 단계를 끝내세요.");
         }
     }
 }

@@ -12,7 +12,7 @@ sealed class P5DeathOfTheHeavensDooms(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Dooms[slot])
-            hints.Add("Doom", false);
+            hints.Add("죽음의 선고", false);
     }
 
     // note: we could also use status, but it appears slightly later
@@ -115,27 +115,27 @@ sealed class P5DeathOfTheHeavensHeavensflame(BossModule module) : Components.Gen
             return;
 
         if (_naurAssignments.TryGetValue(actor.InstanceID, out var assignment) && assignment.Warning.Length > 0)
-            hints.Add("NAUR: " + assignment.Warning);
+            hints.Add("NAUR 전략: " + assignment.Warning);
 
         if (!KnockbackDone && IsImmune(slot, WorldState.CurrentTime))
-            hints.Add("Cancel knockback immunity!");
+            hints.Add("넉백 무효화를 해제하세요!");
 
         var actorAdjPos = _playerAdjustedPositions[slot];
         if (!Arena.InBounds(actorAdjPos))
-            hints.Add("About to be knocked into wall!");
+            hints.Add("넉백으로 벽에 부딪힙니다!");
 
         foreach (var (s, p) in Raid.WithSlot(false, true, true))
         {
             if (p != actor && _playerAdjustedPositions[s].InCircle(actorAdjPos, _aoeRadius))
             {
-                hints.Add("Spread!");
+                hints.Add("산개하세요!");
                 break;
             }
         }
 
         var partner = FindTetheredPartner(slot);
         if (partner >= 0 && _playerAdjustedPositions[partner].InCircle(actorAdjPos, _tetherBreakDistance))
-            hints.Add("Aim to break tether!");
+            hints.Add("연결선을 끊도록 유도하세요!");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

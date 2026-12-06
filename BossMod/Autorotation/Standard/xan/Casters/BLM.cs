@@ -67,7 +67,7 @@ public sealed class BLM(RotationModuleManager manager, Actor player) : Castxan<A
     {
         [Option("Use Leylines in opener, otherwise do not use automatically")]
         OpenerOnly,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay,
         [Option("Use ASAP", Effect = 20, DefaultPriority = DefaultOGCDPriority)]
         Force

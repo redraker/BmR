@@ -19,7 +19,7 @@ sealed class FlukeGale(BossModule module) : Components.GenericKnockback(module)
     {
         base.AddHints(slot, actor, hints);
         if (_debuffs[slot] != Debuff.None)
-            hints.Add($"Debuff: {(_debuffs[slot] == Debuff.BubbleWeave ? "bubble" : "bind")}", false);
+            hints.Add($"Debuff: {(_debuffs[slot] == Debuff.BubbleWeave ? "물방울" : "속박")}", false);
         if (_resolution != Resolve.None && _debuffs[slot] != Debuff.None && Gales.Count == 4 && _crystals != null)
         {
             var movements = CalculateMovements(slot, actor);
@@ -34,7 +34,7 @@ sealed class FlukeGale(BossModule module) : Components.GenericKnockback(module)
                 }
             }
             if (!inSafeZone)
-                hints.Add("Aim towards safe zone!");
+                hints.Add("안전 지대 방향으로 유도하세요!");
         }
     }
 

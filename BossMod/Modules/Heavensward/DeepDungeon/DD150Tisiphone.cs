@@ -66,7 +66,7 @@ class EncounterHints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will spawn 4 zombies, you can either kite them or kill them. The BloodRain raidwide will also kill them if they're still alive. \nThe boss will also life-steal however much HP is left of the Succubus, you're choice if you want to kill it or not.");
+        hints.Add($"{Module.PrimaryActor.Name}이(가) 좀비 4마리를 소환합니다. 유인하거나 처치할 수 있습니다. 살아 있는 좀비는 피의 비 전체 공격에도 처치됩니다.\n보스는 서큐버스의 남은 체력만큼 생명력을 흡수합니다. 서큐버스를 처치할지는 선택하세요.");
     }
 }
 

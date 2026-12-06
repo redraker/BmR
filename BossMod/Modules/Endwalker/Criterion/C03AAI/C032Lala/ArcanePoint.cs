@@ -22,7 +22,7 @@ sealed class ArcanePoint(BossModule module) : BossComponent(module)
         {
             if (party[i] != actor && CurrentSafeSpot(party[i].Position) == spot)
             {
-                hints.Add("Spread on different squares!");
+                hints.Add("서로 다른 칸에서 산개하세요!");
                 break;
             }
         }

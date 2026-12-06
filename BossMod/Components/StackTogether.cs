@@ -76,7 +76,7 @@ public class StackTogether(BossModule module, uint iconId, float activationDelay
 
         if (actorFound)
         {
-            hints.Add("Stack with other targets!", !foundTarget);
+            hints.Add("다른 대상과 함께 모이세요!", !foundTarget);
         }
     }
 

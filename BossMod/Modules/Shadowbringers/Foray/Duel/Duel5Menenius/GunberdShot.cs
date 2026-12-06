@@ -14,16 +14,16 @@ sealed class GunberdShot(BossModule module) : BossComponent(module)
         if (Gunberding)
         {
             if (DarkShotLoaded)
-                hints.Add("Maintain Distance");
+                hints.Add("거리를 유지하세요");
             if (WindslicerLoaded)
-                hints.Add("Knockback");
+                hints.Add("넉백");
         }
         else
         {
             if (DarkShotLoaded)
-                hints.Add("Dark Loaded");
+                hints.Add("암흑 장전");
             if (WindslicerLoaded)
-                hints.Add("Windslicer Loaded");
+                hints.Add("바람칼 장전");
         }
     }
 

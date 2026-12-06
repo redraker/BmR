@@ -75,7 +75,7 @@ sealed class ArenaBounds
 
     public void DrawContextMenu()
     {
-        if (ImGui.MenuItem("Generate complex arena bounds from player movement"))
+        if (ImGui.MenuItem("플레이어 이동 경로를 바탕으로 복잡한 전투 구역 경계 생성"))
         {
             Task.Run(() =>
             {

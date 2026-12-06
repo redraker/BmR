@@ -182,9 +182,9 @@ sealed class Intemperance(BossModule module) : Components.GenericAOEs(module)
     {
         base.AddHints(slot, actor, hints);
         if (_active && _wave < 3 && actor.FindStatus((uint)SID.HotSpell) != null)
-            hints.Add("Go to a cold quadrant!", false);
+            hints.Add("차가운 사분면으로 이동하세요!", false);
         else if (_active && _wave < 3 && actor.FindStatus((uint)SID.ColdSpell) != null)
-            hints.Add("Go to a hot quadrant!", false);
+            hints.Add("뜨거운 사분면으로 이동하세요!", false);
     }
 
     public override void OnMapEffect(byte index, uint state)

@@ -41,11 +41,11 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
         }
         if (mitigate)
         {
-            hints.Add("Mitigate NOW!");
+            hints.Add("지금 피해 경감기를 사용하세요!");
         }
         if (swap)
         {
-            hints.Add("Swap target!");
+            hints.Add("대상을 전환하세요!");
         }
     }
 
@@ -68,11 +68,11 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
         }
         if (first != null && second != null && first.Position.InCircle(second.Position, 10f)) // TODO: verify range
         {
-            hints.Add("Separate adds!");
+            hints.Add("부하들을 서로 떨어뜨리세요!");
         }
         if (focus != null)
         {
-            hints.Add($"Focus on {focus.Name}!");
+            hints.Add($"{focus.Name}을(를) 집중 공격하세요!");
         }
     }
 

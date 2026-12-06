@@ -185,7 +185,7 @@ sealed class ProfaneWaulShadowOfDeath(BossModule module) : Components.GenericAOE
         else if (_aoeInv.Length != 0)
         {
             ref var aoe = ref _aoeInv[0];
-            hints.Add("Get hit by cone AOE!", !aoe.Check(actor.Position));
+            hints.Add("원뿔 장판을 맞으세요!", !aoe.Check(actor.Position));
         }
     }
 }
@@ -223,7 +223,7 @@ sealed class NowhereToRun(BossModule module) : BossComponent(module)
             return;
         }
         var stacks = numStacks[slot];
-        hints.Add($"Minimize movement! {stacks}/8 stacks", stacks > 4);
+        hints.Add($"움직임을 최소화하세요! {stacks}/8중첩", stacks > 4);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

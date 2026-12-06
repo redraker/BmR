@@ -21,7 +21,7 @@ sealed class Exoterikos(BossModule module) : BossComponent(module)
             var (src, shape) = active[i];
             if (shape.Check(actor.Position, src))
             {
-                hints.Add("GTFO from exo aoe!");
+                hints.Add("외곽 장판에서 벗어나세요!");
                 return;
             }
         }

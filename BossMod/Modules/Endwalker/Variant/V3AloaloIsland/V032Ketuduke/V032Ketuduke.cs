@@ -160,9 +160,9 @@ sealed class WaterIII(BossModule module) : Components.GenericAOEs(module, (uint)
             if (!(t.Target == actor))
                 continue;
             if (!t.Stretched)
-                hints.Add("Stretch tether!");
+                hints.Add("줄을 늘리세요!");
             else
-                hints.Add("Tether is stretched!", false);
+                hints.Add("줄이 충분히 늘어났습니다!", false);
         }
     }
 

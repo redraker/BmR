@@ -67,7 +67,7 @@ public enum OffensiveStrategy
 [Renderer(typeof(TargetingRenderer))]
 public enum Targeting
 {
-    [Option("Use player's target")]
+    [Option("플레이어가 지정한 대상 사용")]
     Manual,
     [Option("Automatically pick best target for all actions")]
     Auto,

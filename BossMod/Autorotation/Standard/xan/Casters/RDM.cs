@@ -1,4 +1,4 @@
-﻿using BossMod.RDM;
+using BossMod.RDM;
 using FFXIVClientStructs.FFXIV.Client.Game.Gauge;
 using static BossMod.AIHints;
 
@@ -30,21 +30,21 @@ public sealed class RDM(RotationModuleManager manager, Actor player) : Castxan<A
 
     public enum MeleeStrategy
     {
-        [PropertyDisplay("Use at full mana, if needed for movement, or during burst")]
+        [PropertyDisplay("마나가 가득 찼을 때, 이동에 필요할 때 또는 버스트 중 사용")]
         Automatic,
-        [PropertyDisplay("Do not use")]
+        [PropertyDisplay("사용 안 함")]
         Delay,
-        [PropertyDisplay("Use ASAP, break combos if necessary")]
+        [PropertyDisplay("가능한 한 빨리 사용합니다. 필요하면 콤보를 끊습니다.")]
         Force
     }
 
     public enum ComboStrategy
     {
-        [PropertyDisplay("Always complete combo (hold if target moves out of range)")]
+        [PropertyDisplay("항상 콤보를 완료합니다. 대상이 사거리 밖으로 나가면 대기합니다.")]
         Preserve,
-        [PropertyDisplay("Always complete combo; use Reprise as fallback if enough mana (NOT IMPLEMENTED, this is a placeholder option)")]
+        [PropertyDisplay("항상 콤보를 완료합니다. 마나가 충분하면 대안으로 리프라이즈를 사용합니다. (미구현된 자리 표시자 옵션)")]
         Reprise,
-        [PropertyDisplay("Break combo if target is out of range")]
+        [PropertyDisplay("대상이 사거리 밖에 있으면 콤보를 끊습니다.")]
         Break
     }
 
@@ -380,3 +380,4 @@ public sealed class RDM(RotationModuleManager manager, Actor player) : Castxan<A
             PushOGCD(AID.Swiftcast, Player);
     }
 }
+

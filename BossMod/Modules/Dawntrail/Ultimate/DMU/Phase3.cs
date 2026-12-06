@@ -26,7 +26,7 @@ sealed class TheDecisiveBattle(BossModule module) : BossComponent(module)
         }
 
         var assignment = partyConfig[Raid.Members[slot].ContentId];
-        hints.Add(IsChaosAssignment(assignment) ? "Stand close to Chaos" : "Stand away from Chaos", false);
+        hints.Add(IsChaosAssignment(assignment) ? "카오스에게 가까이 서세요" : "카오스에게서 멀리 서세요", false);
     }
 
     private bool IsChaosAssignment(PartyRolesConfig.Assignment assignment) => dmuConfig.P3DecisiveBattleSwapTanks
@@ -310,7 +310,14 @@ sealed class WaterCrystal(BossModule module) : Components.GenericBaitProximity(m
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Element: {crystals?.nextElement}");
+        var elementName = crystals?.nextElement switch
+        {
+            Crystals.Element.Water => "물",
+            Crystals.Element.Fire => "불",
+            Crystals.Element.Wind => "바람",
+            _ => "없음"
+        };
+        hints.Add($"다음 속성: {elementName}");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -330,16 +337,16 @@ sealed class WaterCrystal(BossModule module) : Components.GenericBaitProximity(m
         if (dmuConfig.P3Crystals == DMUConfig.P3CrystalsStrategy.KefkaBinLB3)
         {
             hints.Add(assignment is PartyRolesConfig.Assignment.R1 or PartyRolesConfig.Assignment.R2
-                ? "Bait Water crystal (spread from co-ranged)"
-                : "Stack at Wind crystal", false);
+                ? "물 수정 유도 (같은 원거리 역할과 간격 유지)"
+                : "바람 수정에서 쉐어하세요", false);
         }
         else if (dmuConfig.P3Crystals == DMUConfig.P3CrystalsStrategy.LPDU)
         {
             hints.Add(assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2
-                ? "Bait Water crystal"
+                ? "물 수정을 유도하세요"
                 : assignment is PartyRolesConfig.Assignment.R1 or PartyRolesConfig.Assignment.R2
-                    ? "Wait at Fire crystal"
-                    : "Stack at Wind crystal", false);
+                    ? "불 수정에서 대기하세요"
+                    : "바람 수정에서 쉐어하세요", false);
         }
     }
 
@@ -467,7 +474,14 @@ sealed class FireCrystal(BossModule module) : Components.GenericBaitProximity(mo
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Element: {crystals?.nextElement}");
+        var elementName = crystals?.nextElement switch
+        {
+            Crystals.Element.Water => "물",
+            Crystals.Element.Fire => "불",
+            Crystals.Element.Wind => "바람",
+            _ => "없음"
+        };
+        hints.Add($"다음 속성: {elementName}");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -488,24 +502,24 @@ sealed class FireCrystal(BossModule module) : Components.GenericBaitProximity(mo
         {
             if (assignment is PartyRolesConfig.Assignment.R1 or PartyRolesConfig.Assignment.R2)
             {
-                hints.Add("Bait Fire crystal (spread from co-ranged)", false);
+                hints.Add("불 수정 유도 (같은 원거리 역할과 간격 유지)", false);
             }
             else if (crystals.HasDebuff(actor, (uint)SID.Entropy))
             {
-                hints.Add("Entropy: Spread ~6y from Wind stack!");
+                hints.Add("엔트로피: 바람 쉐어 위치에서 약 6m 떨어져 산개하세요!");
             }
             else
             {
-                hints.Add("Stack at Wind crystal", false);
+                hints.Add("바람 수정에서 쉐어하세요", false);
             }
         }
         else if (dmuConfig.P3Crystals == DMUConfig.P3CrystalsStrategy.LPDU)
         {
             hints.Add(assignment is PartyRolesConfig.Assignment.R1 or PartyRolesConfig.Assignment.R2
-                ? "Bait Fire crystal"
+                ? "불 수정을 유도하세요"
                 : assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2
                     ? "Wait at Water crystal"
-                    : "Spread near Wind crystal", false);
+                    : "바람 수정 근처에서 산개하세요", false);
         }
     }
 
@@ -752,14 +766,14 @@ sealed class UmbraSmash(BossModule module) : Components.GenericBaitProximity(mod
 
         if (castStarted)
         {
-            hints.Add("Stack behind Exdeath for Vacuum Wave + Tank LB3", false);
+            hints.Add("진공파와 탱커 리미트 브레이크 3단계를 위해 엑스데스 뒤에서 쉐어하세요", false);
             return;
         }
 
         var slots = partyConfig.SlotsPerAssignment(Raid);
         if (slots.Length > 0 && partyConfig[Raid.Members[slot].ContentId] == PartyRolesConfig.Assignment.R1)
         {
-            hints.Add("Bait Umbra Smash opposite Wind crystal", false);
+            hints.Add("바람 수정 반대편에서 엄브라 스매시를 유도하세요", false);
         }
     }
 
@@ -900,7 +914,7 @@ sealed class UltimaBlasterLimitCut(BossModule module) : Components.GenericBaitAw
 
         if (orbNumbers[slot] >= 0)
         {
-            hints.Add($"Limit Cut #{orbNumbers[slot] + 1}: Stand on green spot", false);
+            hints.Add($"리미트 컷 #{orbNumbers[slot] + 1}: 초록색 위치에 서세요", false);
         }
     }
 
@@ -1258,11 +1272,11 @@ sealed class SlapHappyBaits(BossModule module) : Components.GenericBaitStack(mod
 
         if (isPartyStack)
         {
-            hints.Add("Slap Happy: Party Stack on safe side");
+            hints.Add("슬랩 해피: 안전한 쪽에서 파티 쉐어");
         }
         else if (isRoleStack)
         {
-            hints.Add("Slap Happy: Role Stacks (Tanks Front / Healers Mid / DPS Back)");
+            hints.Add("슬랩 해피: 역할별 쉐어 (탱커 앞 / 힐러 중앙 / 딜러 뒤)");
         }
     }
 
@@ -1519,16 +1533,16 @@ sealed class BlackHole(BossModule module) : Components.BaitAwayTethers(module, n
         {
             var holdingMine = Tethers[assignedIdx].target == actor.InstanceID;
             hints.Add(holdingMine
-                ? $"HOLD tether #{assignedIdx + 1} — aim {dmuConfig.P3BlackHoleAim}!"
-                : $"TAKE tether #{assignedIdx + 1}!", !holdingMine);
+                ? $"#{assignedIdx + 1} 연결선을 유지하고 {dmuConfig.P3BlackHoleAim} 방향으로 유도하세요!"
+                : $"#{assignedIdx + 1} 연결선을 가져가세요!", !holdingMine);
         }
         else if (holdingAny)
         {
-            hints.Add("PASS tether -> go Mid!");
+            hints.Add("연결선을 넘기고 중앙으로 이동하세요!");
         }
         else
         {
-            hints.Add("Stay Mid (Idle)", false);
+            hints.Add("중앙에서 대기하세요", false);
         }
     }
 
@@ -1660,7 +1674,7 @@ sealed class P3Blizzard(DMU module) : Components.GenericBaitAway(module, centerA
             return;
         }
 
-        hints.Add(NumCasts < 8 ? "Blizzard Bait 1 (green) -> Bait 2 (red)" : "Blizzard Bait 2 (green)", false);
+        hints.Add(NumCasts < 8 ? "얼음 유도 1회차(초록) → 2회차(빨강)" : "얼음 유도 2회차(초록)", false);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -1832,7 +1846,7 @@ sealed class KnockDown(BossModule module) : Components.GenericStackSpread(module
 
         if (Stacks.Count > 0 && (stackClass.IsSupport() && actor.Class.IsSupport() || stackClass.IsDD() && actor.Class.IsDD()))
         {
-            hints.Add("Stack MID (4-man)!", false);
+            hints.Add("중앙에서 4인 쉐어하세요!", false);
         }
     }
 
@@ -2032,7 +2046,7 @@ sealed class StompAMole(BossModule module) : Components.GenericTowers(module)
 
             if (!tower.IsInside(actor))
             {
-                hints.Add($"Soak assigned tower ({(side == TowerSide.LEFT ? "Left" : "Right")})!");
+                hints.Add($"담당 기둥({(side == TowerSide.LEFT ? "왼쪽" : "오른쪽")})을 밟으세요!");
             }
             return;
         }

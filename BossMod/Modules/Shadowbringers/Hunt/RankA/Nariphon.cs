@@ -29,7 +29,7 @@ class AllergenInjection(BossModule module) : Components.BaitAwayCast(module, (ui
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away!");
+            hints.Add("떨어져서 유도하세요!");
         }
     }
 }

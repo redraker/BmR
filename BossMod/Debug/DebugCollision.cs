@@ -851,7 +851,7 @@ public sealed unsafe class DebugCollision() : IDisposable
         }
 
         var module = Framework.Instance()->BGCollisionModule;
-        ImGui.TextUnformatted($"Module: {(nint)module:X}->{(nint)module->SceneManager:X} ({module->SceneManager->NumScenes} scenes, {module->LoadInProgressCounter} loads)");
+        ImGui.TextUnformatted($"모듈: {(nint)module:X}->{(nint)module->SceneManager:X} ({module->SceneManager->NumScenes} scenes, {module->LoadInProgressCounter} loads)");
         ImGui.TextUnformatted($"Streaming: {SphereStr(module->ForcedStreamingSphere)} / {SphereStr(module->SceneManager->StreamingSphere)}");
         _visualizeCenterXZ = new(module->ForcedStreamingSphere.X, module->ForcedStreamingSphere.Z);
 
@@ -1078,7 +1078,7 @@ public sealed unsafe class DebugCollision() : IDisposable
         ImGui.Checkbox("Show objects with zero layer", ref _showZeroLayer);
         {
             var shownLayers = _availableLayers & _shownLayers;
-            using var layers = ImRaii.Combo("Shown layers", shownLayers == _availableLayers ? "All" : shownLayers.None() ? "None" : string.Join(", ", shownLayers.SetBits()));
+            using var layers = ImRaii.Combo("Shown layers", shownLayers == _availableLayers ? "모두" : shownLayers.None() ? "None" : string.Join(", ", shownLayers.SetBits()));
             if (layers)
             {
                 foreach (var i in _availableLayers.SetBits())

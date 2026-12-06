@@ -45,7 +45,7 @@ class HeavensfallBait(BossModule module) : Components.BaitAwayIcon(module, 5f, (
     {
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
-            hints.Add("Bait away!");
+            hints.Add("장판을 다른 곳으로 유도하세요!");
     }
 }
 
@@ -62,7 +62,7 @@ class Meteor(BossModule module) : Components.BaitAwayIcon(module, 20f, (uint)Ico
     {
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
-            hints.Add("Bait away!");
+            hints.Add("장판을 다른 곳으로 유도하세요!");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

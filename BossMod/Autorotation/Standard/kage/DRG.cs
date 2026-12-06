@@ -60,13 +60,13 @@ public sealed class KageDRG(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Use when out of melee range", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Never
     }
 
     public enum GlideStrategy
     {
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         None,
         [Option("Use when out of melee range", Targets = ActionTargets.Hostile)]
         GapClose,

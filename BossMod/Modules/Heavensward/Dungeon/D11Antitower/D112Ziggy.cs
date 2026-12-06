@@ -123,7 +123,7 @@ sealed class JitteringJounceLOS(BossModule module) : Components.GenericAOEs(modu
                     break;
                 }
             }
-            hints.Add("Hide behind meteor!", risky);
+            hints.Add("운석 뒤에 숨으세요!", risky);
         }
     }
 }

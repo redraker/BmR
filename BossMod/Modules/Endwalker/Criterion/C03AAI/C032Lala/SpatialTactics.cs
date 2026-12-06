@@ -59,7 +59,7 @@ sealed class SpatialTactics(BossModule module) : Components.GenericAOEs(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_remainingStacks[slot] > 0)
-            hints.Add($"Remaining stacks: {_remainingStacks[slot]}", false);
+            hints.Add($"남은 중첩 횟수: {_remainingStacks[slot]}", false);
         base.AddHints(slot, actor, hints);
     }
 

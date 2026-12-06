@@ -117,7 +117,7 @@ sealed class JudgmentNisi(BossModule module) : BossComponent(module)
             var other = Nisi(p);
             if (other != own && (own | other) != default && p.Position.InCircle(actor.Position, 4f))
             {
-                hints.Add("Don't spread Nisi!");
+                hints.Add("니시를 전파하지 마세요!");
                 return;
             }
         }

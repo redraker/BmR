@@ -55,19 +55,19 @@ sealed class InversiveChlamys(BossModule module) : BossComponent(module)
             // we should be grabbing tethers
             if (_tetherTargets.None())
             {
-                hints.Add("Tethers: prepare to intercept", false);
+                hints.Add("연결선: 가로막을 준비", false);
             }
             else if (!_tetherTargets[slot])
             {
-                hints.Add("Tethers: intercept!");
+                hints.Add("연결선: 가로채세요!");
             }
             else if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _aoeRange))
             {
-                hints.Add("Tethers: GTFO from others!");
+                hints.Add("연결선: 다른 대상에게서 떨어지세요!");
             }
             else
             {
-                hints.Add("Tethers: OK", false);
+                hints.Add("연결선: 완료", false);
             }
         }
         else
@@ -75,19 +75,19 @@ sealed class InversiveChlamys(BossModule module) : BossComponent(module)
             // we should be passing tethers
             if (_tetherTargets.None())
             {
-                hints.Add("Tethers: prepare to pass", false);
+                hints.Add("연결선: 넘길 준비", false);
             }
             else if (_tetherTargets[slot])
             {
-                hints.Add("Tethers: pass!");
+                hints.Add("연결선: 넘기세요!");
             }
             else if (_tetherInAOE[slot])
             {
-                hints.Add("Tethers: GTFO from aoe!");
+                hints.Add("연결선: 장판에서 벗어나세요!");
             }
             else
             {
-                hints.Add("Tethers: avoid", false);
+                hints.Add("연결선: 피하세요", false);
             }
         }
     }
@@ -97,7 +97,7 @@ sealed class InversiveChlamys(BossModule module) : BossComponent(module)
         var forbidden = _tetherForbidden.Any() ? Raid[_tetherForbidden.LowestSetBit()] : null;
         if (forbidden != null)
         {
-            hints.Add($"Intercept: {(forbidden.Role is Role.Tank or Role.Healer ? "DD" : "Tanks/Healers")}");
+            hints.Add($"Intercept: {(forbidden.Role is Role.Tank or Role.Healer ? "딜러" : "탱커/힐러")}");
         }
     }
 

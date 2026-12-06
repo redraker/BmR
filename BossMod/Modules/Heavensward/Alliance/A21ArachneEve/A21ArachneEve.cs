@@ -89,7 +89,7 @@ class SpiderThreadTether(BossModule module) : BossComponent(module)
         {
             if (actor.InstanceID == _tethers[i].targetId)
             {
-                hints.Add("Spread from Skittering Spider tether!");
+                hints.Add("꿈틀거리는 거미의 줄에서 떨어지세요!");
                 break;
             }
         }
@@ -132,7 +132,7 @@ class EarthAetherOrbs(BossModule module) : BossComponent(module)
             var e = orbs[i];
             if (!e.IsDead && !e.IsDestroyed)
             {
-                hints.Add("Intercept Earth Aether orbs!");
+                hints.Add("대지 에테르 구슬을 가로막으세요!");
                 break;
             }
         }

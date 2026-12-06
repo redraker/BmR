@@ -58,7 +58,7 @@ public sealed class KageBLM(RotationModuleManager manager, Actor player) : KageS
         Overcap,
         [Option("Use ASAP")]
         ASAP,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -66,13 +66,13 @@ public sealed class KageBLM(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Before raidwides, busters or solo hits")]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
     public enum ManipulationStrategy
     {
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         None,
         [Option("Use to cancel knockback", Targets = ActionTargets.Party)]
         Knockback

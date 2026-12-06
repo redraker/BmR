@@ -99,7 +99,7 @@ sealed class DeathDriveBait(BossModule module) : Components.BaitAwayIcon(module,
             return;
         }
 
-        hints.Add("Avoid intersecting zombies hitboxes!");
+        hints.Add("좀비 공격 판정끼리 겹치지 않게 하세요!");
     }
 }
 

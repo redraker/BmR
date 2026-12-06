@@ -37,7 +37,7 @@ class HoodSwing(BossModule module) : Components.Cleave(module, (uint)AID.HoodSwi
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Next cleave in ~{SecondsUntilNextCast():f1}s");
+        hints.Add($"다음 부채꼴 공격까지 약 {SecondsUntilNextCast():f1}초");
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
@@ -75,7 +75,7 @@ class CloneMerge(BossModule module) : BossComponent(module)
         {
             var hpDiff = (int)(clone.HPMP.CurHP - Module.PrimaryActor.HPMP.CurHP) * 100.0f / Module.PrimaryActor.HPMP.MaxHP;
             var checkIn = Math.Max(0, 20 - (WorldState.CurrentTime - CloneSpawnTime).TotalSeconds);
-            hints.Add($"Clone HP: {(hpDiff > 0 ? "+" : "")}{hpDiff:f1}%, distance: {(clone.Position - Module.PrimaryActor.Position).Length():f2}, check in {checkIn:f1}s");
+            hints.Add($"분신 HP 차이: {(hpDiff > 0 ? "+" : "")}{hpDiff:f1}%, 거리: {(clone.Position - Module.PrimaryActor.Position).Length():f2}m, 다음 확인까지 {checkIn:f1}초");
         }
     }
 

@@ -1,22 +1,22 @@
-﻿namespace BossMod;
+namespace BossMod;
 
 public static class BossModuleInfo
 {
     public enum Maturity
     {
-        [PropertyDisplay("Dummy modules, dev work only.")]
+        [PropertyDisplay("더미 모듈입니다. 개발 용도로만 사용합니다.")]
         Dummy,
 
-        [PropertyDisplay("Work in progress; might be incomplete or have severe bugs.")]
+        [PropertyDisplay("개발 중이며 기능이 불완전하거나 심각한 오류가 있을 수 있습니다.")]
         WIP,
 
-        [PropertyDisplay("Third-party contributed module that wasn't verified by the plugin author; might be working fine, might have any sorts of inconsistencies with other modules - YMMV.")]
+        [PropertyDisplay("외부 기여 모듈이며 플러그인 제작자가 검증하지 않았습니다. 정상 작동할 수도 있지만 다른 모듈과 충돌하거나 일관성 문제가 있을 수 있습니다.")]
         Contributed,
 
-        [PropertyDisplay("First-party module created by the plugin author, or a third-party contributed module that was thoroughly verified.")]
+        [PropertyDisplay("플러그인 제작자가 만들었거나 충분한 검증을 거친 외부 기여 모듈입니다.")]
         Verified,
 
-        [PropertyDisplay("Module that has been verified to work well with AI enabled.")]
+        [PropertyDisplay("AI를 켠 상태에서도 잘 작동하는 것으로 검증된 모듈입니다.")]
         AISupport
     }
 
@@ -121,3 +121,4 @@ public sealed class ModuleInfoAttribute(BossModuleInfo.Maturity maturity) : Attr
     public int SortOrder { get; set; } // default: first number in type name
     public int PlanLevel { get; set; } // if > 0, module supports plans for this level
 }
+

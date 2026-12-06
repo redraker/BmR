@@ -45,7 +45,7 @@ sealed class WildCharge(BossModule module) : Components.BaitAwayChargeCast(modul
     {
         if (CurrentBaits.Count != 0 && kegs.Count != 0)
         {
-            hints.Add("Aim charge at a keg!");
+            hints.Add("돌진을 술통으로 유도하세요!");
         }
     }
 }
@@ -87,7 +87,7 @@ sealed class KegExplosion(BossModule module) : BossComponent(module)
         {
             if (pos.InCircle(kegs[i].Position, 10f))
             {
-                hints.Add("In keg explosion radius!");
+                hints.Add("술통 폭발 범위 안입니다!");
                 return;
             }
         }

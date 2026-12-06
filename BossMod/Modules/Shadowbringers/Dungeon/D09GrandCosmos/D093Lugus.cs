@@ -113,7 +113,7 @@ class MortalFlame(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (burning[slot])
-            hints.Add("Pass flames debuff to furniture!");
+            hints.Add("화염 디버프를 가구에 넘기세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -199,7 +199,7 @@ class BlackFlame(BossModule module) : Components.GenericBaitAway(module, centerA
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away, avoid intersecting furniture hitboxes!");
+            hints.Add("떨어져서 유도하고 가구 판정끼리 겹치지 않게 하세요!");
         }
     }
 }
@@ -340,7 +340,7 @@ class FiresIreBait(BossModule module) : Components.GenericBaitAway(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (IsBaitTarget(actor))
-            hints.Add("Bait away, avoid intersecting furniture hitboxes!");
+            hints.Add("떨어져서 유도하고 가구 판정끼리 겹치지 않게 하세요!");
     }
 }
 

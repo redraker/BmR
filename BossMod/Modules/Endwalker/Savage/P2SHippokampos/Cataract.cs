@@ -9,7 +9,7 @@ sealed class Cataract(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_aoeBoss.Check(actor.Position, Module.PrimaryActor) || _aoeHead.Check(actor.Position, Module.Enemies((uint)OID.CataractHead) is [var head, ..] ? head : null))
-            hints.Add("GTFO from cataract!");
+            hints.Add("캐터랙트 공격에서 벗어나세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

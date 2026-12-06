@@ -42,15 +42,15 @@ public class GenericSharedTankbuster(BossModule module, uint aid, AOEShape shape
                     break;
                 }
             }
-            hints.Add("Stack with other tanks or press invuln!", !otherTanksInAOE);
+            hints.Add("다른 탱커와 함께 맞거나 무적기를 사용하세요!", !otherTanksInAOE);
         }
         else if (actor.Role == Role.Tank)
         {
-            hints.Add("Stack with tank!", !InAOE(actor));
+            hints.Add("탱커와 함께 모이세요!", !InAOE(actor));
         }
         else
         {
-            hints.Add("GTFO from tank!", InAOE(actor));
+            hints.Add("탱커에게서 떨어지세요!", InAOE(actor));
         }
     }
 

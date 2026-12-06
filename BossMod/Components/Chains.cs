@@ -14,7 +14,7 @@ public class Chains(BossModule module, uint tetherID, uint aid = default, float 
     {
         if (_partner[slot] is Actor partner && ArenaProjectionLayerParticipantApplies(actor, ArenaProjectionLayer, RestrictToArenaProjectionLayer) && ArenaProjectionLayerParticipantApplies(partner, ArenaProjectionLayer, RestrictToArenaProjectionLayer))
         {
-            hints.Add(spreadChains ? "Break the chains!" : "Stay with partner!");
+            hints.Add(spreadChains ? "사슬을 끊으세요!" : "파트너와 함께 있으세요!");
         }
     }
 

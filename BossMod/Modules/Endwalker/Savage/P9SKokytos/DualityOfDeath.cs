@@ -23,13 +23,13 @@ sealed class DualityOfDeath(BossModule module) : Components.GenericBaitAway(modu
         if (IsBaitTarget(actor))
         {
             if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _shape.Radius))
-                hints.Add("GTFO from raid!");
+                hints.Add("파티에서 멀리 떨어지세요!");
             if (Module.PrimaryActor.TargetID == _firstFireTarget)
-                hints.Add(actor.InstanceID != _firstFireTarget ? "Taunt!" : "Pass aggro!");
+                hints.Add(actor.InstanceID != _firstFireTarget ? "도발하세요!" : "적개심을 넘기세요!");
         }
         else if (ClippedByAny(actor))
         {
-            hints.Add("GTFO from tanks!");
+            hints.Add("탱커들에게서 떨어지세요!");
         }
     }
 

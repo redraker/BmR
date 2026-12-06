@@ -15,7 +15,7 @@ sealed class Adikia(BossModule module) : BossComponent(module)
         {
             if (_shape.Check(actor.Position, _casters[i]))
             {
-                hints.Add("GTFO from side smash aoe!");
+                hints.Add("측면 강타 장판에서 벗어나세요!");
                 return;
             }
         }

@@ -27,7 +27,7 @@ sealed class ScreamOfTheFallen(BossModule module) : Components.UniformStackSprea
                     break;
                 }
             }
-            hints.Add("Soak the tower!", !inTower);
+            hints.Add("기둥을 밟으세요!", !inTower);
         }
     }
 

@@ -23,13 +23,13 @@ sealed class P5Sigma(BossModule module) : BossComponent(module)
     {
         var ps = Players[slot];
         if (ps.Order > 0)
-            hints.Add($"Order: {ps.Order}", false);
+            hints.Add($"순서: {ps.Order}", false);
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (ActiveGlitch != Glitch.Unknown)
-            hints.Add($"Glitch: {ActiveGlitch}");
+            hints.Add($"글리치: {ActiveGlitch}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

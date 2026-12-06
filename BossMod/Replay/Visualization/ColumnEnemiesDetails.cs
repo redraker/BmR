@@ -58,7 +58,7 @@ public sealed class ColumnEnemiesDetails : Timeline.ColumnGroup
                 else
                 {
                     var startTime = p.WorldExistence.Count > 0 ? p.WorldExistence[0].Start : default;
-                    if (ImGui.Button($"Show details for {ReplayUtils.ParticipantString(p, startTime)}"))
+                    if (ImGui.Button($"세부 정보 표시: {ReplayUtils.ParticipantString(p, startTime)}"))
                     {
                         n.Columns[i] = (p, Add(new ColumnEnemyDetails(Timeline, _tree, _phaseBranches, _replay, _encounter, p)));
                     }

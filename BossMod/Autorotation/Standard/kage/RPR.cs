@@ -75,7 +75,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         ForceSafe,
         [Option("Use ASAP")]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -91,7 +91,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         At4,
         [Option("Use ASAP (5 Lemure Shroud)", Targets = ActionTargets.Hostile)]
         ASAP,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -103,7 +103,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         GluttonyFirst,
         [Option("Use ASAP", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -115,7 +115,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         Overcap,
         [Option("Use ASAP", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -127,7 +127,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         Pool,
         [Option("Use ASAP, even if it overcaps Soul", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -141,7 +141,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         ForceWhorl,
         [Option("Use Shadow of Death ASAP", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -151,7 +151,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         Automatic,
         [Option("Hold for melee downtime", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -163,7 +163,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         Burst,
         [Option("Use ASAP", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -173,7 +173,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         Automatic,
         [Option("Only with Enhanced Harpe (and pre-pull)", Targets = ActionTargets.Hostile)]
         EnhancedOnly,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -183,13 +183,13 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
         Automatic,
         [Option("Only out of combat")]
         OutOfCombat,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
     public enum IngressStrategy
     {
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Manual,
         [Option("Dash out of incoming AoEs")]
         Dodge,
@@ -201,7 +201,7 @@ public sealed class KageRPR(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Before raidwides, busters or solo hits")]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 

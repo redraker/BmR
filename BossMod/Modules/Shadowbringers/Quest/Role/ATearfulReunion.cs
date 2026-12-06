@@ -94,7 +94,7 @@ class LightningGlobe(BossModule module) : Components.GenericLineOfSightAOE(modul
             && actor.Position.InCircle(Origin.Value, MaxRange)
             && !Visibility.Exists(v => !actor.Position.InCircle(Origin.Value, v.Distance) && actor.Position.InCone(Origin.Value, v.Dir, v.HalfWidth)))
         {
-            hints.Add("Pull lightning orb into black hole!");
+            hints.Add("번개 구슬을 블랙홀로 유도하세요!");
         }
     }
 }

@@ -89,12 +89,12 @@ sealed class ElectronStream(BossModule module) : Components.GenericAOEs(module)
         if (actor.Role == Role.Tank)
         {
             if (anyCloser)
-                hints.Add("Move closer!");
+                hints.Add("가까이 이동하세요!");
         }
         else
         {
             if (!tankCloser)
-                hints.Add("Hide behind tank!");
+                hints.Add("탱커 뒤에 숨으세요!");
         }
     }
 
@@ -194,7 +194,7 @@ sealed class ElectronStreamCurrent(BossModule module) : Components.GenericAOEs(m
             {
                 var target = FindBaitTarget(source.slot, source.actor);
                 if (target != null && !_shapeBait.Check(actor.Position, source.actor.Position, Angle.FromDirection(target.Position - source.actor.Position)))
-                    hints.Add("Get hit by the cone!");
+                    hints.Add("원뿔 공격을 맞으세요!");
             }
         }
     }

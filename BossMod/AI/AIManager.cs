@@ -9,40 +9,40 @@ sealed class AIManager : IDisposable
 {
     public static readonly (string, string)[] Commands =
     [
-        ("on", "Turns automovement on."),
-        ("off", "Turns automovement off."),
-        ("toggle", "Turns automovement on or off."),
-        ("ui", "Shows or hides the automovement window."),
-        ("follow slotX", "Follows the party member in that slot, e.g. follow slot1."),
-        ("follow name", "Follows the party member with that name."),
-        ("movement", "Switches movement between full and positional only."),
-        ("movement full/positional", "Sets movement to full or positional only."),
-        ("forbidmovement", "Pauses or resumes movement."),
-        ("forbidmovement on/off", "Pauses (on) or resumes (off) movement."),
-        ("idlewhilemounted", "Toggles staying idle while mounted."),
-        ("idlewhilemounted on/off", "Sets staying idle while mounted on or off."),
-        ("followcombat", "Toggles following in combat. Turning it off also stops following during boss fights."),
-        ("followcombat on/off", "Sets following in combat on or off. Off also stops following during boss fights."),
-        ("followmodule", "Toggles following during boss fights. Turning it on also turns on following in combat."),
-        ("followmodule on/off", "Sets following during boss fights on or off. On also turns on following in combat."),
-        ("followoutofcombat", "Toggles following out of combat."),
-        ("followoutofcombat on/off", "Sets following out of combat on or off."),
-        ("followtarget", "Toggles following your target."),
-        ("followtarget on/off", "Sets following your target on or off."),
-        ("targetmaster", "Toggles focus targeting the followed party member."),
-        ("positional X", "Sets the positional: any, flank, rear or front."),
-        ("maxdistancetarget X", "Sets the distance to target in yalms. (default = 2.6)"),
-        ("maxdistanceslot X", "Sets the follow distance in yalms. (default = 1)"),
-        ("mindistance X", "Sets the minimum distance to target in yalms. (default = 0)"),
-        ("prefdistance X", "Sets the extra distance from danger zones in yalms. (default = 0)"),
-        ("movedelay X", "Sets the reaction delay in seconds. (default = 0)"),
-        ("forbidactions", "Toggles whether the AI autorotation preset uses actions."),
-        ("forbidactions on/off", "Stops (on) or allows (off) actions from the AI autorotation preset."),
-        ("manualtarget", "Toggles manual targeting for the AI autorotation preset."),
-        ("manualtarget on/off", "Sets manual targeting for the AI autorotation preset on or off."),
-        ("obstaclemaps", "Toggles loading obstacle maps."),
-        ("obstaclemaps on/off", "Sets loading obstacle maps on or off."),
-        ("setpresetname X", "Sets the AI autorotation preset, e.g. setpresetname vbm default. Use null to clear it."),
+        ("on", "자동 이동을 켭니다."),
+        ("off", "자동 이동을 끕니다."),
+        ("toggle", "자동 이동을 켜거나 끕니다."),
+        ("ui", "자동 이동 창을 표시하거나 숨깁니다."),
+        ("follow slotX", "해당 슬롯의 파티원을 따라갑니다. 예: follow slot1"),
+        ("follow name", "이름이 일치하는 파티원을 따라갑니다."),
+        ("movement", "전체 이동과 위치 조정 전용 모드를 전환합니다."),
+        ("movement full/positional", "이동을 전체 또는 위치 조정 전용으로 설정합니다."),
+        ("forbidmovement", "이동을 일시 정지하거나 다시 시작합니다."),
+        ("forbidmovement on/off", "이동을 일시 정지(on)하거나 다시 시작(off)합니다."),
+        ("idlewhilemounted", "탈것에 탄 동안 대기할지 전환합니다."),
+        ("idlewhilemounted on/off", "탈것에 탄 동안 대기할지 설정합니다."),
+        ("followcombat", "전투 중 따라가기를 전환합니다. 끄면 보스 전투 중에도 따라가지 않습니다."),
+        ("followcombat on/off", "전투 중 따라가기를 설정합니다. 끄면 보스 전투 중에도 따라가지 않습니다."),
+        ("followmodule", "보스 전투 중 따라가기를 전환합니다. 켜면 전투 중 따라가기도 켭니다."),
+        ("followmodule on/off", "보스 전투 중 따라가기를 설정합니다. 켜면 전투 중 따라가기도 켭니다."),
+        ("followoutofcombat", "비전투 중 따라가기를 전환합니다."),
+        ("followoutofcombat on/off", "비전투 중 따라가기를 설정합니다."),
+        ("followtarget", "현재 대상 따라가기를 전환합니다."),
+        ("followtarget on/off", "현재 대상 따라가기를 설정합니다."),
+        ("targetmaster", "따라가는 파티원을 주 대상으로 지정할지 전환합니다."),
+        ("positional X", "위치 조건을 any, flank, rear 또는 front로 설정합니다."),
+        ("maxdistancetarget X", "대상과의 거리를 얄름 단위로 설정합니다. (기본값 = 2.6)"),
+        ("maxdistanceslot X", "따라가기 거리를 얄름 단위로 설정합니다. (기본값 = 1)"),
+        ("mindistance X", "대상과의 최소 거리를 얄름 단위로 설정합니다. (기본값 = 0)"),
+        ("prefdistance X", "위험 구역에서 추가로 떨어질 거리를 얄름 단위로 설정합니다. (기본값 = 0)"),
+        ("movedelay X", "반응 지연 시간을 초 단위로 설정합니다. (기본값 = 0)"),
+        ("forbidactions", "AI 자동 전투 프리셋에서 기술을 사용할지 전환합니다."),
+        ("forbidactions on/off", "AI 자동 전투 프리셋의 기술 사용을 차단(on)하거나 허용(off)합니다."),
+        ("manualtarget", "AI 자동 전투 프리셋에서 수동 대상 지정을 전환합니다."),
+        ("manualtarget on/off", "AI 자동 전투 프리셋의 수동 대상 지정을 설정합니다."),
+        ("obstaclemaps", "장애물 지도를 불러올지 전환합니다."),
+        ("obstaclemaps on/off", "장애물 지도 불러오기를 설정합니다."),
+        ("setpresetname X", "AI 자동 전투 프리셋을 지정합니다. 예: setpresetname vbm default. 해제하려면 null을 입력하세요."),
     ];
 
     public static AIManager? Instance;
@@ -64,7 +64,7 @@ sealed class AIManager : IDisposable
         _wndAI = new AIManagementWindow(this);
         Autorot = autorot;
         Controller = new(autorot.WorldState, amex, movement);
-        Service.CommandManager.AddHandler("/bmrai", new Dalamud.Game.Command.CommandInfo(OnCommand) { HelpMessage = "Toggle AI mode" });
+        Service.CommandManager.AddHandler("/bmrai", new Dalamud.Game.Command.CommandInfo(OnCommand) { HelpMessage = "AI 모드 전환" });
     }
 
     public void SetAIPreset(Preset? p)
@@ -403,7 +403,7 @@ sealed class AIManager : IDisposable
             return;
         }
 
-        if (messageData[1].StartsWith("Slot", StringComparison.OrdinalIgnoreCase) &&
+        if (messageData[1].StartsWith("슬롯", StringComparison.OrdinalIgnoreCase) &&
                 int.TryParse(messageData[1].AsSpan(4), out var slot) && slot >= 1 && slot <= 8)
         {
             SwitchToFollow(slot - 1);

@@ -302,9 +302,9 @@ sealed class SaintlyBeam(BossModule module) : Components.GenericAOEs(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (TetheredGhost(actor) != null && HasUnlockedBeam(actor.InstanceID))
-            hints.Add("Bait the ghost into the beam!");
+            hints.Add("유령을 광선 안으로 유도하세요!");
         else if (BaitSpot(actor) != null)
-            hints.Add("Bait the beam onto a ghost!");
+            hints.Add("광선을 유령에게 유도하세요!");
         else
             base.AddHints(slot, actor, hints);
     }
@@ -386,7 +386,7 @@ sealed class DiabolicHeadlamp(BossModule module) : Components.GenericAOEs(module
     {
         var aoes = ActiveAOEs(slot, actor);
         if (aoes.Length != 0)
-            hints.Add("Stack in the line", !aoes[0].Check(actor.Position));
+            hints.Add("직선 장판 안에 함께 모이세요.", !aoes[0].Check(actor.Position));
     }
 }
 
@@ -452,7 +452,7 @@ sealed class DiabolicLight(BossModule module) : Components.GenericAOEs(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.Prey) != null)
-            hints.Add("Bait to the back of the train!");
+            hints.Add("열차 뒤쪽으로 장판을 유도하세요!");
         else
             base.AddHints(slot, actor, hints);
     }
@@ -507,7 +507,7 @@ sealed class ChasingGhost(BossModule module) : Components.Voidzone(module, 4f, G
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.Throttle) != null)
-            hints.Add("Get caught by a ghost");
+            hints.Add("유령에게 붙잡히세요.");
         else
             base.AddHints(slot, actor, hints);
     }
@@ -582,11 +582,11 @@ sealed class JumpPads(BossModule module) : BossComponent(module)
         if (actor.Position.X < -20)
         {
             var pad = Pad((uint)OID.RoofJump);
-            hints.Add(pad != null && actor.Position.Z < pad.Position.Z + 8 ? "Go to the jump pad!" : "Chase the chimney!");
+            hints.Add(pad != null && actor.Position.Z < pad.Position.Z + 8 ? "점프 발판으로 이동하세요!" : "굴뚝을 따라가세요!");
             return;
         }
         if (FirstAlive((uint)OID.PutridPassenger, true) == null)
-            hints.Add("Go to the jump pad!");
+            hints.Add("점프 발판으로 이동하세요!");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

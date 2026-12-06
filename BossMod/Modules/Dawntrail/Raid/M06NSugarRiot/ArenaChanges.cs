@@ -87,12 +87,12 @@ sealed class ArenaChanges(BossModule module) : Components.GenericAOEs(module)
         var isInside = aoe.Check(actor.Position);
         if (!_risky)
         {
-            hints.Add("Be inside river!", !isInside);
+            hints.Add("강 안에 들어가세요!", !isInside);
             return;
         }
         if (isInside)
         {
-            hints.Add("GTFO from river!");
+            hints.Add("강에서 벗어나세요!");
         }
     }
 

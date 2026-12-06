@@ -48,7 +48,7 @@ public sealed class DRK(RotationModuleManager manager, Actor player) : Attackxan
         Automatic,
         [Option("Automatic usage, but save 3000 MP for TBN", MinLevel = 70, Targets = ActionTargets.Hostile)]
         AutomaticTBN,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay,
         [Option("Use ASAP", Targets = ActionTargets.Hostile)]
         Force,
@@ -62,7 +62,7 @@ public sealed class DRK(RotationModuleManager manager, Actor player) : Attackxan
         Automatic,
         [Option("Use during burst, only if multiple targets will be hit")]
         BurstMulti,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay,
         [Option("Use ASAP")]
         Force,

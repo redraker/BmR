@@ -37,7 +37,7 @@ sealed class Airstone(BossModule module) : BossComponent(module)
         {
             if (!stones[i].IsDead)
             {
-                hints.Add("Destroy the airstones to remove invincibility!");
+                hints.Add("무적을 해제하려면 공기석을 파괴하세요!");
                 return;
             }
         }
@@ -80,7 +80,7 @@ sealed class HotBlast(BossModule module) : Components.GenericAOEs(module)
             return;
         }
         ref var aoe = ref _aoe[0];
-        hints.Add("Go under boss!", !aoe.Check(actor.Position));
+        hints.Add("보스 아래로 이동하세요!", !aoe.Check(actor.Position));
     }
 }
 

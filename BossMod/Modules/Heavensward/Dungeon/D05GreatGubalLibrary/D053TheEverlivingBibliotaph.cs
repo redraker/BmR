@@ -79,7 +79,7 @@ class VoidSparkBait(BossModule module) : Components.GenericBaitAway(module, cent
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (CurrentBaits.Count != 0 && CurrentBaits.Ref(0).Target == actor)
-            hints.Add("Bait away!");
+            hints.Add("장판을 다른 곳으로 유도하세요!");
     }
 }
 

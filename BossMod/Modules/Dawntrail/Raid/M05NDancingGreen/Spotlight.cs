@@ -125,6 +125,6 @@ sealed class Spotlight(BossModule module) : Components.GenericAOEs(module)
                 break;
             }
         }
-        hints.Add("Go into a spotlight!", !isInside);
+        hints.Add("스포트라이트 안으로 들어가세요!", !isInside);
     }
 }

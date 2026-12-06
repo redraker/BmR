@@ -14,23 +14,23 @@ sealed class Synergy(BossModule module) : BossComponent(module)
         if (!_chelic)
         {
             if (_targets[0] is var t0 && actor != t0 && _shapeNormal.Check(actor.Position, t0) || _targets[1] is var t1 && actor != t1 && _shapeNormal.Check(actor.Position, t1))
-                hints.Add("GTFO from tanks!");
+                hints.Add("탱커들에게서 떨어지세요!");
 
             if (Module.PrimaryActor.TargetID == _targets[0]?.InstanceID)
             {
                 if (actor == _targets[0])
-                    hints.Add("Shirk!");
+                    hints.Add("기피를 사용하세요!");
                 else if (actor.Role == Role.Tank)
-                    hints.Add("Taunt!");
+                    hints.Add("도발하세요!");
             }
         }
         else if (_targets[0] == actor)
         {
-            hints.Add("Stack with other tanks or press invuln!", false);
+            hints.Add("다른 탱커와 쉐어하거나 무적기를 사용하세요!", false);
         }
         else
         {
-            hints.Add("GTFO from tank!", _shapeChelic.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(_targets[0]!.Position - Module.PrimaryActor.Position)));
+            hints.Add("탱커에게서 떨어지세요!", _shapeChelic.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(_targets[0]!.Position - Module.PrimaryActor.Position)));
         }
     }
 

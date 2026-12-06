@@ -17,11 +17,11 @@ sealed class DespairUnforgotten(BossModule module) : BossComponent(module)
         {
             case State.Donut:
             case State.Stack:
-                hints.Add("Stay in center", false);
+                hints.Add("중앙에 머무르세요", false);
                 break;
             case State.Spread:
             case State.Flare:
-                hints.Add("Go to edge", false);
+                hints.Add("가장자리로 이동하세요", false);
                 break;
         }
     }

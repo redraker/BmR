@@ -29,24 +29,24 @@ sealed class HeavensflameKnockback(BossModule module) : Components.SimpleKnockba
             return;
 
         if (Casters.Count > 0 && IsImmune(slot, WorldState.CurrentTime))
-            hints.Add("Cancel knockback immunity!");
+            hints.Add("넉백 무효화를 해제하세요!");
 
         var actorAdjPos = _playerAdjustedPositions[slot];
         if (!Arena.InBounds(actorAdjPos))
-            hints.Add("About to be knocked into wall!");
+            hints.Add("넉백으로 벽에 부딪힙니다!");
 
         foreach (var (s, p) in Raid.WithSlot(false, true, true))
         {
             if (p != actor && _playerAdjustedPositions[s].InCircle(actorAdjPos, _aoeRadius))
             {
-                hints.Add("Spread!");
+                hints.Add("산개하세요!");
                 break;
             }
         }
 
         var partner = FindTetheredPartner(slot);
         if (partner >= 0 && _playerAdjustedPositions[partner].InCircle(actorAdjPos, _tetherBreakDistance))
-            hints.Add("Aim to break tether!");
+            hints.Add("연결선을 끊도록 유도하세요!");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

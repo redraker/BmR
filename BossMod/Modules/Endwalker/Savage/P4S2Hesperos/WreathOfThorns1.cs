@@ -20,7 +20,7 @@ sealed class WreathOfThorns1(BossModule module) : BossComponent(module)
             case State.FirstAOEs:
                 if (FirstAOEs.AnyInRadius(actor.Position, P4S2.WreathAOERadius))
                 {
-                    hints.Add("GTFO from AOE!");
+                    hints.Add("장판에서 벗어나세요!");
                 }
                 break;
             case State.Towers:
@@ -28,18 +28,18 @@ sealed class WreathOfThorns1(BossModule module) : BossComponent(module)
                     var soakedTower = Towers.FirstInRadius(actor.Position, P4S2.WreathTowerRadius);
                     if (soakedTower == null)
                     {
-                        hints.Add("Soak the tower!");
+                        hints.Add("기둥을 밟으세요!");
                     }
                     else if (Raid.WithoutSlot(false, true, true).CountInRadius(soakedTower.Position, P4S2.WreathTowerRadius) > 1) // actor is inside, so more than one means extra soakers
                     {
-                        hints.Add("Multiple soakers for the tower!");
+                        hints.Add("기둥에 인원이 너무 많습니다!");
                     }
                 }
                 break;
             case State.LastAOEs:
                 if (LastAOEs.AnyInRadius(actor.Position, P4S2.WreathAOERadius))
                 {
-                    hints.Add("GTFO from AOE!");
+                    hints.Add("장판에서 벗어나세요!");
                 }
                 break;
         }

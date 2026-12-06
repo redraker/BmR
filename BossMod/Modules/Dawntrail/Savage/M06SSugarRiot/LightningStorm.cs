@@ -76,11 +76,11 @@ sealed class LightningStormHint(BossModule module) : Components.GenericAOEs(modu
         var isRisky = aoe.Check(actor.Position);
         if (targets[slot])
         {
-            hints.Add("Stay away from bridges and go to different islands!", isRisky);
+            hints.Add("다리에서 떨어져 서로 다른 섬으로 이동하세요!", isRisky);
         }
         else
         {
-            hints.Add("Stay on bridges!", !isRisky);
+            hints.Add("다리 위에 머무르세요!", !isRisky);
         }
     }
 }

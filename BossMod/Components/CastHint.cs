@@ -14,7 +14,7 @@ public class CastHint(BossModule module, uint aid, string hint, bool showCastTim
     {
         if (Active && Hint.Length > 0)
         {
-            hints.Add(ShowCastTimeLeft ? $"{Hint} {Casters[0].CastInfo?.NPCRemainingTime ?? 0:f1}s left" : Hint);
+            hints.Add(ShowCastTimeLeft ? $"{Hint} {Casters[0].CastInfo?.NPCRemainingTime ?? 0:f1}초 남음" : Hint);
         }
     }
 
@@ -120,7 +120,7 @@ public class CastInterruptHint : CastHint
             return;
         }
 
-        var actionStr = !CanBeStunned ? "Interrupt" : !CanBeInterrupted ? "Stun" : "Interrupt/stun";
+        var actionStr = !CanBeStunned ? "차단" : !CanBeInterrupted ? "기절" : "차단/기절";
         var nameStr = ShowNameInHint && Casters.Count == 1 ? " " + Casters[0].Name : "";
         Hint = $"{actionStr}{nameStr}!";
         if (HintExtra.Length > 0)

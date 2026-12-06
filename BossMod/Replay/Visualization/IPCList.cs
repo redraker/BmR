@@ -129,13 +129,13 @@ sealed class IPCList(Replay replay, Replay.Encounter? enc, IEnumerable<WorldStat
 
     private void ContextMenu(NetworkState.OpServerIPC op)
     {
-        if (ImGui.MenuItem($"Filter out opcode {op.Packet.ID}"))
+        if (ImGui.MenuItem($"오피코드 {op.Packet.ID} 제외"))
         {
             _filteredPackets.Add(op.Packet.ID);
             _filterInvert = false;
             _nodes = null;
         }
-        if (ImGui.MenuItem($"Focus opcode {op.Packet.ID}"))
+        if (ImGui.MenuItem($"오피코드 {op.Packet.ID}에 초점"))
         {
             _filteredPackets.Clear();
             _filteredPackets.Add(op.Packet.ID);
@@ -143,7 +143,7 @@ sealed class IPCList(Replay replay, Replay.Encounter? enc, IEnumerable<WorldStat
             _nodes = null;
         }
         ImGui.Separator();
-        if (ImGui.MenuItem("Jump to timestamp", "double click"))
+        if (ImGui.MenuItem("해당 시각으로 이동", "두 번 클릭"))
             scrollTo(op.Timestamp);
     }
 }

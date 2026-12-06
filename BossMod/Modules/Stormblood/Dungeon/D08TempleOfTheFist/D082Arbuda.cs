@@ -94,9 +94,9 @@ sealed class Hellseal(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.Sunseal) != null)
-            hints.Add("Go to the glowing sun symbol!", _suns.Length > 0 && !InAnySpot(actor, _suns));
+            hints.Add("빛나는 태양 표식으로 이동하세요!", _suns.Length > 0 && !InAnySpot(actor, _suns));
         else if (actor.FindStatus((uint)SID.Moonseal) != null)
-            hints.Add("Go to the glowing moon symbol!", _moons.Length > 0 && !InAnySpot(actor, _moons));
+            hints.Add("빛나는 달 표식으로 이동하세요!", _moons.Length > 0 && !InAnySpot(actor, _moons));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

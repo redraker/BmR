@@ -146,11 +146,11 @@ sealed class Sophia(BossModule module) : BossComponent(module)
         {
             if (mask[i] && Raid[i] is Actor partner && actor.Position.InCircle(partner.Position, 1f))
             {
-                hints.Add($"Stack with {label}!", false);
+                hints.Add($"{label} 대상과 쉐어하세요!", false);
                 return;
             }
         }
-        hints.Add($"Stack with {label}!");
+        hints.Add($"{label} 대상과 쉐어하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -243,7 +243,7 @@ sealed class InfiniteElements(BossModule module) : BossComponent(module)
         {
             if (actor.Position.InCircle(wrong[i].Actor.Position, 2f))
             {
-                hints.Add("Wrong star!");
+                hints.Add("잘못된 별입니다!");
                 return;
             }
         }
@@ -253,7 +253,7 @@ sealed class InfiniteElements(BossModule module) : BossComponent(module)
         for (var i = 0; i < own.Count; ++i)
             if (actor.Position.InCircle(own[i].Actor.Position, 2f))
                 return;
-        hints.Add(isFire ? "Soak fire star!" : "Soak ice star!");
+        hints.Add(isFire ? "불 별을 밟으세요!" : "얼음 별을 밟으세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

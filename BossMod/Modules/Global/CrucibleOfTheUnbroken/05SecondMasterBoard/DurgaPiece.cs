@@ -128,7 +128,7 @@ sealed class ThermobaricChargeBait(BossModule module) : Components.BaitAwayIcon(
             return;
         }
 
-        hints.Add("Drop the bait at a corner of the map!");
+        hints.Add("맵 모서리에 유도 장판을 놓으세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

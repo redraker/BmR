@@ -65,7 +65,7 @@ public class TankbusterTether(BossModule module, uint aid, uint tetherID, AOESha
         {
             if (!_tetheredPlayers[slot])
             {
-                hints.Add("Grab the tether!");
+                hints.Add("선 연결을 받으세요!");
                 return;
             }
             var party = Raid.WithoutSlot();
@@ -91,7 +91,7 @@ public class TankbusterTether(BossModule module, uint aid, uint tetherID, AOESha
                     var enemyPos = t.Enemy.Position;
                     if (Shape.Check(playerPos, centerAtTarget ? playerPos : enemyPos, centerAtTarget ? default : Angle.FromDirection(playerPos - enemyPos)))
                     {
-                        hints.Add("GTFO from raid!");
+                        hints.Add("파티원에게서 떨어지세요!");
                         return;
                     }
                 }
@@ -101,11 +101,11 @@ public class TankbusterTether(BossModule module, uint aid, uint tetherID, AOESha
         {
             if (_tetheredPlayers[slot])
             {
-                hints.Add("Hit by tankbuster");
+                hints.Add("탱크 버스터 피격");
             }
             if (_inAnyAOE[slot])
             {
-                hints.Add("GTFO from tankbuster!");
+                hints.Add("탱크 버스터 범위에서 벗어나세요!");
             }
         }
     }
@@ -350,7 +350,7 @@ public class InterceptTetherAOE(BossModule module, uint aid, uint tetherID, floa
 
         if (!_tetheredPlayers[slot])
         {
-            hints.Add("Grab the tether!");
+            hints.Add("선 연결을 받으세요!");
             return;
         }
         var party = Raid.WithoutSlot();
@@ -365,18 +365,18 @@ public class InterceptTetherAOE(BossModule module, uint aid, uint tetherID, floa
 
             if (p.Position.InCircle(actor.Position, Radius))
             {
-                hints.Add("GTFO from raid!");
+                hints.Add("파티원에게서 떨어지세요!");
                 break;
             }
         }
 
         if (_tetheredPlayers[slot])
         {
-            hints.Add("Hit by baited AOE");
+            hints.Add("유도 장판 피격");
         }
         if (_inAnyAOE[slot])
         {
-            hints.Add("GTFO from baited AOE!");
+            hints.Add("유도된 장판에서 벗어나세요!");
         }
     }
 
@@ -510,7 +510,7 @@ public class InterceptTether(BossModule module, uint aid, uint tetherIDBad = 84u
     public readonly uint[]? ExcludedAllies = excludedAllies;
     protected readonly List<(Actor Player, Actor Enemy)> _tethers = [];
     protected BitMask _tetheredPlayers;
-    protected const string hint = "Grab the tether!";
+    protected const string hint = "선 연결을 받으세요!";
     public bool Active => _tethers.Count != 0 && (RestrictToArenaProjectionLayer != true || _tethers.Exists(t => ArenaProjectionLayerParticipantApplies(t.Player, ArenaProjectionLayer, RestrictToArenaProjectionLayer)));
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -902,7 +902,7 @@ StretchTetherDuo(module, minimumDistance, activationDelay, tetherID, tetherID, s
 
         if (needToKite && TetherOnActor.Contains((actor, TIDBad)))
         {
-            hints.Add("Kite the add!");
+            hints.Add("쫄을 유도하세요!");
         }
         else
         {
@@ -989,7 +989,7 @@ public class InterceptTetherStatus(BossModule module, uint aid, uint tetherID, u
 
         if (!_tetheredPlayers[slot] && !_hasStatus[slot])
         {
-            hints.Add("Grab the tether!");
+            hints.Add("선 연결을 받으세요!");
             return;
         }
         var party = Raid.WithoutSlot();
@@ -1004,24 +1004,24 @@ public class InterceptTetherStatus(BossModule module, uint aid, uint tetherID, u
 
             if (p.Position.InCircle(actor.Position, Radius))
             {
-                hints.Add("GTFO from raid!");
+                hints.Add("파티원에게서 떨어지세요!");
                 break;
             }
         }
 
         if (_tetheredPlayers[slot] && !_hasStatus[slot])
         {
-            hints.Add("Hit by baited AOE");
+            hints.Add("유도 장판 피격");
         }
 
         if (_tetheredPlayers[slot] && _hasStatus[slot])
         {
-            hints.Add("Give tether away!");
+            hints.Add("연결선을 넘기세요!");
         }
 
         if (_inAnyAOE[slot])
         {
-            hints.Add("GTFO from baited AOE!");
+            hints.Add("유도된 장판에서 벗어나세요!");
         }
     }
 

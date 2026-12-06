@@ -69,7 +69,7 @@ sealed class Launchpad(BossModule module) : BossComponent(module)
     {
         if (Relevant(actor))
         {
-            hints.Add("Get to launchpad!", !actor.Position.InCircle(_pad!.Value, Radius));
+            hints.Add("발사대로 이동하세요!", !actor.Position.InCircle(_pad!.Value, Radius));
         }
     }
 
@@ -207,7 +207,7 @@ sealed class Breathlight(BossModule module) : Components.GenericAOEs(module)
     {
         if (!Draw && _casts.Count != 0)
         {
-            hints.Add(_casts[0].Air ? "Next: ground safe" : "Next: platform safe");
+            hints.Add(_casts[0].Air ? "다음: 지면이 안전" : "다음: 발판이 안전");
         }
     }
 

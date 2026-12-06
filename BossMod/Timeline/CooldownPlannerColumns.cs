@@ -43,32 +43,32 @@ public sealed class CooldownPlannerColumns : Timeline.ColumnGroup
 
     public void DrawCommonControls()
     {
-        if (ImGui.Button("Modules"))
+        if (ImGui.Button("모듈"))
         {
             ImGui.OpenPopup("modules");
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Column visibility"))
+        if (ImGui.Button("열 표시"))
         {
             ImGui.OpenPopup("columns");
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Export to clipboard"))
+        if (ImGui.Button("클립보드로 내보내기"))
         {
             ExportToClipboard();
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Import from clipboard"))
+        if (ImGui.Button("클립보드에서 가져오기"))
         {
             ImportFromClipboard();
         }
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(150);
-        Modified |= ImGui.InputText("Name", ref Plan.Name, 255);
+        Modified |= ImGui.InputText("이름", ref Plan.Name, 255);
 
         using (var popup = ImRaii.Popup("modules"))
         {
@@ -116,7 +116,7 @@ public sealed class CooldownPlannerColumns : Timeline.ColumnGroup
                         using var tooltip = ImRaii.Tooltip();
                         if (tooltip.Alive)
                         {
-                            ImGui.TextUnformatted("Hold shift to remove");
+                            ImGui.TextUnformatted("Shift 키를 누른 채 클릭하여 제거");
                             UIRotationModule.DescribeModule(m.Type, m.Definition);
                         }
                     }
@@ -199,7 +199,7 @@ public sealed class CooldownPlannerColumns : Timeline.ColumnGroup
         }
 
         ImGui.SameLine();
-        ImGui.TextUnformatted($"Current phase: {selectedPhase + 1}/{_tree.Phases.Count}");
+        ImGui.TextUnformatted($"현재 페이즈: {selectedPhase + 1}/{_tree.Phases.Count}");
         ImGui.SameLine();
         if (ImGui.Button(">##Phase") && selectedPhase < _tree.Phases.Count - 1)
         {
@@ -234,7 +234,7 @@ public sealed class CooldownPlannerColumns : Timeline.ColumnGroup
         }
 
         ImGui.SameLine();
-        ImGui.TextUnformatted($"Current branch: {_phaseBranches[selectedPhase] + 1}/{selPhase.StartingNode.NumBranches}");
+        ImGui.TextUnformatted($"현재 분기: {_phaseBranches[selectedPhase] + 1}/{selPhase.StartingNode.NumBranches}");
         ImGui.SameLine();
         if (ImGui.Button(">##Branch") && _phaseBranches[selectedPhase] < selPhase.StartingNode.NumBranches - 1)
         {

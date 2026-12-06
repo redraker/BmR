@@ -91,7 +91,7 @@ class RapturousEchoTowers(BossModule module) : Components.GenericTowers(module)
                 break;
             }
         }
-        hints.Add("Stand in a tower and match the arrow direction!", isRisky);
+        hints.Add("탑에 들어가 화살표 방향에 맞추세요!", isRisky);
     }
 }
 

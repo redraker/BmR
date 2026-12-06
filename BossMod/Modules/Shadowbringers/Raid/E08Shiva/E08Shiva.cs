@@ -339,7 +339,7 @@ sealed class ThinIceHint(BossModule module) : Components.GenericKnockback(module
         var dist = SlideDistance(actor);
         if (dist <= 0)
             return;
-        hints.Add($"Slippery floor. Careful!");
+        hints.Add($"미끄러운 바닥입니다. 조심하세요!");
         base.AddHints(slot, actor, hints);
     }
 }
@@ -360,7 +360,7 @@ sealed class HeartAsunder(BossModule module) : Components.CastCounter(module, (u
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_next != default && _next > WorldState.CurrentTime)
-            hints.Add($"Crystal pulse in {(_next - WorldState.CurrentTime).TotalSeconds:f1}s");
+            hints.Add($"수정 파동까지 {(_next - WorldState.CurrentTime).TotalSeconds:f1}초");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -457,7 +457,7 @@ sealed class LuminousRush(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (LocalLuminous(actor) is Actor src && TetheredToCrystal(src))
-            hints.Add("Grab tether!");
+            hints.Add("연결선을 가져가세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

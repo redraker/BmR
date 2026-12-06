@@ -51,11 +51,11 @@ sealed class DebuffTracker(BossModule module) : BossComponent(module)
     {
         if (FirePlayers[slot])
         {
-            hints.Add("Fire debuff", false);
+            hints.Add("불 디버프", false);
         }
         else if (WaterPlayers[slot])
         {
-            hints.Add("Water debuff", false);
+            hints.Add("물 디버프", false);
         }
     }
 

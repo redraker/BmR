@@ -22,7 +22,7 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
             {
                 if (IsClippedBy(actor, ref baits[i]))
                 {
-                    hints.Add("GTFO from baits!");
+                    hints.Add("유도 장판에서 벗어나세요!");
                     break;
                 }
             }
@@ -30,7 +30,7 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
         else
         {
             if (_tooClose[slot])
-                hints.Add("Stretch the tether!");
+                hints.Add("연결선을 늘리세요!");
 
             var partner = IgnoredPartner(slot, actor);
             var baitsOn = CollectionsMarshal.AsSpan(ActiveBaitsOn(actor));
@@ -48,14 +48,14 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
                 }
             }
             if (clipsRaid)
-                hints.Add("Bait away from raid!");
+                hints.Add("파티에서 떨어져 유도하세요!");
             var baitsNotOn = CollectionsMarshal.AsSpan(ActiveBaitsNotOn(actor));
             for (var i = 0; i < baitsNotOn.Length; ++i)
             {
                 ref var other = ref baitsNotOn[i];
                 if (other.Target != partner && IsClippedBy(actor, ref other))
                 {
-                    hints.Add("GTFO from baited aoe!");
+                    hints.Add("유도된 장판에서 벗어나세요!");
                     break;
                 }
             }
@@ -65,7 +65,7 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (Glows.Any())
-            hints.Add(Glows.Raw == 3ul ? "Tankbuster: shared" : "Tankbuster: solo");
+            hints.Add(Glows.Raw == 3ul ? "탱크버스터: 쉐어" : "탱크버스터: 개인 대상");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

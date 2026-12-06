@@ -26,7 +26,7 @@ sealed class BrutalImpact(BossModule module) : Components.CastCounter(module, (u
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_activation != default)
-            hints.Add("Raidwide");
+            hints.Add("광역 공격");
     }
 }
 sealed class RevengeOfTheVines1(BossModule module) : Components.RaidwideCast(module, (uint)AID.RevengeOfTheVines1); // ported from upstream

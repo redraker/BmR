@@ -47,7 +47,7 @@ public enum IconID : uint
 
 sealed class WindEarthShot(BossModule module) : Components.GenericAOEs(module)
 {
-    private const string Hint = "Be inside a crystal line!";
+    private const string Hint = "수정이 이루는 직선 안에 들어가세요!";
     private readonly AOEShapeDonut donut = new(8f, 50f);
     private readonly AOEShapeCircle circle = new(15f);
     private readonly Angle[] angles = [119.997f.Degrees(), 29.996f.Degrees(), -80.001f.Degrees(), 99.996f.Degrees()];

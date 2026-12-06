@@ -183,7 +183,7 @@ class UltimateIllusion(BossModule module) : Components.GenericAOEs(module)
         {
             if (!_aoes[i].Check(actor.Position))
             {
-                hints.Add("Move into safe zone!");
+                hints.Add("안전 지대로 이동하세요!");
                 return;
             }
         }

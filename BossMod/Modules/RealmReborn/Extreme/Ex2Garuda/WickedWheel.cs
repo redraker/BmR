@@ -8,7 +8,7 @@ sealed class WickedWheel(BossModule module) : Components.CastCounter(module, (ui
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_expectedNext != default)
-            hints.Add($"Wicked wheel in ~{Math.Max((_expectedNext - WorldState.CurrentTime).TotalSeconds, 0)}s");
+            hints.Add($"사악한 회전까지 약 {Math.Max((_expectedNext - WorldState.CurrentTime).TotalSeconds, 0)}초");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

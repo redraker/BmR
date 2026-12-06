@@ -66,7 +66,7 @@ sealed class MortalRay(BossModule module) : Components.GenericAOEs(module)
     {
         if (doomed[slot])
         {
-            hints.Add("Go to glowing platform!");
+            hints.Add("빛나는 발판으로 이동하세요!");
         }
     }
 

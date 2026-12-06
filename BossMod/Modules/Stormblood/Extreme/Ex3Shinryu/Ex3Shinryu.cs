@@ -19,7 +19,7 @@ abstract class ArmsLengthKnockback(BossModule module, uint aid, float distance, 
         if (Casters.Count != 0)
         {
             var left = (Casters.Ref(0).Activation - WorldState.CurrentTime).TotalSeconds;
-            hints.Add(left > 2d ? $"Arm's length at 2s ({left:f1}s)" : "ARM'S LENGTH NOW", left <= 2d);
+            hints.Add(left > 2d ? $"2초 뒤 넉백 방지기 사용 ({left:f1}초)" : "넉백 방지기 사용!", left <= 2d);
         }
     }
 }
@@ -137,9 +137,9 @@ class TailMarker(BossModule module) : BossComponent(module)
         var left = Math.Max(0d, (_snapshot - WorldState.CurrentTime).TotalSeconds);
         var (name, _, _) = Drop(_target);
         if (actor == _target)
-            hints.Add($"TAIL MARKER: drop at {name} ({left:f0}s)");
+            hints.Add($"꼬리 표식: {name}에 유도하세요 ({left:f0}초)");
         else
-            hints.Add($"Tail on {_target.Name}: stay off {name} tile", false);
+            hints.Add($"{_target.Name} 꼬리 공격: {name} 발판에서 벗어나세요", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

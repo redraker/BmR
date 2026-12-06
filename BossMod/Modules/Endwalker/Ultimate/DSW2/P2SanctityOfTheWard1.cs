@@ -254,7 +254,7 @@ sealed class P2SanctityOfTheWard1Hints(BossModule module) : BossComponent(module
                 }
 
                 if (_groupSwapHints.Length == 0)
-                    _groupSwapHints = "none";
+                    _groupSwapHints = "없음";
             }
 
             // second safe spot could be either 3rd or 5th explosion
@@ -288,9 +288,9 @@ sealed class P2SanctityOfTheWard1Hints(BossModule module) : BossComponent(module
         if (!_inited)
             return;
         if (_groupSwapHints.Length > 0)
-            hints.Add($"Swap: {_groupSwapHints}");
+            hints.Add($"교대: {_groupSwapHints}");
         if (_flares != null && _flares.ChargeAngle != default)
-            hints.Add($"Move: {(_flares.ChargeAngle.Rad < 0f ? "clockwise" : "counterclockwise")} {(_chargeEarly ? "early" : "late")}");
+            hints.Add($"이동 방향: {(_flares.ChargeAngle.Rad < 0f ? "시계 방향" : "반시계 방향")} {(_chargeEarly ? "빠르게" : "늦게")}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

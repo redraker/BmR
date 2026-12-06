@@ -90,7 +90,7 @@ sealed class FallingRock(BossModule module) : Components.SpreadFromIcon(module, 
             {
                 if (!rubble[i].IsDead)
                 {
-                    hints.Add("Stack alone with rubble!");
+                    hints.Add("잔해와 단독으로 쉐어하세요!");
                     return;
                 }
             }
@@ -284,7 +284,7 @@ sealed class CratersWildRampage(BossModule module) : Components.GenericAOEs(modu
                     break;
                 }
             }
-            hints.Add("Go inside crater!", isRisky);
+            hints.Add("분화구 안으로 들어가세요!", isRisky);
         }
         else
         {

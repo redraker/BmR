@@ -38,7 +38,7 @@ public class GenericBaitAway(BossModule module, uint aid = default, bool alwaysD
     public BitMask ForbiddenPlayers; // these players should avoid baiting
     public List<Bait> CurrentBaits = [];
     public AIHints.PredictedDamageType DamageType = damageType;
-    public const string BaitAwayHint = "Bait away from raid!";
+    public const string BaitAwayHint = "파티원에게서 떨어져 장판을 유도하세요!";
     public bool AllowPetTargets;
 
     public List<Bait> ActiveBaits
@@ -192,7 +192,7 @@ public class GenericBaitAway(BossModule module, uint aid = default, bool alwaysD
                 ref var bait = ref baits[i];
                 if (bait.Target == actor && BaitAppliesToArenaProjectionLayer(actor, bait) && BaitParticipantAppliesToArenaProjectionLayer(actor, bait))
                 {
-                    hints.Add("Avoid baiting!");
+                    hints.Add("유도 대상에서 벗어나세요!");
                     break;
                 }
             }
@@ -227,7 +227,7 @@ public class GenericBaitAway(BossModule module, uint aid = default, bool alwaysD
 
                 if (IsClippedBy(actor, ref bait))
                 {
-                    hints.Add("GTFO from baited aoe!");
+                    hints.Add("유도된 장판에서 벗어나세요!");
                     break;
                 }
             }
@@ -435,7 +435,7 @@ public class GenericBaitAway(BossModule module, uint aid = default, bool alwaysD
     {
         if (tankbuster && CurrentBaits.Count != 0)
         {
-            hints.Add("Tankbuster cleave");
+            hints.Add("탱크 버스터 부채꼴 공격");
         }
     }
 
@@ -897,8 +897,8 @@ public class GenericBaitProximity(BossModule module, bool alwaysDrawOtherBaits =
     public bool IgnoreOtherBaits; // if true, don't show hints/aoes for baits by others
     public PlayerPriority BaiterPriority = PlayerPriority.Interesting;
     public List<Bait> CurrentBaits = [];
-    public const string BaitAwayHint = "Bait away from raid!";
-    public const string BaitAOEHint = "GTFO from baited AOE!";
+    public const string BaitAwayHint = "파티원에게서 떨어져 장판을 유도하세요!";
+    public const string BaitAOEHint = "유도된 장판에서 벗어나세요!";
 
     public List<Bait> ActiveBaits
     {
@@ -1021,12 +1021,12 @@ public class GenericBaitProximity(BossModule module, bool alwaysDrawOtherBaits =
                 clippedCount++;
                 if (clippedCount < b.MinStack)
                 {
-                    hints.Add("Not enough in stack!");
+                    hints.Add("쉐어 인원이 부족합니다!");
                     break;
                 }
                 else if (clippedCount > b.MaxStack)
                 {
-                    hints.Add("Too many in stack!");
+                    hints.Add("쉐어 인원이 너무 많습니다!");
                     break;
                 }
             }

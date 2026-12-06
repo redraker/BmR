@@ -191,7 +191,7 @@ sealed class MoltenMetalBait(BossModule module) : Components.BaitAwayIcon(module
             return;
         }
 
-        hints.Add("Bait far away on one side of the map!");
+        hints.Add("맵 한쪽 끝으로 멀리 유도하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -278,7 +278,7 @@ sealed class OverpoweringPoint(BossModule module) : Components.GenericAOEs(modul
         base.AddHints(slot, actor, hints);
         if (baiting && AnyStatue())
         {
-            hints.Add("Don't aim the line at a statue!");
+            hints.Add("직선 공격을 석상 쪽으로 유도하지 마세요!");
         }
     }
 
@@ -396,7 +396,7 @@ sealed class Thunderbolt(BossModule module) : Components.BaitAwayIcon(module, ne
         }
 
         base.AddHints(slot, actor, hints);
-        hints.Add("Applies paralysis debuff");
+        hints.Add("마비 디버프를 부여합니다");
     }
 }
 

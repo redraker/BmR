@@ -46,9 +46,9 @@ sealed class Turrets(BossModule module) : Components.GenericKnockback(module, (u
         }
 
         if (inCount > 1)
-            hints.Add("GTFO from one of the knockbacks!");
+            hints.Add("넉백 공격 중 하나의 범위에서 벗어나세요!");
         else if (inCount > 0 && _forbidden[slot])
-            hints.Add("GTFO from knockback!");
+            hints.Add("넉백 범위에서 벗어나세요!");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

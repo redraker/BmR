@@ -53,15 +53,15 @@ sealed class SlipperySoapCharge(BossModule module) : Components.GenericKnockback
         if (_chargeTarget != null)
         {
             if (_chargeTarget != actor && !_chargeShape.Check(actor.Position, Module.PrimaryActor.Position, _chargeDir))
-                hints.Add("Stack inside charge!");
+                hints.Add("돌진 범위 안에서 쉐어하세요!");
 
             switch (_color)
             {
                 case SlipperySoap.Color.Blue:
-                    hints.Add("Move!", false);
+                    hints.Add("이동하세요!", false);
                     break;
                 case SlipperySoap.Color.Yellow:
-                    hints.Add("Prepare to spread", false);
+                    hints.Add("산개 준비", false);
                     break;
             }
         }

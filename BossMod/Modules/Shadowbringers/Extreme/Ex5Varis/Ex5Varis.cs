@@ -220,11 +220,11 @@ sealed class GunshieldGauge(BossModule module) : BossComponent(module)
             return;
         var name = Kind switch
         {
-            (uint)AID.ElectrifiedGunshield => "Knockback",
+            (uint)AID.ElectrifiedGunshield => "넉백",
             (uint)AID.LoadedGunshield => "Spreads",
             _ => "Directional parry"
         };
-        hints.Add($"{name} in {left:f1}s");
+        hints.Add($"{left:f1}초 후 {name}");
     }
 }
 

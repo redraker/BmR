@@ -157,7 +157,7 @@ sealed class EventList(Replay r, Action<DateTime> scrollTo, PlanDatabase planDB,
         {
             if (haveMapEffects)
             {
-                foreach (var n2 in _tree.Node("All"))
+                foreach (var n2 in _tree.Node("모두"))
                 {
                     _tree.LeafNodes(mapEffects, ec => $"{tp(ec.Timestamp)}: {ec.Index:X2} = {ec.State:X8}");
                 }
@@ -193,7 +193,7 @@ sealed class EventList(Replay r, Action<DateTime> scrollTo, PlanDatabase planDB,
         {
             if (haveDirus)
             {
-                foreach (var n2 in _tree.Node("All"))
+                foreach (var n2 in _tree.Node("모두"))
                 {
                     _tree.LeafNodes(dirus, d => $"{tp(d.Timestamp)}: {d.UpdateID:X8} [0x{d.Param1:X}, 0x{d.Param2:X}, 0x{d.Param3:X}, 0x{d.Param4:X}]");
                 }
@@ -353,7 +353,7 @@ sealed class EventList(Replay r, Action<DateTime> scrollTo, PlanDatabase planDB,
 
     private void DrawTimelines(Replay.Encounter enc)
     {
-        if (ImGui.Button("Show timeline"))
+        if (ImGui.Button("타임라인 표시"))
         {
             OpenTimeline(enc, new());
         }
@@ -369,7 +369,7 @@ sealed class EventList(Replay r, Action<DateTime> scrollTo, PlanDatabase planDB,
 
             ImGui.SameLine();
         }
-        if (ImGui.Button("All"))
+        if (ImGui.Button("모두"))
         {
             OpenTimeline(enc, new((1u << enc.PartyMembers.Count) - 1));
         }
@@ -382,19 +382,19 @@ sealed class EventList(Replay r, Action<DateTime> scrollTo, PlanDatabase planDB,
             return;
         }
 
-        if (ImGui.MenuItem("Clear filters"))
+        if (ImGui.MenuItem("필터 지우기"))
         {
             list.ClearFilters();
         }
-        if (ImGui.MenuItem("Show actor-size events", "", list.ShowActorSizeEvents, true))
+        if (ImGui.MenuItem("액터 크기 이벤트 표시", "", list.ShowActorSizeEvents, true))
         {
             list.ShowActorSizeEvents = !list.ShowActorSizeEvents;
         }
-        if (ImGui.MenuItem("Show CLMV events", "", list.ShowCLMVEvents, true))
+        if (ImGui.MenuItem("CLMV 이벤트 표시", "", list.ShowCLMVEvents, true))
         {
             list.ShowCLMVEvents = !list.ShowCLMVEvents;
         }
-        if (ImGui.MenuItem("Pop out"))
+        if (ImGui.MenuItem("별도 창으로 분리"))
         {
             var windowName = $"Raw ops: {r.Path}, {(list.Encounter != null ? $"{list.ModuleInfo?.ModuleType.Name}: {list.Encounter.InstanceID:X} @ {list.Encounter.Time.Start} + {list.Encounter.Time}" : "full")}";
             _ = new UISimpleWindow(windowName, () => list.Draw(new(), list.Encounter?.Time.Start ?? r.Ops[0].Timestamp), true, new(1000, 1000));
@@ -408,11 +408,11 @@ sealed class EventList(Replay r, Action<DateTime> scrollTo, PlanDatabase planDB,
             return;
         }
 
-        if (ImGui.MenuItem("Clear filters"))
+        if (ImGui.MenuItem("필터 지우기"))
         {
             list.ClearFilters();
         }
-        if (ImGui.MenuItem("Pop out"))
+        if (ImGui.MenuItem("별도 창으로 분리"))
         {
             var windowName = $"Server IPCs: {r.Path}, {(list.Encounter != null ? $"{moduleInfo?.ModuleType.Name}: {list.Encounter.InstanceID:X} @ {list.Encounter.Time.Start} + {list.Encounter.Time}" : "full")}";
             _ = new UISimpleWindow(windowName, () => list.Draw(new(), list.Encounter?.Time.Start ?? r.Ops[0].Timestamp), true, new(1000, 1000));

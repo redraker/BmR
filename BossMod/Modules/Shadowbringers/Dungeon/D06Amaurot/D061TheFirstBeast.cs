@@ -60,7 +60,7 @@ sealed class Meteors(BossModule module) : Components.GenericBaitAway(module, cen
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Place meteor!");
+            hints.Add("운석을 놓으세요!");
         }
         base.AddHints(slot, actor, hints);
     }

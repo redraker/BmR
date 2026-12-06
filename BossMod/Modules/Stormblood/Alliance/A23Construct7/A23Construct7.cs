@@ -173,9 +173,9 @@ class PolarityTether(BossModule module) : BossComponent(module)
             return;
 
         if (stretch)
-            hints.Add("Stretch tether away from partner!", actor.Position.InCircle(partner.Position, StretchDistance));
+            hints.Add("파트너에게서 멀어지도록 연결선을 늘리세요!", actor.Position.InCircle(partner.Position, StretchDistance));
         else
-            hints.Add("Stack with tether partner!", !actor.Position.InCircle(partner.Position, 5f));
+            hints.Add("연결선 파트너와 쉐어하세요!", !actor.Position.InCircle(partner.Position, 5f));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -294,7 +294,7 @@ sealed class Teleporter(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (ShouldTeleport(actor))
-            hints.Add("Go to the teleporter!");
+            hints.Add("순간이동 장치로 이동하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

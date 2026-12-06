@@ -167,9 +167,9 @@ sealed class SunbirdSpread(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (AnyLiveTooClose(actor.InstanceID))
-            hints.Add("Drag bird away from other birds!");
+            hints.Add("새를 다른 새들에게서 떨어뜨리세요!");
         else if (AnyLiveTooClose())
-            hints.Add("Kill birds apart!", false);
+            hints.Add("새들을 서로 떨어뜨려 처치하세요!", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -228,9 +228,9 @@ sealed class BrightenedFire(BossModule module) : Components.CastCounter(module, 
         {
             var hit = NumHit(actor.Position);
             if (hit == 0)
-                hints.Add($"Fire #{_order[slot]}: get darkened fires into your circle!");
+                hints.Add($"불꽃 #{_order[slot]}: 어두운 불꽃을 자신의 원 안으로 유도하세요!");
             else if (hit == 1 && NumLiveFires() > 1)
-                hints.Add($"Fire #{_order[slot]}: stand between two darkened fires!", false);
+                hints.Add($"불꽃 #{_order[slot]}: 어두운 불꽃 두 개 사이에 서세요!", false);
         }
         var party = Raid.WithSlot();
         for (var i = 0; i < party.Length; ++i)
@@ -238,7 +238,7 @@ sealed class BrightenedFire(BossModule module) : Components.CastCounter(module, 
             var (s, p) = party[i];
             if (p != actor && Pending(s) && actor.Position.InCircle(p.Position, Radius))
             {
-                hints.Add("GTFO from brightened fire!");
+                hints.Add("밝아진 불꽃에서 벗어나세요!");
                 break;
             }
         }

@@ -82,11 +82,11 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isMimicry)
         {
-            hints.Add($"Do no damage!");
+            hints.Add($"피해를 주지 마세요!");
         }
         if (isBuffed)
         {
-            hints.Add("Dispel buff!");
+            hints.Add("강화 효과를 해제하세요!");
         }
     }
 }

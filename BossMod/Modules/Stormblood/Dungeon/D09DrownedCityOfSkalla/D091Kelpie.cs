@@ -119,7 +119,7 @@ sealed class WaterPuddles(BossModule module) : BossComponent(module)
         var orbs = GetPuddles(Module);
         var count = orbs.Count;
         if (count != 0)
-            hints.Add("Avoid puddles.");
+            hints.Add("장판을 피하세요.");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

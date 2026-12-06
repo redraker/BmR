@@ -66,7 +66,7 @@ sealed class MudSlime(BossModule module) : Components.AddsPointless(module, (uin
             }
             if (!onCleanPlatform)
             {
-                hints.Add("Knock Mud Slime onto a clean platform!");
+                hints.Add("진흙 슬라임을 깨끗한 발판으로 밀어내세요!");
                 return;
             }
         }
@@ -180,7 +180,7 @@ sealed class Quickmire(BossModule module) : Components.GenericAOEs(module, (uint
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_aoe.Length != 0 && !_aoe[0].Check(actor.Position))
-            hints.Add("Stand on a clean platform!");
+            hints.Add("깨끗한 발판 위에 서세요!");
     }
 }
 

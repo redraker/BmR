@@ -167,7 +167,7 @@ public abstract class KageShared<TStrategy>(RotationModuleManager manager, Actor
     protected IEnumerable<AIHints.Enemy> PriorityTargets => Hints.PotentialTargets.TakeWhile(e => e.Priority == Hints.HighestPotentialTargetPriority);
     protected IEnumerable<AIHints.Enemy> ForbiddenTargets => Enumerable.Reverse(Hints.PotentialTargets).TakeWhile(e => e.Priority <= AIHints.Enemy.PriorityUndesirable);
 
-    // tracks set to "Do not use" (or an unlabelled Delay) never push their actions, whatever burst, opener or any other logic wants
+    // tracks set to "사용 안 함" (or an unlabelled Delay) never push their actions, whatever burst, opener or any other logic wants
     private static readonly (FieldInfo Field, PropertyInfo Raw, int[] Off, uint[] Actions)[] DoNotUseTracks = FindDoNotUseTracks();
     private readonly HashSet<uint> Disabled = [];
 
@@ -242,7 +242,7 @@ public abstract class KageShared<TStrategy>(RotationModuleManager manager, Actor
             if (!field.FieldType.IsGenericType || field.FieldType.GetGenericTypeDefinition() != typeof(Track<>) || field.FieldType.GenericTypeArguments[0] is not { IsEnum: true } options)
                 continue;
             var actions = field.GetCustomAttribute<TrackAttribute>()?.ActionIDs.Select(a => a.ID).ToArray() ?? [];
-            var off = options.GetFields(BindingFlags.Public | BindingFlags.Static).Where(o => (o.GetCustomAttribute<OptionAttribute>()?.DisplayName ?? o.Name) is "Do not use" or "Delay").Select(o => Convert.ToInt32(o.GetValue(null))).ToArray();
+            var off = options.GetFields(BindingFlags.Public | BindingFlags.Static).Where(o => (o.GetCustomAttribute<OptionAttribute>()?.DisplayName ?? o.Name) is "사용 안 함" or "지연 시간").Select(o => Convert.ToInt32(o.GetValue(null))).ToArray();
             if (actions.Length > 0 && off.Length > 0)
                 res.Add((field, field.FieldType.GetProperty(nameof(Track<int>.Raw))!, off, actions));
         }
@@ -275,7 +275,7 @@ public abstract class KageShared<TStrategy>(RotationModuleManager manager, Actor
             PushGCD(first, target.Actor, 10);
     }
 
-    // the dash track's "Do not use" is for combat; Engage picks the dash on its own
+    // the dash track's "사용 안 함" is for combat; Engage picks the dash on its own
     protected void DashPull<AID>(AIHints.Enemy target, AID first, AID dash, float countdown, bool useDash = true) where AID : Enum
     {
         if (InMelee && countdown < 1.16f)

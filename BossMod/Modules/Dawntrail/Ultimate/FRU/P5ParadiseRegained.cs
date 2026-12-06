@@ -74,12 +74,12 @@ sealed class P5ParadiseRegainedBaits(BossModule module) : Components.GenericBait
         {
             var isFirstTank = actor == _firstTarget;
             if (_source.TargetID == _firstTarget.InstanceID)
-                hints.Add(isFirstTank ? "Pass aggro!" : "Taunt!"); // TODO: can a tank bait both cleaves with invuln?
+                hints.Add(isFirstTank ? "적개심을 넘기세요!" : "도발하세요!"); // TODO: can a tank bait both cleaves with invuln?
 
             var firstTankShouldBaitTether = NumCasts > 0; // TODO: can a tank bait cleave+tether with invuln?
             var shouldBaitTether = isFirstTank == firstTankShouldBaitTether;
             if (shouldBaitTether && CurrentBaits[1].Target != actor)
-                hints.Add(_tetherClosest ? "Go closer!" : "Go farther!");
+                hints.Add(_tetherClosest ? "더 가까이 이동하세요!" : "더 멀리 이동하세요!");
         }
 
         base.AddHints(slot, actor, hints);

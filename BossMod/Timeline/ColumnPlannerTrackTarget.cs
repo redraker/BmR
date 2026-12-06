@@ -11,14 +11,14 @@ public sealed class ColumnPlannerTrackTarget(Timeline timeline, StateMachineTree
 
     protected override List<string> DescribeElement(Element e) => [
             $"Comment: {e.Value.Comment}",
-            $"Target: {UIStrategyValue.PreviewTarget((StrategyValueTrack)e.Value, moduleInfo)}"
+            $"대상: {UIStrategyValue.PreviewTarget((StrategyValueTrack)e.Value, moduleInfo)}"
         ];
 
     protected override bool EditElement(Element e)
     {
         var modified = false;
         modified |= UIStrategyValue.DrawEditorTarget((StrategyValueTrack)e.Value, ActionTargets.All, moduleInfo);
-        modified |= ImGui.InputText("Comment", ref e.Value.Comment, 256);
+        modified |= ImGui.InputText("설명", ref e.Value.Comment, 256);
         modified |= EditElementWindow(e);
         return modified;
     }

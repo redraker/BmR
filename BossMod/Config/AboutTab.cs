@@ -18,74 +18,74 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
     {
         using var wrap = ImRaii.TextWrapPos(0);
 
-        ImGui.TextUnformatted("BossModReborn (BMR) provides boss fight radar, auto-rotation, cooldown planning, and AI. All of its modules can be toggled individually. Support for it can be found in the Discord server linked at the bottom of this tab.");
-        ImGui.TextUnformatted("This is a FORK of the original BossMod (VBM). Only ask for support on the Combat Reborn Discord.");
-        ImGui.TextUnformatted("Please also make sure to not load VBM and this fork at the same time. The consequences of doing that are unexplored and unsupported.");
+        ImGui.TextUnformatted("BossModReborn(BMR)은 보스 전투 레이더, 자동 전투, 쿨다운 계획, AI 기능을 제공합니다. 각 모듈은 개별적으로 켜고 끌 수 있습니다. 지원이 필요하면 이 탭 아래에 연결된 디스코드 서버를 이용하세요.");
+        ImGui.TextUnformatted("이 플러그인은 원본 BossMod(VBM)의 포크입니다. 지원 문의는 Combat Reborn 디스코드에서만 받습니다.");
+        ImGui.TextUnformatted("VBM과 이 포크를 동시에 불러오지 마세요. 함께 사용할 경우의 동작은 확인되지 않았으며 지원하지 않습니다.");
         ImGui.Spacing();
-        DrawSection("Radar",
+        DrawSection("레이더",
         [
-            "Provides an on-screen window that contains an area mini-map showing player positions, boss position(s), various imminent AOEs, and other mechanics.",
-            "Useful because you don't have to remember what ability names mean.",
-            "See exactly whether you're getting clipped by incoming AOEs or not.",
+            "플레이어와 보스의 위치, 곧 발생할 장판, 각종 기믹을 미니맵으로 보여주는 화면을 제공합니다.",
+            "기술 이름을 일일이 외우지 않아도 기믹을 파악할 수 있습니다.",
+            "예정된 장판에 캐릭터가 맞는지 미리 확인할 수 있습니다.",
             "Enabled for supported bosses, visible in the \"Supported bosses\" tab.",
         ]);
         ImGui.Spacing();
-        DrawSection("Autorotation",
+        DrawSection("자동 전투",
         [
-            "Executes fully optimal rotations to the best of its ability.",
+            "가능한 한 최적의 기술 순서를 실행합니다.",
             "Go to the \"Autorotation presets\" tab to create a preset.",
-            "Maturity of each rotation module is present in a tooltip.",
+            "각 자동 전투 모듈의 완성도는 툴팁에 표시됩니다.",
             "Guide for using this feature can be found on the wiki.",
         ]);
         ImGui.Spacing();
-        DrawSection("Cooldown planner",
+        DrawSection("쿨다운 계획기",
         [
-            "Creates a CD plan for supported bosses.",
-            "Replaces autorotations in specific fights.",
-            "Allows you to time specific abilities to cast at specific times.",
+            "지원되는 보스의 쿨다운 사용 계획을 만듭니다.",
+            "특정 전투에서는 자동 전투 기능을 대체합니다.",
+            "원하는 기술을 정해 둔 시점에 사용하도록 계획할 수 있습니다.",
             "Guide for using this feature can be found on the wiki.",
         ]);
         ImGui.Spacing();
-        DrawSection("Automovement system",
+        DrawSection("자동 이동 시스템",
         [
-            "Automatically moves your character based on safe zones determined by a fight's module, visible on the radar.",
-            "Positional only mode just moves you to your target's flank or rear and leaves mechanics to you.",
-            "Should not be used in when playing with unknown players.",
-            "Can be hooked by other plugins to automate entire duties.",
+            "전투 모듈이 판단한 안전 지대에 맞춰 캐릭터를 자동으로 이동합니다. 안전 지대는 레이더에 표시됩니다.",
+            "방향 맞춤 전용 모드는 대상의 측면이나 후방으로만 이동하며, 기믹 대응은 직접 해야 합니다.",
+            "모르는 플레이어와 함께 플레이할 때는 사용하지 않는 것이 좋습니다.",
+            "다른 플러그인이 이 기능을 연결해 던전 전체를 자동화할 수 있습니다.",
         ]);
         ImGui.Spacing();
-        DrawSection("Replays",
+        DrawSection("리플레이",
         [
-            "Useful for creating fight modules, analyzing problems with them, and making CD plans.",
-            "When asking for help, make sure to provide a replay! Please note that replays will contain your player name!",
-            "Enabled in Settings > Show replay management UI (or enable auto recording).",
-            $"Files are located in '{replayDir}'.",
+            "전투 모듈을 만들거나 문제를 분석하고 쿨다운 계획을 세울 때 유용합니다.",
+            "도움을 요청할 때 리플레이를 함께 보내 주세요. 리플레이에는 캐릭터 이름이 포함됩니다.",
+            "설정 > 리플레이 관리 창 표시에서 켤 수 있습니다. 자동 녹화를 활성화해도 됩니다.",
+            $"파일 위치: '{replayDir}'.",
         ]);
         ImGui.Spacing();
         ImGui.Spacing();
 
         using (ImRaii.PushColor(ImGuiCol.Button, DiscordColor.ABGR))
         {
-            if (ImGui.Button("Combat Reborn Discord", new(220, 0)))
+            if (ImGui.Button("Combat Reborn 디스코드", new(220, 0)))
             {
                 _lastErrorMessage = OpenLink("https://discord.gg/p54TZMPnC9");
             }
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("BossModReborn GitHub", new(220, 0)))
+        if (ImGui.Button("BossModReborn 깃허브", new(220, 0)))
         {
             _lastErrorMessage = OpenLink("https://github.com/FFXIV-CombatReborn/BossmodReborn");
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("BossMod Wiki", new(130, 0)))
+        if (ImGui.Button("BossMod 위키", new(130, 0)))
         {
             _lastErrorMessage = OpenLink("https://github.com/awgil/ffxiv_bossmod/wiki");
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Open replay folder", new(180, 0)) && replayDir != null)
+        if (ImGui.Button("리플레이 폴더 열기", new(180, 0)) && replayDir != null)
         {
             _lastErrorMessage = OpenDirectory(replayDir);
         }
@@ -135,7 +135,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
         catch (Exception e)
         {
             Service.Log($"Error opening link {link}: {e}");
-            return $"Failed to open link '{link}', open it manually in the browser.";
+            return $"링크 '{link}'을(를) 열지 못했습니다. 브라우저에서 직접 열어 주세요.";
         }
     }
 
@@ -143,7 +143,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
     {
         if (!dir.Exists)
         {
-            return $"Directory '{dir}' not found.";
+            return $"폴더 '{dir}'을(를) 찾을 수 없습니다.";
         }
 
         try

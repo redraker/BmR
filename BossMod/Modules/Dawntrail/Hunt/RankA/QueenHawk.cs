@@ -55,7 +55,7 @@ sealed class ResonantBuzzMarch(BossModule module) : Components.StatusDrivenForce
         ref var last = ref movements[len - 1];
         if (last.from != last.to && DestinationUnsafe(slot, actor, last.to))
         {
-            hints.Add("Aim outside of the AOE!");
+            hints.Add("장판 바깥을 향해 조준하세요!");
         }
     }
 }

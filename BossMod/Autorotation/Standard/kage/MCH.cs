@@ -50,7 +50,7 @@ public sealed class KageMCH(RotationModuleManager manager, Actor player) : KageS
         Automatic,
         [Option("Use on tools and Scattergun in AoE")]
         Any,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -62,7 +62,7 @@ public sealed class KageMCH(RotationModuleManager manager, Actor player) : KageS
         Fifty,
         [Option("Summon at 100 Battery")]
         Hundred,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -74,7 +74,7 @@ public sealed class KageMCH(RotationModuleManager manager, Actor player) : KageS
         Overcap,
         [Option("Use ASAP", Targets = ActionTargets.Hostile)]
         ASAP,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -82,7 +82,7 @@ public sealed class KageMCH(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Use in AoE while standing still")]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 

@@ -32,7 +32,7 @@ sealed class Interact(BossModule module) : BossComponent(module)
     {
         if (Module.PrimaryActor.IsTargetable)
         {
-            hints.Add("Interact with control unit to continue!");
+            hints.Add("진행하려면 제어 장치와 상호작용하세요!");
         }
     }
 

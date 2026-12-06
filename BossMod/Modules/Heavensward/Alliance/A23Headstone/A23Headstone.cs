@@ -88,14 +88,14 @@ class FlaringEpigraphShield(BossModule module) : BossComponent(module)
         if (_domePos is WPos dome)
         {
             var inside = actor.FindStatus((uint)SID.VulnerabilityDown) != null || actor.Position.InCircle(dome, 9f);
-            hints.Add(inside ? "Stay inside protective barrier" : "Stand inside protective barrier!", !inside);
+            hints.Add(inside ? "보호막 안에 머무르세요." : "보호막 안에 서세요!", !inside);
         }
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_domePos == null && _unpressedPads.Count > 0)
-            hints.Add("Stand on glowing pads to activate barrier!");
+            hints.Add("빛나는 발판을 밟아 보호막을 활성화하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

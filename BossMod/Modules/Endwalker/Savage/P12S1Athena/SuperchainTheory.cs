@@ -89,11 +89,11 @@ abstract class SuperchainTheory(BossModule module) : BossComponent(module)
             {
                 case Shape.Circle:
                     if (_shapeCircle.Check(actor.Position, c.Origin))
-                        hints.Add("GTFO from aoe!");
+                        hints.Add("장판에서 벗어나세요!");
                     break;
                 case Shape.Donut:
                     if (_shapeDonut.Check(actor.Position, c.Origin))
-                        hints.Add("GTFO from aoe!");
+                        hints.Add("장판에서 벗어나세요!");
                     break;
                 case Shape.Spread:
                     var posOrigin = c.Origin.Position;
@@ -115,7 +115,7 @@ abstract class SuperchainTheory(BossModule module) : BossComponent(module)
                             break;
                         }
                     }
-                    hints.Add("Spread!", anyInside);
+                    hints.Add("산개하세요!", anyInside);
                     break;
                 case Shape.Pairs:
                     var actorIsSupport = actor.Class.IsSupport();
@@ -144,7 +144,7 @@ abstract class SuperchainTheory(BossModule module) : BossComponent(module)
                             }
                         }
                     }
-                    hints.Add("Stack in pairs!", sameRole != 0 || diffRole != 1);
+                    hints.Add("2인 쉐어하세요!", sameRole != 0 || diffRole != 1);
                     break;
             }
         }

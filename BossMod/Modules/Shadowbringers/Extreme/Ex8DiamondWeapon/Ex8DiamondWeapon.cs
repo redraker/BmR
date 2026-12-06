@@ -162,7 +162,7 @@ sealed class AuriCyclone(BossModule module) : Components.GenericKnockback(module
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (MustCross(actor))
-            hints.Add(_kbs.Count != 0 ? "Fist on your platform: use the uppercut to launch to the other platform!" : "Fist on your platform: move to the other platform!");
+            hints.Add(_kbs.Count != 0 ? "현재 발판에 주먹이 있으면 어퍼컷을 이용해 반대편 발판으로 날아가세요!" : "현재 발판에 주먹이 있으면 반대편 발판으로 이동하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -521,9 +521,9 @@ sealed class ShrapnelEscape(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_snapshots.ContainsKey(actor.InstanceID))
-            hints.Add("Shrapnel: get as far from the first circle as possible!");
+            hints.Add("파편: 첫 번째 원에서 최대한 멀리 떨어지세요!");
         else if (_targets.Contains(actor))
-            hints.Add("Shrapnel marker: stand near a safe teleporter, cross after the first circle appears");
+            hints.Add("파편 표식: 안전한 순간이동 장치 근처에 서 있다가 첫 원이 나타나면 건너가세요");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -714,7 +714,7 @@ sealed class Teleporters(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (NeedsCross(slot, actor) != default)
-            hints.Add("Teleport to the other platform!");
+            hints.Add("반대편 발판으로 순간이동하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

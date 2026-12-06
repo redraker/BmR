@@ -96,7 +96,7 @@ sealed class ReplayDetailsWindow : UIWindow
             }
         }
 
-        ImGui.TextUnformatted($"Num loaded modules: {_mgr.LoadedModules.Count}, num active modules: {activeModuleCount}, num pending modules: {_mgr.PendingModules.Count}, active module: {_mgr.ActiveModule?.GetType()}, zone module: {_zmm.ActiveModule?.GetType()}");
+        ImGui.TextUnformatted($"불러온 모듈 수: {_mgr.LoadedModules.Count}, 활성 모듈 수: {activeModuleCount}, 대기 중인 모듈 수: {_mgr.PendingModules.Count}, 활성 모듈: {_mgr.ActiveModule?.GetType()}, 구역 모듈: {_zmm.ActiveModule?.GetType()}");
         if (_zmm.ActiveModule != null)
         {
             // TODO: reconsider where this is all drawn...
@@ -117,7 +117,7 @@ sealed class ReplayDetailsWindow : UIWindow
 
         ImGui.DragFloat("Camera azimuth", ref _azimuth, 1, -180f, 180f);
         ImGui.SameLine();
-        ImGui.Checkbox("Override", ref _azimuthOverride);
+        ImGui.Checkbox("덮어쓰기", ref _azimuthOverride);
         _hintsBuilder.Update(_hints, _povSlot, false);
         _rmm.Update(0, false, false);
         var drawnGauge = false;
@@ -126,7 +126,7 @@ sealed class ReplayDetailsWindow : UIWindow
             if (_mgr.WorldState.Client.CountdownRemaining != null)
             {
                 ImGui.SameLine();
-                ImGui.Text($"Countdown: {_mgr.WorldState.Client.CountdownRemaining.Value:f3}");
+                ImGui.Text($"카운트다운: {_mgr.WorldState.Client.CountdownRemaining.Value:f3}");
             }
 
             var drawTimerPre = DateTime.Now;
@@ -171,17 +171,17 @@ sealed class ReplayDetailsWindow : UIWindow
                 var povOffset = pov.Position - _mgr.ActiveModule.Center;
                 povOffsetString = $"{povOffset} [R={povOffset.Length():f3}, dir={Angle.FromDirection(povOffset)}]";
             }
-            ImGui.TextUnformatted($"Current state: {_mgr.ActiveModule.StateMachine.ActiveState?.ID:X}, Time since pull: {_mgr.ActiveModule.StateMachine.TimeSinceActivation:f3}, Draw time: {(drawTimerPost - drawTimerPre).TotalMilliseconds:f3}ms, Components: {compList}, Player offset: {povOffsetString}");
+            ImGui.TextUnformatted($"현재 상태: {_mgr.ActiveModule.StateMachine.ActiveState?.ID:X}, 전투 시작 후 경과: {_mgr.ActiveModule.StateMachine.TimeSinceActivation:f3}, 그리기 시간: {(drawTimerPost - drawTimerPre).TotalMilliseconds:f3}ms, 구성 요소: {compList}, 플레이어 오프셋: {povOffsetString}");
         }
 
         if (!drawnGauge)
             DrawGauge(false);
 
-        if (ImGui.CollapsingHeader("Plan execution"))
+        if (ImGui.CollapsingHeader("계획 실행"))
         {
             resetPF |= UIRotationWindow.DrawRotationSelector(_rmm);
 
-            if (_mgr.ActiveModule != null && ImGui.Button("Timeline"))
+            if (_mgr.ActiveModule != null && ImGui.Button("타임라인"))
             {
                 _ = new StateMachineWindow(_mgr.ActiveModule);
             }
@@ -199,7 +199,7 @@ sealed class ReplayDetailsWindow : UIWindow
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Button(plans.SelectedIndex >= 0 ? "Edit" : "New"))
+                if (ImGui.Button(plans.SelectedIndex >= 0 ? "편집" : "새로 만들기"))
                 {
                     if (plans.SelectedIndex < 0)
                     {
@@ -246,12 +246,12 @@ sealed class ReplayDetailsWindow : UIWindow
         DrawAllActorsTable();
         DrawAI();
 
-        if (ImGui.CollapsingHeader($"Events (version: {_player.Replay.GameVersion})"))
+        if (ImGui.CollapsingHeader($"이벤트 (버전: {_player.Replay.GameVersion})"))
         {
             _events.Draw();
         }
 
-        if (ImGui.CollapsingHeader("Analysis"))
+        if (ImGui.CollapsingHeader("분석"))
         {
             _analysis.Draw();
         }
@@ -336,19 +336,19 @@ sealed class ReplayDetailsWindow : UIWindow
         }
 
         ImGui.SameLine();
-        ImGui.Checkbox("Show config", ref _showConfig);
+        ImGui.Checkbox("설정 표시", ref _showConfig);
         ImGui.SameLine();
-        ImGui.Checkbox("Show debug", ref _showDebug);
+        ImGui.Checkbox("디버그 표시", ref _showDebug);
         using (ImRaii.Disabled(_exporting))
         {
             ImGui.SameLine();
-            if (ImGui.Button("Split"))
+            if (ImGui.Button("분할"))
             {
                 SplitLog();
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("Split (encounter)"))
+            if (ImGui.Button("분할 (전투)"))
             {
                 IsolateEncounter();
             }
@@ -417,14 +417,14 @@ sealed class ReplayDetailsWindow : UIWindow
             {
                 if (hoverTime >= e.Time.Start && hoverTime <= e.Time.End)
                 {
-                    ImGui.TextUnformatted($"{BossModuleRegistry.FindByOID(e.OID)?.ModuleType.Name ?? $"{e.OID:X}"}: pull+{FormatSpan(hoverTime - e.Time.Start)}");
+                    ImGui.TextUnformatted($"{BossModuleRegistry.FindByOID(e.OID)?.ModuleType.Name ?? $"{e.OID:X}"}: 전투 시작+{FormatSpan(hoverTime - e.Time.Start)}");
                 }
             }
             foreach (var m in _player.Replay.UserMarkers)
             {
                 if (Math.Abs((hoverTime - m.Timestamp).TotalSeconds) <= margin)
                 {
-                    ImGui.TextUnformatted($"Marker: {m.Text}");
+                    ImGui.TextUnformatted($"표식: {m.Text}");
                 }
             }
         }
@@ -483,7 +483,7 @@ sealed class ReplayDetailsWindow : UIWindow
         }
 
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted($"{(actor.IsDead ? "(Dead) " : "")}{actor} (r={actor.HitboxRadius:f2}, s={(actor.Position - actor.PrevPosition).Length() / _player.WorldState.Frame.Duration:f3})");
+        ImGui.TextUnformatted($"{(actor.IsDead ? "(사망) " : "")}{actor} (r={actor.HitboxRadius:f2}, s={(actor.Position - actor.PrevPosition).Length() / _player.WorldState.Frame.Duration:f3})");
 
         ImGui.TableNextColumn();
         var target = _player.WorldState.Actors.Find(actor.TargetID);
@@ -518,7 +518,7 @@ sealed class ReplayDetailsWindow : UIWindow
             }
         }
 
-        ImGui.TextUnformatted($"{(actor.PendingKnockbacks.Count > 0 ? "Knockbacks pending, " : "")}{(actor.MountId != 0 ? $"Mounted ({actor.MountId}), " : "")}{numRealStatuses} + {actor.PendingStatuses.Count} statuses, {actor.PendingDispels.Count} dispels, {numIncoming} incoming effects");
+        ImGui.TextUnformatted($"{(actor.PendingKnockbacks.Count > 0 ? "넉백 예정, " : "")}{(actor.MountId != 0 ? $"탈것 탑승 ({actor.MountId}), " : "")}{numRealStatuses} + {actor.PendingStatuses.Count} 상태 효과, {actor.PendingDispels.Count} 해제, {numIncoming} 예정된 효과");
         if (ImGui.IsItemHovered() && numRealStatuses + actor.PendingStatuses.Count + actor.PendingDispels.Count + numIncoming > 0)
         {
             using var tooltip = ImRaii.Tooltip();
@@ -531,16 +531,16 @@ sealed class ReplayDetailsWindow : UIWindow
                     ref var s = ref actor.Statuses[i];
                     if (s.ID != default)
                     {
-                        ImGui.TextUnformatted($"[{i}] {Utils.StatusString(s.ID)} ({s.Extra}): {Utils.StatusTimeString(s.ExpireAt, _player.WorldState.CurrentTime)}{fromString("from", s.SourceID)}");
+                        ImGui.TextUnformatted($"[{i}] {Utils.StatusString(s.ID)} ({s.Extra}): {Utils.StatusTimeString(s.ExpireAt, _player.WorldState.CurrentTime)}{fromString("출처", s.SourceID)}");
                     }
                 }
                 foreach (ref var s in actor.PendingStatuses.AsSpan())
                 {
-                    ImGui.TextUnformatted($"[pending] {Utils.StatusString(s.StatusId)} ({s.ExtraLo}){fromString("from", s.Effect.SourceInstanceID)}");
+                    ImGui.TextUnformatted($"[대기 중] {Utils.StatusString(s.StatusId)} ({s.ExtraLo}){fromString("출처", s.Effect.SourceInstanceID)}");
                 }
                 foreach (ref var s in actor.PendingDispels.AsSpan())
                 {
-                    ImGui.TextUnformatted($"[dispel] {Utils.StatusString(s.StatusId)}{fromString("by", s.Effect.SourceInstanceID)}");
+                    ImGui.TextUnformatted($"[해제] {Utils.StatusString(s.StatusId)}{fromString("시전자", s.Effect.SourceInstanceID)}");
                 }
                 var lenE = actor.IncomingEffectSlots.Length;
                 for (var i = 0; i < lenE; ++i)
@@ -548,7 +548,7 @@ sealed class ReplayDetailsWindow : UIWindow
                     ref readonly var inc = ref actor.IncomingEffectSlots[i];
                     if (inc.GlobalSequence != default)
                     {
-                        ImGui.TextUnformatted($"[incoming {i}] {inc.GlobalSequence}/{inc.TargetIndex} {inc.Action}{fromString("from", inc.SourceInstanceID)}");
+                        ImGui.TextUnformatted($"[예정 공격 {i}] {inc.GlobalSequence}/{inc.TargetIndex} {inc.Action}{fromString("출처", inc.SourceInstanceID)}");
                     }
                 }
             }
@@ -557,7 +557,7 @@ sealed class ReplayDetailsWindow : UIWindow
 
     private bool DrawPartyTable()
     {
-        if (!ImGui.CollapsingHeader("Party"))
+        if (!ImGui.CollapsingHeader("파티"))
         {
             return false;
         }
@@ -572,7 +572,7 @@ sealed class ReplayDetailsWindow : UIWindow
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200f);
-        ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthFixed, 100f);
+        ImGui.TableSetupColumn("이름", ImGuiTableColumnFlags.WidthFixed, 100f);
         ImGui.TableSetupColumn("Target", ImGuiTableColumnFlags.WidthFixed, 100f);
         ImGui.TableSetupColumn("Cast", ImGuiTableColumnFlags.WidthFixed, 100f);
         ImGui.TableSetupColumn("Statuses", ImGuiTableColumnFlags.WidthFixed, 100f);
@@ -644,7 +644,7 @@ sealed class ReplayDetailsWindow : UIWindow
     {
         var moduleInfo = _mgr.ActiveModule != null ? BossModuleRegistry.FindByOID(_mgr.ActiveModule.PrimaryActor.OID) : null;
         var oidName = moduleInfo?.ObjectIDType?.GeneratedEnumName(oid);
-        if (!ImGui.CollapsingHeader($"Enemy {oid:X} {oidName ?? ""}") || actors.Count == 0)
+        if (!ImGui.CollapsingHeader($"적 {oid:X} {oidName ?? ""}") || actors.Count == 0)
         {
             return;
         }
@@ -655,7 +655,7 @@ sealed class ReplayDetailsWindow : UIWindow
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200f);
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableSetupColumn("Target");
         ImGui.TableSetupColumn("Cast");
         ImGui.TableSetupColumn("Statuses");
@@ -672,7 +672,7 @@ sealed class ReplayDetailsWindow : UIWindow
 
     private void DrawAllActorsTable()
     {
-        if (!ImGui.CollapsingHeader("All actors"))
+        if (!ImGui.CollapsingHeader("모든 액터"))
         {
             return;
         }
@@ -683,7 +683,7 @@ sealed class ReplayDetailsWindow : UIWindow
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90f);
         ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200f);
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableSetupColumn("Target");
         ImGui.TableSetupColumn("Cast");
         ImGui.TableSetupColumn("Statuses");
@@ -700,7 +700,7 @@ sealed class ReplayDetailsWindow : UIWindow
 
     private void DrawAI()
     {
-        if (!ImGui.CollapsingHeader("AI hints"))
+        if (!ImGui.CollapsingHeader("AI 힌트"))
         {
             return;
         }
@@ -715,8 +715,8 @@ sealed class ReplayDetailsWindow : UIWindow
         _pfVisu.Draw(_pfTree);
 
         var rebuild = false;
-        rebuild |= ImGui.SliderFloat("Zone cushion", ref _pfCushion, 0f, 5f);
-        rebuild |= ImGui.SliderFloat("Ability range", ref _pfTargetRadius, 3f, 25f);
+        rebuild |= ImGui.SliderFloat("위험 구역 여유", ref _pfCushion, 0f, 5f);
+        rebuild |= ImGui.SliderFloat("기술 사거리", ref _pfTargetRadius, 3f, 25f);
         rebuild |= UICombo.Enum("Ability positional", ref _pfPositional);
         if (rebuild)
         {

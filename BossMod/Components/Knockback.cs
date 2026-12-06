@@ -101,7 +101,7 @@ public abstract class GenericKnockback(BossModule module, uint aid = default, in
             var movement = movements[i];
             if (DestinationUnsafe(slot, actor, movement.to))
             {
-                hints.Add("About to be knocked into danger!");
+                hints.Add("넉백되어 위험 구역으로 밀려납니다!");
                 break;
             }
         }

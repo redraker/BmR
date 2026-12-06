@@ -361,7 +361,7 @@ sealed class UnstableTiles : Components.GenericAOEs
             // other states don't really matter
             if (_states[i] is TileState.Red)
             {
-                hints.Add("GTFO from tile! About to collapse!");
+                hints.Add("붕괴 직전인 타일에서 벗어나세요!");
                 return;
             }
         }

@@ -194,7 +194,7 @@ sealed class GallopKBHint(BossModule module) : Components.GenericAOEs(module)
         if (_aoe.Length != 0)
         {
             ref var aoe = ref _aoe[0];
-            hints.Add("Walk into safespot for knockback!", !aoe.Check(actor.Position));
+            hints.Add("넉백에 대비해 안전 지대로 이동하세요!", !aoe.Check(actor.Position));
         }
     }
 }
@@ -230,7 +230,7 @@ sealed class BurningBright(BossModule module) : Components.BaitAwayCast(module, 
         }
         else
         {
-            hints.Add("Bait away, avoid intersecting wall hitboxes!");
+            hints.Add("장판을 유도하되 벽 판정과 겹치지 않게 하세요!");
         }
     }
 
@@ -348,7 +348,7 @@ sealed class CloudCall(BossModule module) : Components.GenericBaitAway(module, c
         }
         else
         {
-            hints.Add("Bait cloud away, avoid intersecting wall hitboxes!");
+            hints.Add("구름을 유도하되 벽 판정과 겹치지 않게 하세요!");
         }
     }
 

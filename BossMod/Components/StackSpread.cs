@@ -62,7 +62,7 @@ public abstract class GenericStackSpread(BossModule module, bool raidwideOnResol
     public float ExtraAISpreadThreshold = 1f;
     public readonly List<Stack> Stacks = [];
     public List<Spread> Spreads = [];
-    public const string StackHint = "Stack!";
+    public const string StackHint = "함께 모이세요!";
 
     public bool EnableHints = true;
 
@@ -228,7 +228,7 @@ public abstract class GenericStackSpread(BossModule module, bool raidwideOnResol
                         break;
                     }
                 }
-                hints.Add("Spread!", inDanger);
+                hints.Add("산개하세요!", inDanger);
                 goto done;
             }
         }
@@ -336,7 +336,7 @@ public abstract class GenericStackSpread(BossModule module, bool raidwideOnResol
             var t = s.Target;
             if (t != actor && actor.Position.InCircle(t.Position.Quantized(), s.Radius))
             {
-                hints.Add("GTFO from spreads!");
+                hints.Add("산개 장판에서 벗어나세요!");
                 return;
             }
         }
@@ -353,7 +353,7 @@ public abstract class GenericStackSpread(BossModule module, bool raidwideOnResol
             var t = s.Target;
             if (t != actor && s.ForbiddenPlayers[slot] && actor.Position.InCircle(t.Position.Quantized(), s.Radius))
             {
-                hints.Add("GTFO from forbidden stacks!");
+                hints.Add("쉐어 금지 구역에서 벗어나세요!");
                 return;
             }
         }
@@ -1019,9 +1019,9 @@ UniformStackSpread(module, innerRadius / 3f, default, minStackSize, maxStackSize
 public abstract class GenericBaitStack(BossModule module, uint aid = default, bool onlyShowOutlines = false) : GenericBaitAway(module, aid)
 {
     // TODO: add logic for min and max stack size
-    public const string HintStack = "Stack!";
+    public const string HintStack = "함께 모이세요!";
     public const string HintAvoidOther = "GTFO from other stacks!";
-    public const string HintAvoid = "GTFO from stack!";
+    public const string HintAvoid = "쉐어 장판에서 벗어나세요!";
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {

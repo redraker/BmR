@@ -37,14 +37,14 @@ internal static class MaterialUI
 
         _settings = new(Service.Config, ws, replayDir, rotationDB);
 
-        var rotationHost = FoldHost.Wrap<UIRotationWindow>("Autorotation", new(400f, 400f), new() { MinimumSize = new(260f, 140f), MaximumSize = new(5000f, 5000f) },
+        var rotationHost = FoldHost.Wrap<UIRotationWindow>("자동 전투", new(400f, 400f), new() { MinimumSize = new(260f, 140f), MaximumSize = new(5000f, 5000f) },
             () => RotationStatus(rotation), ["Edit autorotation presets"]);
         if (rotationHost != null)
         {
             _folds.Add(rotationHost);
         }
 
-        var aiHost = FoldHost.Wrap<AIManagementWindow>("Automovement", new(460f, 540f), new() { MinimumSize = new(300f, 160f), MaximumSize = new(5000f, 5000f) },
+        var aiHost = FoldHost.Wrap<AIManagementWindow>("자동 이동", new(460f, 540f), new() { MinimumSize = new(300f, 160f), MaximumSize = new(5000f, 5000f) },
             () => AIStatus(ai), null, new FoldHost.HostAction(FontAwesomeIcon.Cog, "Open the automovement settings", () => OpenSettings(nameof(AIConfig))));
         if (aiHost != null)
         {

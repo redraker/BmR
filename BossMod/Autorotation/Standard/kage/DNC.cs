@@ -52,7 +52,7 @@ public sealed class KageDNC(RotationModuleManager manager, Actor player) : KageS
         Overcap,
         [Option("Use ASAP")]
         ASAP,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -70,7 +70,7 @@ public sealed class KageDNC(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Use when you or 3+ nearby allies are low")]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -78,7 +78,7 @@ public sealed class KageDNC(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Use in the last 10s of the countdown")]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 

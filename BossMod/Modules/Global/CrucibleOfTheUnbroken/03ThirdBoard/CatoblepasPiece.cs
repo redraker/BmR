@@ -1,4 +1,4 @@
-﻿namespace BossMod.Global.CrucibleOfTheUnbroken.ThirdBoard.CatoblepasPiece;
+namespace BossMod.Global.CrucibleOfTheUnbroken.ThirdBoard.CatoblepasPiece;
 
 public enum OID : uint
 {
@@ -283,7 +283,7 @@ sealed class FarBurst(BossModule module) : Components.GenericAOEs(module)
         {
             if (_eyes.Far.Length != 0)
             {
-                hints.Add("Run to donut orb to pop early!", false);
+                hints.Add("도넛 구슬로 달려가 일찍 터뜨리세요!", false);
             }
         }
     }
@@ -409,6 +409,7 @@ public sealed class CatoblepasPiece(WorldState ws, Actor primary) : BossModule(w
 [ConfigDisplay(Order = 0x10, Parent = typeof(GlobalConfig))]
 public sealed class CatoblepasPieceConfig : ConfigNode
 {
-    [PropertyDisplay("Try to pop donut AOEs early by running into it")]
+    [PropertyDisplay("도넛형 범위 공격 안으로 달려들어 일찍 발동시키기")]
     public bool PopDonut = false;
 }
+

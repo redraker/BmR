@@ -37,7 +37,7 @@ sealed class IvoryPalm(BossModule module) : Components.GenericGaze(module)
             ref readonly var eye = ref eyes[i];
             if (HitByEye(actor, eye) != eye.Inverted)
             {
-                hints.Add("Face the hand to petrify it!");
+                hints.Add("손을 바라봐 석화시키세요!");
                 break;
             }
         }

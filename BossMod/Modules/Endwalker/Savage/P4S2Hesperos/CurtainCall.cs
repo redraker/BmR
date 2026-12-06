@@ -39,7 +39,7 @@ sealed class CurtainCall(BossModule module) : BossComponent(module)
         if (_playerOrder[slot] > _numCasts)
         {
             var relOrder = _playerOrder[slot] - _numCasts;
-            hints.Add($"Tether break order: {relOrder}", relOrder == 1);
+            hints.Add($"연결선 끊기 순서: {relOrder}", relOrder == 1);
         }
     }
 
@@ -54,7 +54,7 @@ sealed class CurtainCall(BossModule module) : BossComponent(module)
                     sb.Append(" -> ");
                 sb.Append(OrderTextForPlayer(_playersInBreakOrder[i]));
             }
-            hints.Add($"Order: {sb}");
+            hints.Add($"순서: {sb}");
         }
     }
 

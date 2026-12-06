@@ -146,13 +146,13 @@ sealed class AbyssalNoxDoom(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_doomed.Any())
-            hints.Add("Heal doomed players to full!");
+            hints.Add("죽음의 선고 대상자의 체력을 최대로 회복하세요!");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_doomed[slot] && actor.HPMP.CurHP < actor.HPMP.MaxHP)
-            hints.Add("Get healed to full!");
+            hints.Add("체력을 최대로 회복하세요!");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)
@@ -409,12 +409,12 @@ sealed class MeteorImpactCharge(BossModule module) : Components.GenericAOEs(modu
         if (state.TetherSource != null)
         {
             if (!state.NonClipping)
-                hints.Add("Avoid placed meteors!");
+                hints.Add("배치된 운석을 피하세요!");
             if (!state.Stretched)
-                hints.Add("Stretch the tether!");
+                hints.Add("연결선을 늘리세요!");
         }
         if (IsClippedByOthers(actor))
-            hints.Add("GTFO from charges!");
+            hints.Add("돌진 경로에서 벗어나세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -585,7 +585,7 @@ sealed class BlackHole(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Voidzone != null && actor.Position.InCircle(Voidzone.Position, CurrentRadius))
-            hints.Add("GTFO from black hole!");
+            hints.Add("블랙홀에서 벗어나세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

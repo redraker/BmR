@@ -200,7 +200,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         DrawNewEntry();
         if (_activeConversions > 0)
         {
-            ImGui.TextUnformatted($"Converting {_activeConversions} replay(s) in background...");
+            ImGui.TextUnformatted($"리플레이 {_activeConversions}개를 백그라운드에서 변환 중...");
         }
         DrawEntries();
         DrawEntriesOperations();
@@ -243,11 +243,11 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
             }
             else if (e.Replay.IsFaulted || e.Replay.Result.Ops.Count == 0)
             {
-                ImGui.TextUnformatted("(failed)");
+                ImGui.TextUnformatted("(실패)");
             }
             else
             {
-                if (ImGui.Button("Actions...", new(100f, default)))
+                if (ImGui.Button("작업...", new(100f, default)))
                 {
                     ImGui.OpenPopup("ctx");
                 }
@@ -255,32 +255,32 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
                 using var popup = ImRaii.Popup("ctx");
                 if (popup)
                 {
-                    if (ImGui.MenuItem("Show"))
+                    if (ImGui.MenuItem("표시"))
                     {
                         e.Show(_rotationDB);
                     }
-                    if (ImGui.MenuItem("Convert to verbose"))
+                    if (ImGui.MenuItem("상세 텍스트로 변환"))
                     {
                         ConvertLog(e.Replay.Result, ReplayLogFormat.TextVerbose, _convertAnonymize);
                     }
 
-                    if (ImGui.MenuItem("Convert to short text"))
+                    if (ImGui.MenuItem("간략 텍스트로 변환"))
                     {
                         ConvertLog(e.Replay.Result, ReplayLogFormat.TextCondensed, _convertAnonymize);
                     }
 
-                    if (ImGui.MenuItem("Convert to uncompressed binary"))
+                    if (ImGui.MenuItem("압축하지 않은 바이너리로 변환"))
                     {
                         ConvertLog(e.Replay.Result, ReplayLogFormat.BinaryUncompressed, _convertAnonymize);
                     }
 
-                    if (ImGui.MenuItem("Convert to compressed binary"))
+                    if (ImGui.MenuItem("압축 바이너리로 변환"))
                     {
                         ConvertLog(e.Replay.Result, ReplayLogFormat.BinaryCompressed, _convertAnonymize);
                     }
                     ImGui.Separator();
                     ImGuiP.PushItemFlag(ImGuiItemFlags.SelectableDontClosePopup, true);
-                    if (ImGui.MenuItem("Anonymize replay during conversion", _convertAnonymize))
+                    if (ImGui.MenuItem("변환 중 리플레이 익명화", _convertAnonymize))
                     {
                         _convertAnonymize = !_convertAnonymize;
                     }
@@ -289,7 +289,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
             }
 
             ImGui.TableNextColumn();
-            if (ImGui.Button(e.Replay.IsCompleted ? "Unload" : "Cancel"))
+            if (ImGui.Button(e.Replay.IsCompleted ? "제거" : "취소"))
             {
                 e.Dispose();
                 for (var ai = 0; ai < _analysisEntries.Count; ++ai)
@@ -329,7 +329,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
             }
         }
         var shouldSelectAll = _replayEntries.Count == 0 || numSelected < _replayEntries.Count;
-        if (ImGui.Button(shouldSelectAll ? "Select all" : "Unselect all"))
+        if (ImGui.Button(shouldSelectAll ? "모두 선택" : "모두 해제"))
         {
             for (var i = 0; i < _replayEntries.Count; ++i)
             {
@@ -339,7 +339,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         using (ImRaii.Disabled(numSelected == 0))
         {
             ImGui.SameLine();
-            if (ImGui.Button("Analyze selected"))
+            if (ImGui.Button("선택 항목 분석"))
             {
                 var selected = new List<ReplayEntry>(numSelected);
                 for (var i = 0; i < _replayEntries.Count; ++i)
@@ -352,7 +352,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
                 _analysisEntries.Add(new((++_nextAnalysisId).ToString(), selected));
             }
             ImGui.SameLine();
-            if (ImGui.Button("Unload selected"))
+            if (ImGui.Button("선택 항목 제거"))
             {
                 for (var i = 0; i < _analysisEntries.Count; ++i)
                 {
@@ -378,7 +378,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
             }
         }
         ImGui.SameLine();
-        if (ImGui.Button("Unload all"))
+        if (ImGui.Button("모두 제거"))
         {
             for (var i = 0; i < _replayEntries.Count; ++i)
             {
@@ -415,7 +415,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         ImGui.SameLine();
         using (ImRaii.Disabled(cleanPath.Length == 0 || HasReplayEntry(cleanPath)))
         {
-            if (ImGui.Button("Open"))
+            if (ImGui.Button("열기"))
             {
                 _path = cleanPath;
                 _replayEntries.Add(new(cleanPath, true, _parseThrottle));
@@ -424,7 +424,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         ImGui.SameLine();
         using (ImRaii.Disabled(cleanPath.Length == 0 || HasAnalysisEntry(cleanPath)))
         {
-            if (ImGui.Button("Analyze all"))
+            if (ImGui.Button("모두 분석"))
             {
                 _path = cleanPath;
                 var replays = LoadAll(cleanPath);
@@ -437,7 +437,7 @@ public sealed class ReplayManager(RotationDatabase rotationDB, string logDirecto
         ImGui.SameLine();
         using (ImRaii.Disabled(cleanPath.Length == 0))
         {
-            if (ImGui.Button("Load all"))
+            if (ImGui.Button("모두 불러오기"))
             {
                 _path = cleanPath;
                 LoadAll(cleanPath);

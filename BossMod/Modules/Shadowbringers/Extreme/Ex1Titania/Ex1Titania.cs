@@ -139,7 +139,7 @@ sealed class ChainOfBrambles(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Partner(actor) is Actor p)
-            hints.Add("Run away from your partner to break the chain!", (p.Position - actor.Position).LengthSq() < BreakDistance * BreakDistance);
+            hints.Add("사슬을 끊도록 파트너에게서 멀리 이동하세요!", (p.Position - actor.Position).LengthSq() < BreakDistance * BreakDistance);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

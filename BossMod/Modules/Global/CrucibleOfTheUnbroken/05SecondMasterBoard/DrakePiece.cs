@@ -94,7 +94,7 @@ sealed class BlazeSpikesTarget(BossModule module) : Components.Adds(module, (uin
         {
             if (avoidBosses[i].InstanceID == actor.TargetID)
             {
-                hints.Add("Attacking boss with spikes debuff!");
+                hints.Add("가시 디버프 상태로 보스를 공격하고 있습니다!");
             }
         }
     }
@@ -148,7 +148,7 @@ sealed class NeedlesOutTarget(BossModule module) : Components.Adds(module, (uint
         {
             if (avoidBosses[i].InstanceID == actor.TargetID)
             {
-                hints.Add("Attacking boss with spikes debuff!");
+                hints.Add("가시 디버프 상태로 보스를 공격하고 있습니다!");
             }
         }
     }

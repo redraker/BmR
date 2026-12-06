@@ -10,7 +10,7 @@ sealed class Flameviper(BossModule module) : Components.CastCounter(module, (uin
             return;
 
         if (Module.PrimaryActor.TargetID == _firstTarget)
-            hints.Add(actor.InstanceID == _firstTarget ? "Pass aggro to co-tank" : "Taunt!");
+            hints.Add(actor.InstanceID == _firstTarget ? "Pass aggro to co-tank" : "도발하세요!");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

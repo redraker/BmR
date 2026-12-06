@@ -32,7 +32,7 @@ sealed class P3WormholeRepentance(TEA module) : BossComponent(module)
             var radius = _radiuses[NumSoaks];
             var soakingWormhole = _wormholes.Exists(w => actor.Position.InCircle(w, radius));
             if (soakingWormhole != shouldSoak)
-                hints.Add(shouldSoak ? "Soak the wormhole!" : "GTFO from wormhole!");
+                hints.Add(shouldSoak ? "웜홀을 밟으세요!" : "웜홀에서 벗어나세요!");
         }
     }
 

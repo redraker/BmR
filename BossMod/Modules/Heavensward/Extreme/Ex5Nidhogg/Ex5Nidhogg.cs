@@ -129,10 +129,10 @@ sealed class SoulTether(BossModule module) : Components.BaitAwayTethers(module, 
         if (actor.Role == Role.Tank)
         {
             if (!tethered)
-                hints.Add("Take a soul tether from a healer!");
+                hints.Add("힐러에게 영혼 사슬을 받으세요!");
         }
         else if (tethered)
-            hints.Add("Pass the soul tether to a tank!");
+            hints.Add("영혼 사슬을 탱커에게 넘기세요!");
     }
 }
 
@@ -155,7 +155,7 @@ sealed class Fangbound(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Players[slot])
-            hints.Add("Fangbound: avoid taking damage!", false);
+            hints.Add("송곳니 속박: 피해를 받지 마세요!", false);
     }
 }
 
@@ -280,7 +280,7 @@ sealed class BitterHate(BossModule module) : BossComponent(module)
         var own = _stacks[slot];
         if (own >= 5)
         {
-            hints.Add($"Bitter Hate x{own}: pass aggro to co-tank!");
+            hints.Add($"격렬한 증오 x{own}: 서브 탱커에게 적개심을 넘기세요!");
             return;
         }
         var party = Raid.WithSlot(false, true, true);
@@ -290,7 +290,7 @@ sealed class BitterHate(BossModule module) : BossComponent(module)
             var (s, p) = party[i];
             if (s != slot && p.Role == Role.Tank && _stacks[s] >= 5)
             {
-                hints.Add("Taunt! Co-tank has high Bitter Hate stacks.");
+                hints.Add("도발하세요! 서브 탱커의 격렬한 증오 중첩이 높습니다.");
                 return;
             }
         }

@@ -9,7 +9,7 @@ sealed class VenomousMass(BossModule module) : Components.CastCounter(module, (u
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_target != null && _target != actor && actor.Position.InCircle(_target.Position, _radius))
-            hints.Add("GTFO from tankbuster!");
+            hints.Add("탱크버스터에서 벗어나세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

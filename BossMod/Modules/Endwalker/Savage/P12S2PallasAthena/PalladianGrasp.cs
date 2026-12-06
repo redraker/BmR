@@ -11,7 +11,7 @@ sealed class PalladianGrasp(BossModule module) : Components.CastCounter(module, 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Module.PrimaryActor.TargetID == _firstPrimaryTarget && actor.Role == Role.Tank)
-            hints.Add(actor.InstanceID != _firstPrimaryTarget ? "Taunt!" : "Pass aggro!");
+            hints.Add(actor.InstanceID != _firstPrimaryTarget ? "도발하세요!" : "적개심을 넘기세요!");
 
         var target = Target();
         if (target != null)
@@ -19,12 +19,12 @@ sealed class PalladianGrasp(BossModule module) : Components.CastCounter(module, 
             if (actor.InstanceID == target.InstanceID)
             {
                 if (Raid.WithoutSlot(false, true, true).AnyInShape(_shape, Origin(target), default, actor))
-                    hints.Add("Bait away from raid!");
+                    hints.Add("파티에서 떨어져 유도하세요!");
             }
             else
             {
                 if (_shape.Check(actor.Position, Origin(target), default))
-                    hints.Add("GTFO from cleaved side!");
+                    hints.Add("부채꼴 공격 방향에서 벗어나세요!");
             }
         }
     }

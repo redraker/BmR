@@ -75,7 +75,7 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
         Greedy,
         [Option("Use ASAP")]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -98,7 +98,7 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
         Ranged,
         [Option("Use ASAP", Targets = ActionTargets.Hostile)]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
     public enum WRStrategy
@@ -127,7 +127,7 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
         Force,
         [Option("Use ASAP (late weave)")]
         ForceMidWeave,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay,
     }
     public enum PBStrategy
@@ -142,7 +142,7 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
         ForceNoShift,
         [Option("Use ASAP", MinLevel = 50, Effect = 20)]
         Force,
-        [Option("Do not use", MinLevel = 50)]
+        [Option("사용 안 함", MinLevel = 50)]
         Delay,
         [Option("Downtime prep: Solar", MinLevel = 60, Effect = 39)]
         DowntimeSolar,
@@ -151,7 +151,7 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
     }
     public enum TCStrategy
     {
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         None,
         [Option("Use when outside melee range", Targets = ActionTargets.Hostile, OGCDPriority = OGCDPriority.TrueNorth)]
         GapClose,
@@ -168,7 +168,7 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
         Multi,
         [Option("Hold until RoF and multiple targets")]
         MultiRoF,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
     public enum EngageStrategy

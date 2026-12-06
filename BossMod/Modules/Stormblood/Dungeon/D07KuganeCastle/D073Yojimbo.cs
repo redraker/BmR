@@ -158,7 +158,7 @@ sealed class GoldPiles(BossModule module) : BossComponent(module)
     {
         if (Nearest(actor) != null)
         {
-            hints.Add("Pick up gold, avoid Daigoro's charges!");
+            hints.Add("금화를 줍고 다이고로의 돌진을 피하세요!");
         }
     }
 

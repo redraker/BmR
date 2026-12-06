@@ -54,15 +54,15 @@ class Doom(BossModule module) : BossComponent(module)
         if (_doomed.Count != 0)
             if (_doomed.Contains(actor))
                 if (!(actor.Role == Role.Healer))
-                    hints.Add("You were doomed! Get healed to full fast.");
+                    hints.Add("죽음의 선고에 걸렸습니다! 서둘러 체력을 최대치로 회복하세요.");
                 else
-                    hints.Add("Heal yourself to full! (Doom).");
+                    hints.Add("죽음의 선고 해제를 위해 체력을 최대로 회복하세요!");
             else if (actor.Role == Role.Healer)
             {
                 var count = _doomed.Count;
                 for (var i = 0; i < count; ++i)
                 {
-                    hints.Add($"Heal to full {_doomed[i].Name}! (Doom)");
+                    hints.Add($"{_doomed[i].Name}의 체력을 최대로 회복하세요! (죽음의 선고)");
                 }
             }
     }

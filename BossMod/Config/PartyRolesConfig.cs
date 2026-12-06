@@ -1,4 +1,4 @@
-﻿using Dalamud.Bindings.ImGui;
+using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility;
@@ -7,15 +7,15 @@ using System.Text.Json.Serialization;
 
 namespace BossMod;
 
-[ConfigDisplay(Name = "Party roles assignment", Order = 2)]
+[ConfigDisplay(Name = "파티 역할 배정", Order = 2)]
 public class PartyRolesConfig : ConfigNode
 {
     public enum Assignment { MT, OT, H1, H2, M1, M2, R1, R2, Unassigned }
 
-    [PropertyDisplay("Automatically assign roles on zone change")]
+    [PropertyDisplay("지역 변경 시 역할 자동 배정")]
     public bool AutoAssignOnDutyEnter = false;
 
-    [PropertyDisplay("Preferred auto-assigned role", tooltip: "Only applied when auto-assigning roles (via the 'Auto-Assign Roles' button or on zone change when that option is enabled). Biases the player toward the chosen slot when their job matches the role; otherwise it falls back to the default logic.")]
+    [PropertyDisplay("선호 자동 배정 역할", tooltip: "역할 자동 배정 버튼을 누르거나 해당 설정을 켠 상태에서 지역이 바뀔 때만 적용됩니다. 직업이 역할에 맞으면 플레이어를 선택한 역할에 우선 배정하고, 그렇지 않으면 기본 규칙을 따릅니다.")]
     public Assignment PreferredAutoAssignedRole = Assignment.Unassigned;
 
     public Dictionary<ulong, Assignment> Assignments = [];
@@ -385,18 +385,18 @@ public class PartyRolesConfig : ConfigNode
 
     public override void DrawCustom(UITree tree, WorldState ws)
     {
-        if (ImGui.Button("Auto-Assign Roles"))
+        if (ImGui.Button("역할 자동 배정"))
         {
             AutoAssignRoles(ws.Party);
         }
         ImGui.SameLine();
-        ImGui.TextUnformatted("Click to automatically assign party roles based on job and party order");
+        ImGui.TextUnformatted("직업과 파티 순서에 따라 파티 역할을 자동으로 배정하려면 클릭하세요.");
 
-        foreach (var _ in tree.Node("Tank auto-assign priority (drag to reorder, highest to lowest)"))
+        foreach (var _ in tree.Node("탱커 자동 배정 우선순위 (드래그하여 높은 순서부터 정렬)"))
         {
-            ImGui.TextColored(ImGuiColors.TankBlue, "Main Tank:");
+            ImGui.TextColored(ImGuiColors.TankBlue, "주 탱커:");
             DrawTankPriority("mt", MainTankPriority);
-            ImGui.TextColored(ImGuiColors.TankBlue, "Off Tank:");
+            ImGui.TextColored(ImGuiColors.TankBlue, "부 탱커:");
             DrawTankPriority("ot", OffTankPriority);
         }
 
@@ -417,7 +417,7 @@ public class PartyRolesConfig : ConfigNode
                     ImGui.TableSetupColumn(name, ImGuiTableColumnFlags.WidthFixed, size);
                 }
 
-                ImGui.TableSetupColumn("Name");
+                ImGui.TableSetupColumn("이름");
                 ImGui.TableHeadersRow();
 
                 List<(ulong cid, string name, char role, Assignment assignment)> party = [with(PartyState.MaxPartySize)];
@@ -464,20 +464,20 @@ public class PartyRolesConfig : ConfigNode
         if (AssignmentsPerSlot(ws.Party).Length == 0)
         {
             using var color = ImRaii.PushColor(ImGuiCol.Text, Colors.TextColor2);
-            ImGui.TextUnformatted("Invalid assignments: there should be exactly one raid member per role");
+        ImGui.TextUnformatted("역할마다 파티원이 정확히 한 명씩 배정되어야 합니다.");
         }
         else
         {
             using var color = ImRaii.PushColor(ImGuiCol.Text, Colors.TextColor4);
-            ImGui.TextUnformatted("All good!");
+        ImGui.TextUnformatted("문제없습니다!");
         }
 
-        if (ImGui.Button("Clear all assignments"))
+        if (ImGui.Button("모든 배정 지우기"))
         {
             Assignments.Clear();
             Modified.Fire();
         }
         ImGui.SameLine();
-        ImGui.TextUnformatted("Clears all assignments, for example to debloat config file size.");
+        ImGui.TextUnformatted("모든 배정을 지웁니다. 예를 들어 설정 파일 크기를 줄일 때 사용합니다.");
     }
 }

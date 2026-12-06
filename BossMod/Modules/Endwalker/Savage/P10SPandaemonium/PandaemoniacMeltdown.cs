@@ -18,12 +18,12 @@ sealed class PandaemoniacMeltdown(BossModule module) : Components.CastCounter(mo
             var t = _spreadTargets[i];
             if (t != actor && _shapeSpread.Check(actor.Position, bossPos, Angle.FromDirection(t.Position - bossPos)))
             {
-                hints.Add("GTFO from other spreads!");
+                hints.Add("다른 산개 대상에게서 떨어지세요!");
                 break;
             }
         }
         if (isSpread && Raid.WithoutSlot(false, true, true).AnyInShape(_shapeSpread, Module.PrimaryActor.Position, Angle.FromDirection(actor.Position - Module.PrimaryActor.Position), actor))
-            hints.Add("Aim spread away from raid!");
+            hints.Add("산개 장판을 파티 반대 방향으로 유도하세요!");
 
         if (_stackTarget == actor)
         {
@@ -32,7 +32,7 @@ sealed class PandaemoniacMeltdown(BossModule module) : Components.CastCounter(mo
             {
                 if (_shapeStack.Check(_spreadTargets[i].Position, bossPos, stackDir))
                 {
-                    hints.Add("Aim stack away from spreads!");
+                    hints.Add("쉐어 대상을 산개 대상에게서 떨어뜨리세요!");
                     break;
                 }
             }
@@ -41,7 +41,7 @@ sealed class PandaemoniacMeltdown(BossModule module) : Components.CastCounter(mo
         {
             var inStack = _shapeStack.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(_stackTarget.Position - Module.PrimaryActor.Position));
             if (isSpread == inStack)
-                hints.Add(isSpread ? "GTFO from stack!" : "Stack in line!");
+                hints.Add(isSpread ? "쉐어 대상에서 벗어나세요!" : "일렬로 쉐어하세요!");
         }
     }
 

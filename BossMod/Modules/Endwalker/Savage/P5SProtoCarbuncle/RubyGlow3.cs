@@ -37,7 +37,7 @@ sealed class RubyGlow3(BossModule module) : RubyGlowCommon(module, (uint)AID.Rub
             var safeWaymark = safe < 4 ? WaymarkForQuadrant(safe) : Waymark.Count;
             if (safeWaymark != Waymark.Count)
             {
-                hints.Add($"Safespot for third: {safeWaymark}");
+                hints.Add($"세 번째 안전 지점: {safeWaymark}");
             }
         }
     }

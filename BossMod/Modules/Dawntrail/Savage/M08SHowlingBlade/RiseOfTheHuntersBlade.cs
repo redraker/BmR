@@ -60,20 +60,20 @@ sealed class LamentOfTheCloseDistant(BossModule module) : BossComponent(module)
     {
         if (Partners[slot] != default)
         {
-            hints.Add(Partners[slot].close ? "Stay close to partner!" : "Stay away from partner!");
+            hints.Add(Partners[slot].close ? "파트너에게 가까이 있으세요!" : "파트너에게서 떨어지세요!");
         }
         else if (_config.LoneWolfsLamentHints && !TethersAssigned)
         {
             switch (actor.Role)
             {
                 case Role.Tank:
-                    hints.Add("Preposition on platform 3 (NW)!");
+                    hints.Add("3번 발판(북서쪽)에 미리 자리하세요!");
                     break;
                 case Role.Healer:
-                    hints.Add("Preposition on platform 1 (S)!");
+                    hints.Add("1번 발판(남쪽)에 미리 자리하세요!");
                     break;
                 default:
-                    hints.Add("Preposition on platform 5 (E)!");
+                    hints.Add("5번 발판(동쪽)에 미리 자리하세요!");
                     break;
             }
         }

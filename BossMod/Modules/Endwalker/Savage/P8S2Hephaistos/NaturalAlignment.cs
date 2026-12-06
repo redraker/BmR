@@ -81,12 +81,12 @@ sealed class NaturalAlignment(BossModule module) : Components.GenericStackSpread
         var firstPart = CurMechanicProgress == (CurMechanicInverted ? 1 : 0);
         var hint = CurMechanic switch
         {
-            Mechanic.StackSpread => firstPart ? "Stack" : "Spread",
+            Mechanic.StackSpread => firstPart ? "Stack" : "산개",
             Mechanic.FireIce => firstPart ? "Fire" : "Ice",
             _ => ""
         };
         if (hint.Length > 0)
-            hints.Add($"Next NA: {hint}");
+            hints.Add($"다음 자연 정렬: {hint}");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

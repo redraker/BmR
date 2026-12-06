@@ -91,7 +91,7 @@ class Thundercall2(BossModule module) : Components.GenericBaitAway(module, cente
         }
         else
         {
-            hints.Add("Bait levinorb away!");
+            hints.Add("번개 구슬을 멀리 유도하세요!");
         }
     }
 }

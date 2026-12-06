@@ -61,7 +61,7 @@ public sealed class KageSGE(RotationModuleManager manager, Actor player) : KageS
         TargetOnly,
         [Option("Refresh on the current target now", Context = StrategyContext.Plan)]
         Force,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -73,7 +73,7 @@ public sealed class KageSGE(RotationModuleManager manager, Actor player) : KageS
         Movement,
         [Option("Use ASAP")]
         ASAP,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -91,13 +91,13 @@ public sealed class KageSGE(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Use on the lowest HP ally at cap")]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
     public enum IcarusStrategy
     {
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         None,
         [Option("Use to cancel knockback", Targets = ActionTargets.Party | ActionTargets.Hostile)]
         Knockback

@@ -20,7 +20,7 @@ sealed class P1Ratzon(BossModule module) : BossComponent(module)
         purple.Clear(slot);
         var clippedByGreen = party.AnyInRadius(green, actor.Position, _greenRadius);
         var clippedByPurple = party.AnyInRadius(purple, actor.Position, _purpleRadius);
-        hints.Add($"Spread! (debuff: {(_greenTargets[slot] ? "green" : _purpleTargets[slot] ? "purple" : "none")})", clippedByGreen || clippedByPurple);
+        hints.Add($"산개하세요! (디버프: {(_greenTargets[slot] ? "초록" : _purpleTargets[slot] ? "보라" : "없음")})", clippedByGreen || clippedByPurple);
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

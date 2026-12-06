@@ -110,7 +110,7 @@ sealed class Ferrofluid(BossModule module) : BossComponent(module)
         {
             var (a, b) = _pairs[i];
             if (a == actor || b == actor)
-                hints.Add(Opposite(a, b) ? "Opposite charges: get away from partner!" : "Same charges: get close to partner!", false);
+                hints.Add(Opposite(a, b) ? "반대 전하입니다. 파트너와 떨어지세요!" : "같은 전하입니다. 파트너에게 가까이 가세요!", false);
         }
     }
 

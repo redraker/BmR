@@ -29,7 +29,7 @@ class TrampleHint(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_active)
-            hints.Add("Figure-8 trample - stand in inner loops or outside!");
+            hints.Add("8자 짓밟기: 안쪽 고리나 바깥쪽에 서세요!");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

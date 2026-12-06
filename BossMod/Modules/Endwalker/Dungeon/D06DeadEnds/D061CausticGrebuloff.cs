@@ -224,7 +224,7 @@ sealed class WaveOfNausea(BossModule module) : Components.GenericAOEs(module)
     {
         if (AOEs.Count != 0 && _exa.Lines.Count != 0)
         {
-            hints.Add("Wait in marked safespot for donut resolve!");
+            hints.Add("도넛 장판이 끝날 때까지 표시된 안전 지점에서 기다리세요!");
         }
     }
 }

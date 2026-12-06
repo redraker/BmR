@@ -156,7 +156,7 @@ sealed class AmeNoMurakumoOrbs(BossModule module) : Components.GenericAOEs(modul
         {
             if (!orbs[i].IsDead)
             {
-                hints.Add("OT soaks orbs!");
+                hints.Add("부 탱커가 구슬을 받아내세요!");
                 return;
             }
         }
@@ -260,7 +260,7 @@ sealed class TheSealedGate(BossModule module) : BossComponent(module)
     {
         if (_gaol is { IsTargetable: true, IsDead: false })
         {
-            hints.Add("Break the marked Ama-no-iwato!");
+            hints.Add("표식된 아마노이와토를 파괴하세요!");
         }
     }
 

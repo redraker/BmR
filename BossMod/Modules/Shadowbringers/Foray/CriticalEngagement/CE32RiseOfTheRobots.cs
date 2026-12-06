@@ -261,7 +261,7 @@ sealed class OrderTowers(BossModule module) : Components.GenericAOEs(module)
         {
             ref var aoe = ref aoes[0];
             var isInside = aoe.Check(actor.Position);
-            hints.Add(Numbers[slot][0] == default ? ("Avoid marked towers!", isInside) : ("Move into a marked tower!", !isInside));
+            hints.Add(Numbers[slot][0] == default ? ("표시된 기둥을 피하세요!", isInside) : ("표시된 기둥 안으로 이동하세요!", !isInside));
         }
     }
 }

@@ -98,7 +98,7 @@ class Bibliocide(BossModule module) : Components.BaitAwayTethers(module, 0f, (ui
         if (!targetFound)
             return;
 
-        hints.Add("Pull the orb to the boss!");
+        hints.Add("구슬을 보스에게 가져가세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

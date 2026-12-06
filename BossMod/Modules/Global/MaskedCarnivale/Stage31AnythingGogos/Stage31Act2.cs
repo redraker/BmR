@@ -154,7 +154,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isHeavy || isFrostbite)
         {
-            hints.Add($"Cleanse debuffs!");
+            hints.Add($"디버프를 해제하세요!");
         }
     }
 }

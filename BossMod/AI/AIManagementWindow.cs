@@ -9,12 +9,12 @@ sealed class AIManagementWindow : UIWindow
 {
     private static readonly AIConfig _config = Service.Config.Get<AIConfig>();
     private const string _windowID = "###AI debug window";
-    private static readonly string[] _positionals = ["Any", "Flank", "Rear", "Front"];
-    private static readonly M3Segment[] _positionalSegments = [new("Any"), new("Flank"), new("Rear"), new("Front")];
+    private static readonly string[] _positionals = ["무관", "측면", "후면", "정면"];
+    private static readonly M3Segment[] _positionalSegments = [new("무관"), new("측면"), new("후면"), new("정면")];
     private static readonly M3Segment[] _modeSegments =
     [
-        new("Full", FontAwesomeIcon.Running, "Dodges mechanics, follows and goes to positionals."),
-        new("Positional only", FontAwesomeIcon.Crosshairs, "Only moves you to your target's flank or rear while you're in melee range. Never dodges mechanics or follows."),
+        new("전체", FontAwesomeIcon.Running, "기믹을 회피하고 대상을 따라가며 지정한 방향을 잡습니다."),
+        new("방향만", FontAwesomeIcon.Crosshairs, "근접 거리에서 대상의 측면 또는 후면으로 이동합니다. 기믹을 회피하거나 대상을 따라가지는 않습니다."),
     ];
 
     private readonly AIManager _manager;
@@ -23,7 +23,7 @@ sealed class AIManagementWindow : UIWindow
 
     public AIManagementWindow(AIManager manager) : base(_windowID, false, new(100f, 100f))
     {
-        WindowName = $"Automovement: Off{_windowID}";
+        WindowName = $"자동 이동: 꺼짐{_windowID}";
         _manager = manager;
         _subscriptions = new
         (
@@ -61,7 +61,7 @@ sealed class AIManagementWindow : UIWindow
 
     public override void OnClose() => SetVisible(false);
 
-    public void UpdateTitle() => WindowName = $"Automovement: {(_manager.Beh != null ? "On" : "Off")}{_windowID}";
+    public void UpdateTitle() => WindowName = $"자동 이동: {(_manager.Beh != null ? "켜짐" : "꺼짐")}{_windowID}";
 
     private void DrawThemed()
     {
@@ -81,15 +81,15 @@ sealed class AIManagementWindow : UIWindow
 
         AIControls.PresetRow(_manager, null);
 
-        M3Widgets.SectionLabel("Quick toggles");
+        M3Widgets.SectionLabel("빠른 전환");
         var flow = new M3Flow();
-        modified |= ToggleChip(ref flow, "##ai_pause", "Pause movement", FontAwesomeIcon.Pause, ref _config.ForbidMovement, nameof(AIConfig.ForbidMovement));
-        modified |= ToggleChip(ref flow, "##ai_follow_target", "Follow target", FontAwesomeIcon.Crosshairs, ref _config.FollowTarget, nameof(AIConfig.FollowTarget), full);
-        modified |= ToggleChip(ref flow, "##ai_mounted", "Idle while mounted", FontAwesomeIcon.Horse, ref _config.ForbidAIMovementMounted, nameof(AIConfig.ForbidAIMovementMounted));
-        modified |= ToggleChip(ref flow, "##ai_no_actions", "No actions", FontAwesomeIcon.Ban, ref _config.ForbidActions, nameof(AIConfig.ForbidActions));
-        modified |= ToggleChip(ref flow, "##ai_manual_target", "Manual targeting", FontAwesomeIcon.MousePointer, ref _config.ManualTarget, nameof(AIConfig.ManualTarget));
+        modified |= ToggleChip(ref flow, "##ai_pause", "이동 일시 정지", FontAwesomeIcon.Pause, ref _config.ForbidMovement, nameof(AIConfig.ForbidMovement));
+        modified |= ToggleChip(ref flow, "##ai_follow_target", "대상 따라가기", FontAwesomeIcon.Crosshairs, ref _config.FollowTarget, nameof(AIConfig.FollowTarget), full);
+        modified |= ToggleChip(ref flow, "##ai_mounted", "탈것 탑승 중 대기", FontAwesomeIcon.Horse, ref _config.ForbidAIMovementMounted, nameof(AIConfig.ForbidAIMovementMounted));
+        modified |= ToggleChip(ref flow, "##ai_no_actions", "기술 사용 안 함", FontAwesomeIcon.Ban, ref _config.ForbidActions, nameof(AIConfig.ForbidActions));
+        modified |= ToggleChip(ref flow, "##ai_manual_target", "수동 대상 지정", FontAwesomeIcon.MousePointer, ref _config.ManualTarget, nameof(AIConfig.ManualTarget));
 
-        M3Widgets.SectionLabel("Positional");
+        M3Widgets.SectionLabel("공격 방향");
         var positional = (int)_config.DesiredPositional;
         if (M3Widgets.RowSegmented($"{AIControls.Label(nameof(AIConfig.DesiredPositional))}###ai_positional", ref positional, _positionalSegments, enabled: positionalsUsed) && positional != (int)_config.DesiredPositional)
         {
@@ -98,7 +98,7 @@ sealed class AIManagementWindow : UIWindow
         }
         modified |= M3Widgets.RowSwitch($"{AIControls.Label(nameof(AIConfig.FollowRSRDesiredPositional))}###ai_rsr", ref _config.FollowRSRDesiredPositional, enabled: positionalsUsed);
 
-        using (var card = M3ExpandableCard.Begin("ai_distances", "Distances and timing", ref _distancesExpanded, FontAwesomeIcon.RulerHorizontal))
+        using (var card = M3ExpandableCard.Begin("ai_distances", "거리 및 타이밍", ref _distancesExpanded, FontAwesomeIcon.RulerHorizontal))
         {
             if (card.Expanded)
             {
@@ -146,7 +146,7 @@ sealed class AIManagementWindow : UIWindow
         var modified = false;
 
         var on = _manager.Beh != null;
-        if (ImGui.Checkbox("Automovement", ref on))
+        if (ImGui.Checkbox("자동 이동", ref on))
         {
             AIControls.SetEnabled(_manager, on);
         }
@@ -160,13 +160,13 @@ sealed class AIManagementWindow : UIWindow
         ImGui.TextUnformatted(AIControls.Label(nameof(AIConfig.MovementMode)));
         ClassicHint(nameof(AIConfig.MovementMode));
         ImGui.SameLine();
-        if (ImGui.RadioButton("Full", full) && !full)
+        if (ImGui.RadioButton("전체", full) && !full)
         {
             _config.MovementMode = AIMovementMode.Full;
             modified = true;
         }
         ImGui.SameLine();
-        if (ImGui.RadioButton("Positional only", !full) && full)
+        if (ImGui.RadioButton("방향만", !full) && full)
         {
             _config.MovementMode = AIMovementMode.PositionalOnly;
             modified = true;
@@ -176,19 +176,19 @@ sealed class AIManagementWindow : UIWindow
         AIControls.ClassicPresetCombo(_manager);
 
         ImGui.Separator();
-        modified |= ClassicCheckbox("Pause movement", ref _config.ForbidMovement, nameof(AIConfig.ForbidMovement));
+        modified |= ClassicCheckbox("이동 일시 정지", ref _config.ForbidMovement, nameof(AIConfig.ForbidMovement));
         ImGui.SameLine();
         using (ImRaii.Disabled(!full))
         {
-            modified |= ClassicCheckbox("Follow target", ref _config.FollowTarget, nameof(AIConfig.FollowTarget));
+            modified |= ClassicCheckbox("대상 따라가기", ref _config.FollowTarget, nameof(AIConfig.FollowTarget));
         }
         ImGui.SameLine();
-        modified |= ClassicCheckbox("Idle while mounted", ref _config.ForbidAIMovementMounted, nameof(AIConfig.ForbidAIMovementMounted));
-        modified |= ClassicCheckbox("No actions", ref _config.ForbidActions, nameof(AIConfig.ForbidActions));
+        modified |= ClassicCheckbox("탈것 탑승 중 대기", ref _config.ForbidAIMovementMounted, nameof(AIConfig.ForbidAIMovementMounted));
+        modified |= ClassicCheckbox("기술 사용 안 함", ref _config.ForbidActions, nameof(AIConfig.ForbidActions));
         ImGui.SameLine();
-        modified |= ClassicCheckbox("Manual targeting", ref _config.ManualTarget, nameof(AIConfig.ManualTarget));
+        modified |= ClassicCheckbox("수동 대상 지정", ref _config.ManualTarget, nameof(AIConfig.ManualTarget));
         ImGui.SameLine();
-        modified |= ClassicCheckbox("Don't load obstacle maps", ref _config.DisableObstacleMaps, nameof(AIConfig.DisableObstacleMaps));
+        modified |= ClassicCheckbox("장애물 지도 불러오지 않기", ref _config.DisableObstacleMaps, nameof(AIConfig.DisableObstacleMaps));
 
         ImGui.Separator();
         using (ImRaii.Disabled(full && !_config.FollowTarget))
@@ -202,10 +202,10 @@ sealed class AIManagementWindow : UIWindow
             }
             ClassicHint(nameof(AIConfig.DesiredPositional));
             ImGui.SameLine();
-            modified |= ClassicCheckbox("Use RSR's positional", ref _config.FollowRSRDesiredPositional, nameof(AIConfig.FollowRSRDesiredPositional));
+            modified |= ClassicCheckbox("RSR의 공격 방향 사용", ref _config.FollowRSRDesiredPositional, nameof(AIConfig.FollowRSRDesiredPositional));
         }
 
-        if (ImGui.CollapsingHeader("Distances and timing"))
+        if (ImGui.CollapsingHeader("거리 및 타이밍"))
         {
             var followTarget = full && _config.FollowTarget;
             modified |= ClassicSlider(nameof(AIConfig.MaxDistanceToTarget), ref _config.MaxDistanceToTarget, 30f, "%.1f y", followTarget);
@@ -257,12 +257,12 @@ sealed class AIManagementWindow : UIWindow
     {
         if (_manager.Controller.NaviTargetPos is not { } destination)
         {
-            return "Not moving";
+            return "이동 중 아님";
         }
 
         var player = _manager.WorldState.Party.Player();
         return player != null
-            ? $"Moving to {destination.X:f1}, {destination.Z:f1} ({(destination - player.Position).Length():f1} y away)"
-            : $"Moving to {destination.X:f1}, {destination.Z:f1}";
+            ? $"{destination.X:f1}, {destination.Z:f1}(까지 {(destination - player.Position).Length():f1} y) 이동 중"
+            : $"{destination.X:f1}, {destination.Z:f1}로 이동 중";
     }
 }

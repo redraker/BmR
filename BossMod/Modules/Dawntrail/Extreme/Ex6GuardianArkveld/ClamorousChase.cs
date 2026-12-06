@@ -135,7 +135,7 @@ sealed class ClamorousChaseBait(BossModule module) : Components.GenericBaitAway(
     {
         if (active && order[slot] > 0)
         {
-            hints.Add($"Your order: {order[slot]}, current order: {NumCasts + 1}", false);
+            hints.Add($"내 순서: {order[slot]}, 현재 순서: {NumCasts + 1}", false);
         }
         base.AddHints(slot, actor, hints);
     }

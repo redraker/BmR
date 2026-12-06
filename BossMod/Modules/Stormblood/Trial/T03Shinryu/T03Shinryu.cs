@@ -195,9 +195,9 @@ sealed class WaterPuddles(BossModule module) : BossComponent(module)
         if (orbs.Count != 0)
         {
             if (_levinCasting)
-                hints.Add("Avoid puddles during lightning bolts.");
+                hints.Add("번개 공격 중에는 장판을 피하세요.");
             else if (_fireCasting)
-                hints.Add("Stand in puddles during hellfire.");
+                hints.Add("지옥불 시전 중에는 장판 안에 서세요.");
         }
     }
 
@@ -384,7 +384,7 @@ sealed class Paralysis(BossModule module) : BossComponent(module)
         {
             var member = party[i];
             if (!member.IsDead && member.PendingDispels.Count == 0 && member.FindStatus((uint)SID.Paralysis) != null)
-                hints.Add($"Cleanse {member.Name}!");
+                hints.Add($"{member.Name}의 디버프를 해제하세요!");
         }
     }
 

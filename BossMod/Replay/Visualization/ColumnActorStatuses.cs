@@ -53,7 +53,7 @@ public sealed class ColumnActorStatuses : Timeline.ColumnGroup
         {
             var visible = c.col?.Width > 0;
             var srcTime = c.source != null && c.source.WorldExistence.Count > 0 ? c.source.WorldExistence[0].Start : default;
-            if (ImGui.Checkbox($"{Utils.StatusString(c.sid)} from {ReplayUtils.ParticipantString(c.source, srcTime)}", ref visible))
+            if (ImGui.Checkbox($"{Utils.StatusString(c.sid)} 출처 {ReplayUtils.ParticipantString(c.source, srcTime)}", ref visible))
             {
                 c.col ??= BuildColumn(c.sid, c.source);
                 c.col.Width = visible ? ColumnGenericHistory.DefaultWidth : 0;
@@ -92,7 +92,7 @@ public sealed class ColumnActorStatuses : Timeline.ColumnGroup
             {
                 continue;
             }
-            var e = res.AddHistoryEntryRange(_enc.Time.Start, s.Time, $"{Utils.StatusString(statusID)} ({s.StartingExtra:X}) on {ReplayUtils.ParticipantString(_target, s.Time.Start)} from {ReplayUtils.ParticipantString(s.Source, s.Time.Start)}", 0x80808080);
+            var e = res.AddHistoryEntryRange(_enc.Time.Start, s.Time, $"{Utils.StatusString(statusID)} ({s.StartingExtra:X}) on {ReplayUtils.ParticipantString(_target, s.Time.Start)} 출처 {ReplayUtils.ParticipantString(s.Source, s.Time.Start)}", 0x80808080);
             e.TooltipExtra = (res, t) =>
             {
                 var elapsed = t - (s.Time.Start - _enc.Time.Start).TotalSeconds;

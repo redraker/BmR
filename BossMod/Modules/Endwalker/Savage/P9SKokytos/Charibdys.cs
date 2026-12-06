@@ -46,9 +46,9 @@ class BeastlyBile(BossModule module) : Components.UniformStackSpread(module, 6, 
                 }
             }
             if (nearInactive)
-                hints.Add("GTFO from normal comets!");
+                hints.Add("일반 혜성에서 벗어나세요!");
             if (!nearActive)
-                hints.Add("Bait to glowing comet!");
+                hints.Add("빛나는 혜성으로 유도하세요!");
         }
     }
 
@@ -105,7 +105,7 @@ class Thunderbolt(BossModule module) : Components.GenericBaitAway(module, (uint)
                 {
                     if (IsClippedBy(comets![i], ref bait))
                     {
-                        hints.Add("Aim away from comets!");
+                        hints.Add("혜성 반대 방향으로 유도하세요!");
                         return;
                     }
                 }

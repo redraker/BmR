@@ -32,7 +32,7 @@ sealed class GravenImage3FlagrantFire(BossModule module) : FlagrantFire(module)
         }
         else if (mechanic == SpreadStack.Spread)
         {
-            hints.Add("Fire: Spread");
+            hints.Add("불: 산개");
         }
     }
 
@@ -296,7 +296,7 @@ sealed class P1Gaze(BossModule module) : Components.GenericGaze(module)
     {
         if (_eye.Length > 0)
         {
-            hints.Add(_eye[0].Inverted ? "LOOK AT Statue!" : "LOOK AWAY from Statue!");
+            hints.Add(_eye[0].Inverted ? "석상을 바라보세요!" : "석상에게서 시선을 돌리세요!");
         }
     }
 

@@ -9,7 +9,7 @@ sealed class AzdajasShadow(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (CurMechanic != Mechanic.Unknown)
-            hints.Add($"Next mechanic: {(CurMechanic == Mechanic.CircleStack ? "out -> stack" : "in -> spread")}");
+            hints.Add($"다음 기믹: {(CurMechanic == Mechanic.CircleStack ? "밖으로 이동 → 쉐어" : "안으로 이동 → 산개")}");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -44,7 +44,7 @@ sealed class FlamesOfEventide(BossModule module) : Components.GenericBaitAway(mo
         if (Module.PrimaryActor.TargetID == actor.InstanceID)
         {
             if (_playerStacks[slot] >= 2)
-                hints.Add("Pass aggro!");
+                hints.Add("적개심을 넘기세요!");
             var boss = Module.PrimaryActor.Position;
             var dir = Angle.FromDirection(actor.Position - boss);
             var party = Raid.WithoutSlot(false, true, true);
@@ -53,7 +53,7 @@ sealed class FlamesOfEventide(BossModule module) : Components.GenericBaitAway(mo
                 var p = party[i];
                 if (p != actor && _shape.Check(p.Position, boss, dir))
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("파티에서 멀리 떨어지세요!");
                     break;
                 }
             }
@@ -61,9 +61,9 @@ sealed class FlamesOfEventide(BossModule module) : Components.GenericBaitAway(mo
         else if (CurrentBaits.Count > 0)
         {
             if (IsClippedBy(actor, ref CurrentBaits.Ref(0)))
-                hints.Add("GTFO from tank!");
+                hints.Add("탱커에게서 떨어지세요!");
             if (_playerStacks[slot] < 2 && actor.Role == Role.Tank && Raid.FindSlot(Module.PrimaryActor.TargetID) is var tankSlot && tankSlot >= 0 && _playerStacks[tankSlot] >= 2)
-                hints.Add("Taunt!");
+                hints.Add("도발하세요!");
         }
     }
 

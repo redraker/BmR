@@ -303,11 +303,11 @@ sealed class MaladyOrbs : Components.PersistentInvertibleVoidzone
 
         if (Inverted)
         {
-            hints.Add("Soak orbs until you reach 4 stacks!", false);
+            hints.Add("중첩이 4회가 될 때까지 구슬을 밟으세요!", false);
         }
         else
         {
-            hints.Add("Don't soak any orbs!");
+            hints.Add("구슬을 밟지 마세요!");
         }
     }
 
@@ -410,7 +410,7 @@ sealed class FivefoldFallout(BossModule module) : Components.GenericKnockback(mo
         }
 
         base.AddHints(slot, actor, hints);
-        hints.Add("4x Raidwide!");
+        hints.Add("전체 공격 4회!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

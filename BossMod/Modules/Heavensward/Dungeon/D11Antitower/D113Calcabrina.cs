@@ -113,7 +113,7 @@ sealed class Slapstick(BossModule module) : BossComponent(module)
         {
             if (party[i].FindStatus((uint)SID.Fetters) != null)
             {
-                hints.Add("Kill the small dolls to free the players!");
+                hints.Add("플레이어를 풀어주려면 작은 인형들을 처치하세요!");
                 return;
             }
         }

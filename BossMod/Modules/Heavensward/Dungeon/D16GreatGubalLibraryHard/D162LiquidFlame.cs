@@ -59,7 +59,7 @@ sealed class Slosh(BossModule module) : Components.BaitAwayChargeCast(module, (u
             var b = CurrentBaits[i];
             if (b.Target == actor && actor.Position.InCircle(b.Source.Position, 18f))
             {
-                hints.Add("Move far away from boss!");
+                hints.Add("보스에게서 멀리 떨어지세요!");
                 return;
             }
         }
@@ -284,11 +284,11 @@ sealed class SealOfNightAndDay(BossModule module) : Components.CastCounter(modul
     {
         if (actor.FindStatus((uint)SID.Sunseal) != null)
         {
-            hints.Add("Go to the glowing sun symbol!", _suns.Length > 0 && !InAnySpot(actor, _suns));
+            hints.Add("빛나는 태양 표식으로 이동하세요!", _suns.Length > 0 && !InAnySpot(actor, _suns));
         }
         else if (actor.FindStatus((uint)SID.Moonseal) != null)
         {
-            hints.Add("Go to the glowing moon symbol!", _moons.Length > 0 && !InAnySpot(actor, _moons));
+            hints.Add("빛나는 달 표식으로 이동하세요!", _moons.Length > 0 && !InAnySpot(actor, _moons));
         }
     }
 

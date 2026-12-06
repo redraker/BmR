@@ -405,7 +405,7 @@ sealed class AssaultEvolvedSword(BossModule module) : GenericAOEs(module)
         if (!_active)
             return;
 
-        hints.Add("Stack in light parties");
+        hints.Add("4인 파티별로 모이세요.");
     }
 }
 
@@ -454,7 +454,7 @@ sealed class AssaultEvolvedAxeStack(BossModule module) : BossComponent(module)
             return;
 
         if (actor == _target)
-            hints.Add("Party stack");
+            hints.Add("파티 쉐어");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -538,7 +538,7 @@ sealed class AssaultEvolvedScythe(BossModule module) : GenericAOEs(module)
         if (!_active)
             return;
 
-        hints.Add("Spread cones, stay in donut");
+        hints.Add("부채꼴 장판을 산개해 처리하고 도넛 안전지대 안에 있으세요.");
     }
 }
 

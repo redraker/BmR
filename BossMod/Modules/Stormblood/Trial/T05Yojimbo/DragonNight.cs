@@ -13,6 +13,6 @@ class DragonNight(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (WorldState.CurrentTime < _hintExpire)
-            hints.Add("Raidwide after dragon heads leave arena");
+            hints.Add("용 머리들이 전장을 떠난 뒤 광역 공격");
     }
 }

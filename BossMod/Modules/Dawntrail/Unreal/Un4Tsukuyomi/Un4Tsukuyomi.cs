@@ -21,7 +21,7 @@ sealed class NightfallHint(BossModule module) : Components.CastHints(module, [(u
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (Casters.Count != 0)
-            hints.Add(Casters[0].CastInfo!.IsSpell(AID.NightfallGun) ? "Gun: stack for the line" : "Spear: split tanks / healers / DPS");
+            hints.Add(Casters[0].CastInfo!.IsSpell(AID.NightfallGun) ? "총: 직선 공격에 대비해 모이세요" : "창: 탱커·힐러·공격 역할별로 흩어지세요");
     }
 }
 
@@ -56,7 +56,7 @@ sealed class LeadOfTheUnderworld(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_activation != default && !actor.Position.InCircle(StackSpot(), 3f))
-            hints.Add("Stack for the line!");
+            hints.Add("직선 공격에 대비해 모이세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -108,7 +108,7 @@ sealed class SteelOfTheUnderworld(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_activation != default && !actor.Position.InCircle(Spot(actor), 3f))
-            hints.Add("Go to your role group for the spear cleaves!");
+            hints.Add("창 휘두르기에 대비해 역할별 그룹으로 이동하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -186,7 +186,7 @@ sealed class MoonfallBait(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_targets[slot])
-            hints.Add("Drop the meteor at the edge!", actor.Position.InCircle(Arena.Center, 14f));
+            hints.Add("메테오를 가장자리에 유도하세요!", actor.Position.InCircle(Arena.Center, 14f));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -290,9 +290,9 @@ sealed class MoonStatus(BossModule module) : BossComponent(module)
         var lit = actor.FindStatus((uint)SID.Moonlit);
         var shadow = actor.FindStatus((uint)SID.Moonshadowed);
         if (lit is ActorStatus l && (l.Extra & 0xFF) >= 3)
-            hints.Add($"Moonlit x{l.Extra & 0xFF}: move to the dark side!", (l.Extra & 0xFF) >= 4);
+            hints.Add($"월광 x{l.Extra & 0xFF}: 어두운 쪽으로 이동하세요!", (l.Extra & 0xFF) >= 4);
         else if (shadow is ActorStatus s && (s.Extra & 0xFF) >= 3)
-            hints.Add($"Moonshadowed x{s.Extra & 0xFF}: move to the light side!", (s.Extra & 0xFF) >= 4);
+            hints.Add($"월영 x{s.Extra & 0xFF}: 밝은 쪽으로 이동하세요!", (s.Extra & 0xFF) >= 4);
     }
 }
 

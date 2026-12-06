@@ -41,7 +41,7 @@ public class GenericForcedMarch(BossModule module, float activationLimit = float
         var last = movements[count - 1];
         if (last.from != last.to && DestinationUnsafe(slot, actor, last.to))
         {
-            hints.Add("Aim for safe spot!");
+            hints.Add("안전 지대를 향하세요!");
         }
     }
 

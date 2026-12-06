@@ -27,13 +27,13 @@ class Catapult(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Cata
 class CorseAdds(BossModule module) : Components.AddsMulti(module, [(uint)OID.BicephalicCorse, (uint)OID.GiantCorse, (uint)OID.IronCorse]);
 class Doom(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Doom, new AOEShapeCone(47.4f, 60f.Degrees()));
 class Shackle(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Shackle, new AOEShapeRect(52.4f, 4f));
-class SummonDarkness(BossModule module) : Components.CastHint(module, (uint)AID.SummonDarkness, "Summoning the corse, incoming Adds! \nRemember to use a resolution to make them permanently disappear");
+class SummonDarkness(BossModule module) : Components.CastHint(module, (uint)AID.SummonDarkness, "부하를 소환합니다! 추가 적이 곧 등장합니다! \n결의 기술을 사용하면 부하를 영구적으로 제거할 수 있습니다.");
 
 class EncounterHints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"There is 3 sets of adds that spawn at HP %'s -> (90%, 65%, 40%) \nA resolution can make the adds permanently disappear once they are at 0% HP/the corpse are just laying on the floor.\nResolution is also does high damage to the adds + 0.3% to the Boss\nSolo tip: Either pop a resolution on all add packs, or pop lust -> resolution on 2nd ad pack. Make sure to keep regen up!");
+        hints.Add($"보스 체력이 90%, 65%, 40%일 때 부하 무리가 총 3번 등장합니다. \n부하의 체력을 0으로 만들어 쓰러뜨린 뒤 결의 기술을 사용하면 부하가 영구적으로 사라집니다.\n결의는 부하에게 큰 피해를 주고 보스 체력도 0.3% 감소시킵니다.\n솔로 공략: 모든 부하 무리에 결의를 사용하거나, 두 번째 무리에 격앙 후 결의를 사용하세요. 재생 효과를 유지하세요!");
     }
 }
 

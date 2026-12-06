@@ -25,7 +25,7 @@ public static class UIStrategyValue
                     $"Option: {opt.UIName}",
                     $"Comment: {value.Comment}",
                     $"Priority: {(float.IsNaN(t.PriorityOverride) ? $"default ({opt.DefaultPriority:f})" : t.PriorityOverride.ToString("f"))}",
-                    $"Target: {PreviewTarget(t, moduleInfo)}"
+                    $"대상: {PreviewTarget(t, moduleInfo)}"
                 ];
             default:
                 return [];
@@ -53,7 +53,7 @@ public static class UIStrategyValue
         if (value is StrategyValueTrack tr)
         {
             modified |= DrawEditorTrackOption(tr, cfg, level);
-            modified |= ImGui.InputText("Comment", ref value.Comment, 512);
+            modified |= ImGui.InputText("설명", ref value.Comment, 512);
             modified |= DrawEditorPriority(tr);
             modified |= DrawEditorTarget(tr, cfg.Options[tr.Option].SupportedTargets, moduleInfo);
         }
@@ -88,7 +88,7 @@ public static class UIStrategyValue
     {
         var modified = false;
         var overridePriority = !float.IsNaN(value.PriorityOverride);
-        if (ImGui.Checkbox("Override priority", ref overridePriority))
+        if (ImGui.Checkbox("우선순위 재정의", ref overridePriority))
         {
             modified = true;
             value.PriorityOverride = overridePriority ? ActionQueue.Priority.Low : float.NaN;
@@ -219,7 +219,7 @@ public static class UIStrategyValue
                 modified |= ImGui.DragFloat("Offset", ref value.Offset1, 0.1f, 0, 30);
                 modified |= ImGui.DragFloat("Direction", ref value.Offset2, 1, -180, 180);
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip($"In degrees; 0 is south, increases CCW (so 90 is E, 180 is N, -90 is W)");
+                    ImGui.SetTooltip($"각도 단위입니다. 0은 남쪽이며 반시계 방향으로 증가합니다 (90 동쪽, 180 북쪽, -90 서쪽)");
             }
         }
 
@@ -404,7 +404,7 @@ public sealed class FakeFloatRenderer : TrackRenderer
                 modified = true;
             }
         }
-        if (ImGui.Checkbox("Stay on edge of hitbox", ref isOnHitbox))
+        if (ImGui.Checkbox("적 공격 범위 가장자리에 머물기", ref isOnHitbox))
         {
             value.Option = isOnHitbox ? 0 : 1;
             modified = true;

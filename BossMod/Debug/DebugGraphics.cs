@@ -324,7 +324,7 @@ sealed class DebugGraphics
             return;
         }
 
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableSetupColumn("Value");
         ImGui.TableHeadersRow();
 
@@ -832,7 +832,7 @@ sealed class DebugGraphics
                 break;
             case DonutSegmentHA donutSegmentHA:
                 exportedShape.Append(
-                    $"new {shape.GetType().Name}(new WPos({donutSegmentHA.Center.X:F2}f, {donutSegmentHA.Center.Z:F2}f), {donutSegmentHA.InnerRadius:F2}f, {donutSegmentHA.OuterRadius:F2}f, {donutSegmentHA.EndAngle:F2}f.Degrees(), {donutSegmentHA.EndAngle}f.Degrees())");
+                    $"new {shape.GetType().Name}(new WPos({donutSegmentHA.Center.X:F2}f, {donutSegmentHA.Center.Z:F2}f), {donutSegmentHA.InnerRadius:F2}f, {donutSegmentHA.OuterRadius:F2}f, {donutSegmentHA.StartAngle:F2}f.Degrees(), {donutSegmentHA.EndAngle}f.Degrees())");
                 break;
             case Ellipse ellipse:
                 exportedShape.Append(

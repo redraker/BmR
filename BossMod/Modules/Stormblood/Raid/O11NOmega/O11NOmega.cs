@@ -70,7 +70,7 @@ sealed class BallisticImpact(BossModule module) : Components.BaitAwayIcon(module
     {
         base.AddHints(slot, actor, hints);
         if (ActiveBaitsOn(actor).Count != 0 && (actor.Position - Arena.Center).LengthSq() < 16 * 16)
-            hints.Add("Drop fire at the edge!");
+            hints.Add("불 장판을 가장자리에 유도하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -209,9 +209,9 @@ sealed class OmegaJammer(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Focus() != null)
-            hints.Add($"Jammer the focus!");
+            hints.Add($"집중 대상을 방해하세요!");
         else if (Punch(actor) != null)
-            hints.Add("Jammer the fists!");
+            hints.Add("주먹들을 방해하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

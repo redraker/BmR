@@ -83,11 +83,11 @@ public class UIBitmapEditor
         DrawUndoRedoButtons();
         UIMisc.HelpMarker("Wheel to zoom, shift-wheel to change brush size");
         ImGui.SameLine();
-        ImGui.TextUnformatted($"Brush radius: {BrushRadius}");
+        ImGui.TextUnformatted($"브러시 반경: {BrushRadius}");
         if (HoveredPixel.x >= 0 && HoveredPixel.y >= 0)
         {
             ImGui.SameLine();
-            ImGui.TextUnformatted($"Hovered pixel: {HoveredPixel.x}x{HoveredPixel.y}");
+            ImGui.TextUnformatted($"마우스 위치 픽셀: {HoveredPixel.x}x{HoveredPixel.y}");
         }
     }
 
@@ -113,7 +113,7 @@ public class UIBitmapEditor
     {
         using (ImRaii.Disabled(!CanUndo()))
         {
-            if (ImGui.Button("Undo"))
+            if (ImGui.Button("실행 취소"))
             {
                 Undo();
             }
@@ -122,7 +122,7 @@ public class UIBitmapEditor
         ImGui.SameLine();
         using (ImRaii.Disabled(!CanRedo()))
         {
-            if (ImGui.Button("Redo"))
+            if (ImGui.Button("다시 실행"))
             {
                 Redo();
             }

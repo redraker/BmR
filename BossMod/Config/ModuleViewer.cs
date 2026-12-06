@@ -267,7 +267,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
     private void DrawFilters()
     {
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("Search:");
+        ImGui.TextUnformatted("검색:");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(-1f);
         DrawSearchBar();
@@ -281,12 +281,12 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
 
     private void DrawSearchBar()
     {
-        ImGui.InputTextWithHint("##search", "e.g. \"Ultimate\"", ref _searchText, 100, ImGuiInputTextFlags.CallbackCompletion);
+        ImGui.InputTextWithHint("##search", "예: \"Ultimate\"", ref _searchText, 100, ImGuiInputTextFlags.CallbackCompletion);
 
         if (ImGui.IsItemHovered() && !ImGui.IsItemFocused())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Type here to search for any specific instance by its respective title.");
+            ImGui.Text("던전이나 레이드 등의 이름을 입력해 검색하세요.");
             ImGui.EndTooltip();
         }
     }
@@ -294,7 +294,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
     private static float EnabledColumnWidth()
     {
         var style = ImGui.GetStyle();
-        return ImGui.CalcTextSize("Enabled").X + style.CellPadding.X * 2f + style.FramePadding.X * 2f;
+        return ImGui.CalcTextSize("사용").X + style.CellPadding.X * 2f + style.FramePadding.X * 2f;
     }
 
     private static void CenterEnableCheckbox()
@@ -315,7 +315,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             return;
         }
 
-        ImGui.TableSetupColumn("Enabled", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
+        ImGui.TableSetupColumn("사용", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
         ImGui.TableSetupColumn("##showExpac", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableHeadersRow();
 
@@ -343,7 +343,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             }
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(anyEnabled != allEnabled ? "Some modules in this expansion are disabled. Click to enable all." : enabled ? "Disable all modules in this expansion." : "Enable all modules in this expansion.");
+                ImGui.SetTooltip(anyEnabled != allEnabled ? "이 확장팩의 모듈 중 일부가 꺼져 있습니다. 클릭하면 모두 켭니다." : enabled ? "이 확장팩의 모듈을 모두 끕니다." : "이 확장팩의 모듈을 모두 켭니다.");
             }
 
             ImGui.TableNextColumn();
@@ -369,7 +369,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             return;
         }
 
-        ImGui.TableSetupColumn("Enabled", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
+        ImGui.TableSetupColumn("사용", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
         ImGui.TableSetupColumn("##showType", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableHeadersRow();
 
@@ -397,7 +397,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             }
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(anyEnabled != allEnabled ? "Some modules in this category are disabled. Click to enable all." : enabled ? "Disable all modules in this category." : "Enable all modules in this category.");
+                ImGui.SetTooltip(anyEnabled != allEnabled ? "이 분류의 모듈 중 일부가 꺼져 있습니다. 클릭하면 모두 켭니다." : enabled ? "이 분류의 모듈을 모두 끕니다." : "이 분류의 모듈을 모두 켭니다.");
             }
 
             ImGui.TableNextColumn();
@@ -424,7 +424,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         }
 
         ImGui.TableSetupColumn("##type", ImGuiTableColumnFlags.WidthFixed, 80f);
-        ImGui.TableSetupColumn("Enabled", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
+        ImGui.TableSetupColumn("사용", ImGuiTableColumnFlags.WidthFixed, EnabledColumnWidth());
         ImGui.TableSetupColumn("##fight", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableHeadersRow();
 
@@ -491,7 +491,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
                     }
                     if (ImGui.IsItemHovered())
                     {
-                        ImGui.SetTooltip(groupAnyEnabled != groupAllEnabled ? "Some modules in this group are disabled. Click to enable all." : groupEnabled ? "Disable all modules in this group." : "Enable all modules in this group.");
+                        ImGui.SetTooltip(groupAnyEnabled != groupAllEnabled ? "이 그룹의 모듈 중 일부가 꺼져 있습니다. 클릭하면 모두 켭니다." : groupEnabled ? "이 그룹의 모듈을 모두 끕니다." : "이 그룹의 모듈을 모두 켭니다.");
                     }
 
                     ImGui.TableNextColumn();
@@ -520,7 +520,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
                             }
                             if (ImGui.IsItemHovered())
                             {
-                                ImGui.SetTooltip(moduleEnabled ? "Disable this module." : "Enable this module.");
+                                ImGui.SetTooltip(moduleEnabled ? "이 모듈을 끕니다." : "이 모듈을 켭니다.");
                             }
 
                             ImGui.TableNextColumn();
@@ -776,7 +776,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         using var tooltip = ImRaii.Tooltip();
         using var wrap = ImRaii.TextWrapPos(ImGui.GetFontSize() * 35f);
         var maturityDescription = GeneratedEnumMetadata.For(info.Maturity).Attribute<PropertyDisplayAttribute>()?.Label ?? info.Maturity.ToString();
-        ImGui.TextUnformatted("Maturity: ");
+        ImGui.TextUnformatted("완성도: ");
         ImGui.SameLine(0f, 0f);
         using (ImRaii.PushColor(ImGuiCol.Text, MaturityColor(info.Maturity)))
         {
@@ -787,10 +787,10 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
 
     private static string BuildModuleHelpText(BossModuleRegistry.Info info)
     {
-        var planning = info.PlanLevel > 0 ? $"L{info.PlanLevel}" : "not supported";
+        var planning = info.PlanLevel > 0 ? $"L{info.PlanLevel}" : "미지원";
         return info.Contributors.Length > 0
-            ? $"Cooldown planning: {planning}\nContributors: {info.Contributors}\n"
-            : $"Cooldown planning: {planning}\n";
+            ? $"쿨다운 계획: {planning}\n기여자: {info.Contributors}\n"
+            : $"쿨다운 계획: {planning}\n";
     }
 
     private void ModulePlansPopup(BossModuleRegistry.Info info)
@@ -808,7 +808,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             for (var i = 0; i < count; ++i)
             {
                 var plan = plansL[i];
-                if (ImGui.Selectable($"Edit {cls} '{plan.Name}' ({plan.Guid})"))
+                if (ImGui.Selectable($"{cls} '{plan.Name}' 편집 ({plan.Guid})"))
                 {
                     UIPlanDatabaseEditor.StartPlanEditor(_planDB, plan);
                 }
@@ -818,7 +818,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         var player = _ws.Party.Player();
         if (player != null)
         {
-            if (ImGui.Selectable($"New plan for {player.Class}..."))
+            if (ImGui.Selectable($"{player.Class} 새 계획 만들기..."))
             {
                 var plans = mplans.GetOrAdd(player.Class);
                 var plan = new Plan($"New {plans.Plans.Count + 1}", info.ModuleType) { Guid = Guid.NewGuid().ToString(), Class = player.Class, Level = info.PlanLevel };

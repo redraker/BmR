@@ -71,7 +71,7 @@ sealed class TwisterKB(BossModule module) : Components.GenericKnockback(module)
     {
         if (target != null)
         {
-            hints.Add("Stack and knockback");
+            hints.Add("쉐어 후 넉백");
         }
     }
 }

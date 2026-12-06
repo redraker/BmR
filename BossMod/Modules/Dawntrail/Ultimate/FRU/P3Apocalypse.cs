@@ -107,9 +107,9 @@ sealed class P3ApocalypseDarkWater(BossModule module) : Components.UniformStackS
     {
         ref var state = ref States[slot];
         if (state.AssignedGroup > 0)
-            hints.Add($"Group: {state.AssignedGroup}", false);
+            hints.Add($"그룹: {state.AssignedGroup}", false);
         if (state.Order > 0)
-            hints.Add($"Order: {state.Order}", false);
+            hints.Add($"순서: {state.Order}", false);
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
@@ -285,9 +285,9 @@ sealed class P3ApocalypseDarkWater(BossModule module) : Components.UniformStackS
     {
         ref var state = ref States[slot];
         if (state.AssignedGroup > 0)
-            hints.Add($"Group: {state.AssignedGroup}", false);
+            hints.Add($"그룹: {state.AssignedGroup}", false);
         if (state.Order > 0)
-            hints.Add($"Order: {state.Order}", false);
+            hints.Add($"순서: {state.Order}", false);
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)

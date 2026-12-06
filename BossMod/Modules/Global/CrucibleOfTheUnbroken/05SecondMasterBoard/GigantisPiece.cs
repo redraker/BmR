@@ -127,13 +127,13 @@ sealed class SmashingStampBait(BossModule module) : Components.BaitAwayIcon(modu
         switch (weaponElement)
         {
             case Element.NONE:
-                hints.Add("Hit any slime with the bait!", false);
+                hints.Add("유도 장판으로 아무 슬라임이나 맞히세요!", false);
                 break;
             case Element.LIGHTNING:
-                hints.Add("Hit the orange slime with the bait!", false);
+                hints.Add("유도 장판으로 주황 슬라임을 맞히세요!", false);
                 break;
             case Element.FIRE:
-                hints.Add("Hit the purple slime with the bait!", false);
+                hints.Add("유도 장판으로 보라 슬라임을 맞히세요!", false);
                 break;
         }
     }
@@ -256,10 +256,10 @@ sealed class GiganticRageType(BossModule module) : Components.GenericBaitAway(mo
         switch (smashingStampBait.weaponElement)
         {
             case SmashingStampBait.Element.LIGHTNING:
-                hints.Add("You will drop a tower!", false);
+                hints.Add("기둥을 생성합니다!", false);
                 break;
             case SmashingStampBait.Element.FIRE:
-                hints.Add("You will drop a puddle!", false);
+                hints.Add("웅덩이를 생성합니다!", false);
                 break;
         }
     }

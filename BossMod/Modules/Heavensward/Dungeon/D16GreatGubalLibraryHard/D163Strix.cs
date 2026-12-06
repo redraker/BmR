@@ -169,14 +169,14 @@ sealed class WaterCircles(BossModule module) : BossComponent(module)
         }
         if (IsImp(actor))
         {
-            hints.Add("Step in a green circle to cleanse Imp!");
+            hints.Add("임프 디버프를 해제하려면 초록색 원 안에 들어가세요!");
             return;
         }
         for (var i = 0; i < count; ++i)
         {
             if (actor.Position.InCircle(active[i].Position, Radius))
             {
-                hints.Add("GTFO from green circle!");
+                hints.Add("초록색 원에서 벗어나세요!");
                 return;
             }
         }

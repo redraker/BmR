@@ -15,11 +15,11 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     public const string FightsPage = "fights";
     public const string PresetsPage = "presets";
 
-    private const string SectionGeneral = "General";
-    private const string SectionBossModules = "Boss modules";
-    private const string SectionAutomation = "Automation";
-    private const string SectionTools = "Tools";
-    private const string SectionOther = "Other";
+    private const string SectionGeneral = "일반";
+    private const string SectionBossModules = "보스 모듈";
+    private const string SectionAutomation = "자동화";
+    private const string SectionTools = "도구";
+    private const string SectionOther = "기타";
 
     private const int MaxSearchResults = 40;
 
@@ -170,9 +170,9 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     public static string PageForClassicTab(string tab) => tab switch
     {
         "About" => HomePageId,
-        "Supported fights" => FightsPage,
-        "Autorotation presets" => PresetsPage,
-        "Slash commands" => CommandsPage,
+        "지원 전투" => FightsPage,
+        "자동 로테이션 프리셋" => PresetsPage,
+        "슬래시 명령어" => CommandsPage,
         _ => tab,
     };
 
@@ -221,13 +221,13 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
     private void BuildPages()
     {
-        AddPage(new(HomePageId, "Home", FontAwesomeIcon.Home, SectionGeneral, "What BossMod Reborn does, and where to get help", _home.Draw));
+        AddPage(new(HomePageId, "홈", FontAwesomeIcon.Home, SectionGeneral, "BossMod Reborn의 기능과 도움말을 확인합니다", _home.Draw));
         AddNodePage(typeof(InterfaceConfig), SectionGeneral);
         AddNodePage(typeof(ActionTweaksConfig), SectionGeneral);
-        AddPage(new(CommandsPage, "Slash commands", FontAwesomeIcon.Terminal, SectionGeneral, "Chat commands for controlling BossMod Reborn", DrawCommands));
+        AddPage(new(CommandsPage, "슬래시 명령어", FontAwesomeIcon.Terminal, SectionGeneral, "채팅에서 BossMod Reborn을 제어하는 명령어", DrawCommands));
 
         AddNodePage(typeof(BossModuleConfig), SectionBossModules);
-        AddPage(new(FightsPage, "Supported fights", FontAwesomeIcon.Dungeon, SectionBossModules, "Every encounter with a module; turn modules on or off, open their settings and cooldown plans", () => _mv.DrawMaterial(_ws), scrolls: false));
+        AddPage(new(FightsPage, "지원 전투", FontAwesomeIcon.Dungeon, SectionBossModules, "모듈이 제공되는 모든 전투입니다. 모듈을 켜거나 끄고 설정과 쿨다운 계획을 엽니다", () => _mv.DrawMaterial(_ws), scrolls: false));
         AddNodePage(typeof(ModuleConfig), SectionBossModules);
         AddNodePage(typeof(PartyRolesConfig), SectionBossModules);
         AddNodePage(typeof(ColorConfig), SectionBossModules);
@@ -236,7 +236,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         AddNodePage(typeof(AutorotationConfig), SectionAutomation);
         if (_presets != null)
         {
-            AddPage(new(PresetsPage, "Autorotation presets", FontAwesomeIcon.LayerGroup, SectionAutomation, "Presets choose rotation modules and configure their strategies", _presets.Draw));
+            AddPage(new(PresetsPage, "자동 로테이션 프리셋", FontAwesomeIcon.LayerGroup, SectionAutomation, "프리셋에서 로테이션 모듈과 전략을 설정합니다", _presets.Draw));
         }
         AddNodePage(typeof(ZoneModuleConfig), SectionAutomation);
 
@@ -335,7 +335,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
             var button = M3Widgets.IconButtonSize;
             ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (inner - button) * 0.5f));
             var open = RailSearchOpen;
-            if (M3Widgets.IconToggle("##bmr_search_toggle", FontAwesomeIcon.Search, ref open, open ? "Close search" : "Search settings"))
+            if (M3Widgets.IconToggle("##bmr_search_toggle", FontAwesomeIcon.Search, ref open, open ? "검색 닫기" : "설정 검색"))
             {
                 if (open)
                 {
@@ -381,7 +381,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         {
             drawList.AddRectFilled(origin, origin + new Vector2(width, height), M3.U32(s.OnSurface, M3.StateHover), M3.ShapeMedium);
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-            M3Tooltip.Show("Home");
+            M3Tooltip.Show("홈");
         }
 
         var tileMin = new Vector2(expanded ? origin.X + M3.Space2 : origin.X + (width - size) * 0.5f, origin.Y + M3.Space1);
@@ -423,7 +423,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
     private void DrawSearchField(float width)
     {
-        if (M3Widgets.SearchField("##bmr_search", "Search settings", ref _searchText, width, busy: Searching))
+        if (M3Widgets.SearchField("##bmr_search", "설정 검색", ref _searchText, width, busy: Searching))
         {
             UpdateSearch();
         }
@@ -478,13 +478,13 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
                 _loggedPageError = error;
                 Service.Logger.Error(ex, $"[RebornUI] Exception while drawing page {name}");
             }
-            M3Widgets.Banner("##bmr_page_error", $"Something went wrong while drawing this page: {ex.Message}", M3Severity.Error, FontAwesomeIcon.Bug);
+            M3Widgets.Banner("##bmr_page_error", $"페이지를 표시하는 중 오류가 발생했습니다: {ex.Message}", M3Severity.Error, FontAwesomeIcon.Bug);
         }
     }
 
     private void DrawTopAppBar()
     {
-        var title = Searching ? "Search results" : _page.Label;
+        var title = Searching ? "검색 결과" : _page.Label;
         var subtitle = Searching
             ? _searchResults.Count == 1 ? "1 matching group of settings" : $"{_searchResults.Count} matching groups of settings"
             : _page.Description;
@@ -496,7 +496,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         if (Searching)
         {
             ImGui.SetCursorScreenPos(bar.TrailingPosition(clearSize));
-            if (M3Widgets.IconButton("##bmr_clear_search", FontAwesomeIcon.Times, "Clear search"))
+            if (M3Widgets.IconButton("##bmr_clear_search", FontAwesomeIcon.Times, "검색 지우기"))
             {
                 ClearSearch();
             }
@@ -671,7 +671,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     {
         if (_searchResults.Count == 0)
         {
-            M3Widgets.EmptyState("##bmr_search_empty", "No settings found", $"Nothing matches \"{_searchText}\". Try a shorter or different word.", FontAwesomeIcon.Search);
+            M3Widgets.EmptyState("##bmr_search_empty", "설정을 찾을 수 없습니다", $"Nothing matches \"{_searchText}\". Try a shorter or different word.", FontAwesomeIcon.Search);
             return;
         }
 
@@ -680,7 +680,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         {
             if (++shown > MaxSearchResults)
             {
-                M3Text.Draw($"Showing the first {MaxSearchResults} of {_searchResults.Count} groups. Refine the search to see the rest.", M3TextStyle.Muted, true);
+                M3Text.Draw($"전체 {_searchResults.Count}개 그룹 중 처음 {MaxSearchResults}개를 표시합니다. 검색어를 구체적으로 입력해 나머지를 확인하세요.", M3TextStyle.Muted, true);
                 break;
             }
 
@@ -697,7 +697,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
             }
 
             var page = _pages.Find(p => p.Node == root);
-            if (page != null && M3SettingRow.NavigationRow($"##jump_{r.Node.PathText}", $"Open {page.Label}", null, FontAwesomeIcon.ExternalLinkAlt, FontAwesomeIcon.ChevronRight, M3.Scheme.Tertiary))
+            if (page != null && M3SettingRow.NavigationRow($"##jump_{r.Node.PathText}", $"{page.Label} 열기", null, FontAwesomeIcon.ExternalLinkAlt, FontAwesomeIcon.ChevronRight, M3.Scheme.Tertiary))
             {
                 for (var n = r.Node; n != root && n != null; n = n.Parent)
                 {

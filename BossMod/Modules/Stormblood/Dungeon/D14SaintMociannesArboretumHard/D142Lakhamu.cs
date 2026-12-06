@@ -162,7 +162,7 @@ sealed class LandslipSafeZone(BossModule module) : Components.GenericAOEs(module
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_aoe.Length != 0 && !_aoe[0].Check(actor.Position))
-            hints.Add("Move to safe spot for knockback!");
+            hints.Add("넉백 대비 안전 위치로 이동하세요!");
     }
 }
 

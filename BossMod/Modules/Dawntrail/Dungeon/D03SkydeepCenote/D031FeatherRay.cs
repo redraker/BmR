@@ -214,7 +214,7 @@ sealed class WorrisomeWavePlayer(BossModule module) : Components.GenericBaitAway
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away!");
+            hints.Add("장판을 다른 곳으로 유도하세요!");
         }
     }
 

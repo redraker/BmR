@@ -183,7 +183,7 @@ sealed class Transmission(BossModule module) : Components.GenericAOEs(module)
     {
         base.AddHints(slot, actor, hints);
         if (_infected[slot])
-            hints.Add("Face away from raid!", Raid.WithoutSlot().AnyInShape(_shape, actor.Position, actor.Rotation, actor));
+            hints.Add("파티 반대 방향을 바라보세요!", Raid.WithoutSlot().AnyInShape(_shape, actor.Position, actor.Rotation, actor));
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

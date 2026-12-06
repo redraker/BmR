@@ -1,23 +1,24 @@
-﻿namespace BossMod;
+namespace BossMod;
 
-[ConfigDisplay(Name = "Full duty automation", Order = 6)]
+[ConfigDisplay(Name = "지역 콘텐츠 자동 진행", Order = 6)]
 public sealed class ZoneModuleConfig : ConfigNode
 {
-    [PropertyDisplay("Required maturity for zone modules to be loaded")]
+    [PropertyDisplay("지역 모듈을 불러올 최소 완성도")]
     public BossModuleInfo.Maturity MinMaturity = BossModuleInfo.Maturity.Contributed;
 
-    [PropertyDisplay("Enable automatic execution of quest battles / solo duties")]
+    [PropertyDisplay("퀘스트 전투 및 임무 지원을 자동으로 실행")]
     public bool EnableQuestBattles = false;
 
-    [PropertyDisplay("Draw waypoints in game world")]
+    [PropertyDisplay("게임 월드에 경유 지점 표시")]
     public bool ShowWaypoints = false;
 
-    [PropertyDisplay("Use dash abilities for navigation (Smudge, Elusive Jump, etc)")]
+    [PropertyDisplay("이동에 돌진 기술 사용 (스머지, 교묘한 점프 등)")]
     public bool UseDash = true;
 
-    [PropertyDisplay("Lock zone module window movement and mouse interaction")]
+    [PropertyDisplay("지역 모듈 창 이동 및 마우스 조작 잠금")]
     public bool Lock = false;
 
-    [PropertyDisplay("Make zone module windows transparent", tooltip: "Removes the black window around zone module windows; this will not work if you move the radar to a different monitor")]
+    [PropertyDisplay("지역 모듈 창을 투명하게 표시", tooltip: "지역 모듈 창의 검은 테두리를 제거합니다. 레이더를 다른 모니터로 옮기면 작동하지 않습니다.")]
     public bool TransparentMode = false;
 }
+

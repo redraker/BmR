@@ -192,6 +192,6 @@ sealed class DirectedGrotesquerieAct1(BossModule module) : Components.GenericBai
     {
         base.AddHints(slot, actor, hints);
         if (ActiveBaitsOn(actor).Count > 0)
-            hints.Add("Bait away!", false);
+            hints.Add("장판을 다른 곳으로 유도하세요!", false);
     }
 }

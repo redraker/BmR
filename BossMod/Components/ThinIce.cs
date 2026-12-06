@@ -41,7 +41,7 @@ public abstract class ThinIce(BossModule module, float distance, bool createforb
         var movements = CalculateMovements(slot, actor);
         if (movements.Count != 0 && DestinationUnsafe(slot, actor, movements[0].to))
         {
-            hints.Add("You are risking to slide into danger!");
+            hints.Add("미끄러져 위험 구역에 들어갈 수 있습니다!");
         }
     }
 

@@ -34,7 +34,7 @@ sealed class AstralEclipse(BossModule module) : BossComponent(module)
         {
             if (_aoe.Check(actor.Position, spots[i]))
             {
-                hints.Add("GTFO from explosion!");
+                hints.Add("폭발 범위에서 벗어나세요!");
                 return;
             }
         }

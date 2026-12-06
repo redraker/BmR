@@ -164,9 +164,9 @@ class ShadeTether(BossModule module) : BossComponent(module)
             }
         }
         if (separateWarn)
-            hints.Add("Separate tethered Shades!");
+            hints.Add("연결된 그림자를 서로 떨어뜨리세요!");
         if (playerWarn)
-            hints.Add("Shade tethered to you!", false);
+            hints.Add("그림자의 연결선 대상입니다!", false);
     }
 }
 

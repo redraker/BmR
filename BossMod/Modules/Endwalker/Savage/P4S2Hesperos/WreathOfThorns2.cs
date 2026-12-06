@@ -27,11 +27,11 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
         {
             if (!isTowerSoaker)
             {
-                hints.Add("Stay in center", false);
+                hints.Add("중앙에 머무르세요", false);
             }
             else if (_darkTH.Item1!.Tether.ID != default) // tether not broken yet
             {
-                hints.Add("Break tether!");
+                hints.Add("연결선을 끊으세요!");
             }
         }
         else
@@ -40,12 +40,12 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
             var isFromCurrentPair = actor == curFirePair.Item1 || actor == curFirePair.Item2;
             if (isFromCurrentPair)
             {
-                hints.Add("Break tether!");
+                hints.Add("연결선을 끊으세요!");
             }
             else if (curFirePair.Item1 != null && !isTowerSoaker)
             {
                 var nearFire = actor.Position.InCircle(curFirePair.Item1!.Position, _fireExplosionRadius) || actor.Position.InCircle(curFirePair.Item2!.Position, _fireExplosionRadius);
-                hints.Add("Stack with breaking tether!", !nearFire);
+                hints.Add("연결선을 끊는 대상과 쉐어하세요!", !nearFire);
             }
 
             if (CurState != State.Done)
@@ -63,17 +63,17 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
                 }
                 if (inAOE)
                 {
-                    hints.Add("GTFO from AOE!");
+                    hints.Add("장판에서 벗어나세요!");
                 }
 
                 if (isTowerSoaker)
                 {
                     // note: we're assuming that players with 'dark' soak all towers
-                    hints.Add("Soak the tower!", soakedTower == null);
+                    hints.Add("기둥을 밟으세요!", soakedTower == null);
                 }
                 else if (soakedTower != null)
                 {
-                    hints.Add("GTFO from tower!");
+                    hints.Add("기둥에서 벗어나세요!");
                 }
             }
         }

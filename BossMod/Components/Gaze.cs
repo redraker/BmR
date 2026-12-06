@@ -43,7 +43,7 @@ public abstract class GenericGaze(BossModule module, uint aid = default) : CastC
             if (ArenaProjectionLayerParticipantApplies(actor, eye.ArenaProjectionLayer, eye.RestrictToArenaProjectionLayer)
                 && actor.Position.InCircle(eye.Position, eye.Range) && HitByEye(actor, eye) != eye.Inverted)
             {
-                hints.Add(eye.Inverted ? "Face the eye!" : "Turn away from gaze!");
+                hints.Add(eye.Inverted ? "눈을 바라보세요!" : "시선을 피하세요!");
                 break;
             }
         }
@@ -357,7 +357,7 @@ public class CastWeakpoint(BossModule module, uint aid, AOEShape shape, uint sta
             ref readonly var eye = ref eyes[i];
             if (ArenaProjectionLayerParticipantApplies(actor, eye.ArenaProjectionLayer, eye.RestrictToArenaProjectionLayer) && !HitByEye(actor, eye))
             {
-                hints.Add("Face open weakpoint to eye!");
+                hints.Add("열린 약점을 눈 쪽으로 향하게 하세요!");
                 return;
             }
         }

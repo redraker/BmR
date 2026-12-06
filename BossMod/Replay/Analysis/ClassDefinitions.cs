@@ -467,7 +467,7 @@ sealed class ClassDefinitions
     {
         var ns = "ClassShared";
 
-        if (ImGui.MenuItem("Generate AID enum"))
+        if (ImGui.MenuItem("AID 열거형 생성"))
         {
             var writer = new AIDWriter(ns);
             writer.Add("None", 0);
@@ -484,7 +484,7 @@ sealed class ClassDefinitions
             ImGui.SetClipboardText(writer.Result());
         }
 
-        if (ImGui.MenuItem("Generate definitions constructor"))
+        if (ImGui.MenuItem("정의 생성자 생성"))
         {
             var writer = new DefinitionWriter(ns);
             writer.Add(_actionData[ActionDefinitions.IDSprint]);
@@ -503,32 +503,32 @@ sealed class ClassDefinitions
 
     private void CtxMenuClass(ClassData cd)
     {
-        if (ImGui.MenuItem("Generate full definition"))
+        if (ImGui.MenuItem("전체 정의 생성"))
         {
             ImGui.SetClipboardText(GenerateClassDefinition(cd, false));
         }
 
-        if (ImGui.MenuItem("Generate definition stub"))
+        if (ImGui.MenuItem("정의 뼈대 생성"))
         {
             ImGui.SetClipboardText(GenerateClassDefinition(cd, true));
         }
 
-        if (ImGui.MenuItem("Generate AID enum"))
+        if (ImGui.MenuItem("AID 열거형 생성"))
         {
             ImGui.SetClipboardText(GenerateClassAID(cd));
         }
 
-        if (ImGui.MenuItem("Generate TraitID enum"))
+        if (ImGui.MenuItem("TraitID 열거형 생성"))
         {
             ImGui.SetClipboardText(GenerateClassTraitID(cd));
         }
 
-        if (ImGui.MenuItem("Generate SID enum"))
+        if (ImGui.MenuItem("SID 열거형 생성"))
         {
             ImGui.SetClipboardText(GenerateClassSID(cd));
         }
 
-        if (ImGui.MenuItem("Generate definitions constructor"))
+        if (ImGui.MenuItem("정의 생성자 생성"))
         {
             ImGui.SetClipboardText(GenerateClassRegistration(cd));
         }

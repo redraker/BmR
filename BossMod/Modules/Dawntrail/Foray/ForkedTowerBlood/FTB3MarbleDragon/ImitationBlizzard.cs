@@ -303,7 +303,7 @@ sealed class ImitationBlizzard(BossModule module) : Components.GenericAOEs(modul
                     break;
                 }
             }
-            hints.Add("Get hit by an ice AOE!", !isInside);
+            hints.Add("얼음 장판을 맞으세요!", !isInside);
         }
         else
         {

@@ -63,7 +63,7 @@ sealed class Snake2(BossModule module) : PetrifactionCommon(module)
         base.AddHints(slot, actor, hints);
 
         var state = _players[slot];
-        hints.Add($"Petrify order: {(state.LongPetrify ? 2 : 1)}, {(state.HasCrown ? "hide behind snake" : "stack between snakes")}", false);
+        hints.Add($"Petrify order: {(state.LongPetrify ? 2 : 1)}, {(state.HasCrown ? "뱀 뒤에 숨기" : "뱀 사이에서 쉐어")}", false);
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor) => NumCrownCasts == 0 && _players[playerSlot].HasCrown ? PlayerPriority.Danger : PlayerPriority.Irrelevant;

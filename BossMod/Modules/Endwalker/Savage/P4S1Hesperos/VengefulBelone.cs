@@ -32,22 +32,22 @@ sealed class VengefulBelone(BossModule module) : BossComponent(module)
         var ruinCount = _playerRuinCount[slot];
         if (ruinCount > 2 || ruinCount == 2 && _playerActingRole[slot] != Role.None)
         {
-            hints.Add("Failed orbs...");
+            hints.Add("구슬 처리 실패...");
         }
 
         if (NearLethalOrb(slot, actor))
         {
-            hints.Add("GTFO from wrong orb!");
+            hints.Add("잘못된 구슬에서 벗어나세요!");
         }
 
         if (ruinCount < 2)
         {
             // TODO: stack check...
-            hints.Add($"Pop next orb {ruinCount + 1}/2!", false);
+            hints.Add($"다음 구슬을 터뜨리세요 {ruinCount + 1}/2!", false);
         }
         else if (ruinCount == 2 && _playerActingRole[slot] == Role.None)
         {
-            hints.Add($"Avoid orbs", false);
+            hints.Add($"구슬을 피하세요", false);
         }
     }
 

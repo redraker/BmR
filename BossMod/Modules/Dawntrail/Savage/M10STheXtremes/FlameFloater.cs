@@ -104,7 +104,7 @@ sealed class FlameFloater(BossModule module) : Components.GenericAOEs(module)
         if (order == 0)
             return;
 
-        hints.Add($"Bait order: {order}", false);
+        hints.Add($"장판 유도 순서: {order}", false);
 
         order = BaitOrder(slot);
         if (order == -1)
@@ -119,7 +119,7 @@ sealed class FlameFloater(BossModule module) : Components.GenericAOEs(module)
         var dist = actor.DistanceToPoint(startPos);
         if (dist < _tetherDist)
         {
-            hints.Add("Stretch tether further!");
+            hints.Add("줄을 더 늘리세요!");
         }
     }
 

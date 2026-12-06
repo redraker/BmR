@@ -43,7 +43,7 @@ sealed class LightningBolt(BossModule module) : Components.GenericBaitAway(modul
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Pass the lightning to a rod!");
+            hints.Add("번개를 피뢰침으로 넘기세요!");
         }
     }
 

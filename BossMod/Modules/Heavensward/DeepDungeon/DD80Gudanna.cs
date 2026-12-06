@@ -104,28 +104,28 @@ class EncounterHints(BossModule module) : BossComponent(module)
         switch (NumCast)
         {
             case 0:
-                hints.Add("Thunderbolt -> Charybdis -> Thunderbolt -> Trounce from East Wall");
+                hints.Add("번개 → 차리브디스 → 번개 → 동쪽 벽에서 트라운스");
                 break;
             case 1:
-                hints.Add("Charybdis -> Thunderbolt -> Trounce from East Wall");
+                hints.Add("차리브디스 → 번개 → 동쪽 벽에서 트라운스");
                 break;
             case 2:
-                hints.Add("Thunderbolt -> Trounce from East Wall");
+                hints.Add("번개 → 동쪽 벽에서 트라운스");
                 break;
             case 3:
-                hints.Add("Trounce from East Wall");
+                hints.Add("동쪽 벽에서 트라운스");
                 break;
             case 4:
-                hints.Add("Charybdis -> Thunderbolt -> Charybdis -> Trounce from West Wall.");
+                hints.Add("차리브디스 → 번개 → 차리브디스 → 서쪽 벽에서 트라운스.");
                 break;
             case 5:
-                hints.Add("Thunderbolt -> Charybdis -> Trounce from West Wall.");
+                hints.Add("번개 → 차리브디스 → 서쪽 벽에서 트라운스.");
                 break;
             case 6:
-                hints.Add("Charybdis -> Trounce from West Wall!");
+                hints.Add("차리브디스 → 서쪽 벽에서 트라운스!");
                 break;
             case 7:
-                hints.Add("Trounce from West Wall!");
+                hints.Add("서쪽 벽에서 트라운스!");
                 break;
             default:
                 break;
@@ -137,7 +137,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast Trounce (Cone AOE) from the East and West wall. \nMake sure to stay near him to dodge the AOE. \n{Module.PrimaryActor.Name} will also cast Ecliptic Meteor at 10% HP, plan accordingly!");
+        hints.Add($"{Module.PrimaryActor.Name} 이(가) 동쪽과 서쪽 벽에서 원뿔 장판 트라운스를 사용합니다. \n장판을 피할 수 있도록 보스 가까이에 있으세요. \n{Module.PrimaryActor.Name} 체력이 10%일 때 일식 메테오도 사용하니 미리 대비하세요!");
     }
 }
 

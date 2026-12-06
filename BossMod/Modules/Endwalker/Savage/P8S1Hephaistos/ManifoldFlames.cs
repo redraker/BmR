@@ -20,7 +20,7 @@ abstract class NestOfFlamevipersCommon(BossModule module) : Components.CastCount
         {
             if (BaitingPlayers[s] && p != actor && _shape.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(p.Position - Module.PrimaryActor.Position)))
             {
-                hints.Add("GTFO from baited aoe!");
+                hints.Add("유도된 장판에서 벗어나세요!");
                 break;
             }
         }
@@ -59,7 +59,7 @@ sealed class NestOfFlamevipersBaited(BossModule module) : NestOfFlamevipersCommo
         if (Active)
         {
             var shouldBait = !_forbiddenPlayers[slot];
-            hints.Add(shouldBait ? "Move closer to bait" : "GTFO to avoid baits", shouldBait != BaitingPlayers[slot]);
+            hints.Add(shouldBait ? "유도 대상에 더 가까이 이동하세요" : "유도 장판을 피하도록 멀리 이동하세요", shouldBait != BaitingPlayers[slot]);
         }
     }
 

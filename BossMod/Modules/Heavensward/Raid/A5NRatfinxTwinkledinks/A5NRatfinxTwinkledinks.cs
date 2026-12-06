@@ -136,17 +136,17 @@ sealed class Gobstraight(BossModule module) : Components.GenericBaitAway(module,
         {
             if (actor == _concussed && _activation != default)
             {
-                hints.Add("Concussion: the other tank has to take Gobstraight!", false);
+                hints.Add("뇌진탕: 다른 탱커가 고브스트레이트를 대신 맞아야 합니다!", false);
                 return;
             }
             if (_concussed != null && _activation != default && Module.PrimaryActor.TargetID != actor.InstanceID)
             {
-                hints.Add("Provoke to take Gobstraight!");
+                hints.Add("도발해 고브스트레이트를 받으세요!");
                 return;
             }
             if (actor.FindStatus((uint)SID.Headache) is ActorStatus headache && headache.Extra >= 3 && Module.PrimaryActor.TargetID == actor.InstanceID)
             {
-                hints.Add("Headache x3: the next Gobjab stuns you, swap tanks!", false);
+                hints.Add("두통 x3: 다음 고브잽에 기절하므로 탱커를 교대하세요!", false);
             }
         }
         base.AddHints(slot, actor, hints);
@@ -208,7 +208,7 @@ sealed class BigBurst(BossModule module) : Components.GenericAOEs(module)
         {
             if (!_bombs[i].Bomb.IsDeadOrDestroyed)
             {
-                hints.Add("Sasquatch from the red east puddle: knock the bombs into the far corner!");
+                hints.Add("동쪽 빨간 장판의 사스콰치: 폭탄을 먼 구석으로 밀어내세요!");
                 return;
             }
         }

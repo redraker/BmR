@@ -49,45 +49,45 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
             if (Module.PrimaryActor.TargetID == actor.InstanceID)
             {
                 if (_tankStacks[slot] >= 4)
-                    hints.Add("Pass aggro to co-tank!");
+                    hints.Add("부탱에게 적개심을 넘기세요!");
             }
             else
             {
                 if (mtSlot >= 0 && _tankStacks[mtSlot] >= 4)
-                    hints.Add("Taunt boss!");
+                    hints.Add("보스를 도발하세요!");
             }
         }
 
         var mt = WorldState.Party[mtSlot];
         if (slot != mtSlot && mt != null && (_aoeCleave.Check(actor.Position, mt) || _aoeDiffractive.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(mt.Position - Module.PrimaryActor.Position))))
         {
-            hints.Add("GTFO from tank!");
+            hints.Add("탱커에게서 떨어지세요!");
         }
 
         // TODO: reconsider whether we really care about spread for vents/lasers...
         //if (actor.Role is Role.Healer or Role.Ranged && GeometryUtils.InCircle(actor.Position - Module.PrimaryActor.Position, _ceruleumVentRange))
         //{
-        //    hints.Add("Move from boss");
+        //    hints.Add("보스에게서 떨어지세요");
         //}
 
         //if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _homingLasersRange))
         //{
-        //    hints.Add("Spread");
+        //    hints.Add("산개");
         //}
 
         if (_magitekOffset != null && _aoeMagitekRay.Check(actor.Position, Module.PrimaryActor.Position, Module.PrimaryActor.Rotation + _magitekOffset.Value))
         {
-            hints.Add("GTFO from ray aoe!");
+            hints.Add("광선 장판에서 벗어나세요!");
         }
 
         if (_orbKiters.Contains(actor.InstanceID))
         {
-            hints.Add("Kite the orb!");
+            hints.Add("구슬을 유도하세요!");
         }
 
         if (BitHits(actor))
         {
-            hints.Add("GTFO from bit aoe!");
+            hints.Add("비트 장판에서 벗어나세요!");
         }
 
         // TODO: large detonations

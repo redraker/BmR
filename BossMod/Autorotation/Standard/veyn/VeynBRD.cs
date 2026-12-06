@@ -43,7 +43,7 @@ public sealed class VeynBRD(RotationModuleManager manager, Actor player) : Rotat
 
         res.Define(Track.Buffs).As<BuffsStrategy>("Buffs", uiPriority: 95)
             .AddOption(BuffsStrategy.Automatic, "Use normally")
-            .AddOption(BuffsStrategy.Delay, "Delay")
+            .AddOption(BuffsStrategy.Delay, "지연 시간")
             .AddOption(BuffsStrategy.ForceRF, "Force use Radiant Finale ASAP")
             .AddOption(BuffsStrategy.ForceBV, "Force use Battle Voice ASAP")
             .AddOption(BuffsStrategy.ForceRS, "Force use Raging Strikes ASAP")
@@ -68,7 +68,7 @@ public sealed class VeynBRD(RotationModuleManager manager, Actor player) : Rotat
 
         res.Define(Track.ApexArrow).As<ApexArrowStrategy>("Apex", uiPriority: 70)
             .AddOption(ApexArrowStrategy.Automatic, "Use at 80+ if buffs are about to run off, use at 100 asap unless raid buffs are imminent", supportedTargets: ActionTargets.Hostile)
-            .AddOption(ApexArrowStrategy.Delay, "Delay")
+            .AddOption(ApexArrowStrategy.Delay, "지연 시간")
             .AddOption(ApexArrowStrategy.ForceAnyGauge, "Force at any gauge (even if it means no BA)", supportedTargets: ActionTargets.Hostile)
             .AddOption(ApexArrowStrategy.ForceHighGauge, "Force at 80+ gauge", supportedTargets: ActionTargets.Hostile)
             .AddOption(ApexArrowStrategy.ForceCapGauge, "Force at 100 gauge (don't delay until raidbuffs)", supportedTargets: ActionTargets.Hostile)
@@ -76,19 +76,19 @@ public sealed class VeynBRD(RotationModuleManager manager, Actor player) : Rotat
 
         res.Define(Track.BlastArrow).As<OffensiveStrategy>("Blast", uiPriority: -10)
             .AddOption(OffensiveStrategy.Automatic, "Use normally", supportedTargets: ActionTargets.Hostile)
-            .AddOption(OffensiveStrategy.Delay, "Delay")
+            .AddOption(OffensiveStrategy.Delay, "지연 시간")
             .AddOption(OffensiveStrategy.Force, "Force use ASAP", supportedTargets: ActionTargets.Hostile)
             .AddAssociatedActions(BRD.AID.BlastArrow);
 
         res.Define(Track.ResonantArrow).As<OffensiveStrategy>("Reso", uiPriority: -20)
             .AddOption(OffensiveStrategy.Automatic, "Use normally", supportedTargets: ActionTargets.Hostile)
-            .AddOption(OffensiveStrategy.Delay, "Delay")
+            .AddOption(OffensiveStrategy.Delay, "지연 시간")
             .AddOption(OffensiveStrategy.Force, "Force use ASAP", supportedTargets: ActionTargets.Hostile)
             .AddAssociatedActions(BRD.AID.ResonantArrow);
 
         res.Define(Track.RadiantEncore).As<OffensiveStrategy>("Encore", uiPriority: -30)
             .AddOption(OffensiveStrategy.Automatic, "Use normally", supportedTargets: ActionTargets.Hostile)
-            .AddOption(OffensiveStrategy.Delay, "Delay")
+            .AddOption(OffensiveStrategy.Delay, "지연 시간")
             .AddOption(OffensiveStrategy.Force, "Force use ASAP", supportedTargets: ActionTargets.Hostile)
             .AddAssociatedActions(BRD.AID.RadiantEncore);
 
@@ -102,19 +102,19 @@ public sealed class VeynBRD(RotationModuleManager manager, Actor player) : Rotat
 
         res.Define(Track.EmpyrealArrow).As<OffensiveStrategy>("EA", uiPriority: 30)
             .AddOption(OffensiveStrategy.Automatic, "Use normally", supportedTargets: ActionTargets.Hostile)
-            .AddOption(OffensiveStrategy.Delay, "Delay")
+            .AddOption(OffensiveStrategy.Delay, "지연 시간")
             .AddOption(OffensiveStrategy.Force, "Force use ASAP", supportedTargets: ActionTargets.Hostile)
             .AddAssociatedActions(BRD.AID.EmpyrealArrow);
 
         res.Define(Track.Barrage).As<OffensiveStrategy>("Barrage", uiPriority: 20)
             .AddOption(OffensiveStrategy.Automatic, "Use normally")
-            .AddOption(OffensiveStrategy.Delay, "Delay")
+            .AddOption(OffensiveStrategy.Delay, "지연 시간")
             .AddOption(OffensiveStrategy.Force, "Force use ASAP")
             .AddAssociatedActions(BRD.AID.Barrage);
 
         res.Define(Track.Sidewinder).As<OffensiveStrategy>("SW", uiPriority: 10)
             .AddOption(OffensiveStrategy.Automatic, "Use normally", supportedTargets: ActionTargets.Hostile)
-            .AddOption(OffensiveStrategy.Delay, "Delay")
+            .AddOption(OffensiveStrategy.Delay, "지연 시간")
             .AddOption(OffensiveStrategy.Force, "Force use ASAP", supportedTargets: ActionTargets.Hostile)
             .AddAssociatedActions(BRD.AID.Sidewinder);
 

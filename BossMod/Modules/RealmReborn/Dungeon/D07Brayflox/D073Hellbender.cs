@@ -59,7 +59,7 @@ class PlayerBound(BossModule module) : BossComponent(module)
     {
         // Add global hint text
         if (!_bound.None())
-            hints.Add("Kill Queer Bubble to free bound player!");
+            hints.Add("퀴어 버블을 처치해 속박된 플레이어를 구하세요!");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

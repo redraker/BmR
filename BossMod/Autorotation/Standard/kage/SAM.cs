@@ -73,7 +73,7 @@ public sealed class KageSAM(RotationModuleManager manager, Actor player) : KageS
         Overcap,
         [Option("Use ASAP")]
         ASAP,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -87,13 +87,13 @@ public sealed class KageSAM(RotationModuleManager manager, Actor player) : KageS
         Knockback,
         [Option("Use in rotation, gap close and knockback", Targets = ActionTargets.Hostile)]
         Both,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
     public enum YatenStrategy
     {
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay,
         [Option("Backstep out of incoming AoEs")]
         Dodge
@@ -103,7 +103,7 @@ public sealed class KageSAM(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Use when out of melee range", Targets = ActionTargets.Hostile)]
         Ranged,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -111,7 +111,7 @@ public sealed class KageSAM(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Before raidwides, busters or solo hits")]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 
@@ -119,7 +119,7 @@ public sealed class KageSAM(RotationModuleManager manager, Actor player) : KageS
     {
         [Option("Use during downtime while standing still")]
         Automatic,
-        [Option("Do not use")]
+        [Option("사용 안 함")]
         Delay
     }
 

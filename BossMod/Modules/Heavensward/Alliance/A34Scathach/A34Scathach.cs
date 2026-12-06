@@ -331,7 +331,7 @@ class ParticleBeamTowers(BossModule module) : Components.GenericTowers(module)
         {
             if (towers[i].IsInside(actor))
             {
-                hints.Add("Soak the tower!", false);
+                hints.Add("탑 기믹을 처리하세요!", false);
                 return;
             }
         }
@@ -339,7 +339,7 @@ class ParticleBeamTowers(BossModule module) : Components.GenericTowers(module)
         {
             if (towers[i].NumInside(Module) == 0)
             {
-                hints.Add("Soak an empty tower!");
+                hints.Add("비어 있는 탑 기믹을 처리하세요!");
                 return;
             }
         }
@@ -419,7 +419,7 @@ class ConnlaSeparation(BossModule module) : BossComponent(module)
             var c = conns[i];
             if (!c.IsDead && !c.IsDestroyed && c.Position.InCircle(bpos, 15f))
             {
-                hints.Add("Pull Connla away from Scathach!");
+                hints.Add("콘라를 스카하크에게서 떨어뜨리세요!");
                 break;
             }
         }

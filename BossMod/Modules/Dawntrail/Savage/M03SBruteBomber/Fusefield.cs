@@ -8,7 +8,7 @@ sealed class Fusefield(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_orders[slot] > 0)
-            hints.Add($"Order: {_orders[slot]}", false);
+            hints.Add($"순서: {_orders[slot]}", false);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

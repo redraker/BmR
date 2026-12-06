@@ -133,11 +133,11 @@ sealed class GrotesquerieCurtainCall(BossModule module) : Components.UniformStac
         base.AddHints(slot, actor, hints);
 
         if (_hasBurstingGrotesquerie[slot])
-            hints.Add("Spread and avoid cone!", false);
+            hints.Add("산개해 원뿔 공격을 피하세요!", false);
         else if (_hasRottingFlesh[slot])
-            hints.Add("Spread and get hit by cone!", false);
+            hints.Add("산개한 뒤 원뿔 공격을 맞으세요!", false);
 
         if (_hasUnbreakableAlpha[slot])
-            hints.Add("Break chains!", false);
+            hints.Add("사슬을 끊으세요!", false);
     }
 }
