@@ -104,7 +104,7 @@ public sealed class AIHintsVisualizer(AIHints hints, WorldState ws, Actor player
             ImGui.TextUnformatted($"장애물={hints.PathfindMapObstacles}");
             _pathfindVisualizer ??= BuildPathfindingVisualizer();
             _pathfindVisualizer!.Draw();
-            ImGui.TextUnformatted($"시간: 전체= {_naviTimeTotal:f3}ms, 격자화= {_naviTime격자화=f3}ms, 경로 탐색= {_naviTime경로 탐색=f3}ms");
+            ImGui.TextUnformatted($"시간: 전체= {_naviTimeTotal:f3}ms, 격자화= {_naviTimeRaster=f3}ms, 경로 탐색= {_naviTimePathfinding=f3}ms");
             ImGui.TextUnformatted($"허용 오차={_navi.LeewaySeconds:f3}, 목표까지={_navi.TimeToGoal:f3}, 거리={(_navi.Destination != null ? $"{(_navi.Destination.Value - player.Position).Length():f3}" : "---")}");
         }
         if (ImGui.Button("경로 탐색 성능 측정 실행 (10,000회)"))
