@@ -463,9 +463,81 @@ internal static class SettingsRenderer
 
     private static M3RowInfo BeginRow(in RowText text, Vector2 controlSize)
     {
-        var row = M3SettingRow.Begin(text.Label, text.Supporting.Length > 0 ? text.Supporting : null, controlSize, text.LabelColor, disabled: !text.Enabled);
-        ImGui.SetCursorScreenPos(row.ControlPosition);
-        return row;
+        // RebornMaterial's small supporting-text font uses the game's Axis font, which
+        // does not contain a complete Korean glyph set. Use Dalamud's default font for
+        // supporting text so Korean descriptions render correctly.
+        var scale = M3.Scale;
+        const float paddingXBase = 12f;
+        const float paddingYBase = 9f;
+        const float controlGapBase = 16f;
+        const float minLabelWidthBase = 120f;
+        var paddingX = 12f * scale;
+        var paddingY = 9f * scale;
+        var controlGap = 16f * scale;
+        var width = MathF.Max(64f * scale, ImGui.GetContentRegionAvail().X - (M3Card.Depth > 0 ? M3Card.RightInset : 0f));
+        var hasControl = controlSize.X > 0f && controlSize.Y > 0f;
+        var innerWidth = MathF.Max(32f * scale, width - (paddingX * 2f));
+        var controlBelow = hasControl && innerWidth - controlSize.X - controlGap < minLabelWidthBase * scale;
+        var labelWidth = hasControl && !controlBelow
+            ? MathF.Max(32f * scale, innerWidth - controlSize.X - controlGap)
+            : innerWidth;
+        var labelSize = string.IsNullOrEmpty(text.Label) ? Vector2.Zero : ImGui.CalcTextSize(text.Label, false, labelWidth);
+
+        var supportingHeight = 0f;
+        if (!string.IsNullOrEmpty(text.Supporting))
+        {
+            using var font = ImRaii.PushFont(M3.Body);
+            supportingHeight = ImGui.CalcTextSize(text.Supporting, false, innerWidth).Y + (4f * scale);
+        }
+
+        var headlineHeight = hasControl && !controlBelow
+            ? MathF.Max(labelSize.Y, controlSize.Y)
+            : labelSize.Y;
+        var belowHeight = hasControl && controlBelow ? controlSize.Y + (8f * scale) : 0f;
+        var height = (paddingY * 2f) + headlineHeight + supportingHeight + belowHeight;
+        var min = ImGui.GetCursorScreenPos();
+        ImGui.Dummy(new Vector2(width, height));
+        var max = ImGui.GetItemRectMax();
+        var hovered = M3Draw.MouseOver(min, max);
+        var disabled = text.Enabled == false || (ImGuiP.GetItemFlags() & ImGuiItemFlags.Disabled) != 0;
+        if (hovered && !disabled)
+        {
+            ImGui.GetWindowDrawList().AddRectFilled(min, max, M3.U32(M3.Scheme.OnSurface, 0.045f), M3.ShapeSmall);
+        }
+
+        var labelColor = disabled
+            ? M3.Alpha(M3.Scheme.OnSurface, M3.DisabledContent)
+            : text.LabelColor ?? M3.Alpha(M3.Scheme.OnSurface, 0.95f);
+        if (!string.IsNullOrEmpty(text.Label))
+        {
+            _ = M3Draw.WrappedText(text.Label, new Vector2(min.X + paddingX, min.Y + paddingY), labelWidth, labelColor);
+        }
+        if (!string.IsNullOrEmpty(text.Supporting))
+        {
+            using var font = ImRaii.PushFont(M3.Body);
+            _ = M3Draw.WrappedText(text.Supporting,
+                new Vector2(min.X + paddingX, min.Y + paddingY + headlineHeight + (4f * scale)),
+                innerWidth, M3.Alpha(M3.Scheme.OnSurfaceVariant, disabled ? M3.DisabledContent : 0.88f));
+        }
+
+        var controlPosition = controlBelow
+            ? new Vector2(min.X + paddingX, min.Y + paddingY + headlineHeight + supportingHeight + (8f * scale))
+            : new Vector2(max.X - paddingX - controlSize.X, min.Y + paddingY + ((headlineHeight - controlSize.Y) * 0.5f));
+        if (hasControl)
+        {
+            ImGui.SetCursorScreenPos(controlPosition);
+        }
+
+        return new M3RowInfo
+        {
+            Min = min,
+            Max = max,
+            ControlPosition = controlPosition,
+            ControlWidth = controlSize.X,
+            Hovered = hovered,
+            ControlBelow = controlBelow,
+            Tooltip = null,
+        };
     }
 
     private static bool DrawProperty(in RowText row, ConfigNode node, FieldView field, object? value, ConfigRoot root, WorldState ws) => value switch
