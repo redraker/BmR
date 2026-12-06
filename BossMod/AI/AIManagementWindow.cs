@@ -61,7 +61,7 @@ sealed class AIManagementWindow : UIWindow
 
     public override void OnClose() => SetVisible(false);
 
-    public void UpdateTitle() => WindowName = $"자동 이동: {(_manager.Beh != null ? "On" : "Off")}{_windowID}";
+    public void UpdateTitle() => WindowName = $"자동 이동: {(_manager.Beh != null ? "켜짐" : "꺼짐")}{_windowID}";
 
     private void DrawThemed()
     {
