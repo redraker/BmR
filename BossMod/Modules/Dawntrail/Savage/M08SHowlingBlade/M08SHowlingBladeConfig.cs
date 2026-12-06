@@ -25,7 +25,7 @@ public sealed class M08SHowlingBladeConfig() : ConfigNode()
         Disabled
     }
 
-    [PropertyDisplay("혁명/에미넌트 레인 위치 안내")]
+    [PropertyDisplay("대변동/절대 지배 위치 안내")]
     public ReignStrategy ReignHints = ReignStrategy.Standard;
 
     [PropertyDisplay("외로운 늑대의 비탄에서 리논/독성 친구 탑 위치 표시")]
