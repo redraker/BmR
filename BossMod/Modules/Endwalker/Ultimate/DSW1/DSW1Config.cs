@@ -15,7 +15,7 @@ public sealed class DSW1Config() : ConfigNode()
         LPDU,
     }
 
-    [PropertyDisplay("천국의 불꽃 처리 안내")]
+    [PropertyDisplay("하늘의 불꽃 처리 안내")]
     public HeavensflameHints Heavensflame = HeavensflameHints.None;
 }
 
