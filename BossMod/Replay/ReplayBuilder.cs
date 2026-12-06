@@ -367,7 +367,7 @@ public sealed class ReplayBuilder : IDisposable
     {
         if (actor.Tether.Target is 0 or 0xE0000000)
         {
-            Service.Log($"Skipping invalid tether #{actor.Tether.ID} for {actor.InstanceID:X} -> {actor.Tether.대상:X}");
+            Service.Log($"Skipping invalid tether #{actor.Tether.ID} for {actor.InstanceID:X} -> {actor.Tether.Target:X}");
             return;
         }
         var t = _tethers[actor.InstanceID] = new(actor.Tether.ID, _participants[actor.InstanceID], GetOrCreateParticipant(actor.Tether.Target));
