@@ -44,13 +44,28 @@ internal sealed partial class SettingsWindow
         using var card = M3Card.Begin(id, title, icon, M3.AccentFor(index), subtitle: $"{prefix} 명령으로 시작합니다");
         using var scope = ImRaii.PushId(id);
         var button = M3Widgets.IconButtonSize;
+        using var table = ImRaii.Table($"##{id}_commands", 2, ImGuiTableFlags.SizingStretchProp);
+        if (!table)
+        {
+            return;
+        }
+
+        ImGui.TableSetupColumn("##command_description", ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn("##command_copy", ImGuiTableColumnFlags.WidthFixed, button + M3.Space2);
         foreach (var (args, description) in commands)
         {
             var command = args.Length > 0 ? $"{prefix} {args}" : prefix;
-            var row = M3SettingRow.Begin(command, description, new(button, button), M3.Scheme.Primary);
-            ImGui.SetCursorScreenPos(row.ControlPosition);
+            ImGui.TableNextRow();
+            ImGui.TableNextColumn();
+            ImGui.TextUnformatted(command);
+            using (ImRaii.PushFont(UiBuilder.DefaultFont))
+            {
+                ImGui.TextWrapped(description);
+            }
+
+            ImGui.TableNextColumn();
+            ImGui.SetCursorPosY(ImGui.GetCursorPosY() + 2f * M3.Scale);
             _ = M3Widgets.CopyIconButton($"##{command}", command, snackbar: $"{command} 복사됨");
-            M3SettingRow.End(row);
         }
     }
 }
