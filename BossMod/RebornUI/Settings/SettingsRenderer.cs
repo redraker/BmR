@@ -467,14 +467,10 @@ internal static class SettingsRenderer
         // does not contain a complete Korean glyph set. Use Dalamud's default font for
         // supporting text so Korean descriptions render correctly.
         var scale = M3.Scale;
-        const float paddingXBase = 12f;
-        const float paddingYBase = 9f;
-        const float controlGapBase = 16f;
-        const float minLabelWidthBase = 120f;
         var paddingX = 12f * scale;
         var paddingY = 9f * scale;
         var controlGap = 16f * scale;
-        var width = MathF.Max(64f * scale, ImGui.GetContentRegionAvail().X - (M3Card.Depth > 0 ? M3Card.RightInset : 0f));
+        var width = MathF.Max(64f * scale, ImGui.GetContentRegionAvail().X);
         var hasControl = controlSize.X > 0f && controlSize.Y > 0f;
         var innerWidth = MathF.Max(32f * scale, width - (paddingX * 2f));
         var controlBelow = hasControl && innerWidth - controlSize.X - controlGap < minLabelWidthBase * scale;
