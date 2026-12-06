@@ -3,13 +3,13 @@ namespace BossMod.Endwalker.Ultimate.TOP;
 [ConfigDisplay(Order = 0x210, Parent = typeof(EndwalkerConfig))]
 public sealed class TOPConfig() : ConfigNode()
 {
-    [PropertyDisplay("P1 프로그램 루프: 위치 배정 (1파티는 북서쪽에서 시계 방향, 2파티는 기본 반시계 방향, 겹치면 숫자가 낮은 쪽이 유동 담당)")]
+    [PropertyDisplay("P1 코드 루프: 위치 배정 (1파티는 북서쪽에서 시계 방향, 2파티는 기본 반시계 방향, 겹치면 숫자가 낮은 쪽이 유동 담당)")]
     [GroupDetails(["1파티 우선순위 1", "1파티 우선순위 2", "1파티 우선순위 3", "1파티 우선순위 4", "2파티 우선순위 1", "2파티 우선순위 2", "2파티 우선순위 3", "2파티 우선순위 4"])]
     [GroupPreset("LPDU (공통): 근접1>근접2>메인 탱커>서브 탱커>원거리1>원거리2>힐러1>힐러2", [5, 4, 1, 0, 7, 6, 3, 2])]
     [GroupPreset("북미 (뱀 우선순위): 탱커-근접-원거리-힐러, 2파티 북쪽", [4, 0, 7, 3, 5, 1, 6, 2])]
     public GroupAssignmentUnique P1ProgramLoopAssignments = new() { Assignments = [5, 4, 1, 0, 7, 6, 3, 2] };
 
-    [PropertyDisplay("P1 프로그램 루프: 파티별 우선순위 대신 공통 우선순위 사용 (1파티 번호를 2파티보다 낮게 간주해 1파티가 유동 담당을 더 자주 맡음)")]
+    [PropertyDisplay("P1 코드 루프: 파티별 우선순위 대신 공통 우선순위 사용 (1파티 번호를 2파티보다 낮게 간주해 1파티가 유동 담당을 더 자주 맡음)")]
     public bool P1ProgramLoopGlobalPriority = true;
 
     [PropertyDisplay("P1 판토크라토르: 위치 배정 (1파티 북쪽, 2파티 남쪽, 기본 시계 방향 조정, 겹치면 숫자가 낮은 쪽이 유동 담당)")]
