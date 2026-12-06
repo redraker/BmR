@@ -1,6 +1,6 @@
 namespace BossMod;
 
-[ConfigDisplay(Name = "Full duty automation", Order = 6)]
+[ConfigDisplay(Name = "지역 콘텐츠 자동 진행", Order = 6)]
 public sealed class ZoneModuleConfig : ConfigNode
 {
     [PropertyDisplay("지역 모듈을 불러올 최소 완성도")]
