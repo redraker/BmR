@@ -1,11 +1,12 @@
-﻿namespace BossMod.Endwalker.Savage.P8S2;
+namespace BossMod.Endwalker.Savage.P8S2;
 
 [ConfigDisplay(Order = 0x182, Parent = typeof(EndwalkerConfig))]
 public sealed class P8S2Config() : ConfigNode()
 {
-    [PropertyDisplay("Limitless desolation: tanks/healers use right side")]
+    [PropertyDisplay("한계 없는 황폐: 탱커/힐러는 오른쪽 사용")]
     public bool LimitlessDesolationTHRight = false;
 
-    [PropertyDisplay("High concept 1: long debuffs take S towers")]
+    [PropertyDisplay("하이 컨셉 1: 지속시간이 긴 디버프는 남쪽 탑 처리")]
     public bool HC1LongGoS = true;
 }
+
