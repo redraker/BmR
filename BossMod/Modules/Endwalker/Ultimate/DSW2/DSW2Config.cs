@@ -12,7 +12,7 @@ public sealed class DSW2Config() : ConfigNode()
     [PropertyDisplay("P2 성역의 서약 (돌진): 절대 방향 (서쪽/동쪽) 대신 암흑기사 기준 (건너편/후방)으로 파티 배정")]
     public bool P2SanctityRelative = false;
 
-    [PropertyDisplay("P2 성역의 서약 (돌진): 파티 균형을 맞출 역할 (지정하지 않으면 같은 역할과 교대)")]
+    [PropertyDisplay("P2 성역의 서약 (돌진): 파티 인원 배치를 맞출 역할 (지정하지 않으면 같은 역할과 교대)")]
     public Role P2SanctitySwapRole;
 
     [PropertyDisplay("P2 성역의 서약 (메테오): 필요하면 넉백 무효 기술 자동 사용")]
