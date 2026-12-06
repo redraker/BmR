@@ -482,7 +482,7 @@ internal static class SettingsRenderer
         var supportingHeight = 0f;
         if (!string.IsNullOrEmpty(text.Supporting))
         {
-            using var font = ImRaii.PushFont(M3.Body);
+            using var font = ImRaii.PushFont(UiBuilder.DefaultFont);
             supportingHeight = ImGui.CalcTextSize(text.Supporting, false, innerWidth).Y + (4f * scale);
         }
 
@@ -510,7 +510,7 @@ internal static class SettingsRenderer
         }
         if (!string.IsNullOrEmpty(text.Supporting))
         {
-            using var font = ImRaii.PushFont(M3.Body);
+            using var font = ImRaii.PushFont(UiBuilder.DefaultFont);
             _ = M3Draw.WrappedText(text.Supporting,
                 new Vector2(min.X + paddingX, min.Y + paddingY + headlineHeight + (4f * scale)),
                 innerWidth, M3.Alpha(M3.Scheme.OnSurfaceVariant, disabled ? M3.DisabledContent : 0.88f));
