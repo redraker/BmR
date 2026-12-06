@@ -473,7 +473,7 @@ internal static class SettingsRenderer
         var width = MathF.Max(64f * scale, ImGui.GetContentRegionAvail().X);
         var hasControl = controlSize.X > 0f && controlSize.Y > 0f;
         var innerWidth = MathF.Max(32f * scale, width - (paddingX * 2f));
-        var controlBelow = hasControl && innerWidth - controlSize.X - controlGap < minLabelWidthBase * scale;
+        var controlBelow = hasControl && innerWidth - controlSize.X - controlGap < 120f * scale;
         var labelWidth = hasControl && !controlBelow
             ? MathF.Max(32f * scale, innerWidth - controlSize.X - controlGap)
             : innerWidth;
