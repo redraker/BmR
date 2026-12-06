@@ -125,8 +125,8 @@ public enum Clockspot
 
 public enum Replication2Role
 {
-    [PropertyDisplay("보스")] 보스,
-    [PropertyDisplay("사용 안 함")] 사용 안 함,
+    [PropertyDisplay("보스")] Boss,
+    [PropertyDisplay("사용 안 함")] None,
 
     [PropertyDisplay("부채꼴 (시계 방향)")] Cone1,
     [PropertyDisplay("부채꼴 (반시계 방향)")] Cone2,
