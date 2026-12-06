@@ -239,12 +239,12 @@ internal static class SettingsLayout
             Description = "수동 플레이와 자동 전투에서 기술을 예약하고 대상을 지정하며 실행하는 방식을 설정합니다.",
             Sections =
             [
-                new("Actions", FontAwesomeIcon.Bolt,
+                new("기술", FontAwesomeIcon.Bolt,
                 [
                     nameof(ActionTweaksConfig.RemoveAnimationLockDelay), nameof(ActionTweaksConfig.AnimationLockDelayMax), nameof(ActionTweaksConfig.RemoveCooldownDelay),
                     nameof(ActionTweaksConfig.UseManualQueue), nameof(ActionTweaksConfig.AutoAutos), nameof(ActionTweaksConfig.AutoDismount), nameof(ActionTweaksConfig.CancelCastOnDeadTarget),
                 ]),
-                new("Movement", FontAwesomeIcon.Running,
+                new("이동", FontAwesomeIcon.Running,
                 [
                     nameof(ActionTweaksConfig.PreventMovingWhileCasting), nameof(ActionTweaksConfig.MoveEscapeHatch), nameof(ActionTweaksConfig.PyreticThreshold),
                     nameof(ActionTweaksConfig.MisdirectionThreshold), nameof(ActionTweaksConfig.RestoreRotation), nameof(ActionTweaksConfig.DashSafety), nameof(ActionTweaksConfig.DashSafetyExtra),
@@ -255,8 +255,8 @@ internal static class SettingsLayout
             {
                 [nameof(ActionTweaksConfig.AnimationLockDelayMax)] = new(Depends: nameof(ActionTweaksConfig.RemoveAnimationLockDelay)),
                 [nameof(ActionTweaksConfig.MoveEscapeHatch)] = new(Tooltip: "이 키를 누르고 있으면 시전 중 이동이 제한되는 상황에서도 이동할 수 있습니다.", Depends: nameof(ActionTweaksConfig.PreventMovingWhileCasting)),
-                [nameof(ActionTweaksConfig.PyreticThreshold)] = new("Pyretic safety threshold", "Prevents movement and action execution when pyretic-like mechanics are imminent. Set to 0 to disable, otherwise increase the threshold depending on your ping.", Format: "%.2f s"),
-                [nameof(ActionTweaksConfig.MisdirectionThreshold)] = new("Auto misdirection threshold", "Prevents movement under misdirection if the angle between normal and misdirected movement is greater than this threshold. Set to 180 to disable.", Format: "%.0f°"),
+                [nameof(ActionTweaksConfig.PyreticThreshold)] = new("열광 기믹 안전 임계값", "열광과 유사한 기믹이 임박하면 이동과 기술 실행을 방지합니다. 0으로 설정하면 비활성화되며, 그 외에는 핑에 따라 임계값을 높이세요.", Format: "%.2f s"),
+                [nameof(ActionTweaksConfig.MisdirectionThreshold)] = new("강제 방향 전환 임계값", "정상 이동 방향과 강제 이동 방향 사이의 각도가 이 임계값보다 크면 이동을 방지합니다. 180도로 설정하면 비활성화됩니다.", Format: "%.0f°"),
                 [nameof(ActionTweaksConfig.DashSafetyExtra)] = new(Depends: nameof(ActionTweaksConfig.DashSafety)),
             },
 
