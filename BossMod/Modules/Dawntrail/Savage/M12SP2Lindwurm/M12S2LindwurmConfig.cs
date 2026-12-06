@@ -108,13 +108,13 @@ public enum Replication2Strategy
 public enum Clockspot
 {
     [PropertyDisplay("북쪽")] N,
-    [PropertyDisplay("북쪽east")] NE,
+    [PropertyDisplay("북동쪽")] NE,
     [PropertyDisplay("동쪽")] E,
     [PropertyDisplay("남동쪽")] SE,
     [PropertyDisplay("남쪽")] S,
-    [PropertyDisplay("남쪽west")] SW,
+    [PropertyDisplay("남서쪽")] SW,
     [PropertyDisplay("서쪽")] W,
-    [PropertyDisplay("북쪽west")] NW
+    [PropertyDisplay("북서쪽")] NW
 }
 
 //
