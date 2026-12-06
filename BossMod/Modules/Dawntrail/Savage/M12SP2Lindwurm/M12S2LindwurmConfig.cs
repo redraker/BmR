@@ -63,7 +63,7 @@ public sealed class M12S2LindwurmConfig : ConfigNode
     [PropertyDisplay("이상적인 꿈 탑 배정을 실수에 맞게 조정 시도")]
     public bool IdyllicDreamAdjustToMistakes = true;
 
-    [PropertyDisplay("처리한 탑에 따라 린드블룸의 전조 위치 안내 표시")]
+    [PropertyDisplay("탑 처리에 따라 린드의 징조 위치 표시")]
     public bool ShowLindwurmsPortentHints = true;
 
     // ============================================================
