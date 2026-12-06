@@ -125,7 +125,7 @@ public sealed class ActionTweaksConfig : ConfigNode
     public override void DrawCustom(UITree tree, WorldState ws)
     {
         ImGui.AlignTextToFramePadding();
-        UIMisc.HelpMarker("If the usual (mouseover/primary) target is not valid for an action, select the next best target automatically (e.g. co-tank for Shirk)");
+        UIMisc.HelpMarker("일반 대상(마우스 오버 또는 주 대상)이 기술 사용에 적합하지 않으면 다음으로 적합한 대상을 자동으로 선택합니다. (예: Shirk 사용 시 부 탱커)");
         ImGui.SameLine();
         var rsrEnabled = IsRSREnabled();
         using var color = ImRaii.PushColor(ImGuiCol.Text, 0xFF0000FFu, rsrEnabled);
