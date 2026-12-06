@@ -456,7 +456,7 @@ sealed class AbilityInfo : CommonEnumInfo
             _points.Sort(static (b, a) => a.MinDistance.CompareTo(b.MinDistance));
         }
 
-        public void Draw(UITree tree) => tree.LeafNodes(_points, p => $"{p.Min거리:f3}: {p.Inst.TimestampString()}");
+        public void Draw(UITree tree) => tree.LeafNodes(_points, p => $"{p.MinDistance:f3}: {p.Inst.TimestampString()}");
     }
 
     sealed class ActionData
