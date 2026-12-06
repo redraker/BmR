@@ -7,7 +7,7 @@ public sealed class M12S2LindwurmConfig : ConfigNode
     // Replication 1 — Strategy Selection
     // ============================================================
 
-    [PropertyDisplay("Replication 1 strategy")]
+    [PropertyDisplay("복제 1 공략")]
     public Replication1Strategy Rep1Strategy = Replication1Strategy.CloneRelative;
 
     public Replication1Effective GetReplication1()
@@ -15,13 +15,13 @@ public sealed class M12S2LindwurmConfig : ConfigNode
 
     public enum Replication1Strategy
     {
-        [PropertyDisplay("Clone Relative")]
+        [PropertyDisplay("분신 기준")]
         CloneRelative,
 
         [PropertyDisplay("DN")]
         DN,
 
-        [PropertyDisplay("Static")]
+        [PropertyDisplay("고정 위치")]
         Static
     }
 
@@ -39,14 +39,14 @@ public sealed class M12S2LindwurmConfig : ConfigNode
     // Replication 2 — Strategy Selection
     // ============================================================
 
-    [PropertyDisplay("Replication 2 strategy")]
+    [PropertyDisplay("복제 2 공략")]
     public Replication2Strategy Rep2Strategy = Replication2Strategy.DN;
 
     // ============================================================
     // Replication 3 — Idyllic Dream
     // ============================================================
 
-    [PropertyDisplay("Replication 3: clockspot → mechanic roles")]
+    [PropertyDisplay("복제 3: 시계 위치별 기믹 담당")]
     [GroupDetails(["N", "NE", "E", "SE", "S", "SW", "W", "NW"])]
     public Replication3Role[] Rep3Roles =
     [
@@ -60,10 +60,10 @@ public sealed class M12S2LindwurmConfig : ConfigNode
         Replication3Role.Defam4
     ];
 
-    [PropertyDisplay("Attempt to adjust Idyllic Dream tower logic to mistakes")]
+    [PropertyDisplay("이상적인 꿈 탑 배정을 실수에 맞게 조정 시도")]
     public bool IdyllicDreamAdjustToMistakes = true;
 
-    [PropertyDisplay("Show Lindwurm's Portent positional hints based on towers taken")]
+    [PropertyDisplay("처리한 탑에 따라 린드블룸의 전조 위치 안내 표시")]
     public bool ShowLindwurmsPortentHints = true;
 
     // ============================================================
@@ -92,10 +92,10 @@ public sealed class M12S2LindwurmConfig : ConfigNode
 
 public enum Replication2Strategy
 {
-    [PropertyDisplay("DN (true north)")]
+    [PropertyDisplay("DN (정북 기준)")]
     DN,
 
-    [PropertyDisplay("Banana Codex (west = north)")]
+    [PropertyDisplay("Banana Codex (서쪽을 북쪽으로 간주)")]
     BananaCodex
 }
 
@@ -107,14 +107,14 @@ public enum Replication2Strategy
 
 public enum Clockspot
 {
-    [PropertyDisplay("North")] N,
-    [PropertyDisplay("Northeast")] NE,
-    [PropertyDisplay("East")] E,
-    [PropertyDisplay("Southeast")] SE,
-    [PropertyDisplay("South")] S,
-    [PropertyDisplay("Southwest")] SW,
-    [PropertyDisplay("West")] W,
-    [PropertyDisplay("Northwest")] NW
+    [PropertyDisplay("북쪽")] N,
+    [PropertyDisplay("북쪽east")] NE,
+    [PropertyDisplay("동쪽")] E,
+    [PropertyDisplay("남동쪽")] SE,
+    [PropertyDisplay("남쪽")] S,
+    [PropertyDisplay("남쪽west")] SW,
+    [PropertyDisplay("서쪽")] W,
+    [PropertyDisplay("북쪽west")] NW
 }
 
 //
@@ -125,17 +125,17 @@ public enum Clockspot
 
 public enum Replication2Role
 {
-    [PropertyDisplay("Boss")] Boss,
-    [PropertyDisplay("None")] None,
+    [PropertyDisplay("보스")] 보스,
+    [PropertyDisplay("사용 안 함")] 사용 안 함,
 
-    [PropertyDisplay("Cone (CW)")] Cone1,
-    [PropertyDisplay("Cone (CCW)")] Cone2,
+    [PropertyDisplay("부채꼴 (시계 방향)")] Cone1,
+    [PropertyDisplay("부채꼴 (반시계 방향)")] Cone2,
 
-    [PropertyDisplay("Stack (CW)")] Stack1,
-    [PropertyDisplay("Stack (CCW)")] Stack2,
+    [PropertyDisplay("쉐어 (시계 방향)")] Stack1,
+    [PropertyDisplay("쉐어 (반시계 방향)")] Stack2,
 
-    [PropertyDisplay("Defamation (CW)")] Defam1,
-    [PropertyDisplay("Defamation (CCW)")] Defam2,
+    [PropertyDisplay("산개 징 (시계 방향)")] Defam1,
+    [PropertyDisplay("산개 징 (반시계 방향)")] Defam2,
 }
 
 //
@@ -146,15 +146,15 @@ public enum Replication2Role
 
 public enum Replication3Role
 {
-    [PropertyDisplay("Stack N1")] Stack1,
-    [PropertyDisplay("Stack N2")] Stack2,
-    [PropertyDisplay("Stack S1")] Stack3,
-    [PropertyDisplay("Stack S2")] Stack4,
+    [PropertyDisplay("쉐어 북쪽 1")] Stack1,
+    [PropertyDisplay("쉐어 북쪽 2")] Stack2,
+    [PropertyDisplay("쉐어 남쪽 1")] Stack3,
+    [PropertyDisplay("쉐어 남쪽 2")] Stack4,
 
-    [PropertyDisplay("Defamation N1")] Defam1,
-    [PropertyDisplay("Defamation N2")] Defam2,
-    [PropertyDisplay("Defamation S1")] Defam3,
-    [PropertyDisplay("Defamation S2")] Defam4,
+    [PropertyDisplay("산개 징 북쪽 1")] Defam1,
+    [PropertyDisplay("산개 징 북쪽 2")] Defam2,
+    [PropertyDisplay("산개 징 남쪽 1")] Defam3,
+    [PropertyDisplay("산개 징 남쪽 2")] Defam4,
 }
 
 //
@@ -290,3 +290,4 @@ public static class WurmExtensions
         public bool IsCone => r is Replication2Role.Cone1 or Replication2Role.Cone2;
     }
 }
+
