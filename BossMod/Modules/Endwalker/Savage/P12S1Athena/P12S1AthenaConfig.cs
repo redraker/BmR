@@ -1,4 +1,4 @@
-﻿namespace BossMod.Endwalker.Savage.P12S1Athena;
+namespace BossMod.Endwalker.Savage.P12S1Athena;
 
 [ConfigDisplay(Order = 0x1C1, Parent = typeof(EndwalkerConfig))]
 public sealed class P12S1AthenaConfig() : ConfigNode()
@@ -7,10 +7,11 @@ public sealed class P12S1AthenaConfig() : ConfigNode()
     {
         None,
 
-        [PropertyDisplay("Supports CW from N, look for first matching person in final spot")]
+        [PropertyDisplay("서포터는 북쪽부터 시계 방향으로 배치하며, 최종 위치에서 처음 만나는 인원을 찾습니다.")]
         Default,
     }
 
-    [PropertyDisplay("Engravement of Souls 1: resolution hints")]
+    [PropertyDisplay("영혼 각인 1 처리 안내")]
     public EngravementOfSouls1Strategy Engravement1Hints = EngravementOfSouls1Strategy.Default;
 }
+
