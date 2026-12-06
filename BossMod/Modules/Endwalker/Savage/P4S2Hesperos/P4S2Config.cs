@@ -9,7 +9,7 @@ public sealed class P4S2Config() : ConfigNode()
     [PropertyDisplay("4막: 물 연결선을 끊으려면 반시계 방향으로 3/8 이동")]
     public bool Act4WaterBreakCCW = false;
 
-    [PropertyDisplay("커튼콜: 딜러가 먼저 디버프 해제")]
+    [PropertyDisplay("마지막 기믹: 딜러가 먼저 디버프 해제")]
     public bool CurtainCallDDFirst = false;
 }
 
