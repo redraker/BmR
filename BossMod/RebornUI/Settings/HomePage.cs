@@ -19,33 +19,33 @@ internal sealed class HomePage(DirectoryInfo? replayDir, Action<string> navigate
 
     private readonly Feature[] _features =
     [
-        new("Radar", FontAwesomeIcon.Bullseye, nameof(BossModuleConfig), "Radar settings",
+        new("레이더", FontAwesomeIcon.Bullseye, nameof(BossModuleConfig), "레이더 설정",
         [
-            "An on-screen mini-map of the arena showing players, bosses, imminent AOEs and other mechanics.",
-            "No need to remember what every ability does: see whether an incoming AOE will clip you.",
-            "Works in every fight listed under Supported fights.",
+            "플레이어와 보스의 위치, 곧 발생할 장판 공격과 주요 기믹을 표시하는 화면 속 미니맵입니다.",
+            "각 기술의 효과를 모두 외울 필요 없이, 다가오는 장판 공격에 맞을지 확인할 수 있습니다.",
+            "지원 전투 목록에 있는 모든 전투에서 작동합니다.",
         ]),
-        new("Autorotation (Unsupported)", FontAwesomeIcon.Bolt, SettingsWindow.PresetsPage, "Edit presets",
+        new("자동 전투 (미지원)", FontAwesomeIcon.Bolt, SettingsWindow.PresetsPage, "프리셋 편집",
         [
-            "VBM's autorotation system.",
-            "Unsupported by the Combat Reborn team but kept up to date with VBM for compatibility with other plugins.",
+            "VBM의 자동 전투 시스템입니다.",
+            "Combat Reborn 팀에서 지원하지 않지만, 다른 플러그인과의 호환성을 위해 VBM 변경 사항을 반영합니다.",
         ]),
-        new("Cooldown planner", FontAwesomeIcon.CalendarAlt, SettingsWindow.FightsPage, "Supported fights",
+        new("쿨다운 계획", FontAwesomeIcon.CalendarAlt, SettingsWindow.FightsPage, "지원 전투",
         [
-            "Creates cooldown plans for supported bosses.",
-            "Times specific abilities to be used at specific moments with special compatibility with Rotation Solver Reborn.",
+            "지원하는 보스 전투의 쿨다운 사용 계획을 작성합니다.",
+            "특정 기술을 정해진 시점에 사용하도록 계획하며 Rotation Solver Reborn과의 호환성을 제공합니다.",
         ]),
-        new("자동 이동", FontAwesomeIcon.Robot, nameof(AI.AIConfig), "Automovement settings",
+        new("자동 이동", FontAwesomeIcon.Robot, nameof(AI.AIConfig), "자동 이동 설정",
         [
-            "Moves your character to the safe spots that a fight module shows on the radar.",
-            "Positional only mode just moves you to your target's flank or rear and ignores mechanics.",
-            "Shouldn't be used when playing with players you don't know.",
+            "전투 모듈이 레이더에 표시한 안전 지점으로 캐릭터를 이동시킵니다.",
+            "위치 조건 전용 모드는 기믹을 무시하고 대상의 측면 또는 후방으로만 이동합니다.",
+            "잘 모르는 다른 플레이어와 함께 플레이할 때는 사용하지 않는 것이 좋습니다.",
         ]),
-        new("Replays", FontAwesomeIcon.Film, nameof(ReplayManagementConfig), "Replay settings",
+        new("리플레이", FontAwesomeIcon.Film, nameof(ReplayManagementConfig), "리플레이 설정",
         [
-            "Used to create fight modules, analyse problems with them and make cooldown plans.",
-            "When asking for help, include a replay. Replays contain your character's name unless anonymised.",
-            "Turn on the replay management window or automatic recording in Replays.",
+            "전투 모듈을 제작하고 문제를 분석하며 쿨다운 계획을 작성하는 데 사용됩니다.",
+            "도움을 요청할 때는 리플레이를 함께 첨부하세요. 익명화하지 않은 리플레이에는 캐릭터 이름이 포함됩니다.",
+            "리플레이 메뉴에서 리플레이 관리 창 또는 자동 기록을 활성화하세요.",
         ]),
     ];
 
@@ -60,10 +60,10 @@ internal sealed class HomePage(DirectoryInfo? replayDir, Action<string> navigate
             ImGui.SameLine(0f, M3.Space3);
             using (ImRaii.Group())
             {
-                M3Text.Draw("BossMod Reborn (BMR) provides fight radars, automovement, and cooldown planning. Each feature can be turned on and off on its own, and support is available on the Combat Reborn Discord.", M3TextStyle.Body, true);
+                M3Text.Draw("BossMod Reborn(BMR)은 전투 레이더, 자동 이동, 쿨다운 계획 기능을 제공합니다. 각 기능은 개별적으로 켜거나 끌 수 있으며, Combat Reborn Discord에서 지원을 받을 수 있습니다.", M3TextStyle.Body, true);
             }
             ImGui.Dummy(new(0f, M3.Space1));
-            M3Widgets.Banner("##home_fork", "This is a fork of the original BossMod (VBM). Only ask for support on the Combat Reborn Discord, and don't load VBM and BMR at the same time: the consequences are unexplored and unsupported.",
+            M3Widgets.Banner("##home_fork", "이 플러그인은 원본 BossMod(VBM)의 포크입니다. 지원 문의는 Combat Reborn Discord에서만 해주세요. VBM과 BMR을 동시에 불러오지 마세요. 동시 사용은 검증되지 않았으며 지원하지 않습니다.",
                 M3Severity.Warning, FontAwesomeIcon.ExclamationTriangle);
         }
 
@@ -100,7 +100,7 @@ internal sealed class HomePage(DirectoryInfo? replayDir, Action<string> navigate
 
     private void DrawLinks()
     {
-        using var card = M3Card.Begin("home_links", "Links", FontAwesomeIcon.Link, M3.Scheme.Secondary);
+        using var card = M3Card.Begin("home_links", "링크", FontAwesomeIcon.Link, M3.Scheme.Secondary);
         var error = "";
         var flow = new M3Flow();
 
@@ -122,8 +122,8 @@ internal sealed class HomePage(DirectoryInfo? replayDir, Action<string> navigate
             error = OpenLink(WikiUrl);
         }
 
-        flow.Next(M3Widgets.ButtonWidth(FontAwesomeIcon.FolderOpen, "Open replay folder"));
-        if (M3Widgets.Button("##home_replays", "Open replay folder", M3ButtonStyle.Outlined, FontAwesomeIcon.FolderOpen, enabled: replayDir != null, tooltip: replayDir?.FullName))
+        flow.Next(M3Widgets.ButtonWidth(FontAwesomeIcon.FolderOpen, "리플레이 폴더 열기"));
+        if (M3Widgets.Button("##home_replays", "리플레이 폴더 열기", M3ButtonStyle.Outlined, FontAwesomeIcon.FolderOpen, enabled: replayDir != null, tooltip: replayDir?.FullName))
         {
             error = OpenDirectory(replayDir!);
         }
