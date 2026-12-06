@@ -1,6 +1,6 @@
 namespace BossMod;
 
-[ConfigDisplay(Name = "Color scheme", Order = -1)]
+[ConfigDisplay(Name = "색상 구성", Order = -1)]
 public sealed class ColorConfig : ConfigNode
 {
     [PropertyDisplay("투기장: 배경")]
