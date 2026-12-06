@@ -25,10 +25,10 @@ public sealed class M08SHowlingBladeConfig() : ConfigNode()
         Disabled
     }
 
-    [PropertyDisplay("레볼루셔너리/에미넌트 레인 위치 안내")]
+    [PropertyDisplay("혁명/에미넌트 레인 위치 안내")]
     public ReignStrategy ReignHints = ReignStrategy.Standard;
 
-    [PropertyDisplay("론 울프의 라멘트에서 리논/톡식 프렌즈 탑 위치 표시")]
+    [PropertyDisplay("외로운 늑대의 비탄에서 리논/독성 친구 탑 위치 표시")]
     public bool LoneWolfsLamentHints = true;
 }
 
