@@ -7,7 +7,7 @@ using System.Text.Json.Serialization;
 
 namespace BossMod;
 
-[ConfigDisplay(Name = "Party roles assignment", Order = 2)]
+[ConfigDisplay(Name = "파티 역할 배정", Order = 2)]
 public class PartyRolesConfig : ConfigNode
 {
     public enum Assignment { MT, OT, H1, H2, M1, M2, R1, R2, Unassigned }
@@ -392,7 +392,7 @@ public class PartyRolesConfig : ConfigNode
         ImGui.SameLine();
         ImGui.TextUnformatted("직업과 파티 순서에 따라 파티 역할을 자동으로 배정하려면 클릭하세요.");
 
-        foreach (var _ in tree.Node("Tank auto-assign priority (drag to reorder, highest to lowest)"))
+        foreach (var _ in tree.Node("탱커 자동 배정 우선순위 (드래그하여 높은 순서부터 정렬)"))
         {
             ImGui.TextColored(ImGuiColors.TankBlue, "주 탱커:");
             DrawTankPriority("mt", MainTankPriority);
