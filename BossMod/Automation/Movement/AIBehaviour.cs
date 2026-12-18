@@ -284,7 +284,12 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
         var targeting = new Targeting(target!, player.Role is Role.Melee or Role.Tank ? 3f : 24.5f);
 
         var pos = hints.RecommendedPositional;
-        if (pos.Target != null && targeting.Target.Actor == pos.Target)
+        var wrath = hints.WrathPositionalFor(targeting.Target.Actor);
+        if (wrath != Positional.Any)
+        {
+            targeting.PreferredPosition = wrath;
+        }
+        else if (pos.Target != null && targeting.Target.Actor == pos.Target)
         {
             targeting.PreferredPosition = pos.Pos;
         }
@@ -381,9 +386,9 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
             }
             else if (_config.FollowTarget && target != null && !_presetMovement.PositionsTarget)
             {
-                var positional = _config.FollowRSRDesiredPositional && hints.RSRDesiredPositional != Positional.Any
-                    ? hints.RSRDesiredPositional
-                    : _config.DesiredPositional;
+                var positional = ExternalPositional(target);
+                if (positional == Positional.Any)
+                    positional = _config.DesiredPositional;
                 if (positional is Positional.Rear or Positional.Flank && (target.CastInfo == null && target.NameID != 541u && target.TargetID == player.InstanceID || target.Omnidirectional)) // if player is target, rear/flank is usually impossible unless target is casting
                 {
                     positional = Positional.Any;
@@ -546,13 +551,18 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
 
     private Positional WantedPositional(Actor target)
     {
-        if (_config.FollowRSRDesiredPositional && hints.RSRDesiredPositional != Positional.Any)
-        {
-            return hints.RSRDesiredPositional;
-        }
+        var external = ExternalPositional(target);
+        if (external != Positional.Any)
+            return external;
 
         var recommended = hints.RecommendedPositional;
         return recommended.Target == target && recommended.Pos != Positional.Any ? recommended.Pos : _config.DesiredPositional;
+    }
+
+    private Positional ExternalPositional(Actor target)
+    {
+        var wrath = hints.WrathPositionalFor(target);
+        return wrath != Positional.Any ? wrath : _config.FollowRSRDesiredPositional ? hints.RSRDesiredPositional : Positional.Any;
     }
 
     private static Positional AchievablePositional(Actor player, Actor target, Positional positional)

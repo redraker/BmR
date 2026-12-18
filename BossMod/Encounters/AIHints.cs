@@ -249,6 +249,10 @@ public sealed class AIHints
     // positional currently desired by RotationSolverReborn (if installed and providing that info over IPC), otherwise Any
     public Positional RSRDesiredPositional;
 
+    public (ulong TargetID, Positional Pos) WrathDesiredPositional;
+
+    public Positional WrathPositionalFor(Actor target) => WrathDesiredPositional.TargetID == target.InstanceID ? WrathDesiredPositional.Pos : Positional.Any;
+
     // orientation restrictions (e.g. for gaze attacks): a list of forbidden orientation ranges, now or in near future
     // AI will rotate to face allowed orientation at last possible moment, potentially losing uptime
     public readonly List<(Angle center, Angle halfWidth, DateTime activation)> ForbiddenDirections = [];
@@ -317,6 +321,7 @@ public sealed class AIHints
         TemporaryObstacles.Clear();
         Teleporters.Clear();
         RecommendedPositional = default;
+        WrathDesiredPositional = default;
         ForbiddenDirections.Clear();
         ImminentSpecialMode = default;
         MisdirectionThreshold = 15f.Degrees();

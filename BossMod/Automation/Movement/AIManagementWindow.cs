@@ -90,6 +90,7 @@ sealed class AIManagementWindow : UIWindow
             modified = true;
         }
         modified |= M3Widgets.RowSwitch($"{AIControls.Label(nameof(AIConfig.FollowRSRDesiredPositional))}###ai_rsr", ref _config.FollowRSRDesiredPositional, enabled: positionalsUsed);
+        modified |= M3Widgets.RowSwitch($"{AIControls.Label(nameof(AIConfig.FollowWrathDesiredPositional))}###ai_wrath", ref _config.FollowWrathDesiredPositional, AIControls.Tooltip(nameof(AIConfig.FollowWrathDesiredPositional)), enabled: positionalsUsed);
 
         using (var card = M3ExpandableCard.Begin("ai_distances", "거리 및 타이밍", ref _distancesExpanded, FontAwesomeIcon.RulerHorizontal))
         {

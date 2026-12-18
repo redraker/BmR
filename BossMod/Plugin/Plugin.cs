@@ -118,7 +118,7 @@ public sealed class Plugin : IAsyncDalamudPlugin
         _cancelCastTweak = new(_ws, _hints);
         _bossmod = new(_ws);
         _zonemod = new(_ws);
-        _hintsBuilder = new(_ws, _bossmod, _zonemod, _rsr);
+        _hintsBuilder = new(_ws, _bossmod, _zonemod, _rsr, _dalamud);
         _movementOverride = new(_dalamud);
         _amex = new(_ws, _hints, _movementOverride, _rsr);
         _wsSync = new(_ws, _amex);

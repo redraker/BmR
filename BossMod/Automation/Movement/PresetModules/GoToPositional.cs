@@ -44,8 +44,10 @@ public sealed class GoToPositional(IRotationModuleHost manager, Actor player) : 
             return;
         }
 
-        // when enabled, RotationSolverReborn's live desired positional overrides the manual track selection
-        var positional = _config.FollowRSRDesiredPositional ? Hints.RSRDesiredPositional : strategy.Option(Tracks.Positional).As<Positional>();
+        // Use the current target's Wrath hint first, then the existing RSR/manual setting.
+        var positional = Hints.WrathPositionalFor(primaryTarget);
+        if (positional == Positional.Any)
+            positional = _config.FollowRSRDesiredPositional ? Hints.RSRDesiredPositional : strategy.Option(Tracks.Positional).As<Positional>();
         if (positional == Positional.Any)
         {
             return;

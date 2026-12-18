@@ -1,3 +1,5 @@
+using Dalamud.Plugin;
+
 namespace BossMod;
 
 // utility that recalculates ai hints based on different data sources (eg active bossmodule, etc)
@@ -12,6 +14,7 @@ public sealed class AIHintsBuilder : IDisposable
     private readonly ZoneModuleManager _zmm;
     private readonly EventSubscriptions _subscriptions;
     private readonly RotationSolverRebornModule? _rsr;
+    private readonly WrathComboPositionalSource? _wrath;
     private readonly Dictionary<ulong, (Actor Caster, Actor? Target, AOEShape Shape, bool IsCharge)> _activeAOEs = [];
     private readonly Dictionary<ulong, (Actor Caster, Actor? Target, AOEShape Shape)> _activeGazes = [];
     private readonly List<Actor> _invincible = [];
@@ -35,14 +38,16 @@ public sealed class AIHintsBuilder : IDisposable
     private static readonly HashSet<uint> ignore = [27503u, 33626u]; // action IDs that the AI should ignore
     private static readonly PartyRolesConfig _partyConfig = Service.Config.Get<PartyRolesConfig>();
     private static readonly ActionTweaksConfig _config = Service.Config.Get<ActionTweaksConfig>();
+    private static readonly AI.AIConfig _movementConfig = Service.Config.Get<AI.AIConfig>();
     private static readonly Dictionary<uint, (byte, byte, byte, uint, string, string, string, int, bool, uint)> _spellCache = [];
 
-    public AIHintsBuilder(WorldState ws, BossModuleManager bmm, ZoneModuleManager zmm, RotationSolverRebornModule? rsr)
+    public AIHintsBuilder(WorldState ws, BossModuleManager bmm, ZoneModuleManager zmm, RotationSolverRebornModule? rsr, IDalamudPluginInterface? livePluginInterface = null)
     {
         _ws = ws;
         _bmm = bmm;
         _zmm = zmm;
         _rsr = rsr;
+        _wrath = livePluginInterface != null ? new(livePluginInterface) : null;
         Obstacles = new(ws);
         _subscriptions = new
         (
@@ -109,6 +114,12 @@ public sealed class AIHintsBuilder : IDisposable
                 _zmm.ActiveModule?.CalculateAIHints(playerSlot, player, hints);
             }
             FakeAoeTest.Apply(_ws, player, hints);
+            if (_wrath != null && _movementConfig.FollowWrathDesiredPositional && player is { InCombat: true, IsDead: false, Role: Role.Melee }
+                && player.FindStatus((uint)ClassShared.SID.TrueNorth) == null
+                && _ws.Actors.Find(player.TargetID) is { IsDead: false, IsAlly: false, IsTargetable: true, Omnidirectional: false } target)
+            {
+                hints.WrathDesiredPositional = (target.InstanceID, _wrath.GetDesiredPositional(target.InstanceID));
+            }
         }
         hints.Normalize();
         if (_rsr != null)

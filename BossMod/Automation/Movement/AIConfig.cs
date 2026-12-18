@@ -88,6 +88,9 @@ sealed class AIConfig : ConfigNode
     [PropertyDisplay("RSR의 측후면 요구 사항 사용", tooltip: "Rotation Solver Reborn에서 측후면을 요청하면 해당 방향을 우선 사용합니다.")]
     public bool FollowRSRDesiredPositional = true;
 
+    [PropertyDisplay("WrathCombo 측후면 자동 연동", tooltip: "WrathCombo가 제공하는 다음 단일 대상 연계 기술의 측후면에 맞춰 이동합니다. 유효한 정보가 없으면 기존 RSR 또는 공격 방향 설정을 사용합니다. 진북 효과가 적용된 동안에는 연동 이동을 생략합니다.")]
+    public bool FollowWrathDesiredPositional = false;
+
     [SectionStart("고급", icon: FontAwesomeIcon.Cogs)]
     [PropertyDisplay("반응 지연", tooltip: "새 안전 위치를 찾은 뒤 이동을 시작하기까지 대기할 시간입니다. 값이 너무 크면 회피가 늦어질 수 있습니다.", format: "%.2f s", step: 0.05f)]
     [PropertySlider(0f, 2f, Speed = 0.01f)]
@@ -162,7 +165,7 @@ sealed class AIConfig : ConfigNode
     public override bool IsFieldEnabled(string fieldName) => fieldName switch
     {
         nameof(FollowDuringCombat) or nameof(FollowOutOfCombat) or nameof(MaxDistanceToSlot) or nameof(FollowTarget) => MovementMode == AIMovementMode.Full,
-        nameof(DesiredPositional) or nameof(FollowRSRDesiredPositional) => MovementMode == AIMovementMode.PositionalOnly || FollowTarget,
+        nameof(DesiredPositional) or nameof(FollowRSRDesiredPositional) or nameof(FollowWrathDesiredPositional) => MovementMode == AIMovementMode.PositionalOnly || FollowTarget,
         _ => true
     };
 }
