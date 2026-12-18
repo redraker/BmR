@@ -35,22 +35,31 @@ sealed class Lightwave2(BossModule module) : LightwaveCommon(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if ((Module.PrimaryActor.CastInfo?.IsSpell(AID.HerosGlory) ?? false) && _gloryAOE.Check(actor.Position, Module.PrimaryActor))
+        {
             hints.Add("영광 장판에서 벗어나세요!");
+        }
 
         (var inWave, var inSafeCone) = NumCasts < 4
             ? (WaveAOE.Check(actor.Position, Wave1Pos(), default) || WaveAOE.Check(actor.Position, Wave2Pos(), default), InSafeCone(NextSideCrystal(), _crystalCenter, actor.Position))
             : (WaveAOE.Check(actor.Position, Wave3Pos(), default), _safeCrystal == default || InSafeCone(_crystalCenter, _safeCrystal, actor.Position));
 
         if (inWave)
+        {
             hints.Add("파도에서 벗어나세요!");
+        }
+
         if (!inSafeCone)
+        {
             hints.Add("수정 뒤에 숨으세요!");
+        }
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         if (Module.PrimaryActor.CastInfo?.IsSpell(AID.HerosGlory) ?? false)
+        {
             _gloryAOE.Draw(Arena, Module.PrimaryActor);
+        }
 
         if (NumCasts < 4)
         {

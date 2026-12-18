@@ -182,11 +182,15 @@ sealed class MeteorImpact(BossModule module) : Components.CastCounter(module, de
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (!_activeMeteors[slot])
+        {
             return;
+        }
 
         var shouldBeAbovePlatform = _numPlacedMeteors < 8;
         if (_meteorsAbovePlatforms[slot] != shouldBeAbovePlatform)
+        {
             hints.Add(shouldBeAbovePlatform ? "발판 위로 날아오르세요!" : "발판에서 벗어나세요!");
+        }
 
         var showHint = false;
         var origin = actor.Position;
@@ -198,7 +202,10 @@ sealed class MeteorImpact(BossModule module) : Components.CastCounter(module, de
             {
                 var p = partyWithoutSlot[i];
                 if (p == actor)
+                {
                     continue;
+                }
+
                 if (p.Position.InCircle(origin, 4f))
                 {
                     showHint = true;
@@ -221,7 +228,9 @@ sealed class MeteorImpact(BossModule module) : Components.CastCounter(module, de
             }
         }
         if (showHint)
+        {
             hints.Add("산개하세요!");
+        }
 
         // TODO: don't overlap with previous meteors?..
     }
@@ -258,7 +267,9 @@ sealed class MeteorImpact(BossModule module) : Components.CastCounter(module, de
             _activeMeteors = default; // assume all meteors fall at the same time
             ++NumCasts;
             if (spell.Action.ID == (uint)AID.MeteorImpactPlatform)
+            {
                 ++_numPlacedMeteors;
+            }
         }
     }
 }

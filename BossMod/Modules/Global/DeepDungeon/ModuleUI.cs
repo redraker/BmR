@@ -22,7 +22,9 @@ abstract partial class AutoClear : ZoneModule
 
         var targetRoom = new Minimap(Palace, player?.Rotation ?? default, DesiredRoom, Math.Max(0, playerSlot), player?.InstanceID ?? default).Draw();
         if (targetRoom >= 0)
+        {
             DesiredRoom = targetRoom;
+        }
 
         ImGui.Text($"처치 수: {Kills}");
 
@@ -42,14 +44,16 @@ abstract partial class AutoClear : ZoneModule
             Config.Modified.Fire();
         }
 
-        if (ImGui.Button("장애물 다시 불러오기"))
+        if (UIMisc.M3Button("장애물 다시 불러오기"))
         {
             _obstacles.Dispose();
             _obstacles = new(World);
         }
 
         if (player == null)
+        {
             return;
+        }
 
         var (entry, data) = _obstacles.Find(player.PosRot.XYZ());
         if (entry == null)
@@ -64,7 +68,7 @@ abstract partial class AutoClear : ZoneModule
             UIMisc.HelpMarker(() => $"Wrong resolution for map; should be 0.5, got {data.PixelSize}", Dalamud.Interface.FontAwesomeIcon.ExclamationTriangle);
         }
 
-        if (ImGui.Button("가장 가까운 함정 위치를 무시하도록 설정"))
+        if (UIMisc.M3Button("가장 가까운 함정 위치를 무시하도록 설정"))
         {
             WPos? pos = null;
             var minDistanceSq = float.MaxValue;
@@ -84,7 +88,9 @@ abstract partial class AutoClear : ZoneModule
                 }
 
                 if (isProblematic)
+                {
                     continue;
+                }
 
                 var distanceSq = (trap - player.Position).LengthSq();
 

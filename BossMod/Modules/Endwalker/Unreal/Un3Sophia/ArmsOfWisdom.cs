@@ -23,21 +23,29 @@ sealed class ArmsOfWisdom(BossModule module) : Components.GenericKnockback(modul
         {
             // tank swap hints
             if (_caster.TargetID == actor.InstanceID)
+            {
                 hints.Add("부탱에게 적개심을 넘기세요!");
+            }
             else if (actor.Role == Role.Tank)
+            {
                 hints.Add("도발하세요!");
+            }
         }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == WatchedAction)
+        {
             _caster = caster;
+        }
     }
 
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == WatchedAction)
+        {
             _caster = null;
+        }
     }
 }

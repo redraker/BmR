@@ -1,8 +1,11 @@
+﻿using Dalamud.Interface;
+
 namespace BossMod;
 
 [ConfigDisplay(Name = "색상 구성", Order = -1)]
 public sealed class ColorConfig : ConfigNode
 {
+    [SectionStart("Arena", icon: FontAwesomeIcon.Bullseye)]
     [PropertyDisplay("투기장: 배경")]
     public Color ArenaBackground = new(0xc00f0f0f);
 
@@ -28,9 +31,6 @@ public sealed class ColorConfig : ConfigNode
     [PropertyDisplay("투기장: 적이 아닌 주요 오브젝트 (선 연결의 대상 불가 시작점, 상호작용 오브젝트 등)")]
     public Color ArenaObject = new(0xff0080ff);
 
-    [PropertyDisplay("투기장: 플레이어 캐릭터")]
-    public Color ArenaPC = new(0xff00ff00);
-
     [PropertyDisplay("투기장: 함정")]
     public Color ArenaTrap = new(0x80000080);
 
@@ -48,6 +48,12 @@ public sealed class ColorConfig : ConfigNode
 
     [PropertyDisplay("투기장: 기타")]
     public Color[] ArenaOther = [new(0xffff0080), new(0xff8080ff), new(0xff80ff80), new(0xffff8040), new(0xff40c0c0), new(0x40008080), new(0xffffff00), new(0xffff8000), new(0xffffa080)];
+
+    [PropertyDisplay("테두리와 그림자")]
+    public Color Shadows = new(0xFF000000);
+
+    [PropertyDisplay("투기장: 플레이어 캐릭터")]
+    public Color ArenaPC = new(0xff00ff00);
 
     [PropertyDisplay("투기장: 주요 기믹 대상 플레이어")]
     public Color ArenaPlayerInteresting = new(0xffc0c0c0);
@@ -75,9 +81,6 @@ public sealed class ColorConfig : ConfigNode
 
     [PropertyDisplay("투기장: 일반/무관한 주시 대상")]
     public Color ArenaPlayerGenericFocus = Color.FromComponents(0, 255, 255);
-
-    [PropertyDisplay("테두리와 그림자")]
-    public Color Shadows = new(0xFF000000);
 
     [PropertyDisplay("징표: A")]
     public Color WaymarkA = new(0xff964ee5);
@@ -118,6 +121,7 @@ public sealed class ColorConfig : ConfigNode
     [PropertyDisplay("방향 위치 색상")]
     public Color[] PositionalColors = [new(0xff00ff00), new(0xff0000ff), new(0xffffffff), new(0xff00ffff)];
 
+    [SectionStart("Cooldown planner", icon: FontAwesomeIcon.CalendarAlt)]
     [PropertyDisplay("계획기: 배경")]
     public Color PlannerBackground = new(0x80362b00);
 

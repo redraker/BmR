@@ -38,9 +38,6 @@ public sealed class AutoDDConfig : ConfigNode
     [PropertyDisplay("적 자동 대상 지정 방식")]
     public ClearBehavior AutoClear = ClearBehavior.Leveling;
 
-    [PropertyDisplay("보스 층이 아닌 곳에서 지속 피해 기술 비활성화 (BMR 자동 전투에만 적용)")]
-    public bool ForbidDOTs = false;
-
     [PropertyDisplay("이동을 멈추기 전까지 끌어올 최대 적 수 (0 = 전투 중 이동 안 함)")]
     [PropertySlider(0, 15)]
     public int MaxPull = 0;
@@ -73,6 +70,7 @@ public sealed class AutoDDConfig : ConfigNode
             ImGui.TextWrapped("파티에서는 이 기능을 사용할 수 없습니다.");
 
             for (var i = 1; i < (int)PomanderID.Count; ++i)
+            {
                 using (ImRaii.PushId($"pom{i}"))
                 {
                     var row = Service.LuminaRow<DeepDungeonItem>((uint)i)!.Value;
@@ -85,10 +83,16 @@ public sealed class AutoDDConfig : ConfigNode
                         Modified.Fire();
                     }
                     if (ImGui.IsItemHovered())
+                    {
                         ImGui.SetTooltip(row.Name.ToString());
+                    }
+
                     if (i % 8 > 0)
+                    {
                         ImGui.SameLine();
+                    }
                 }
+            }
 
             ImGui.Text(""); // undo last sameline
         }

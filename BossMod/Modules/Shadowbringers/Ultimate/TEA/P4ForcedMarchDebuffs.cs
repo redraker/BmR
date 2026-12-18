@@ -16,21 +16,31 @@ abstract class P4ForcedMarchDebuffs(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Done || Debuffs[slot] == Debuff.None)
+        {
             return;
+        }
 
         switch (Debuffs[slot])
         {
             case Debuff.LightFollow:
                 if (LightBeacon != null && (actor.Position - LightBeacon.Position).LengthSq() < _minLightDistance * _minLightDistance)
+                {
                     hints.Add("빛 표식에서 멀리 이동하세요!");
+                }
+
                 break;
             case Debuff.DarkFollow:
                 if (DarkBeacon != null)
                 {
                     if (!Arena.InBounds(Components.GenericKnockback.AwayFromSource(actor.Position, DarkBeacon.Position, _forcedMarchDistance)))
+                    {
                         hints.Add("벽 반대 방향으로 유도하세요!");
+                    }
+
                     if ((actor.Position - DarkBeacon.Position).LengthSq() > _maxDarkDistance * _maxDarkDistance)
+                    {
                         hints.Add("어둠 표식에 더 가까이 이동하세요!");
+                    }
                 }
                 break;
         }
@@ -39,14 +49,19 @@ abstract class P4ForcedMarchDebuffs(BossModule module) : BossComponent(module)
     public override void AddMovementHints(int slot, Actor actor, MovementHints movementHints)
     {
         if (Done || Debuffs[slot] == Debuff.None)
+        {
             return;
+        }
+
         movementHints.Add(actor.Position, Arena.Center + SafeSpotDirection(slot), Colors.Safe);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         if (Done || Debuffs[pcSlot] == Debuff.None)
+        {
             return;
+        }
 
         switch (Debuffs[pcSlot])
         {

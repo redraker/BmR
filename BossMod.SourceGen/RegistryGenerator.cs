@@ -1,10 +1,10 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Text;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
-using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.Text;
 
 namespace BossMod.SourceGen;
 
@@ -24,8 +24,9 @@ public sealed partial class RegistryGenerator : IIncrementalGenerator
     private const string GroupTypeMetadataName = "BossMod.BossModuleInfo+GroupType";
     private const string ZoneModuleMetadataName = "BossMod.ZoneModule";
     private const string ZoneModuleInfoAttributeMetadataName = "BossMod.ZoneModuleInfoAttribute";
-    private const string RotationModuleMetadataName = "BossMod.Autorotation.RotationModule";
-    private const string RotationModuleManagerMetadataName = "BossMod.Autorotation.RotationModuleManager";
+    private const string StrategyModuleMetadataName = "BossMod.Autorotation.StrategyModule";
+    private const string PresetModuleAttributeMetadataName = "BossMod.Autorotation.PresetModuleAttribute";
+    private const string RotationModuleHostMetadataName = "BossMod.Autorotation.IRotationModuleHost";
     private const string RotationModuleDefinitionMetadataName = "BossMod.Autorotation.RotationModuleDefinition";
     private const string ActionDefinitionsMetadataName = "BossMod.Defs";
     private const string ConfigNodeMetadataName = "BossMod.ConfigNode";
@@ -167,11 +168,11 @@ public sealed partial class RegistryGenerator : IIncrementalGenerator
         {
             result |= 1 << 10;
         }
-        if (compilation.GetTypeByMetadataName(RotationModuleMetadataName) == null)
+        if (compilation.GetTypeByMetadataName(StrategyModuleMetadataName) == null)
         {
             result |= 1 << 11;
         }
-        if (compilation.GetTypeByMetadataName(RotationModuleManagerMetadataName) == null)
+        if (compilation.GetTypeByMetadataName(RotationModuleHostMetadataName) == null)
         {
             result |= 1 << 12;
         }
@@ -242,11 +243,11 @@ public sealed partial class RegistryGenerator : IIncrementalGenerator
         }
         if ((missing & (1 << 11)) != 0)
         {
-            context.ReportDiagnostic(Diagnostic.Create(MissingFrameworkSymbol, Location.None, RotationModuleMetadataName));
+            context.ReportDiagnostic(Diagnostic.Create(MissingFrameworkSymbol, Location.None, StrategyModuleMetadataName));
         }
         if ((missing & (1 << 12)) != 0)
         {
-            context.ReportDiagnostic(Diagnostic.Create(MissingFrameworkSymbol, Location.None, RotationModuleManagerMetadataName));
+            context.ReportDiagnostic(Diagnostic.Create(MissingFrameworkSymbol, Location.None, RotationModuleHostMetadataName));
         }
         if ((missing & (1 << 13)) != 0)
         {
@@ -827,7 +828,7 @@ public sealed partial class RegistryGenerator : IIncrementalGenerator
             var category = compilation.GetTypeByMetadataName(CategoryMetadataName);
             var groupType = compilation.GetTypeByMetadataName(GroupTypeMetadataName);
             return new RegistryFrameworkState(GetMissingRequiredSymbols(compilation), [.. sourcePaths], EnumValueOrDefault(maturity, "WIP"),
-                EnumValueOrDefault(expansion, "Count"), EnumValueOrDefault(expansion, "전역"), EnumValueOrDefault(category, "Count"),
+                EnumValueOrDefault(expansion, "Count"), EnumValueOrDefault(expansion, "Global"), EnumValueOrDefault(category, "Count"),
                 EnumValueOrDefault(category, "Uncategorized"), EnumValueOrDefault(groupType, "None"), EnumValueMap.Create(expansion), EnumValueMap.Create(category));
         }
 

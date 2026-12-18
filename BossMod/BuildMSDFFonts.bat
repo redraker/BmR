@@ -1,1 +1,1 @@
-Framework\Fonts\BuildArenaFont.bat %*
+Rendering\Fonts\BuildArenaFont.bat "D:\windbg\msdf-atlas-gen.exe"

@@ -25,7 +25,10 @@ sealed class ChannelingFlow(BossModule module) : BossComponent(module)
             foreach (var (otherSlot, otherActor) in Raid.WithSlot(false, true, true))
             {
                 if (otherSlot == slot || !otherActor.Position.InRect(actor.Position, _arrows[slot].Item1, 50f, default, _typhoonHalfWidth))
+                {
                     continue;
+                }
+
                 if (_arrows[otherSlot].Item1 == partnerDir)
                 {
                     minDistance = Math.Min(minDistance, partnerDir.Dot(actor.Position - otherActor.Position));
@@ -39,11 +42,19 @@ sealed class ChannelingFlow(BossModule module) : BossComponent(module)
             }
 
             if (numPartners == 0)
+            {
                 hints.Add("파트너에게 맞도록 유도하세요!");
+            }
+
             if (numPartners > 1 || numClipped > 0)
+            {
                 hints.Add("대상이 아닌 플레이어에게 공격이 스치지 않게 하세요!");
+            }
+
             if (minDistance < 20) // TODO: verify min range
+            {
                 hints.Add("파트너와 너무 가깝습니다!");
+            }
         }
 
         foreach (var (s, p) in Raid.WithSlot(false, true, true))
@@ -61,7 +72,9 @@ sealed class ChannelingFlow(BossModule module) : BossComponent(module)
         foreach (var (s, player) in Raid.WithSlot(false, true, true))
         {
             if (SlotActive(s))
+            {
                 Arena.ZoneRect(player.Position, _arrows[s].Item1, 50f, default, _typhoonHalfWidth, Colors.AOE);
+            }
         }
     }
 
@@ -107,7 +120,9 @@ sealed class ChannelingFlow(BossModule module) : BossComponent(module)
     {
         var slot = WorldState.Party.FindSlot(actor.InstanceID);
         if (slot >= 0)
+        {
             _arrows[slot] = (dir, expire);
+        }
     }
 
 }

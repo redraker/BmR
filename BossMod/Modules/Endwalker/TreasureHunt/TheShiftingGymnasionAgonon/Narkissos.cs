@@ -79,7 +79,9 @@ class SapShowerTendrilsHint(BossModule module) : BossComponent(module)
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == (uint)AID.SapShower)
+        {
             active = false;
+        }
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
@@ -87,9 +89,13 @@ class SapShowerTendrilsHint(BossModule module) : BossComponent(module)
         if (active)
         {
             if (NumCasts is <= 4 and > 0)
+            {
                 hints.Add("원이 십자보다 먼저 처리됩니다");
+            }
             else if (NumCasts > 4)
+            {
                 hints.Add("원이 십자보다 먼저 처리됩니다. 강제 이동을 십자 방향으로 유도하세요");
+            }
         }
     }
 }

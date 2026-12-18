@@ -35,7 +35,9 @@ class P6TouchdownCauterize(BossModule module) : BossComponent(module)
         var nidhoggSide = NidhoggSide(actor);
         var forbiddenMask = nidhoggSide ? _boiling : _freezing;
         if (forbiddenMask[slot])
+        {
             hints.Add("잘못된 방향에서 벗어나세요!");
+        }
 
         // note: assume both dragons are always at north side
         Actor? closestOnSide = null;
@@ -44,12 +46,16 @@ class P6TouchdownCauterize(BossModule module) : BossComponent(module)
         {
             var p = party[i];
             if (NidhoggSide(p) == nidhoggSide && (closestOnSide == null || p.PosRot.Z < closestOnSide.PosRot.Z))
+            {
                 closestOnSide = p;
+            }
         }
         var isClosest = closestOnSide == actor;
         var shouldBeClosest = actor.Role == Role.Tank;
         if (isClosest != shouldBeClosest)
+        {
             hints.Add(shouldBeClosest ? "용에게 가까이 이동하세요!" : "용에게서 멀리 이동하세요!");
+        }
     }
 
     private bool NidhoggSide(Actor p) => p.DistanceToHitbox(_nidhogg) < p.DistanceToHitbox(_hraesvelgr);
@@ -57,9 +63,14 @@ class P6TouchdownCauterize(BossModule module) : BossComponent(module)
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         if (_boiling[pcSlot] && _nidhogg != null)
+        {
             _shape.Draw(Arena, _nidhogg);
+        }
+
         if (_freezing[pcSlot] && _hraesvelgr != null)
+        {
             _shape.Draw(Arena, _hraesvelgr);
+        }
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

@@ -13,9 +13,13 @@ sealed class EyeOfTheStormGeocrush(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_eotsCaster != null)
+        {
             hints.Add("안쪽 가장자리에 서세요", _aoeEOTS.Check(actor.Position, _eotsCaster));
+        }
         else if (_aoeGeocrush.Check(actor.Position, _geocrushCaster))
+        {
             hints.Add("가장자리로 이동하세요!");
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -34,9 +38,13 @@ sealed class EyeOfTheStormGeocrush(BossModule module) : BossComponent(module)
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         if (_eotsCaster != null)
+        {
             _aoeEOTS.Draw(Arena, _eotsCaster);
+        }
         else if (_geocrushCaster != null)
+        {
             _aoeGeocrush.Draw(Arena, _geocrushCaster);
+        }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

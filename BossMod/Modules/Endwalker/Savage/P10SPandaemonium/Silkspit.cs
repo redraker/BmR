@@ -8,7 +8,9 @@ sealed class Silkspit(BossModule module) : Components.UniformStackSpread(module,
     {
         base.AddHints(slot, actor, hints);
         if (IsSpreadTarget(actor) && _pillars.AnyInRadius(actor.Position, SpreadRadius))
+        {
             hints.Add("기둥에서 벗어나세요!");
+        }
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
@@ -20,12 +22,16 @@ sealed class Silkspit(BossModule module) : Components.UniformStackSpread(module,
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID == (uint)AID.SilkspitAOE)
+        {
             Spreads.Clear();
+        }
     }
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)
     {
         if (iconID == (uint)IconID.Silkspit)
+        {
             AddSpread(actor, WorldState.FutureTime(8));
+        }
     }
 }

@@ -29,11 +29,73 @@ class Doom(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Doom, ne
 class Shackle(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Shackle, new AOEShapeRect(52.4f, 4f));
 class SummonDarkness(BossModule module) : Components.CastHint(module, (uint)AID.SummonDarkness, "부하를 소환합니다! 추가 적이 곧 등장합니다! \n결의 기술을 사용하면 부하를 영구적으로 제거할 수 있습니다.");
 
+class WordOfPain(BossModule module) : Components.CastCounter(module, (uint)AID.WordOfPain)
+{
+    private int _summons;
+    private DateTime _activation;
+
+    public override void OnCastStarted(Actor caster, ActorCastInfo spell)
+    {
+        if (spell.Action.ID == (uint)AID.SummonDarkness)
+        {
+            _activation = default;
+        }
+    }
+
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        base.OnEventCast(caster, spell);
+        switch ((AID)spell.Action.ID)
+        {
+            case AID.SummonDarkness:
+                _activation = ++_summons == 2 ? WorldState.FutureTime(6.2d) : default;
+                break;
+            case AID.Abyss when _summons >= 2:
+                _activation = WorldState.FutureTime(_summons == 2 ? 9.2d : 4.2d);
+                break;
+            case AID.WordOfPain:
+                _activation = _summons == 2 ? WorldState.FutureTime(22.3d) : default;
+                break;
+        }
+    }
+
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        if (_activation != default)
+        {
+            hints.AddPredictedDamage(Raid.WithSlot(false, true, true).Mask(), _activation);
+        }
+    }
+
+    public override void AddGlobalHints(Actor actor, GlobalHints hints)
+    {
+        if (_activation != default && _activation <= WorldState.FutureTime(3d))
+        {
+            hints.Add("Word of Pain raidwide incoming!");
+        }
+    }
+
+    public override void Update()
+    {
+        if (_activation != default && _activation.AddSeconds(1d) < WorldState.CurrentTime)
+        {
+            _activation = default;
+        }
+    }
+}
+
 class EncounterHints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"보스 체력이 90%, 65%, 40%일 때 부하 무리가 총 3번 등장합니다. \n부하의 체력을 0으로 만들어 쓰러뜨린 뒤 결의 기술을 사용하면 부하가 영구적으로 사라집니다.\n결의는 부하에게 큰 피해를 주고 보스 체력도 0.3% 감소시킵니다.\n솔로 공략: 모든 부하 무리에 결의를 사용하거나, 두 번째 무리에 격앙 후 결의를 사용하세요. 재생 효과를 유지하세요!");
+        if (Module.PrimaryActor.InCombat)
+        {
+            hints.Add("Use a Pomander of Resolution to permanently destroy the fallen corse adds.");
+        }
+        else
+        {
+            hints.Add("Corse adds spawn at 90%, 65%, and 40%. Use a Pomander of Resolution to permanently destroy them after they fall. For solo runs, use Resolution on every pack or use Lust before Resolution on the second pack. Keep regen up.");
+        }
     }
 }
 
@@ -48,11 +110,11 @@ class DD100NybethObdilordStates : StateMachineBuilder
             .ActivateOnEnter<Doom>()
             .ActivateOnEnter<Shackle>()
             .ActivateOnEnter<SummonDarkness>()
-            .DeactivateOnEnter<EncounterHints>();
+            .ActivateOnEnter<WordOfPain>();
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Contributed, Contributors = "LegendofIceman", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 208, NameID = 5356)]
+[ModuleInfo(BossModuleInfo.Maturity.Contributed, Contributors = "LegendofIceman (ported from upstream by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 208, NameID = 5356)]
 public class DD100NybethObdilord : BossModule
 {
     public DD100NybethObdilord(WorldState ws, Actor primary) : base(ws, primary, arena.Center, arena)

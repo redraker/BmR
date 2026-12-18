@@ -26,7 +26,9 @@ abstract class Voidzones(BossModule module, uint aid, uint oid) : Components.Voi
         var enemies = module.Enemies(oid);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -34,7 +36,9 @@ abstract class Voidzones(BossModule module, uint aid, uint oid) : Components.Voi
         {
             var z = enemies[i];
             if (z.EventState != 7)
+            {
                 voidzones[index++] = z;
+            }
         }
         return voidzones[..index];
     }
@@ -53,7 +57,9 @@ class Hints(BossModule module) : BossComponent(module)
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID is (uint)AID.BallOfFire or (uint)AID.BallOfIce or (uint)AID.FearItself)
+        {
             ++NumCasts;
+        }
 
         if (NumCasts >= 5)
         {
@@ -64,17 +70,25 @@ class Hints(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (NumCasts < 4)
+        {
             hints.Add($"보스를 전장 중앙에서 떨어뜨려 장판을 유도하세요. \n{Module.PrimaryActor.Name} 이(가) 불 장판 2개와 얼음 장판 2개를 사용합니다. \n네 번째 장판이 깔리면 중앙으로 이동하세요.");
+        }
         else if (NumCasts >= 4)
+        {
             hints.Add($"전장 중앙으로 이동하세요! \n{Module.PrimaryActor.Name} 이(가) 도넛형 장판을 곧 사용합니다!");
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         if (NumCasts < 4)
+        {
             hints.AddForbiddenZone(new SDCircle(FearCastSource, 11f), WorldState.FutureTime(10d));
+        }
         else
+        {
             hints.AddForbiddenZone(new SDInvertedCircle(FearCastSource, 5f), WorldState.FutureTime(10d));
+        }
     }
 }
 
@@ -91,7 +105,7 @@ class DD30NingishzidaStates : StateMachineBuilder
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Contributed, Contributors = "LegendofIceman", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 176, NameID = 5012)]
+[ModuleInfo(BossModuleInfo.Maturity.Contributed, Contributors = "LegendofIceman (ported from upstream by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 176, NameID = 5012)]
 public class DD30Ningishzida(WorldState ws, Actor primary) : BossModule(ws, primary, arena.Center, arena)
 {
     private static readonly WPos[] vertices = [new(-292.06f, -260.52f), new(-291.70f, -259.98f), new(-283f, -253.77f), new(-278.9f, -248.62f), new(-276.9f, -243.92f),

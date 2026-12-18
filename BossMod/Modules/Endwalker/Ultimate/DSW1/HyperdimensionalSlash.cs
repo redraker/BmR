@@ -16,9 +16,14 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
     {
         _tears.Clear();
         foreach (var tear in Module.Enemies((uint)OID.AetherialTear))
+        {
             _tears.Add((tear.Position, null));
+        }
+
         foreach (var target in Raid.WithSlot(true, true, true).IncludedInMask(_laserTargets).Actors())
+        {
             _tears.Add((TearPosition(target), target));
+        }
 
         _riskyTears.Reset();
         for (var i = 0; i < _tears.Count; ++i)
@@ -41,7 +46,9 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_laserTargets.None())
+        {
             return;
+        }
 
         var tearIndex = _tears.FindIndex(t => t.Source == actor);
         hints.Add(tearIndex >= 0 ? "다음: 레이저" : "다음: 부채꼴", false);
@@ -49,9 +56,14 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
         {
             // make sure actor's tear placement is good
             if (_riskyTears[tearIndex])
+            {
                 hints.Add("다른 눈물에서 멀어지도록 유도하세요!");
+            }
+
             if (actor.Position.InCircle(_tears[tearIndex].Pos, _linkRadius))
+            {
                 hints.Add("중앙에 더 가까이 머무르세요!");
+            }
         }
 
         // make sure actor is not clipped by any lasers
@@ -69,28 +81,41 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
         // make sure actor is either not hit by cone (if is target of a laser) or is hit by a cone (otherwise)
         var hitByCone = _aoeCone.Check(actor.Position, Arena.Center, _coneDir);
         if (tearIndex >= 0 && hitByCone)
+        {
             hints.Add("부채꼴 장판에서 벗어나세요!");
+        }
         else if (tearIndex < 0 && !hitByCone)
+        {
             hints.Add("다른 플레이어와 쉐어하세요!");
+        }
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         if (_laserTargets.None())
+        {
             return;
+        }
 
         foreach (var t in Raid.WithSlot(false, true, true).IncludedInMask(_laserTargets).Actors())
+        {
             _aoeLaser.Draw(Arena, Arena.Center, Angle.FromDirection(t.Position - Arena.Center));
+        }
+
         _aoeCone.Draw(Arena, Arena.Center, _coneDir);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         for (var i = 0; i < _tears.Count; ++i)
+        {
             Arena.ZoneCircleOutline(_tears[i].Pos, _linkRadius, _riskyTears[i] ? default : Colors.Safe);
+        }
 
         if (_laserTargets[pcSlot])
+        {
             Arena.AddLine(Arena.Center, TearPosition(pc));
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
