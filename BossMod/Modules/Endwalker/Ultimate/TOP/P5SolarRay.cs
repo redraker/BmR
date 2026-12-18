@@ -16,7 +16,7 @@ sealed class P5SolarRay(BossModule module) : Components.GenericBaitAway(module, 
                 ref var b = ref baits[i];
                 if (b.Source.TargetID == b.Target.InstanceID)
                 {
-                    hints.Add(b.Source.TargetID != actor.InstanceID ? "Taunt!" : "Pass aggro!");
+                    hints.Add(b.Source.TargetID != actor.InstanceID ? "도발하세요!" : "적개심을 넘기세요!");
                     break;
                 }
             }
@@ -30,7 +30,9 @@ sealed class P5SolarRay(BossModule module) : Components.GenericBaitAway(module, 
         {
             var target = WorldState.Actors.Find(spell.TargetID);
             if (target != null)
+            {
                 CurrentBaits.Add(new(caster, target, _shape));
+            }
         }
     }
 
@@ -40,7 +42,9 @@ sealed class P5SolarRay(BossModule module) : Components.GenericBaitAway(module, 
         {
             CurrentBaits.Clear();
             if (++NumCasts < 2 && WorldState.Actors.Find(caster.TargetID) is var target && target != null)
+            {
                 CurrentBaits.Add(new(caster, target, _shape));
+            }
         }
     }
 }

@@ -9,7 +9,9 @@ sealed class AzdajasShadow(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (CurMechanic != Mechanic.Unknown)
+        {
             hints.Add($"Next mechanic: {(CurMechanic == Mechanic.CircleStack ? "out -> stack" : "in -> spread")}");
+        }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -21,7 +23,9 @@ sealed class AzdajasShadow(BossModule module) : BossComponent(module)
             _ => Mechanic.Unknown
         };
         if (mechanic != Mechanic.Unknown)
+        {
             CurMechanic = mechanic;
+        }
     }
 }
 
@@ -36,7 +40,9 @@ sealed class FlamesOfEventide(BossModule module) : Components.GenericBaitAway(mo
         CurrentBaits.Clear();
         var target = WorldState.Actors.Find(Module.PrimaryActor.TargetID);
         if (target != null)
+        {
             CurrentBaits.Add(new(Module.PrimaryActor, target, _shape));
+        }
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -44,7 +50,10 @@ sealed class FlamesOfEventide(BossModule module) : Components.GenericBaitAway(mo
         if (Module.PrimaryActor.TargetID == actor.InstanceID)
         {
             if (_playerStacks[slot] >= 2)
-                hints.Add("Pass aggro!");
+            {
+                hints.Add("적개심을 넘기세요!");
+            }
+
             var boss = Module.PrimaryActor.Position;
             var dir = Angle.FromDirection(actor.Position - boss);
             var party = Raid.WithoutSlot(false, true, true);
@@ -53,7 +62,7 @@ sealed class FlamesOfEventide(BossModule module) : Components.GenericBaitAway(mo
                 var p = party[i];
                 if (p != actor && _shape.Check(p.Position, boss, dir))
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("파티에서 멀리 떨어지세요!");
                     break;
                 }
             }
@@ -61,9 +70,14 @@ sealed class FlamesOfEventide(BossModule module) : Components.GenericBaitAway(mo
         else if (CurrentBaits.Count > 0)
         {
             if (IsClippedBy(actor, ref CurrentBaits.Ref(0)))
-                hints.Add("GTFO from tank!");
+            {
+                hints.Add("탱커에게서 떨어지세요!");
+            }
+
             if (_playerStacks[slot] < 2 && actor.Role == Role.Tank && Raid.FindSlot(Module.PrimaryActor.TargetID) is var tankSlot && tankSlot >= 0 && _playerStacks[tankSlot] >= 2)
-                hints.Add("Taunt!");
+            {
+                hints.Add("도발하세요!");
+            }
         }
     }
 
@@ -73,7 +87,9 @@ sealed class FlamesOfEventide(BossModule module) : Components.GenericBaitAway(mo
         {
             _playerStacks[slot] = status.Extra;
             if (status.Extra >= 2)
+            {
                 ForbiddenPlayers.Set(slot);
+            }
         }
     }
 

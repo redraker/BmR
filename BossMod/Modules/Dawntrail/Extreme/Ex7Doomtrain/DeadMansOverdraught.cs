@@ -9,7 +9,7 @@ sealed class DeadMansOverdraught(BossModule module) : Components.GenericStackSpr
     {
         if (partnerStack is bool stack)
         {
-            hints.Add($"Stored: {(stack ? "Partner stack" : "Spread")}");
+            hints.Add($"저장된 기믹: {(stack ? "파트너 쉐어" : "산개")}");
         }
     }
 

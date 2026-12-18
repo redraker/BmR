@@ -15,7 +15,9 @@ sealed class DebuffTracker(BossModule module) : BossComponent(module)
         {
             var slot = Raid.FindSlot(actor.InstanceID);
             if (slot == -1)
+            {
                 return;
+            }
 
             if (status.ID is (uint)SID.Watersnaking or (uint)SID.XtremeWatersnaking)
             {
@@ -34,7 +36,9 @@ sealed class DebuffTracker(BossModule module) : BossComponent(module)
         {
             var slot = Raid.FindSlot(actor.InstanceID);
             if (slot == -1)
+            {
                 return;
+            }
 
             if (status.ID is (uint)SID.Watersnaking or (uint)SID.XtremeWatersnaking)
             {
@@ -51,11 +55,11 @@ sealed class DebuffTracker(BossModule module) : BossComponent(module)
     {
         if (FirePlayers[slot])
         {
-            hints.Add("Fire debuff", false);
+            hints.Add("불 디버프", false);
         }
         else if (WaterPlayers[slot])
         {
-            hints.Add("Water debuff", false);
+            hints.Add("물 디버프", false);
         }
     }
 
@@ -65,14 +69,18 @@ sealed class DebuffTracker(BossModule module) : BossComponent(module)
     private Actor[] GetActors(BitMask mask)
     {
         if (mask.None())
+        {
             return [];
+        }
 
         var party = Raid.WithSlot(false, true, true);
         var len = 0;
         for (var i = 0; i < party.Length; ++i)
         {
             if (mask[party[i].Item1])
+            {
                 ++len;
+            }
         }
 
         var actors = new Actor[len];
@@ -80,7 +88,10 @@ sealed class DebuffTracker(BossModule module) : BossComponent(module)
         for (var i = 0; i < party.Length && index < len; ++i)
         {
             if (!mask[party[i].Item1])
+            {
                 continue;
+            }
+
             actors[index++] = party[i].Item2;
         }
 

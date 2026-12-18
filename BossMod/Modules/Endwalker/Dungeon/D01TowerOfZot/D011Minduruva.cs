@@ -3,7 +3,7 @@ namespace BossMod.Endwalker.Dungeon.D01TowerOfZot.D011Minduruva;
 public enum OID : uint
 {
     Minduruva = 0x33EE, // R=2.04
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -72,7 +72,7 @@ sealed class Dhrupad(BossModule module) : BossComponent(module)
     {
         if (active)
         {
-            hints.Add("3 single target hits + DoTs");
+            hints.Add("단일 대상 공격 3회 + 지속 피해");
         }
     }
 }

@@ -2,10 +2,10 @@
 
 public enum OID : uint
 {
-    MedusaPiece = 0x4CF9,
+    MedusaPiece = 0x4CF9, // R=1.800
     LamiaPiece = 0x4CFA, // R1.400, x0 (spawn during fight)
     CyclopsPiece = 0x4CFB, // R2.800, x0 (spawn during fight)
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -194,7 +194,7 @@ sealed class PetrifyingRegardBait(BossModule module) : Components.BaitAwayIcon(m
             return;
         }
 
-        hints.Add("Avoid hitting LamiaPieces with the bait, while hitting the CyclopsPieces");
+        hints.Add("유도 공격으로 라미아 조각은 피하고 사이클롭스 조각을 맞히세요");
     }
 }
 

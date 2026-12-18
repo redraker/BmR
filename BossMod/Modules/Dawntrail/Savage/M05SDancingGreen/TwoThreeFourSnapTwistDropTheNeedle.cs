@@ -125,7 +125,7 @@ sealed class FlipToABSide(BossModule module) : Components.GenericBaitStack(modul
     {
         if (Source != null && CurrentBaits.Count == 0)
         {
-            hints.Add($"Stored: {(_lightparty ? "Light party" : "Role")} stack");
+            hints.Add($"저장된 쉐어: {(_lightparty ? "4인 파티" : "역할별")}");
         }
     }
 

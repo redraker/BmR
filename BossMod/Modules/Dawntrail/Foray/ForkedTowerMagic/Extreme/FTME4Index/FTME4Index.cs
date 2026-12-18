@@ -159,7 +159,7 @@ sealed class AllKnowingFlames(BossModule module) : Components.GenericAOEs(module
             ref readonly var aoe = ref aoes[i];
             if (aoe.Risky && aoe.Check(actor.Position))
             {
-                hints.Add($"Move {(_spreading[slot] ? "into" : "out of")} spread cone!");
+                hints.Add($"산개 원뿔 {(_spreading[slot] ? "안으로" : "밖으로")} 이동하세요!");
                 return;
             }
         }
@@ -374,7 +374,7 @@ sealed class SealedImplements(BossModule module) : Components.GenericAOEs(module
 #if DEBUG
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"SealedNumCast[{NumCasts}] SealedVisual[{VisualCasts}]");
+        hints.Add($"봉인 시전 횟수[{NumCasts}] 봉인 시각 효과[{VisualCasts}]");
     }
 #endif
 }

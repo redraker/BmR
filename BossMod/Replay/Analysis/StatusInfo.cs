@@ -1,6 +1,6 @@
 ﻿using Dalamud.Bindings.ImGui;
 
-namespace BossMod.ReplayAnalysis;
+namespace BossMod.Replays.Analysis;
 
 sealed class StatusInfo : CommonEnumInfo
 {
@@ -33,7 +33,7 @@ sealed class StatusInfo : CommonEnumInfo
                 }
                 foreach (var status in replay.EncounterStatuses(enc))
                 {
-                    if (ReplayVisualization.OpList.BoringSIDs.Contains(status.ID) ||
+                    if (Replays.Visualization.OpList.BoringSIDs.Contains(status.ID) ||
                         status.Source?.Type is ActorType.Player or ActorType.Pet or ActorType.Chocobo or ActorType.Buddy ||
                         status.Target.Type is ActorType.Pet or ActorType.Chocobo)
                     {
@@ -74,21 +74,23 @@ sealed class StatusInfo : CommonEnumInfo
 
     public void DrawContextMenu()
     {
-        if (ImGui.MenuItem("Generate enum for boss module"))
+        if (ImGui.MenuItem("보스 모듈 열거형 생성"))
         {
             ImGui.SetClipboardText(EnumText("SID", EnumMembers(false)));
         }
 
-        if (ImGui.MenuItem("Generate merged enum for boss module (keeps existing values)"))
+        if (ImGui.MenuItem("보스 모듈 통합 열거형 생성 (기존 값 유지)"))
         {
             ImGui.SetClipboardText(EnumText("SID", EnumMembers(false), _sidType, SeenValues(_data.Keys)));
         }
 
-        if (ImGui.MenuItem("Generate missing enum values for boss module"))
+        if (ImGui.MenuItem("보스 모듈에 누락된 열거형 값 생성"))
         {
             ImGui.SetClipboardText(MemberLinesText(EnumMembers(true)));
         }
     }
+
+    public List<string> MissingEnumMembers() => EnumMembers(true);
 
     private List<string> EnumMembers(bool missingOnly)
     {

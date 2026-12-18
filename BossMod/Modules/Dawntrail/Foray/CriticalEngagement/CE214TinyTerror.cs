@@ -2,8 +2,8 @@
 
 public enum OID : uint
 {
-    TinyMage = 0x4C6D,
-    Helper = 0x233C,
+    TinyMage = 0x4C6D, // R2.500, x1
+    Helper = 0x233C, // R0.500, x24, Helper type
     TinyMageHelper = 0x4D55, // R1.000, x1
     TinyApprentice = 0x4C6E, // R1.000, x0 (spawn during fight)
     ArcaneSphereSmall = 0x4C74, // R1.000, x0 (spawn during fight)
@@ -288,7 +288,9 @@ sealed class Comet(BossModule module) : BossComponent(module)
         {
             var sphere = arcaneSpheres[i];
             if (best == null || sphere.mages > best.mages)
+            {
                 best = sphere;
+            }
         }
         return best;
     }
@@ -314,7 +316,7 @@ sealed class Comet(BossModule module) : BossComponent(module)
             return;
         }
 
-        hints.Add("Attack the arcane sphere with the green circle around it!", false);
+        hints.Add("주변에 초록색 원이 있는 비전 구체를 공격하세요!", false);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -451,7 +453,7 @@ sealed class FlareHolyMerge(BossModule module) : BossComponent(module)
 
             if (combination.IsFlare && flareShape.Check(actor.Position, combination.Origin, default))
             {
-                hints.Add("GTFO from aoe!");
+                hints.Add("장판에서 벗어나세요!");
             }
 
             if (!combination.IsFlare)
@@ -459,7 +461,7 @@ sealed class FlareHolyMerge(BossModule module) : BossComponent(module)
                 var endPoint = Components.GenericKnockback.AwayFromSource(actor.Position, combination.Origin, holyKnockBackDistance);
                 if (!Arena.InBounds(endPoint))
                 {
-                    hints.Add("About to be knocked into wall!");
+                    hints.Add("벽 쪽으로 넉백됩니다!");
                 }
             }
         }
@@ -611,7 +613,7 @@ sealed class SphereGrowable(BossModule module) : BossComponent(module)
 
         if (orb.OID == (uint)OID.FlareSphereGrow && flareShape.Check(actor.Position, target.Position, default))
         {
-            hints.Add("GTFO from aoe!");
+            hints.Add("장판에서 벗어나세요!");
         }
 
         if (orb.OID == (uint)OID.HolySphereGrow)
@@ -619,7 +621,7 @@ sealed class SphereGrowable(BossModule module) : BossComponent(module)
             var endPoint = Components.GenericKnockback.AwayFromSource(actor.Position, target.Position, holyKnockBackDistance);
             if (!Arena.InBounds(endPoint))
             {
-                hints.Add("About to be knocked into wall!");
+                hints.Add("벽 쪽으로 넉백됩니다!");
             }
         }
     }

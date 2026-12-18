@@ -67,7 +67,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (iceSpikesActive)
         {
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all physical damage!");
+            hints.Add($"{Module.PrimaryActor.Name}이(가) 모든 물리 피해를 반사합니다!");
         }
     }
 
@@ -75,7 +75,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isDoomed)
         {
-            hints.Add("You were doomed! Cleanse it with Exuviation or finish the act fast.");
+            hints.Add("죽음의 선고에 걸렸습니다! 정화의 비약으로 해제하거나 빠르게 단계를 끝내세요.");
         }
     }
 }

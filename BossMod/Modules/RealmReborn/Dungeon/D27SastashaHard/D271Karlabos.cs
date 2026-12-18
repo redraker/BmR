@@ -2,8 +2,8 @@ namespace BossMod.RealmReborn.Dungeon.D27SastashaHard.D271Karlabos;
 
 public enum OID : uint
 {
-    Boss = 0xCBA,
-    Tail = 0xD08
+    Boss = 0xCBA, // R=4.000
+    Tail = 0xD08 // R=0.500
 }
 
 public enum AID : uint
@@ -51,7 +51,7 @@ class MarkOfDeath(BossModule module) : Components.SingleTargetInstant(module, (u
         // Tanks should pass the stun to a DPS so they can stun TailScrew later
         if (_marked[slot] && actor.Role == Role.Tank)
         {
-            hints.Add("Run through a DPS!");
+            hints.Add("딜러 한 명을 관통해 달리세요!");
         }
     }
 }

@@ -6,8 +6,8 @@ public enum OID : uint
     Sanduruva = 0x33F2, // R=2.5
     Minduruva = 0x33F3, // R=2.04
     BerserkerSphere = 0x33F0, // R=1.5-2.5
-    Helper2 = 0x3610,
-    Helper = 0x233C
+    Helper2 = 0x3610, // R=0.500
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -85,7 +85,7 @@ sealed class Dhrupad(BossModule module) : BossComponent(module)
     {
         if (active)
         {
-            hints.Add("3 single target hits + DoTs");
+            hints.Add("단일 대상 공격 3회 + 지속 피해");
         }
     }
 }
@@ -118,7 +118,9 @@ sealed class SphereShatter(BossModule module) : Components.GenericAOEs(module)
     public override void OnActorCreated(Actor actor)
     {
         if (actor.OID == (uint)OID.BerserkerSphere)
+        {
             _aoes.Add(new(circle, actor.Position.Quantized(), default, WorldState.FutureTime(7.3d)));
+        }
     }
 
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)

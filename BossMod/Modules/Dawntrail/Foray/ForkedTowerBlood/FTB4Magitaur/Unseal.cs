@@ -22,7 +22,9 @@ sealed class Unseal(BossModule module) : Components.GenericAOEs(module)
         targets.Clear();
         var squareActors = _squareActors;
         for (var j = 0; j < 3; ++j)
+        {
             squareActors[j].Clear();
+        }
 
         var primaryPos = Module.PrimaryActor.Position;
 
@@ -77,7 +79,9 @@ sealed class Unseal(BossModule module) : Components.GenericAOEs(module)
                     var distSelIdx = distances[selIdx].distSq;
                     var isBetter = close ? distJSq < distSelIdx : distJSq > distSelIdx;
                     if (isBetter)
+                    {
                         selIdx = k;
+                    }
                 }
 
                 if (selIdx != j)
@@ -130,7 +134,7 @@ sealed class Unseal(BossModule module) : Components.GenericAOEs(module)
         if (isClose is bool close)
         {
             var target = close ? "closest" : "farthest";
-            hints.Add($"Targets two {target} players per square!");
+            hints.Add($"각 칸에서 {target} 역할 플레이어 두 명을 대상으로 삼습니다!");
         }
     }
 
@@ -190,7 +194,9 @@ sealed class Unseal(BossModule module) : Components.GenericAOEs(module)
 
             var countS = squareActors.Count;
             if (countS < 2)
+            {
                 return;
+            }
 
             var targetsOnSquare = _targetsOnSquareBuffer;
             targetsOnSquare.Clear();
@@ -214,7 +220,9 @@ sealed class Unseal(BossModule module) : Components.GenericAOEs(module)
                     var distSelIdx = distances[selIdx].distSq;
                     var isBetter = close ? distJSq < distSelIdx : distJSq > distSelIdx;
                     if (isBetter)
+                    {
                         selIdx = j;
+                    }
                 }
 
                 if (selIdx != i)
@@ -241,7 +249,7 @@ sealed class Unseal(BossModule module) : Components.GenericAOEs(module)
                 }
             }
 
-            hints.Add(close ? "Bait close!" : "Bait far!", !isTarget && anyNonTank);
+            hints.Add(close ? "가까이 장판을 유도하세요!" : "멀리 장판을 유도하세요!", !isTarget && anyNonTank);
         }
         else
         {
@@ -250,7 +258,7 @@ sealed class Unseal(BossModule module) : Components.GenericAOEs(module)
             {
                 if (targets[i] == actor)
                 {
-                    hints.Add(close ? "Stay away!" : "Go close!");
+                    hints.Add(close ? "떨어지세요!" : "가까이 이동하세요!");
                 }
             }
         }

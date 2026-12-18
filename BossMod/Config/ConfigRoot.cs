@@ -135,20 +135,22 @@ public sealed class ConfigRoot
     {
         List<string> result = [];
         if (!ResolveField(args, result, out var selectedNode, out var selectedField))
+        {
             return result;
+        }
 
         try
         {
             if (args.Length == 2)
             {
-                result.Add(selectedField.Getter(selectedNode)?.ToString() ?? $"Failed to get value of '{selectedField.Name}'");
+                result.Add(selectedField.Getter(selectedNode)?.ToString() ?? $"'{selectedField.Name}' 값을 가져오지 못했습니다.");
             }
             else
             {
                 var value = FromConsoleString(args[2], selectedField.FieldType);
                 if (value == null)
                 {
-                    result.Add($"Failed to convert '{args[2]}' to {selectedField.FieldType}");
+                    result.Add($"'{args[2]}' 값을 {selectedField.FieldType} 형식으로 변환하지 못했습니다.");
                 }
                 else
                 {
@@ -156,11 +158,16 @@ public sealed class ConfigRoot
                     lock (_transient)
                     {
                         if (_transient.Remove((selectedNode, selectedField)))
+                        {
                             ++_transientVersion;
+                        }
+
                         selectedField.Setter(selectedNode, value);
                     }
                     if (save)
+                    {
                         selectedNode.Modified.Fire();
+                    }
                 }
             }
         }
@@ -168,7 +175,7 @@ public sealed class ConfigRoot
         {
             result.Add(args.Length == 2
                 ? $"Failed to get value of {selectedNode.GetType().Name}.{selectedField.Name}: {e}"
-                : $"Failed to set {selectedNode.GetType().Name}.{selectedField.Name} to {args[2]}: {e}");
+                : $"{selectedNode.GetType().Name}.{selectedField.Name}을(를) {args[2]}(으)로 설정하지 못했습니다: {e}");
         }
         return result;
     }
@@ -179,11 +186,13 @@ public sealed class ConfigRoot
     {
         List<string> result = [];
         if (!ResolveField(args, result, out var selectedNode, out var selectedField))
+        {
             return result;
+        }
 
         if (args.Length < 3)
         {
-            result.Add($"Missing value for {selectedNode.GetType().Name}.{selectedField.Name}");
+            result.Add($"{selectedNode.GetType().Name}.{selectedField.Name}의 값이 없습니다.");
             return result;
         }
 
@@ -192,7 +201,7 @@ public sealed class ConfigRoot
             var value = FromConsoleString(args[2], selectedField.FieldType);
             if (value == null)
             {
-                result.Add($"Failed to convert '{args[2]}' to {selectedField.FieldType}");
+                result.Add($"'{args[2]}' 값을 {selectedField.FieldType} 형식으로 변환하지 못했습니다.");
                 return result;
             }
 
@@ -209,7 +218,7 @@ public sealed class ConfigRoot
         }
         catch (Exception e)
         {
-            result.Add($"Failed to set {selectedNode.GetType().Name}.{selectedField.Name} to {args[2]}: {e}");
+            result.Add($"{selectedNode.GetType().Name}.{selectedField.Name}을(를) {args[2]}(으)로 설정하지 못했습니다: {e}");
         }
         return result;
     }
@@ -222,7 +231,9 @@ public sealed class ConfigRoot
         lock (_transient)
         {
             if (_transient.Count == 0)
+            {
                 return 0;
+            }
 
             ++_transientVersion;
             foreach (var ((node, field), entry) in _transient)
@@ -238,7 +249,10 @@ public sealed class ConfigRoot
             _transient.Clear();
         }
         foreach (var node in modified)
+        {
             node.Modified.Fire();
+        }
+
         return restored;
     }
 
@@ -283,7 +297,10 @@ public sealed class ConfigRoot
             result.Add("Usage: /bmr cfg <config-type> <field> <value>");
             result.Add("Both config-type and field can be shortened. Valid config-types:");
             foreach (var type in _nodes.Keys)
+            {
                 result.Add($"- {type.Name}");
+            }
+
             return false;
         }
 
@@ -292,7 +309,10 @@ public sealed class ConfigRoot
         {
             var arg = args[0];
             if (!type.Name.Contains(arg, StringComparison.CurrentCultureIgnoreCase))
+            {
                 continue;
+            }
+
             if (type.Name.Length == arg.Length)
             {
                 matchingNodes.Clear();
@@ -304,16 +324,22 @@ public sealed class ConfigRoot
 
         if (matchingNodes.Count == 0)
         {
-            result.Add("Config type not found. Valid types:");
+            result.Add("설정 유형을 찾지 못했습니다. 사용할 수 있는 유형:");
             foreach (var type in _nodes.Keys)
+            {
                 result.Add($"- {type.Name}");
+            }
+
             return false;
         }
         if (matchingNodes.Count > 1)
         {
-            result.Add("Ambiguous config type, pass longer pattern. Matches:");
+            result.Add("설정 유형이 모호합니다. 더 긴 이름을 입력하세요. 일치 항목:");
             foreach (var node in matchingNodes)
+            {
                 result.Add($"- {node.GetType().Name}");
+            }
+
             return false;
         }
 
@@ -324,7 +350,10 @@ public sealed class ConfigRoot
             result.Add("Usage: /bmr cfg <config-type> <field> <value>");
             result.Add($"Valid fields for {selectedNode.GetType().Name}:");
             foreach (var field in fields)
+            {
                 result.Add($"- {field.Name}");
+            }
+
             return false;
         }
 
@@ -333,7 +362,10 @@ public sealed class ConfigRoot
         {
             var arg = args[1];
             if (!field.Name.Contains(arg, StringComparison.CurrentCultureIgnoreCase))
+            {
                 continue;
+            }
+
             if (field.Name.Length == arg.Length)
             {
                 matchingFields.Clear();
@@ -345,16 +377,22 @@ public sealed class ConfigRoot
 
         if (matchingFields.Count == 0)
         {
-            result.Add($"Field not found {args[1]}, Valid fields:");
+            result.Add($"필드 {args[1]}을(를) 찾지 못했습니다. 사용할 수 있는 필드:");
             foreach (var field in fields)
+            {
                 result.Add($"- {field.Name}");
+            }
+
             return false;
         }
         if (matchingFields.Count > 1)
         {
-            result.Add("Ambiguous field name, pass longer pattern. Matches:");
+            result.Add("필드 이름이 모호합니다. 더 긴 이름을 입력하세요. 일치 항목:");
             foreach (var field in matchingFields)
+            {
                 result.Add($"- {field.Name}");
+            }
+
             return false;
         }
 
@@ -369,3 +407,4 @@ public sealed class ConfigRoot
         : GeneratedEnumMetadata.IsRegistered(type) ? GeneratedEnumMetadata.Parse(type, str)
         : null;
 }
+

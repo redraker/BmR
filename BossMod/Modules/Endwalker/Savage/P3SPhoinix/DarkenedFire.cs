@@ -13,20 +13,25 @@ sealed class DarkenedFire(BossModule module) : BossComponent(module)
         var numInRange = 0;
         foreach (var player in Raid.WithoutSlot(false, true, true))
         {
-            if (!(CanBothBeTargets(player, actor)))
+            if (!CanBothBeTargets(player, actor))
+            {
                 continue;
+            }
+
             haveTooClose |= player.Position.InCircle(actor.Position, _minRange);
             if (player.Position.InCircle(actor.Position, _maxRange))
+            {
                 ++numInRange;
+            }
         }
 
         if (haveTooClose)
         {
-            hints.Add("Too close to other players!");
+            hints.Add("다른 플레이어와 너무 가깝습니다!");
         }
         else if (numInRange < 2)
         {
-            hints.Add("Too far from other players!");
+            hints.Add("다른 플레이어와 너무 멉니다!");
         }
     }
 

@@ -2,7 +2,7 @@
 using Lumina.Excel.Sheets;
 using System.Globalization;
 
-namespace BossMod.ReplayAnalysis;
+namespace BossMod.Replays.Analysis;
 
 sealed class ParticipantInfo : CommonEnumInfo
 {
@@ -142,17 +142,17 @@ sealed class ParticipantInfo : CommonEnumInfo
 
     public void DrawContextMenu()
     {
-        if (ImGui.MenuItem("Generate enum for boss module"))
+        if (ImGui.MenuItem("보스 모듈 열거형 생성"))
         {
             ImGui.SetClipboardText(EnumText("OID", EnumMembers(false), hexValues: true));
         }
 
-        if (ImGui.MenuItem("Generate merged enum for boss module (keeps existing values)"))
+        if (ImGui.MenuItem("보스 모듈 통합 열거형 생성 (기존 값 유지)"))
         {
             ImGui.SetClipboardText(EnumText("OID", EnumMembers(false), _oidType, SeenValues(_data.Keys), true));
         }
 
-        if (ImGui.MenuItem("Generate missing enum values for boss module"))
+        if (ImGui.MenuItem("보스 모듈에 누락된 열거형 값 생성"))
         {
             ImGui.SetClipboardText(MemberLinesText(EnumMembers(true)));
         }
@@ -183,11 +183,11 @@ sealed class ParticipantInfo : CommonEnumInfo
 
     private void DrawSubContextMenu(uint oid, ParticipantData data)
     {
-        if (ImGui.MenuItem("Generate module stub (trivial states)"))
+        if (ImGui.MenuItem("모듈 뼈대 생성 (단순 상태)"))
         {
             ImGui.SetClipboardText(AddBossModuleStub(new(), oid, data, false).ToString());
         }
-        if (ImGui.MenuItem("Generate module stub (with state machine)"))
+        if (ImGui.MenuItem("모듈 뼈대 생성 (상태 머신 포함)"))
         {
             ImGui.SetClipboardText(AddBossModuleStub(new(), oid, data, true).ToString());
         }
@@ -219,6 +219,8 @@ sealed class ParticipantInfo : CommonEnumInfo
         };
         return (enumName, $"0x{oid:X}, // R{RadiusString(data)}, x{spawnStr}{typeStr}");
     }
+
+    public List<string> MissingEnumMembers() => EnumMembers(true);
 
     private List<string> EnumMembers(bool missingOnly)
     {
@@ -265,7 +267,7 @@ sealed class ParticipantInfo : CommonEnumInfo
 
     private bool IsBoss(uint oid) => _bossOID != 0 && oid == _bossOID;
 
-    private bool IsHelper(uint oid, ParticipantData data) => _oidType?.GeneratedEnumName(oid) == "Helper" || (data.Types.Count != 0 && data.Types.TrueForAll(static t => t == ActorType.Helper));
+    private bool IsHelper(uint oid, ParticipantData data) => _oidType?.GeneratedEnumName(oid) == "Helper" || data.Types.Count != 0 && data.Types.TrueForAll(static t => t == ActorType.Helper);
 
     private StringBuilder AddBossModuleStub(StringBuilder sb, uint oid, ParticipantData data, bool withStates)
     {

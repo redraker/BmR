@@ -2,10 +2,10 @@
 
 public enum OID : uint
 {
-    IceDragonPiece = 0x4CC0,
+    IceDragonPiece = 0x4CC0, // R=7.000
     IceSprite = 0x4CC1, // R1.200, x0 (spawn during fight)
     IcePuddle = 0x1E972A, // R0.500, x0 (spawn during fight), EventObj type
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -115,7 +115,9 @@ sealed class IcePuddles(BossModule module) : Components.Voidzone(module, 9.0f, G
         foreach (var source in Sources(Module))
         {
             if (ArenaProjectionLayerParticipantApplies(source, ArenaProjectionLayer, RestrictToArenaProjectionLayer))
+            {
                 aoes.Add(new(Shape, source.Position, source.Rotation, color: affectedPlayers[slot] ? Colors.Danger : Colors.AOE, arenaProjectionLayer: ArenaProjectionLayer, restrictToArenaProjectionLayer: RestrictToArenaProjectionLayer));
+            }
         }
         return CollectionsMarshal.AsSpan(aoes);
     }
@@ -125,7 +127,9 @@ sealed class IcePuddles(BossModule module) : Components.Voidzone(module, 9.0f, G
         var enemies = module.Enemies((uint)OID.IcePuddle);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -133,7 +137,9 @@ sealed class IcePuddles(BossModule module) : Components.Voidzone(module, 9.0f, G
         {
             var z = enemies[i];
             if (z.EventState != 7)
+            {
                 voidzones[index++] = z;
+            }
         }
         return voidzones[..index];
     }
@@ -233,7 +239,7 @@ sealed class Cauterize(BossModule module) : BossComponent(module)
             ref var aoe = ref incomingAOEs[i];
             if (!aoe.IsKnockback && i == 0 && rect.Check(actor.Position, aoe.Origin, aoe.Rotation))
             {
-                hints.Add("GTFO from aoe!");
+                hints.Add("장판에서 벗어나세요!");
             }
 
             if (aoe.IsKnockback)
@@ -241,7 +247,7 @@ sealed class Cauterize(BossModule module) : BossComponent(module)
                 var endPoint = Components.GenericKnockback.AwayFromSource(actor.Position, aoe.Origin, knockbackDistance);
                 if (!Arena.InBounds(endPoint))
                 {
-                    hints.Add("About to be knocked into wall!");
+                    hints.Add("넉백으로 벽에 부딪힙니다!");
                 }
             }
         }

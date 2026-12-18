@@ -144,7 +144,7 @@ sealed class SunderingSpellblade(BossModule module) : Components.GenericAOEs(mod
         WPos pos4 = new(14.615f, -632.685f);
         WPos pos5 = new(19.812f, -635.685f);
         hints.Add($"{(pos1 - pos2).ToAngle().Deg} | {(pos2 - pos3).ToAngle().Deg} | {(pos3 - pos4).ToAngle().Deg} | {(pos4 - pos5).ToAngle().Deg}");
-        hints.Add($"Exacasts[{NumCasts}]");
+        hints.Add($"엑사플레어 시전[{NumCasts}]");
     }
     */
 }

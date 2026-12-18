@@ -181,7 +181,10 @@ class DivineCall(BossModule module) : Components.StatusDrivenForcedMarch(module,
     public override bool DestinationUnsafe(int slot, Actor actor, WPos pos)
     {
         if (_aoe.Casters.Count != 0 && _aoe.Casters[0].Check(pos))
+        {
             return true;
+        }
+
         var count = _lit.AOEs.Count;
         var aoes = CollectionsMarshal.AsSpan(_lit.AOEs);
         for (var i = 0; i < count; ++i)
@@ -200,16 +203,16 @@ class DivineCall(BossModule module) : Components.StatusDrivenForcedMarch(module,
         switch (Module.PrimaryActor.CastInfo?.Action.ID)
         {
             case (uint)AID.DivineCall1:
-                hints.Add("Apply backwards march debuff");
+                hints.Add("후진 행진 디버프를 받으세요");
                 break;
             case (uint)AID.DivineCall2:
-                hints.Add("Apply right march debuff");
+                hints.Add("우측 행진 디버프를 받으세요");
                 break;
             case (uint)AID.DivineCall3:
-                hints.Add("Apply fowards march debuff");
+                hints.Add("전진 행진 디버프를 받으세요");
                 break;
             case (uint)AID.DivineCall4:
-                hints.Add("Apply left march debuff");
+                hints.Add("좌측 행진 디버프를 받으세요");
                 break;
         }
     }
@@ -229,7 +232,7 @@ class DivineCall(BossModule module) : Components.StatusDrivenForcedMarch(module,
         }
         else if (_lit.AOEs.Count != 0)
         {
-            hints.Add("Aim into AOEs!", DestinationUnsafe(slot, actor, movements[count - 1].to));
+            hints.Add("장판 안쪽으로 유도하세요!", DestinationUnsafe(slot, actor, movements[count - 1].to));
         }
     }
 }

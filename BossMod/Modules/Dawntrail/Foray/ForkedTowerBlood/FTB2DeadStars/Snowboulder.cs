@@ -103,7 +103,7 @@ sealed class Snowboulder(BossModule module) : Components.GenericAOEs(module)
                     break;
                 }
             }
-            hints.Add("Share damage inside wild charge!", risky);
+            hints.Add("돌진 범위 안에서 피해를 나눠 받으세요!", risky);
         }
         else
         {
@@ -127,7 +127,7 @@ sealed class Snowboulder(BossModule module) : Components.GenericAOEs(module)
     {
         if (isInit)
         {
-            hints.Add("Wild charges -> Tanks infront!");
+            hints.Add("돌진 공격: 탱커가 앞에 서세요!");
         }
     }
 }
@@ -141,7 +141,10 @@ sealed class SnowBoulderKnockback(BossModule module) : Components.GenericKnockba
     {
         var count = _kbs.Count;
         if (count == 0)
+        {
             return [];
+        }
+
         var kbs = CollectionsMarshal.AsSpan(_kbs);
         var max = count > 2 ? 2 : count;
         return kbs[..max];

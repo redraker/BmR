@@ -41,7 +41,7 @@ sealed class BeyondLimits : Components.GenericAOEs
     {
         if (_position is { } pos && _numBlockingCasts == 0 && slot == _soaker)
         {
-            hints.Add("Soak beyond limits puddle!", !actor.Position.InCircle(pos, 1f));
+            hints.Add("한계 돌파 장판을 밟으세요!", !actor.Position.InCircle(pos, 1f));
         }
         else
         {

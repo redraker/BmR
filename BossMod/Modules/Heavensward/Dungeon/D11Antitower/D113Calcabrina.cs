@@ -9,7 +9,7 @@ public enum OID : uint
     CalcaPlayer1 = 0x15E2, // R0.9
     CalcaPlayer2 = 0x15E0, // R0.9
     Calcabrina = 0x1502, // R2.25
-    Helper = 0x233C
+    Helper = 0x233C // R0.500, x10, Helper type
 }
 
 public enum AID : uint
@@ -113,7 +113,7 @@ sealed class Slapstick(BossModule module) : BossComponent(module)
         {
             if (party[i].FindStatus((uint)SID.Fetters) != null)
             {
-                hints.Add("Kill the small dolls to free the players!");
+                hints.Add("플레이어를 풀어주려면 작은 인형들을 처치하세요!");
                 return;
             }
         }
@@ -136,7 +136,7 @@ sealed class D113CalcabrinaStates : StateMachineBuilder
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "The Combat Reborn Team (Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 141, NameID = 4813)]
+[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "xan (ported from upstream and modified by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 141, NameID = 4813)]
 public sealed class D113Calcabrina(WorldState ws, Actor primary) : BossModule(ws, primary, arena.Center, arena)
 {
     private static readonly ArenaBoundsCustom arena = new([new Polygon(new(232f, -182f), 19.5f * CosPI.Pi36th, 36)], [new Rectangle(new(252f, -182f), 1.15f, 20f)]);

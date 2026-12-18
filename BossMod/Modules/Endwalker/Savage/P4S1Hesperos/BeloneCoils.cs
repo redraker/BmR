@@ -23,23 +23,27 @@ sealed class BeloneCoils(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (ActiveSoakers == Soaker.Unknown)
+        {
             return;
+        }
 
         var isSoaking = _activeTowers.AnyInRadius(actor.Position, _towerRadius);
         if (IsValidSoaker(actor))
         {
-            hints.Add("Soak the tower", !isSoaking);
+            hints.Add("기둥을 밟으세요", !isSoaking);
         }
         else
         {
-            hints.Add("GTFO from tower", isSoaking);
+            hints.Add("기둥에서 벗어나세요", isSoaking);
         }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         if (ActiveSoakers == Soaker.Unknown)
+        {
             return;
+        }
 
         var validSoaker = IsValidSoaker(pc);
         foreach (var tower in _activeTowers)
@@ -63,7 +67,9 @@ sealed class BeloneCoils(BossModule module) : BossComponent(module)
         {
             _activeTowers.Remove(caster);
             if (_activeTowers.Count == 0)
+            {
                 ActiveSoakers = Soaker.Unknown;
+            }
         }
     }
 }

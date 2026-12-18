@@ -111,11 +111,11 @@ sealed class Hatch(BossModule module) : Components.CastCounter(module, (uint)AID
         }
         if (_targets[slot])
         {
-            hints.Add("Go to neurolink!", !inNeurolink);
+            hints.Add("뉴럴링크 안으로 들어가세요!", !inNeurolink);
         }
         else if (inNeurolink)
         {
-            hints.Add("GTFO from neurolink!");
+            hints.Add("뉴럴링크에서 벗어나세요!");
         }
     }
 

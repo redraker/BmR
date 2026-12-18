@@ -28,7 +28,7 @@ sealed class SlimeExplosion(BossModule module) : Components.GenericStackSpread(m
         {
             if (actor.Position.InCircle(Module.PrimaryActor.Position, 7.6f))
             {
-                hints.Add("In slime explosion radius!");
+                hints.Add("슬라임 폭발 범위 안입니다!");
             }
         }
     }
@@ -51,7 +51,7 @@ public sealed class Stage07Act1 : BossModule
         ActivateComponent<SlimeExplosion>();
         _prePullHints =
         [
-            $"For this stage the spells Sticky Tongue and Snort are recommended. Use them to pull or push Slimes close to Ice Sprites. Then hit the slime from a distance with anything but fire spells to set of an explosion.",
+            $"For this stage the spells Sticky Tongue and Snort are recommended. Use them to pull or push Slimes close to Ice Sprites. Then hit the slime from a distance with anything but fire spells to set off an explosion.",
             $"Hit the {PrimaryActor.Name} from a safe distance to win this act."
         ];
     }

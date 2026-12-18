@@ -25,7 +25,7 @@ sealed class GuardianResonanceTowers(BossModule module) : Components.GenericTowe
     {
         if (Towers.Count != 0)
         {
-            hints.Add("Bait 3 AOEs before going into the towers!");
+            hints.Add("탑에 들어가기 전에 장판 3개를 유도하세요!");
         }
     }
 

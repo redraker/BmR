@@ -159,7 +159,7 @@ sealed class CellBlock(BossModule module) : Components.GenericAOEs(module)
         {
             if (target != assignedSlot && target.OID is (uint)OID.PestilentHeadsman or (uint)OID.BloodyHeadsman or (uint)OID.PaleHeadsman or (uint)OID.RavenousHeadsman)
             {
-                hints.Add($"Target {assignedSlot?.Name}!");
+                hints.Add($"{assignedSlot?.Name}을(를) 대상으로 삼으세요!");
             }
         }
     }

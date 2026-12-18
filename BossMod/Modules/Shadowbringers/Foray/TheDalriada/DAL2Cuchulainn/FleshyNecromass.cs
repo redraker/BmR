@@ -77,7 +77,7 @@ sealed class FleshNecromass(BossModule module) : Components.GenericAOEs(module)
     {
         if (active && !gelatinous[slot])
         {
-            hints.Add("Move into a voidzone to turn into pudding!");
+            hints.Add("푸딩으로 변하려면 공허 지대 안으로 들어가세요!");
         }
         else
         {

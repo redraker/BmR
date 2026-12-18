@@ -79,7 +79,10 @@ sealed class PounceErrant(BossModule module) : Components.GenericStackSpread(mod
     {
         base.DrawArenaForeground(pcSlot, pc);
         if (!IsSpreadTarget(pc))
+        {
             return;
+        }
+
         var cages = Module.Enemies((uint)OID.IronCage);
         var count = cages.Count;
         for (var i = 0; i < count; ++i)
@@ -93,7 +96,7 @@ sealed class PounceErrant(BossModule module) : Components.GenericStackSpread(mod
     {
         if (IsSpreadTarget(actor))
         {
-            hints.Add("Spread, avoid intersecting cage hitboxes!");
+            hints.Add("산개하고 우리 판정끼리 겹치지 않게 하세요!");
         }
     }
 
@@ -114,7 +117,9 @@ sealed class ChargeEradicatedVoidzone(BossModule module) : Components.Voidzone(m
         var enemies = module.Enemies((uint)OID.Voidzone);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -122,7 +127,9 @@ sealed class ChargeEradicatedVoidzone(BossModule module) : Components.Voidzone(m
         {
             var z = enemies[i];
             if (z.EventState != 7)
+            {
                 voidzones[index++] = z;
+            }
         }
         return voidzones[..index];
     }
@@ -189,7 +196,7 @@ sealed class ForlornImpact(BossModule module) : Components.GenericBaitAway(modul
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away, avoid intersecting cage hitboxes!");
+            hints.Add("떨어져서 유도하고 우리 판정끼리 겹치지 않게 하세요!");
         }
     }
 }

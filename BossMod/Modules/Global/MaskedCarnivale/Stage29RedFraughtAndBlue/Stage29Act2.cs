@@ -161,7 +161,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
             var left = leftHands[0];
             if (!left.IsDead)
             {
-                hints.Add($"{left.Name} will drain all your MP, kill it fast!");
+                hints.Add($"{left.Name}이(가) MP를 모두 흡수합니다. 빠르게 처치하세요!");
                 return;
             }
         }
@@ -172,7 +172,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
             var right = rightHands[0];
             if (!right.IsDead)
             {
-                hints.Add($"{right.Name} will do multiple raidwides, kill it fast!");
+                hints.Add($"{right.Name}이(가) 전체 공격을 연속으로 사용합니다. 빠르게 처치하세요!");
             }
         }
     }
@@ -181,7 +181,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isDoomed)
         {
-            hints.Add("You were doomed! Cleanse it with Exuviation."); // it is called throttle, but works exactly like any cleansable doom
+            hints.Add("죽음의 선고에 걸렸습니다! 정화의 비약으로 해제하세요."); // it is called throttle, but works exactly like any cleansable doom
         }
     }
 }

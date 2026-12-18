@@ -49,7 +49,6 @@ sealed class P1Plumes(BossModule module) : BossComponent(module)
                 continue;
             }
 
-            enemy.ForbidDOTs = true;
             enemy.DesiredPosition = dest;
 
             switch (plume.OID)
@@ -194,7 +193,7 @@ sealed class P1SpinyShield : BossComponent
         var forbidden = Forbidden[slot];
         if (forbidden == actor.Position.InCircle(e, Radius))
         {
-            hints.Add(forbidden ? "GTFO from bubble!" : "Go to bubble!");
+            hints.Add(forbidden ? "구체에서 벗어나세요!" : "구체 안으로 들어가세요!");
         }
     }
 

@@ -64,20 +64,20 @@ sealed class Gravitas(BossModule module) : Components.UniformStackSpread(module,
     {
         base.AddHints(slot, actor, hints);
 
-        if (dmuConfig.P1GravenImage2 == DMUConfig.P1GravenImage2Strategy.GravenImage2None)
+        if (dmuConfig.GravenImage2 == DMUConfig.P1GravenImage2Strategy.GravenImage2None)
         {
             return;
         }
 
         if (Stacks.Count != 0)
         {
-            hints.Add(side == P1GravitasData.Side.NORTH ? "Stack NORTH for puddles" : "Stack SOUTH for puddles", false);
+            hints.Add(side == P1GravitasData.Side.NORTH ? "북쪽에서 웅덩이 쉐어" : "남쪽에서 웅덩이 쉐어", false);
             return;
         }
 
         if (Spreads.Count != 0)
         {
-            hints.Add(spreadTethers[slot] ? "Spread (G1 Left / G2 Right)" : "Stay Center", false);
+            hints.Add(spreadTethers[slot] ? "산개 (1그룹 왼쪽 / 2그룹 오른쪽)" : "중앙에 머무르세요", false);
         }
     }
 
@@ -85,7 +85,7 @@ sealed class Gravitas(BossModule module) : Components.UniformStackSpread(module,
     {
         base.DrawArenaForeground(pcSlot, pc);
 
-        if (dmuConfig.P1GravenImage2 == DMUConfig.P1GravenImage2Strategy.GravenImage2None)
+        if (dmuConfig.GravenImage2 == DMUConfig.P1GravenImage2Strategy.GravenImage2None)
         {
             return;
         }
@@ -131,7 +131,7 @@ sealed class Gravitas(BossModule module) : Components.UniformStackSpread(module,
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
-        if (dmuConfig.P1GravenImage2 == DMUConfig.P1GravenImage2Strategy.GravenImage2None)
+        if (dmuConfig.GravenImage2 == DMUConfig.P1GravenImage2Strategy.GravenImage2None)
         {
             return;
         }
@@ -139,7 +139,7 @@ sealed class Gravitas(BossModule module) : Components.UniformStackSpread(module,
         // Pre-position for stack
         if (!Active)
         {
-            if (!P1GravitasData.TryGetPuddleSpot(dmuConfig.P1GravenImage2, side, out var safeSpot))
+            if (!P1GravitasData.TryGetPuddleSpot(dmuConfig.GravenImage2, side, out var safeSpot))
             {
                 return;
             }
@@ -215,7 +215,7 @@ sealed class Gravitas(BossModule module) : Components.UniformStackSpread(module,
 
     private WPos GetStackSafeSpot()
     {
-        if (!P1GravitasData.TryGetPuddleSpot(dmuConfig.P1GravenImage2, side, out var safeSpot))
+        if (!P1GravitasData.TryGetPuddleSpot(dmuConfig.GravenImage2, side, out var safeSpot))
         {
             return default;
         }
@@ -307,7 +307,7 @@ sealed class GravitasPuddles : Components.PersistentInvertibleVoidzone
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
-        if (dmuConfig.P1DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
+        if (dmuConfig.DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
         {
             base.AddAIHints(slot, actor, assignment, hints);
             return;
@@ -357,7 +357,7 @@ sealed class GravitasPuddles : Components.PersistentInvertibleVoidzone
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
-        if (!Inverted || dmuConfig.P1DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
+        if (!Inverted || dmuConfig.DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
         {
             return;
         }
@@ -380,7 +380,7 @@ sealed class GravitasPuddles : Components.PersistentInvertibleVoidzone
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        if (!Inverted || dmuConfig.P1DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
+        if (!Inverted || dmuConfig.DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
         {
             return;
         }
@@ -409,7 +409,7 @@ sealed class GravitasPuddles : Components.PersistentInvertibleVoidzone
 
         if (hasMatching)
         {
-            hints.Add(soakNorth ? "Soak NORTH puddles!" : "Soak SOUTH puddles!", !inside);
+            hints.Add(soakNorth ? "북쪽 웅덩이를 밟으세요!" : "남쪽 웅덩이를 밟으세요!", !inside);
         }
     }
 
@@ -493,11 +493,13 @@ sealed class DoubleTroubleTrapStacksGravitas(BossModule module) : DoubleTroubleT
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         if (!resolving || !Active)
+        {
             return;
+        }
 
         base.DrawArenaForeground(pcSlot, pc);
 
-        if (!dmuConfig.P1DoubleTroubleKnockbackHints || dmuConfig.P1DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
+        if (!dmuConfig.P1DoubleTroubleKnockbackHints || dmuConfig.DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
         {
             return;
         }
@@ -512,7 +514,7 @@ sealed class DoubleTroubleTrapStacksGravitas(BossModule module) : DoubleTroubleT
             return;
         }
 
-        if (dmuConfig.P1DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
+        if (dmuConfig.DoubleTrouble == DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleNone)
         {
             return;
         }
@@ -613,7 +615,7 @@ sealed class DoubleTroubleTrapStacksGravitas(BossModule module) : DoubleTroubleT
     // Handles checking which strategy to use for setting up the safe spots
     private void SetupSafeSpots()
     {
-        switch (dmuConfig.P1DoubleTrouble)
+        switch (dmuConfig.DoubleTrouble)
         {
             case DMUConfig.P1DoubleTroubleStrategy.DoubleTroubleLPDU:
                 SetupSafeSpotsLPDU();

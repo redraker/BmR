@@ -15,7 +15,7 @@ sealed class Adikia(BossModule module) : BossComponent(module)
         {
             if (_shape.Check(actor.Position, _casters[i]))
             {
-                hints.Add("GTFO from side smash aoe!");
+                hints.Add("측면 강타 장판에서 벗어나세요!");
                 return;
             }
         }
@@ -24,18 +24,24 @@ sealed class Adikia(BossModule module) : BossComponent(module)
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         foreach (var c in _casters)
+        {
             _shape.Draw(Arena, c);
+        }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID is (uint)AID.AdikiaL or (uint)AID.AdikiaR)
+        {
             _casters.Add(caster);
+        }
     }
 
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID is (uint)AID.AdikiaL or (uint)AID.AdikiaR)
+        {
             _casters.Remove(caster);
+        }
     }
 }

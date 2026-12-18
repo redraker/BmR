@@ -16,18 +16,18 @@ sealed class Planets(BossModule module) : BossComponent(module)
     {
         if (_aoeHead.Check(actor.Position, _head))
         {
-            hints.Add("GTFO from head aoe!");
+            hints.Add("머리 장판에서 벗어나세요!");
         }
         if (_planetsFiery.Count > 0 && _aoePlanet.Check(actor.Position, _planetsFiery[0]))
         {
-            hints.Add("GTFO from planet aoe!");
+            hints.Add("행성 장판에서 벗어나세요!");
         }
         if (_planetsAzure.Count > 0)
         {
             var offsetLocation = Components.GenericKnockback.AwayFromSource(actor.Position, _planetsAzure[0], _knockbackDistance);
             if (!Arena.InBounds(offsetLocation))
             {
-                hints.Add("About to be knocked into wall!");
+                hints.Add("넉백으로 벽에 부딪힙니다!");
             }
         }
     }
@@ -54,13 +54,17 @@ sealed class Planets(BossModule module) : BossComponent(module)
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == (uint)AID.DiairesisElegeia)
+        {
             _head = caster;
+        }
     }
 
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (_head == caster)
+        {
             _head = null;
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
@@ -84,16 +88,26 @@ sealed class Planets(BossModule module) : BossComponent(module)
             case (uint)AID.RubistellarCollision:
             case (uint)AID.FatalismRubistallarCollisionAOE:
                 if (_planetsFiery.Count > 0)
+                {
                     _planetsFiery.RemoveAt(0);
+                }
                 else
+                {
                     ReportError("Unexpected fiery cast, no casters available");
+                }
+
                 break;
             case (uint)AID.CaerustellarCollision:
             case (uint)AID.FatalismCaerustallarCollisionAOE:
                 if (_planetsAzure.Count > 0)
+                {
                     _planetsAzure.RemoveAt(0);
+                }
                 else
+                {
                     ReportError("Unexpected azure cast, no casters available");
+                }
+
                 break;
         }
     }

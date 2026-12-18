@@ -1,0 +1,949 @@
+using BossMod.Autorotation;
+using Dalamud.Bindings.ImGui;
+using Dalamud.Interface;
+using Dalamud.Interface.Utility.Raii;
+using Dalamud.Interface.Windowing;
+using RebornMaterial;
+using System.IO;
+
+namespace BossMod.RebornUI;
+
+internal sealed partial class SettingsWindow : RebornFoldWindow
+{
+    public const string HomePageId = "home";
+    public const string CommandsPage = "commands";
+    public const string FightsPage = "fights";
+    public const string PresetsPage = "presets";
+    public const string CooldownPlansPage = "cdplans";
+
+    private const string SectionGeneral = "일반";
+    private const string SectionBossModules = "보스 모듈";
+    private const string SectionAutomation = "자동화";
+    private const string SectionTools = "도구";
+    private const string SectionOther = "기타";
+
+    private const int MaxSearchResults = 40;
+
+    private static readonly Vector2 DefaultSize = new(980f, 680f);
+    private static readonly WindowSizeConstraints DefaultSizeConstraints = new()
+    {
+        MinimumSize = new(420f, 360f),
+        MaximumSize = new(5000f, 5000f),
+    };
+
+    private static readonly M3WindowAction[] _windowActions =
+    [
+        new("##window_discord", FontAwesomeIcon.Comments, "Discord 참가"),
+        M3Support.KofiAction,
+        new("##window_github", FontAwesomeIcon.CodeBranch, "BossMod Reborn on GitHub"),
+    ];
+
+    private sealed class UINode(ConfigNode? node)
+    {
+        public ConfigNode? Node = node;
+        public string Name = "";
+        public int Order;
+        public FontAwesomeIcon Icon;
+        public string? Description;
+        public ModuleViewer.SupportedFightSortKey? SupportedFightOrder;
+        public UINode? Parent;
+        public List<UINode> Children = [];
+        public string[] Tags = [];
+        public List<BossModuleRegistry.Info> PrePullHintModules = [];
+        public string PathText = "";
+    }
+
+    private sealed class Page(string id, string label, FontAwesomeIcon icon, string section, string? description, Action draw, UINode? node = null, bool scrolls = true)
+    {
+        public readonly string Id = id;
+        public readonly string Label = label;
+        public readonly FontAwesomeIcon Icon = icon;
+        public readonly string Section = section;
+        public readonly string? Description = description;
+        public readonly Action Draw = draw;
+        public readonly UINode? Node = node;
+        public readonly bool Scrolls = scrolls;
+    }
+
+    private sealed class SearchResult(UINode node, bool wholeNode)
+    {
+        public readonly UINode Node = node;
+        public readonly bool WholeNode = wholeNode;
+        public readonly HashSet<string> Fields = [];
+        public readonly List<BossModuleRegistry.Info> Hints = [];
+    }
+
+    private readonly List<UINode> _roots = [];
+    private readonly UITree _tree = new();
+    private readonly HomePage _home;
+    private readonly ModuleViewer _mv;
+    private readonly PlansPage _plansPage;
+    private readonly ConfigRoot _root;
+    private bool _appearanceSavePending;
+    private bool _openPending;
+    private readonly WorldState _ws;
+    private readonly UIPresetDatabaseEditor? _presets;
+    private readonly List<Page> _pages = [];
+    private readonly List<M3NavItem> _navItems = [];
+    private readonly Dictionary<UINode, bool> _expanded = [];
+    private Page _page;
+    private string _loggedPageError = "";
+    private float _collapsedCardStep;
+
+    private string _searchText = "";
+    private readonly List<SearchResult> _searchResults = [];
+    private bool _railSearch;
+    private bool _focusSearch;
+
+    private static float Scale => M3.Scale;
+
+    private static float IconStripWidth => MathF.Max(44f * Scale, UiBuilder.IconFont.FontSize * 1.25f + 8f * Scale);
+
+    private bool Searching => _searchText.Length > 0;
+
+    private bool RailSearchOpen => _railSearch || Searching;
+
+    public SettingsWindow(ConfigRoot config, WorldState ws, DirectoryInfo? replayDir, PresetDatabase presets, PlanDatabase plans) : base("BossMod Reborn###BMRConfig", "BMR - Main", DefaultSize, DefaultSizeConstraints)
+    {
+        _root = config;
+        _ws = ws;
+        _home = new(replayDir, ShowPage);
+        _mv = new(plans, ws);
+        _presets = new(presets, plans);
+        _plansPage = new(plans, ws, _mv.DutyName);
+        _mv.OpenPlans = info => OpenPlans(info.ModuleType);
+
+        Dictionary<Type, UINode> nodes = [];
+
+        foreach (var n in _root._nodes.Values)
+        {
+            nodes[n.GetType()] = new(n);
+        }
+
+        foreach (var (t, n) in nodes)
+        {
+#if !DEBUG
+            if (t == typeof(Pathfinding.DeveloperConfig))
+            {
+                continue;
+            }
+#endif
+            var props = GeneratedConfigMetadata.Get(t).Display;
+            var layout = SettingsLayout.For(t);
+            n.Name = layout?.Name ?? props?.Name ?? GenerateNodeName(t);
+            n.Order = props?.Order ?? 0;
+            n.Icon = layout?.Icon ?? FontAwesomeIcon.None;
+            n.Description = layout?.Description;
+            n.Parent = props?.Parent != null ? nodes.GetValueOrDefault(props.Parent) : null;
+            n.Tags = [.. props?.Tags ?? [], .. layout?.Tags ?? []];
+
+            var parentNodes = n.Parent?.Children ?? _roots;
+            parentNodes.Add(n);
+        }
+
+        foreach (var info in BossModuleRegistry.RegisteredModules.Values)
+        {
+            if (!info.HasPrePullHints)
+            {
+                continue;
+            }
+
+            if (info.ConfigType != null && nodes.TryGetValue(info.ConfigType, out var configNode))
+            {
+                configNode.PrePullHintModules.Add(info);
+                continue;
+            }
+
+            var hintNode = new UINode(null)
+            {
+                Name = GenerateNodeName(info.ModuleType),
+                Order = 0x100000,
+                SupportedFightOrder = ModuleViewer.GetSupportedFightSortKey(info),
+                Parent = nodes.GetValueOrDefault(ExpansionConfigType(info.Expansion)) ?? nodes.GetValueOrDefault(typeof(ModuleConfig))
+            };
+            hintNode.PrePullHintModules.Add(info);
+            (hintNode.Parent?.Children ?? _roots).Add(hintNode);
+        }
+
+        SortByOrder(_roots);
+        ResolvePaths(_roots, "");
+
+        BuildPages();
+        _page = _pages[0];
+    }
+
+    protected override bool HasPendingAppearanceSave => _appearanceSavePending;
+
+    internal override bool SaveAppearance(bool notify = true)
+    {
+        var changed = InterfaceConfig.SaveWindowAppearance(WindowAppearanceId, this, _appearanceSavePending, notify);
+        RecordSavedAppearance();
+        _appearanceSavePending = false;
+        return changed;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        _mv.Dispose();
+        base.Dispose(disposing);
+    }
+
+    public static string PageForTabName(string tab) => tab switch
+    {
+        "About" => HomePageId,
+        "지원 전투" => FightsPage,
+        "Presets" or "프리셋" or "자동 로테이션 프리셋" => PresetsPage,
+        "Cooldown plans" or "쿨다운 계획" => CooldownPlansPage,
+        "슬래시 명령어" => CommandsPage,
+        _ => tab,
+    };
+
+    public void OpenPlans(Type encounter)
+    {
+        _plansPage.Focus(encounter);
+        Open(CooldownPlansPage);
+    }
+
+    public void Open(string page = "")
+    {
+        ShowPage(page);
+        _openPending = true;
+    }
+
+    public override void PreOpenCheck()
+    {
+        if (_openPending)
+        {
+            _openPending = false;
+            OpenAndRestore();
+        }
+        base.PreOpenCheck();
+    }
+
+    public void ShowPage(string id)
+    {
+        foreach (var p in _pages)
+        {
+            if (p.Id == id)
+            {
+                _page = p;
+                ClearSearch();
+                return;
+            }
+        }
+    }
+
+    protected override M3WindowAction[] WindowActions => _windowActions;
+
+    protected override void OnWindowAction(int index)
+    {
+        var error = index switch
+        {
+            0 => HomePage.OpenLink(HomePage.DiscordUrl),
+            1 => HomePage.OpenLink(M3Support.KofiUrl),
+            2 => HomePage.OpenLink(HomePage.GitHubUrl),
+            _ => ""
+        };
+        if (error.Length > 0)
+        {
+            M3Snackbar.Show(error, severity: M3Severity.Error);
+        }
+    }
+
+    private void BuildPages()
+    {
+        AddPage(new(HomePageId, "홈", FontAwesomeIcon.Home, SectionGeneral, "BossMod Reborn의 기능과 도움말을 확인합니다", _home.Draw));
+        AddNodePage(typeof(InterfaceConfig), SectionGeneral);
+        AddNodePage(typeof(ActionTweaksConfig), SectionGeneral);
+        AddPage(new(CommandsPage, "슬래시 명령어", FontAwesomeIcon.Terminal, SectionGeneral, "채팅에서 BossMod Reborn을 제어하는 명령어", DrawCommands));
+
+        AddNodePage(typeof(BossModuleConfig), SectionBossModules);
+        AddPage(new(FightsPage, "지원 전투", FontAwesomeIcon.Dungeon, SectionBossModules, "모듈이 제공되는 모든 전투입니다. 모듈을 켜거나 끄고 설정과 쿨다운 계획을 엽니다", () => _mv.DrawMaterial(_ws), scrolls: false));
+        AddPage(new(CooldownPlansPage, "쿨다운 계획", FontAwesomeIcon.CalendarAlt, SectionBossModules, "지원 전투의 쿨다운 계획 생성, 활성화, 공유 및 편집", _plansPage.Draw, scrolls: false));
+        AddNodePage(typeof(ModuleConfig), SectionBossModules);
+        AddNodePage(typeof(PartyRolesConfig), SectionBossModules);
+        AddNodePage(typeof(ColorConfig), SectionBossModules);
+
+        AddNodePage(typeof(AI.AIConfig), SectionAutomation);
+        if (_presets != null)
+        {
+            AddPage(new(PresetsPage, "프리셋", FontAwesomeIcon.LayerGroup, SectionAutomation, "자동 이동의 이동 및 대상 지정 모듈과 공략을 설정합니다.", _presets.Draw));
+        }
+        AddNodePage(typeof(PlannerConfig), SectionAutomation);
+        AddNodePage(typeof(ZoneModuleConfig), SectionAutomation);
+
+        AddNodePage(typeof(ReplayManagementConfig), SectionTools);
+        AddNodePage(typeof(Pathfinding.DeveloperConfig), SectionTools);
+
+        foreach (var n in _roots)
+        {
+            if (!_pages.Exists(p => p.Node == n))
+            {
+                AddNodePage(n, SectionOther);
+            }
+        }
+    }
+
+    private void AddPage(Page page)
+    {
+        _pages.Add(page);
+        _navItems.Add(new(page.Id, page.Label, page.Icon, false, page.Description, Section: page.Section));
+    }
+
+    private void AddNodePage(Type type, string section)
+    {
+        var node = _roots.Find(n => n.Node?.GetType() == type);
+        if (node != null)
+        {
+            AddNodePage(node, section);
+        }
+    }
+
+    private void AddNodePage(UINode node, string section)
+        => AddPage(new(node.Node?.GetType().Name ?? node.Name, node.Name, node.Icon != FontAwesomeIcon.None ? node.Icon : FontAwesomeIcon.Cog, section, node.Description, () => DrawNodePage(node), node));
+
+    private void ResolvePaths(List<UINode> nodes, string parent)
+    {
+        foreach (var n in nodes)
+        {
+            n.PathText = parent.Length > 0 ? $"{parent} › {n.Name}" : n.Name;
+            ResolvePaths(n.Children, n.PathText);
+        }
+    }
+
+    protected override void DrawOpen()
+    {
+        var available = MathF.Max(1f, ImGui.GetContentRegionAvail().X);
+        var dividerGap = M3Style.Spacing(8f, 6f);
+        var contentGap = M3Style.Spacing(16f, 12f);
+        var spacing = dividerGap + contentGap;
+        var iconsOnly = M3.Settings.UiIconSidebar;
+        var expanded = !iconsOnly && available >= 600f * Scale;
+        var sidebarWidth = iconsOnly ? MathF.Min(IconStripWidth, available * 0.3f)
+            : expanded ? MathF.Min(DrawerWidth(), available * 0.4f)
+            : MathF.Min(84f * Scale, available * 0.3f);
+
+        var origin = ImGui.GetCursorScreenPos();
+        var paneHeight = MathF.Max(1f, ImGui.GetContentRegionAvail().Y);
+        var dividerX = origin.X + sidebarWidth + dividerGap;
+        ImGui.GetWindowDrawList().AddLine(new(dividerX, origin.Y), new(dividerX, origin.Y + paneHeight), M3.U32(M3.Scheme.OutlineVariant, 0.45f), 1f * Scale);
+
+        DrawNavigation(sidebarWidth, expanded, iconsOnly);
+        ImGui.SameLine(0f, spacing);
+        DrawBody(expanded);
+
+        DrawSnackbar(new(origin.X + sidebarWidth + spacing, origin.Y), new(origin.X + available, origin.Y + paneHeight));
+    }
+
+    private float DrawerWidth()
+    {
+        var widest = 0f;
+        foreach (var p in _pages)
+        {
+            widest = MathF.Max(widest, ImGui.CalcTextSize(p.Label).X);
+        }
+        return MathF.Max(190f * Scale, widest + 24f * Scale + M3Style.Spacing(16f, 12f) + M3Style.Spacing(14f, 10f) + 20f * Scale);
+    }
+
+    private void DrawNavigation(float width, bool expanded, bool iconsOnly)
+    {
+        using var child = ImRaii.Child("##bmr_nav", new(width, -1f), false, ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse | ClickthroughFlags);
+        if (!child)
+        {
+            return;
+        }
+
+        var inner = ImGui.GetContentRegionAvail().X;
+        DrawBrand(inner, expanded);
+
+        ImGui.Dummy(new(0f, M3.Space1));
+        if (expanded)
+        {
+            DrawSearchField(inner);
+        }
+        else
+        {
+            // The rail is too narrow for the field, so this shows one above the page instead.
+            var button = M3Widgets.IconButtonSize;
+            ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (inner - button) * 0.5f));
+            var open = RailSearchOpen;
+            if (M3Widgets.IconToggle("##bmr_search_toggle", FontAwesomeIcon.Search, ref open, open ? "검색 닫기" : "설정 검색"))
+            {
+                if (open)
+                {
+                    _railSearch = _focusSearch = true;
+                }
+                else
+                {
+                    ClearSearch();
+                }
+            }
+        }
+        ImGui.Dummy(new(0f, M3.Space1));
+
+        using var list = ImRaii.Child("##bmr_nav_list", new(-1f, -1f), false, (iconsOnly ? ImGuiWindowFlags.NoScrollbar : ImGuiWindowFlags.None) | ClickthroughFlags);
+        if (!list)
+        {
+            return;
+        }
+
+        var tools = M3.Scheme.Tertiary;
+        for (var i = 0; i < _navItems.Count; ++i)
+        {
+            _navItems[i] = _navItems[i] with { Selected = !Searching && _pages[i] == _page, Accent = _pages[i].Section == SectionTools ? tools : null };
+        }
+
+        if (M3Navigation.Draw("bmr_nav", _navItems, expanded, iconsOnly) is { } clicked)
+        {
+            ShowPage(clicked);
+        }
+    }
+
+    private void DrawBrand(float width, bool expanded)
+    {
+        var s = M3.Scheme;
+        var size = MathF.Min(40f * Scale, width);
+        var origin = ImGui.GetCursorScreenPos();
+        var height = size + 2f * M3.Space1;
+
+        var pressed = ImGui.InvisibleButton("##bmr_brand", new(width, height));
+        var hovered = ImGui.IsItemHovered();
+        var drawList = ImGui.GetWindowDrawList();
+        if (hovered)
+        {
+            drawList.AddRectFilled(origin, origin + new Vector2(width, height), M3.U32(s.OnSurface, M3.StateHover), M3.ShapeMedium);
+            ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+            M3Tooltip.Show("홈");
+        }
+
+        M3Draw.FocusRing(origin, origin + new Vector2(width, height), M3.ShapeMedium);
+        var tileMin = new Vector2(expanded ? origin.X + M3.Space2 : origin.X + (width - size) * 0.5f, origin.Y + M3.Space1);
+        M3Brand.DrawLogo(drawList, tileMin, size);
+
+        if (expanded)
+        {
+            var textX = tileMin.X + size + M3.Space2;
+            var textWidth = MathF.Max(1f, origin.X + width - textX - M3.Space1);
+            var title = M3Brand.Name;
+            var titleFont = M3.TitleMedium;
+            float titleSize, titleHeight, versionHeight;
+            string version;
+            using (ImRaii.PushFont(titleFont))
+            {
+                var measured = ImGui.CalcTextSize(title);
+                var fit = measured.X > textWidth ? textWidth / measured.X : 1f;
+                titleSize = ImGui.GetFontSize() * fit;
+                titleHeight = measured.Y * fit;
+            }
+            using (ImRaii.PushFont(M3.LabelSmall))
+            {
+                version = M3Navigation.Truncate(M3Brand.Version, textWidth);
+                versionHeight = ImGui.CalcTextSize(version).Y;
+            }
+
+            var top = tileMin.Y + (size - titleHeight - versionHeight - 2f * Scale) * 0.5f;
+            drawList.AddText(titleFont, titleSize, new Vector2(textX, top), M3.TextU32(s.OnSurface), title);
+            using (ImRaii.PushFont(M3.LabelSmall))
+            {
+                drawList.AddText(new(textX, top + titleHeight + 2f * Scale), M3.TextU32(s.OnSurfaceVariant, 0.9f), version);
+            }
+        }
+
+        if (pressed)
+        {
+            ShowPage(HomePageId);
+        }
+    }
+
+    private void DrawSearchField(float width)
+    {
+        if (M3Widgets.SearchField("##bmr_search", "설정 검색", ref _searchText, width, busy: Searching))
+        {
+            UpdateSearch();
+        }
+    }
+
+    private void DrawBody(bool expanded)
+    {
+        using var child = ImRaii.Child("##bmr_body", -Vector2.One, false, ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse | ClickthroughFlags);
+        if (!child)
+        {
+            return;
+        }
+
+        DrawTopAppBar();
+        if (!expanded && RailSearchOpen)
+        {
+            _railSearch = true;
+            if (_focusSearch)
+            {
+                _focusSearch = false;
+                ImGui.SetKeyboardFocusHere();
+            }
+            DrawSearchField(ImGui.GetContentRegionAvail().X);
+            ImGui.Dummy(new(0f, M3.Space1));
+        }
+
+        var scrolls = Searching || _page.Scrolls;
+        using var page = ImRaii.Child($"##bmr_page_{(Searching ? "search" : _page.Id)}", -Vector2.One, false,
+            (scrolls ? ImGuiWindowFlags.None : ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse) | ClickthroughFlags);
+        if (!page)
+        {
+            return;
+        }
+
+        try
+        {
+            if (Searching)
+            {
+                DrawSearchResults();
+            }
+            else
+            {
+                _page.Draw();
+            }
+        }
+        catch (Exception ex)
+        {
+            var name = Searching ? "search results" : _page.Id;
+            var error = $"{name}: {ex.Message}";
+            if (error != _loggedPageError)
+            {
+                _loggedPageError = error;
+                Service.Logger.Error(ex, $"[RebornUI] Exception while drawing page {name}");
+            }
+            M3Widgets.Banner("##bmr_page_error", $"페이지를 표시하는 중 오류가 발생했습니다: {ex.Message}", M3Severity.Error, FontAwesomeIcon.Bug);
+        }
+    }
+
+    private void DrawTopAppBar()
+    {
+        var title = Searching ? "검색 결과" : _page.Label;
+        var subtitle = Searching
+            ? _searchResults.Count == 1 ? "1 matching group of settings" : $"{_searchResults.Count} matching groups of settings"
+            : _page.Description;
+
+        var clearSize = M3Widgets.IconButtonSize;
+        using var bar = M3TopAppBar.Begin(title, subtitle, TotalWindowActionCount, Brand, Searching ? clearSize + 4f * Scale : 0f, showClose: ShowCloseButton, showPinned: IsPinned, showClickthrough: IsClickthrough, showMenu: ShowWindowOptionsMenu);
+        SetActionBar(bar.ShownActions, bar.BarTop);
+        HandleHeaderInteraction(bar.Min, bar.Max);
+
+        if (Searching)
+        {
+            ImGui.SetCursorScreenPos(bar.TrailingPosition(clearSize));
+            if (M3Widgets.IconButton("##bmr_clear_search", FontAwesomeIcon.Times, "검색 지우기"))
+            {
+                ClearSearch();
+            }
+        }
+    }
+
+    private void DrawNodePage(UINode n)
+    {
+        if (n.Node is InterfaceConfig interfaceConfig)
+        {
+            DrawAppearancePage(interfaceConfig);
+            return;
+        }
+
+        if (n.Node != null && SettingsLayout.For(n.Node.GetType())?.Notice is { } notice)
+        {
+            M3Widgets.Banner($"##notice_{n.PathText}", notice.Text, notice.Severity, notice.Icon);
+            ImGui.Dummy(new(0f, M3.Space2));
+        }
+
+        DrawHintSettings(n, n.PrePullHintModules);
+        if (n.Node != null)
+        {
+            SettingsRenderer.DrawNodeCards(n.Node, _root, _tree, _ws, null);
+        }
+        DrawChildNodes(n.Children);
+    }
+
+    private void DrawAppearancePage(InterfaceConfig config)
+    {
+        using (M3Card.Begin("appearance_theme", "테마", FontAwesomeIcon.Palette,
+            subtitle: "모든 BossMod Reborn 창에 적용됩니다."))
+        {
+            var accent = config.AccentColor.ToFloat4();
+            if (M3Widgets.RowColorChoices("강조 색상", ref accent, SettingsLayout.AccentChoices,
+                "이 색상을 기준으로 전체 색상 테마가 구성됩니다. 프리셋을 선택하거나 마지막 색상 칸에서 직접 지정하세요."))
+            {
+                config.AccentColor = Color.FromFloat4(accent with { W = 1f });
+                _appearanceSavePending = true;
+            }
+
+            var text = config.TextScale;
+            if (M3Widgets.RowDragFloat("텍스트 크기", ref text, 0.75f, 2f, "%.2fx",
+                "Dalamud의 기본 글꼴 크기를 기준으로 텍스트 크기를 조정합니다.", step: 0.05f))
+            {
+                config.TextScale = MathF.Round(text, 2);
+                _appearanceSavePending = true;
+            }
+
+            var contrast = config.TextContrast * 100f;
+            if (M3Widgets.RowDragFloat("텍스트 대비", ref contrast, M3.MinTextContrast * 100f, M3.MaxTextContrast * 100f, "%.0f%%",
+                "배경 대비 텍스트 및 설명을 밝게 표시합니다. 0%는 기본값입니다.", step: M3Appearance.ContrastStepPercent))
+            {
+                config.TextContrast = MathF.Round(contrast) / 100f;
+                _appearanceSavePending = true;
+            }
+
+            var element = config.ElementScale;
+            if (M3Widgets.RowDragFloat("조작 요소 크기", ref element, 0.75f, 2f, "%.2fx",
+                "버튼, 스위치, 입력란 등 조작 요소의 크기를 조정합니다.", step: 0.05f))
+            {
+                config.ElementScale = MathF.Round(element, 2);
+                _appearanceSavePending = true;
+            }
+
+            var padding = config.PaddingScale;
+            if (M3Widgets.RowDragFloat("여백", ref padding, 0.5f, 2f, "%.2fx",
+                "요소의 크기를 유지하면서 요소 사이의 여백을 조정합니다.", step: 0.05f))
+            {
+                config.PaddingScale = MathF.Round(padding, 2);
+                _appearanceSavePending = true;
+            }
+
+            var dalamudReducedMotion = MaterialUI.ReducedMotion;
+            var motion = config.MotionScale * 100f;
+            if (M3Widgets.RowDragFloat("애니메이션 길이", ref motion, 0f, 200f, "%.0f%%",
+                dalamudReducedMotion
+                    ? "Dalamud의 움직임 줄이기 설정이 켜져 있어 애니메이션이 비활성화되어 있습니다."
+                    : "창 접기나 카드 열기 등의 애니메이션 지속 시간을 조정합니다. 0%는 사용 안 함입니다.",
+                step: 5f, enabled: !dalamudReducedMotion))
+            {
+                config.MotionScale = MathF.Round(motion) / 100f;
+                _appearanceSavePending = true;
+            }
+
+            var compactLayout = config.CompactSettings;
+            if (M3Widgets.RowSwitch("간결한 배치", ref compactLayout,
+                "여백과 항목 높이를 줄여 더 많은 내용을 화면에 표시합니다."))
+            {
+                config.CompactSettings = compactLayout;
+                _appearanceSavePending = true;
+            }
+
+            var inlineDescriptions = config.InlineDescriptions;
+            if (M3Widgets.RowSwitch("항목 아래 설명 표시", ref inlineDescriptions,
+                "설정 이름 아래에 설명을 표시합니다. 끄면 마우스를 올렸을 때 설명이 표시됩니다."))
+            {
+                config.InlineDescriptions = inlineDescriptions;
+                _appearanceSavePending = true;
+            }
+
+            var iconSidebar = config.IconSidebar;
+            if (M3Widgets.RowSwitch("아이콘만 표시하는 사이드바", ref iconSidebar,
+                "사이드바를 아이콘만 표시하는 좁은 영역으로 변경합니다. 아이콘에 마우스를 올리면 이름이 표시됩니다."))
+            {
+                config.IconSidebar = iconSidebar;
+                _appearanceSavePending = true;
+            }
+
+            var isDefault = config is { TextScale: 1f, ElementScale: 1f, PaddingScale: 1f, MotionScale: 1f };
+            if (M3Widgets.Button("##appearance_reset_sizes", "크기 초기화", M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: !isDefault))
+            {
+                config.TextScale = 1f;
+                config.ElementScale = 1f;
+                config.PaddingScale = 1f;
+                config.MotionScale = 1f;
+                _appearanceSavePending = true;
+            }
+        }
+
+        using (M3Card.Begin("appearance_window", "창", FontAwesomeIcon.WindowMaximize, M3.Scheme.Secondary,
+            subtitle: "창 오른쪽 상단의 옵션 메뉴에서도 설정할 수 있습니다."))
+        {
+            var pinned = IsPinned;
+            if (AllowPinning && M3Widgets.RowSwitch("창 고정", ref pinned,
+                "창의 위치를 고정하고 Esc 키로 닫히지 않도록 합니다."))
+            {
+                IsPinned = pinned;
+            }
+
+            var clickthrough = IsClickthrough;
+            if (AllowClickthrough && M3Widgets.RowSwitch("클릭 통과", ref clickthrough,
+                "클릭이 창을 통과하도록 허용합니다. 오른쪽 상단 버튼으로 해제할 수 있습니다."))
+            {
+                IsClickthrough = clickthrough;
+            }
+
+            var opacity = (WindowOpacity ?? 1f) * 100f;
+            if (M3Widgets.RowDragFloat("창 불투명도", ref opacity, 10f, 100f, "%.0f%%",
+                "창과 조작 요소의 투명도를 변경합니다. 텍스트는 읽기 쉽도록 유지합니다.", step: 5f))
+            {
+                var normalized = MathF.Round(opacity) / 100f;
+                WindowOpacity = normalized >= 0.995f ? null : normalized;
+            }
+
+            var blur = (BackgroundBlur ?? 0f) * 100f;
+            if (AllowBackgroundBlur && M3Widgets.RowDragFloat("배경 흐림", ref blur, 0f, 100f, "%.0f%%",
+                "창 뒤의 게임 화면을 흐리게 표시합니다.", step: 5f))
+            {
+                var normalized = MathF.Round(blur) / 100f;
+                BackgroundBlur = normalized <= 0.005f ? null : normalized;
+            }
+
+            var hasWindowOverrides = IsPinned || IsClickthrough || IsTopMost || BgAlpha.HasValue || WindowOpacity.HasValue || BackgroundBlur.HasValue;
+            if (M3Widgets.Button("##appearance_reset_window", "창 설정 초기화", M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: hasWindowOverrides))
+            {
+                IsPinned = false;
+                IsClickthrough = false;
+                IsTopMost = false;
+                BgAlpha = null;
+                WindowOpacity = null;
+                BackgroundBlur = null;
+            }
+        }
+    }
+
+    private void DrawChildNodes(List<UINode> nodes)
+    {
+        var index = 0;
+        foreach (var c in nodes)
+        {
+            var hasSettings = c.PrePullHintModules.Count > 0 || c.Node != null && SettingsRenderer.NodeHasSettings(c.Node);
+            if (!hasSettings)
+            {
+                if (c.Children.Count > 0)
+                {
+                    M3Widgets.SectionLabel(c.Name);
+                    DrawChildNodes(c.Children);
+                }
+                continue;
+            }
+
+            var wasExpanded = _expanded.GetValueOrDefault(c);
+            var accent = M3.AccentFor(index++);
+            if (!wasExpanded && SkipHiddenCollapsedCard())
+            {
+                continue;
+            }
+
+            var expanded = wasExpanded;
+            var top = ImGui.GetCursorScreenPos().Y;
+            using (var card = M3ExpandableCard.Begin($"node_{c.PathText}", c.Name, ref expanded, c.Icon, accent))
+            {
+                if (card.Expanded)
+                {
+                    DrawHintSettings(c, c.PrePullHintModules);
+                    if (c.Node != null)
+                    {
+                        SettingsRenderer.DrawNode(c.Node, _root, _tree, _ws);
+                    }
+                    DrawChildNodes(c.Children);
+                }
+            }
+
+            if (expanded != wasExpanded)
+            {
+                _expanded[c] = expanded;
+            }
+            else if (!expanded)
+            {
+                _collapsedCardStep = ImGui.GetCursorScreenPos().Y - top;
+            }
+        }
+    }
+
+    private bool SkipHiddenCollapsedCard()
+    {
+        var step = _collapsedCardStep;
+        if (step <= 0f)
+        {
+            return false;
+        }
+
+        var min = ImGui.GetCursorScreenPos();
+        var width = MathF.Max(1f, ImGui.GetContentRegionAvail().X);
+        if (ImGui.IsRectVisible(min, min + new Vector2(width, step)))
+        {
+            return false;
+        }
+
+        ImGui.Dummy(new(width, MathF.Max(0f, step - ImGui.GetStyle().ItemSpacing.Y)));
+        return true;
+    }
+
+    private static void DrawHintSettings(UINode n, List<BossModuleRegistry.Info> infos)
+    {
+        foreach (var info in infos)
+        {
+            SettingsRenderer.DrawPrePullHintSetting(info, PrePullHintSettingLabel(info, n.PrePullHintModules.Count > 1));
+        }
+    }
+
+    private void ClearSearch()
+    {
+        _searchText = "";
+        _searchResults.Clear();
+        _railSearch = false;
+    }
+
+    private void UpdateSearch()
+    {
+        _searchResults.Clear();
+        if (_searchText.Length == 0)
+        {
+            return;
+        }
+
+        foreach (var n in _roots)
+        {
+            Search(n, false);
+        }
+    }
+
+    private void Search(UINode n, bool parentMatched)
+    {
+        var whole = parentMatched || Utils.TextMatch(n.Name, _searchText) || TagsMatch(n.Tags);
+        var hasSettings = n.PrePullHintModules.Count > 0 || n.Node != null && SettingsRenderer.NodeHasSettings(n.Node);
+        if (hasSettings)
+        {
+            var result = new SearchResult(n, whole);
+            var hintCount = n.PrePullHintModules.Count;
+            foreach (var info in n.PrePullHintModules)
+            {
+                if (whole || Utils.TextMatch(PrePullHintSettingLabel(info, hintCount > 1), _searchText))
+                {
+                    result.Hints.Add(info);
+                }
+            }
+
+            if (!whole && n.Node != null)
+            {
+                foreach (var field in SettingsRenderer.View(n.Node.GetType()).Fields)
+                {
+                    if (field.Section.Length > 0 && Utils.TextMatch(field.Section, _searchText) || Utils.TextMatch(field.Label, _searchText) || TagsMatch(field.Display.Tags))
+                    {
+                        result.Fields.Add(field.Meta.Name);
+                    }
+                }
+            }
+
+            if (whole || result.Fields.Count > 0 || result.Hints.Count > 0)
+            {
+                _searchResults.Add(result);
+            }
+        }
+
+        foreach (var c in n.Children)
+        {
+            Search(c, whole);
+        }
+    }
+
+    private bool TagsMatch(string[] tags)
+    {
+        foreach (var tag in tags)
+        {
+            if (Utils.TextMatch(tag, _searchText))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void DrawSearchResults()
+    {
+        if (_searchResults.Count == 0)
+        {
+            M3Widgets.EmptyState("##bmr_search_empty", "설정을 찾을 수 없습니다", $"\"{_searchText}\" 검색 결과가 없습니다. 더 짧거나 다른 검색어로 시도하세요.", FontAwesomeIcon.Search);
+            return;
+        }
+
+        var shown = 0;
+        foreach (var r in _searchResults)
+        {
+            if (++shown > MaxSearchResults)
+            {
+                M3Text.Draw($"전체 {_searchResults.Count}개 그룹 중 처음 {MaxSearchResults}개를 표시합니다. 검색어를 구체적으로 입력해 나머지를 확인하세요.", M3TextStyle.Muted, true);
+                break;
+            }
+
+            var root = RootOf(r.Node);
+            using var card = M3Card.Begin($"search_{r.Node.PathText}", r.Node.PathText, root.Icon != FontAwesomeIcon.None ? root.Icon : FontAwesomeIcon.Cog, M3.AccentFor(shown - 1), M3CardStyle.Outlined);
+            foreach (var info in r.Hints)
+            {
+                SettingsRenderer.DrawPrePullHintSetting(info, PrePullHintSettingLabel(info, r.Node.PrePullHintModules.Count > 1));
+            }
+
+            if (r.Node.Node != null)
+            {
+                SettingsRenderer.DrawNode(r.Node.Node, _root, _tree, _ws, r.WholeNode ? null : r.Fields);
+            }
+
+            var page = _pages.Find(p => p.Node == root);
+            if (page != null && M3SettingRow.NavigationRow($"##jump_{r.Node.PathText}", $"{page.Label} 열기", null, FontAwesomeIcon.ExternalLinkAlt, FontAwesomeIcon.ChevronRight, M3.Scheme.Tertiary))
+            {
+                for (var n = r.Node; n != root && n != null; n = n.Parent)
+                {
+                    _expanded[n] = true;
+                }
+                _page = page;
+                ClearSearch();
+                break;
+            }
+        }
+    }
+
+    private static UINode RootOf(UINode n)
+    {
+        while (n.Parent != null)
+        {
+            n = n.Parent;
+        }
+        return n;
+    }
+
+    private static string PrePullHintSettingLabel(BossModuleRegistry.Info info, bool disambiguate)
+        => disambiguate ? $"Show pre-fight hint popup for {GenerateNodeName(info.ModuleType)}" : "이 전투의 전투 시작 전 힌트 팝업 표시";
+
+    private static Type ExpansionConfigType(BossModuleInfo.Expansion expansion) => expansion switch
+    {
+        BossModuleInfo.Expansion.RealmReborn => typeof(RealmReborn.RealmRebornConfig),
+        BossModuleInfo.Expansion.Heavensward => typeof(Heavensward.HeavenswardConfig),
+        BossModuleInfo.Expansion.Stormblood => typeof(Stormblood.StormbloodConfig),
+        BossModuleInfo.Expansion.Shadowbringers => typeof(Shadowbringers.ShadowbringersConfig),
+        BossModuleInfo.Expansion.Endwalker => typeof(Endwalker.EndwalkerConfig),
+        BossModuleInfo.Expansion.Dawntrail => typeof(Dawntrail.DawntrailConfig),
+        BossModuleInfo.Expansion.Global => typeof(Global.GlobalConfig),
+        _ => typeof(ModuleConfig)
+    };
+
+    private static string GenerateNodeName(Type t) => t.Name.EndsWith("Config", StringComparison.Ordinal) ? t.Name[..^"Config".Length] : t.Name;
+
+    private static void SortByOrder(List<UINode> nodes)
+    {
+        nodes.Sort(static (a, b) =>
+        {
+            var order = a.Order.CompareTo(b.Order);
+            if (order != 0)
+            {
+                return order;
+            }
+
+            if (a.SupportedFightOrder.HasValue != b.SupportedFightOrder.HasValue)
+            {
+                return a.SupportedFightOrder.HasValue ? 1 : -1;
+            }
+
+            if (a.SupportedFightOrder is { } aSupported && b.SupportedFightOrder is { } bSupported)
+            {
+                var supportedOrder = aSupported.CompareTo(bSupported);
+                if (supportedOrder != 0)
+                {
+                    return supportedOrder;
+                }
+            }
+
+            return string.Compare(a.Name, b.Name, StringComparison.Ordinal);
+        });
+        foreach (var n in nodes)
+        {
+            SortByOrder(n.Children);
+        }
+    }
+}

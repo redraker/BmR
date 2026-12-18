@@ -1,9 +1,7 @@
 ﻿using BossMod.Autorotation;
-using BossMod.Autorotation.xan;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Interface.Utility.Raii;
-using Dalamud.Plugin;
 using FFXIVClientStructs.FFXIV.Client.Game.Character;
 using FFXIVClientStructs.FFXIV.Client.Game.Object;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
@@ -11,9 +9,9 @@ using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 
 namespace BossMod;
 
-sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneModuleManager zmm, ActionManagerEx amex, MovementOverride move, AIHintsBuilder hintBuilder, IDalamudPluginInterface dalamud, RotationSolverRebornModule rsr) : UIWindow("Boss mod debug UI", false, new(300, 200))
+sealed class MainDebugWindow(WorldState ws, PlanManager autorot, ZoneModuleManager zmm, ActionManagerEx amex, MovementOverride move, AIHintsBuilder hintBuilder, RotationSolverRebornModule rsr) : UIWindow("Boss mod debug UI", false, new(300, 200))
 {
-    private readonly DebugObstacles _debugObstacles = new(hintBuilder.Obstacles, dalamud);
+    private readonly DebugObstacles _debugObstacles = new(hintBuilder.Obstacles);
     private readonly DebugObjects _debugObjects = new();
     private readonly DebugParty _debugParty = new();
     private readonly DebugMapEffect _debugMapEffect = new(ws);
@@ -114,7 +112,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         {
             _debugMapEffect.Draw();
         }
-        if (ImGui.CollapsingHeader("Autorotation"))
+        if (ImGui.CollapsingHeader("자동 전투"))
         {
             _debugAutorot.Draw();
         }
@@ -372,7 +370,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         ImGui.BeginTable("items", 3, ImGuiTableFlags.Resizable | ImGuiTableFlags.RowBg);
         ImGui.TableSetupColumn("ID", ImGuiTableColumnFlags.WidthFixed, 30);
         ImGui.TableSetupColumn("Quant", ImGuiTableColumnFlags.WidthFixed, 30);
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableHeadersRow();
         foreach (var (k, i) in ws.Client.Inventory)
         {
@@ -455,7 +453,7 @@ sealed class MainDebugWindow(WorldState ws, RotationModuleManager autorot, ZoneM
         ImGui.TextUnformatted($"StD: {overall.StdDevCurrent:f3} (current) / {overall.StdDevCurrent:f3} (predicted)");
 
         ImGui.BeginTable("partyhealth", 4, ImGuiTableFlags.Resizable);
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableSetupColumn("HP");
         ImGui.TableSetupColumn("Type");
         ImGui.TableHeadersRow();

@@ -19,7 +19,7 @@ sealed class BossHealths(CLL1Brionac4thLegionHelldiver module) : BossComponent(m
 {
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Top: {Module.PrimaryActor.HPRatio * 100f:f1}%, Bottom: {module.BossHellDiver?.HPRatio * 100f:f1}%");
+        hints.Add($"위: {Module.PrimaryActor.HPRatio * 100f:f1}%, 아래: {module.BossHellDiver?.HPRatio * 100f:f1}%");
     }
 }
 
@@ -95,7 +95,7 @@ public sealed class CLL1Brionac4thLegionHelldiver : BossModule
                 // if top boss got less than 20% hp, but hp difference to bottom boss is > 10%, forbid attacking
                 else if (e == PrimaryActor && e.HPRatio is var ratio && ratio <= 0.2f && ratio - BossHellDiver?.HPRatio < -0.1f)
                 {
-                    enemyPrio = AIHints.Enemy.PriorityForbidden;
+                    enemyPrio = AIHints.Enemy.PriorityUndesirable;
                 }
                 else if (oid == (uint)OID.FourthLegionSkyArmor && ActorMatchesArenaProjectionLayer(actor, 1, true))
                 {
@@ -116,7 +116,7 @@ public sealed class CLL1Brionac4thLegionHelldiver : BossModule
                 // unless tunnel armor is almost dead, then risk the enrage sequence
                 else if (e == BossHellDiver && e.HPRatio is var ratio && ratio <= 0.2f && ratio - PrimaryActor.HPRatio < -0.1f && TunnelArmor?.HPRatio > 0.1f)
                 {
-                    enemyPrio = AIHints.Enemy.PriorityForbidden;
+                    enemyPrio = AIHints.Enemy.PriorityUndesirable;
                 }
                 else if (oid == (uint)OID.FourthLegionSkyArmor && ActorMatchesArenaProjectionLayer(actor, 0, true))
                 {

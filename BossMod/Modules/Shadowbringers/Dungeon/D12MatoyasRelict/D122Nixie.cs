@@ -41,6 +41,11 @@ public enum TetherID : uint
     Gurgle = 3 // Boss->Helper
 }
 
+public enum SID : uint
+{
+    HeadInTheClouds = 2472, // none->player, extra=0x0
+}
+
 sealed class Gurgle(BossModule module) : Components.GenericAOEs(module)
 {
     private readonly AOEShapeRect rect = new(60f, 5f);
@@ -208,7 +213,7 @@ sealed class GeysersCloudPlatform(BossModule module) : Components.GenericAOEs(mo
                     break;
                 }
             }
-            hints.Add("Go to correct geyser and wait for erruption!", isRisky);
+            hints.Add("올바른 간헐천으로 이동해 분출을 기다리세요!", isRisky);
         }
         else
         {

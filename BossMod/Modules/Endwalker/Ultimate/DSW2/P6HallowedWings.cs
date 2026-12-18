@@ -71,7 +71,9 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
             var start = _far ? Math.Max(0, count - 2) : 0;
             var end = Math.Min(count, start + 2);
             for (var i = start; i < end; ++i)
+            {
                 CurrentBaits.Add(new(_caster, _sorted[i], _shape));
+            }
         }
     }
 
@@ -80,7 +82,7 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
         var shouldBait = actor.Role == Role.Tank;
         var isBaiting = IsBaitTarget(actor);
         var stayFar = shouldBait == _far;
-        hints.Add(stayFar ? "Stay far!" : "Stay close!", shouldBait != isBaiting);
+        hints.Add(stayFar ? "멀리 떨어지세요!" : "가까이 붙으세요!", shouldBait != isBaiting);
 
         if (shouldBait == isBaiting)
         {
@@ -91,7 +93,7 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
                 {
                     if (PlayersClippedBy(ref baits[i]).Count != 0)
                     {
-                        hints.Add("Bait away from raid!");
+                        hints.Add("파티에서 떨어져 유도하세요!");
                         break;
                     }
                 }
@@ -103,7 +105,7 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
                 {
                     if (IsClippedBy(actor, ref baits[i]))
                     {
-                        hints.Add("GTFO from baited aoe!");
+                        hints.Add("유도된 장판에서 벗어나세요!");
                         break;
                     }
                 }
@@ -114,20 +116,26 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
     public override void AddMovementHints(int slot, Actor actor, MovementHints movementHints)
     {
         foreach (var p in SafeSpots(actor))
+        {
             movementHints.Add(actor.Position, p, Colors.Safe);
+        }
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_caster != null)
+        {
             hints.Add($"Tankbuster {(_far ? "far" : "near")}");
+        }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         base.DrawArenaForeground(pcSlot, pc);
         foreach (var p in SafeSpots(pc))
+        {
             Arena.ZoneCircleOutline(p, 1f, Colors.Safe);
+        }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -190,7 +198,9 @@ sealed class P6HallowedPlume2(BossModule module) : P6HallowedPlume(module)
     protected override WPos[] SafeSpots(Actor actor)
     {
         if (_wings?.AOE.Length == 0 || _wingTail == null)
+        {
             return [];
+        }
 
         var zCoeff = _wingTail.NumAOEs switch
         {

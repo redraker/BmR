@@ -1,33 +1,34 @@
-﻿namespace BossMod.Dawntrail.Savage.M08SHowlingBlade;
+namespace BossMod.Dawntrail.Savage.M08SHowlingBlade;
 
 [ConfigDisplay(Order = 0x130, Parent = typeof(DawntrailConfig))]
 public sealed class M08SHowlingBladeConfig() : ConfigNode()
 {
-    [PropertyDisplay("Show platform numbers")]
+    [PropertyDisplay("발판 번호 표시")]
     public bool ShowPlatformNumbers = true;
 
-    [PropertyDisplay("Platform number colors:")]
+    [PropertyDisplay("발판 번호 색상:")]
     public Color[] PlatformNumberColors = [new(0xffffffff), new(0xffffffff), new(0xffffffff), new(0xffffffff), new(0xffffffff)];
 
-    [PropertyDisplay("Platform number font size")]
+    [PropertyDisplay("발판 번호 글꼴 크기")]
     [PropertySlider(0.1f, 100, Speed = 1)]
     public float PlatformNumberFontSize = 22;
 
     public enum ReignStrategy
     {
-        [PropertyDisplay("Show both safespots for current role")]
+        [PropertyDisplay("현재 역할의 안전 지점 두 곳 모두 표시")]
         Any,
-        [PropertyDisplay("Assume G1 left, G2 right when looking at boss from arena center")]
+        [PropertyDisplay("투기장 중앙에서 보스를 바라볼 때 1파티는 왼쪽, 2파티는 오른쪽으로 간주")]
         Standard,
-        [PropertyDisplay("Assume G1 right, G2 left when looking at boss from arena center")]
+        [PropertyDisplay("투기장 중앙에서 보스를 바라볼 때 1파티는 오른쪽, 2파티는 왼쪽으로 간주")]
         Inverse,
-        [PropertyDisplay("None")]
+        [PropertyDisplay("사용 안 함")]
         Disabled
     }
 
-    [PropertyDisplay("Revolutionary/Eminent Reign positioning hints")]
+    [PropertyDisplay("대변동/절대 지배 위치 안내")]
     public ReignStrategy ReignHints = ReignStrategy.Standard;
 
-    [PropertyDisplay("Show Rinon/Toxic Friends tower spots for Lone Wolf's Lament")]
+    [PropertyDisplay("외로운 늑대의 비탄에서 리논/독성 친구 탑 위치 표시")]
     public bool LoneWolfsLamentHints = true;
 }
+

@@ -38,11 +38,11 @@ sealed class Dialogos(BossModule module) : Components.UniformStackSpread(module,
         {
             if (Spreads[0].Target == actor)
             {
-                hints.Add(_type == Type.TankOutPartyIn ? "Move closer!" : "Move farther!");
+                hints.Add(_type == Type.TankOutPartyIn ? "더 가까이 이동하세요!" : "더 멀리 이동하세요!");
             }
             else if (actor.Role == Role.Tank)
             {
-                hints.Add(_type == Type.TankOutPartyIn ? "Move farther!" : "Move closer!");
+                hints.Add(_type == Type.TankOutPartyIn ? "더 멀리 이동하세요!" : "더 가까이 이동하세요!");
             }
         }
     }
@@ -51,7 +51,7 @@ sealed class Dialogos(BossModule module) : Components.UniformStackSpread(module,
     {
         if (_type != Type.None && NumCasts < 2)
         {
-            hints.Add(_type == Type.TankOutPartyIn ? "Tank out, party in" : "Tank in, party out");
+            hints.Add(_type == Type.TankOutPartyIn ? "탱커는 바깥, 파티는 안쪽" : "탱커는 안쪽, 파티는 바깥");
         }
     }
 

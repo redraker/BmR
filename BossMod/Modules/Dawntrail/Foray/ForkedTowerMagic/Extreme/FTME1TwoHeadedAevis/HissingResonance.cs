@@ -61,7 +61,7 @@ sealed class HissingResonance(BossModule module) : Components.GenericKnockback(m
             var movement = movements[i];
             if (DestinationUnsafe(slot, actor, movement.to))
             {
-                hints.Add("Get moved into safety!");
+                hints.Add("안전 지대로 밀려나도록 위치를 잡으세요!");
                 break;
             }
         }

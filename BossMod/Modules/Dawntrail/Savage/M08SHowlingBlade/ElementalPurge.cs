@@ -31,7 +31,10 @@ sealed class HuntersHarvestBait(BossModule module) : Components.GenericBaitAway(
         var baits = CollectionsMarshal.AsSpan(CurrentBaits);
         var len = baits.Length;
         if (len == 0)
+        {
             return;
+        }
+
         ref var b = ref baits[0];
         for (var i = 0; i < 5; ++i)
         {
@@ -56,7 +59,7 @@ sealed class HuntersHarvestBait(BossModule module) : Components.GenericBaitAway(
     {
         if (actor.Role == Role.Tank && spreadTarget is Actor t && t != actor && bossmod.BossP2()!.TargetID != actor.InstanceID)
         {
-            hints.Add("Provoke for tankbuster!");
+            hints.Add("탱크 버스터를 위해 도발하세요!");
         }
     }
 }

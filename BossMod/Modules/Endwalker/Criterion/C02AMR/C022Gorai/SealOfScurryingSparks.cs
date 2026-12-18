@@ -11,9 +11,12 @@ sealed class SealOfScurryingSparks(BossModule module) : Components.UniformStackS
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (_spreadResolve == default || _stackResolve == default)
+        {
             return;
+        }
+
         var orderHint = _spreadResolve > _stackResolve ? $"Stack -> Spread" : $"Spread -> Stack";
-        hints.Add($"Debuff order: {orderHint}");
+        hints.Add($"디버프 순서: {orderHint}");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
@@ -65,8 +68,13 @@ sealed class SealOfScurryingSparks(BossModule module) : Components.UniformStackS
         Spreads.Clear();
         Stacks.Clear();
         if (_stackResolve == default || _stackResolve > _spreadResolve)
+        {
             AddSpreads(_spreadTargets, _spreadResolve);
+        }
+
         if (_spreadResolve == default || _spreadResolve > _stackResolve)
+        {
             AddStacks(_stackTargets, _stackResolve);
+        }
     }
 }

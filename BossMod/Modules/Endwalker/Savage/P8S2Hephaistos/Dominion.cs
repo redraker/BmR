@@ -20,7 +20,7 @@ sealed class Dominion : Components.UniformStackSpread
 
         if (NumDeformations >= 4)
         {
-            hints.Add($"Soak order: {(_secondOrder[slot] ? "2" : "1")}", ShouldSoak(slot) && !InActiveTower(actor));
+            hints.Add($"기둥 처리 순서: {(_secondOrder[slot] ? "2" : "1")}", ShouldSoak(slot) && !InActiveTower(actor));
         }
     }
 
@@ -29,8 +29,12 @@ sealed class Dominion : Components.UniformStackSpread
         base.DrawArenaForeground(pcSlot, pc);
 
         if (NumDeformations >= 4 && ShouldSoak(pcSlot))
+        {
             foreach (var tower in ActiveTowers())
+            {
                 Arena.ZoneCircleOutline(tower.Position, _towerRadius, Colors.Danger, 2);
+            }
+        }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -65,9 +69,15 @@ sealed class Dominion : Components.UniformStackSpread
     private ReadOnlySpan<Actor> ActiveTowers()
     {
         if (NumShifts == 0 && Casters.Count >= 4)
+        {
             return Casters.SpanRange(0, 4);
+        }
+
         if (NumShifts == 4 && Casters.Count == 8)
+        {
             return Casters.SpanRange(4);
+        }
+
         return [];
     }
 

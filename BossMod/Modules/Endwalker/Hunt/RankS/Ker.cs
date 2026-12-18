@@ -108,7 +108,7 @@ sealed class MirroredIncantation(BossModule module) : BossComponent(module)
     {
         if (numMirrorStacks > 0)
         {
-            hints.Add($"The next {numMirrorStacks} interments will be mirrored!");
+            hints.Add($"다음 {numMirrorStacks}회의 매장 공격이 반전됩니다!");
         }
     }
 }
@@ -173,5 +173,5 @@ sealed class KerStates : StateMachineBuilder
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "Malediktus", GroupType = BossModuleInfo.GroupType.Hunt, GroupID = (uint)BossModuleInfo.HuntRank.SS, NameID = 10615)]
+[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "veyn (ported from upstream and modified by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.Hunt, GroupID = (uint)BossModuleInfo.HuntRank.SS, NameID = 10615)]
 public sealed class Ker(WorldState ws, Actor primary) : SimpleBossModule(ws, primary);

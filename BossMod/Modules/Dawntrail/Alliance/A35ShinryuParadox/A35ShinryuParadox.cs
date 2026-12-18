@@ -185,7 +185,7 @@ sealed class FloorAOEs(BossModule module) : Components.GenericAOEs(module)
 
         var onBottomFloor = actor.PosRot.Y < -890f;
         var shouldBeOnBottom = desired == 0;
-        hints.Add(shouldBeOnBottom ? "Be on bottom floor!" : "Be on top floor!", onBottomFloor != shouldBeOnBottom);
+        hints.Add(shouldBeOnBottom ? "아래층에 있으세요!" : "위층에 있으세요!", onBottomFloor != shouldBeOnBottom);
     }
 }
 
@@ -524,7 +524,7 @@ sealed class SuperNova(BossModule module) : Components.StackWithIcon(module, (ui
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Contributed, PrimaryActorOID = (uint)OID.ShinryuParadox, Contributors = "Xan, ported by wen", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 1117u, NameID = 14729u)]
+[ModuleInfo(BossModuleInfo.Maturity.Contributed, PrimaryActorOID = (uint)OID.ShinryuParadox, Contributors = "xan (ported from upstream and modified by The Combat Reborn Team - wen, HerStolenLight, LTS)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 1117u, NameID = 14729u)]
 public sealed class A35ShinryuParadox : BossModule
 {
     // Set up base logic for what level of arena and which phase boss pc is fighting.

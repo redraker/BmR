@@ -26,7 +26,9 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
     {
         // TODO: this is bad, we need to find a way to associate orb to kiter...
         if (_orbKiters.Count > 0 && Module.Enemies((uint)OID.Aetheroplasm).Count == 0)
+        {
             _orbKiters.Clear();
+        }
     }
 
     private bool BitHits(Actor actor)
@@ -36,7 +38,9 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
         {
             var bit = bits[i];
             if (bit.CastInfo != null && _aoeAssaultCannon.Check(actor.Position, bit))
+            {
                 return true;
+            }
         }
         return false;
     }
@@ -49,45 +53,49 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
             if (Module.PrimaryActor.TargetID == actor.InstanceID)
             {
                 if (_tankStacks[slot] >= 4)
-                    hints.Add("Pass aggro to co-tank!");
+                {
+                    hints.Add("부탱에게 적개심을 넘기세요!");
+                }
             }
             else
             {
                 if (mtSlot >= 0 && _tankStacks[mtSlot] >= 4)
-                    hints.Add("Taunt boss!");
+                {
+                    hints.Add("보스를 도발하세요!");
+                }
             }
         }
 
         var mt = WorldState.Party[mtSlot];
         if (slot != mtSlot && mt != null && (_aoeCleave.Check(actor.Position, mt) || _aoeDiffractive.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(mt.Position - Module.PrimaryActor.Position))))
         {
-            hints.Add("GTFO from tank!");
+            hints.Add("탱커에게서 떨어지세요!");
         }
 
         // TODO: reconsider whether we really care about spread for vents/lasers...
         //if (actor.Role is Role.Healer or Role.Ranged && GeometryUtils.InCircle(actor.Position - Module.PrimaryActor.Position, _ceruleumVentRange))
         //{
-        //    hints.Add("Move from boss");
+        //    hints.Add("보스에게서 떨어지세요");
         //}
 
         //if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _homingLasersRange))
         //{
-        //    hints.Add("Spread");
+        //    hints.Add("산개");
         //}
 
         if (_magitekOffset != null && _aoeMagitekRay.Check(actor.Position, Module.PrimaryActor.Position, Module.PrimaryActor.Rotation + _magitekOffset.Value))
         {
-            hints.Add("GTFO from ray aoe!");
+            hints.Add("광선 장판에서 벗어나세요!");
         }
 
         if (_orbKiters.Contains(actor.InstanceID))
         {
-            hints.Add("Kite the orb!");
+            hints.Add("구슬을 유도하세요!");
         }
 
         if (BitHits(actor))
         {
-            hints.Add("GTFO from bit aoe!");
+            hints.Add("비트 장판에서 벗어나세요!");
         }
 
         // TODO: large detonations
@@ -96,11 +104,17 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         if (_magitekOffset != null)
+        {
             _aoeMagitekRay.Draw(Arena, Module.PrimaryActor.Position, Module.PrimaryActor.Rotation + _magitekOffset.Value);
+        }
 
         foreach (var bit in Module.Enemies((uint)OID.MagitekBit))
+        {
             if (bit.CastInfo != null)
+            {
                 _aoeAssaultCannon.Draw(Arena, bit);
+            }
+        }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -109,7 +123,10 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
         foreach (var player in Raid.WithoutSlot(false, true, true))
         {
             if (!(player != pc))
+            {
                 continue;
+            }
+
             if (player == pc)
             {
                 continue;
@@ -118,15 +135,19 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
             Arena.Actor(player, isKiter ? Colors.Danger : player == mt ? Colors.PlayerInteresting : Colors.PlayerGeneric, drawWorld: isKiter || player == mt ? true : null);
         }
         if (mt != null)
+        {
             Arena.ZoneCircleOutline(mt.Position, _aoeCleave.Radius, Colors.Danger);
+        }
 
         //if (pc.Role is Role.Healer or Role.Ranged)
         //    Arena.ZoneCircleOutline(Module.PrimaryActor.Position, _ceruleumVentRange, Colors.Danger);
 
         foreach (var orb in Module.Enemies((uint)OID.Ultimaplasm))
         {
-            if (!(!_orbsSharedExploded.Contains(orb.InstanceID)))
+            if (!!_orbsSharedExploded.Contains(orb.InstanceID))
+            {
                 continue;
+            }
             // TODO: line between paired orbs
             Arena.Actor(orb, Colors.Danger, true);
             Arena.ZoneCircleOutline(orb.Position, _orbSharedRange, Colors.Safe);
@@ -134,8 +155,10 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
 
         foreach (var orb in Module.Enemies((uint)OID.Aetheroplasm))
         {
-            if (!(!_orbsKitedExploded.Contains(orb.InstanceID)))
+            if (!!_orbsKitedExploded.Contains(orb.InstanceID))
+            {
                 continue;
+            }
             // TODO: line from corresponding target
             Arena.Actor(orb, Colors.Danger, true);
             Arena.ZoneCircleOutline(orb.Position, _orbFixateRange, Colors.Danger);
@@ -150,13 +173,17 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
     {
         if (status.ID == (uint)SID.ViscousAetheroplasm)
+        {
             SetTankStacks(actor, status.Extra);
+        }
     }
 
     public override void OnStatusLose(Actor actor, ref ActorStatus status)
     {
         if (status.ID == (uint)SID.ViscousAetheroplasm)
+        {
             SetTankStacks(actor, 0);
+        }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -169,16 +196,24 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
             _ => null
         };
         if (ray == null)
+        {
             return;
+        }
+
         if (_magitekOffset != null)
+        {
             ReportError("Several concurrent magitek rays");
+        }
+
         _magitekOffset = ray.Value;
     }
 
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID is (uint)AID.MagitekRayCenter or (uint)AID.MagitekRayLeft or (uint)AID.MagitekRayRight)
+        {
             _magitekOffset = null;
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
@@ -201,6 +236,8 @@ sealed class Mechanics(BossModule module) : BossComponent(module)
     {
         var slot = Raid.FindSlot(actor.InstanceID);
         if (slot >= 0)
+        {
             _tankStacks[slot] = stacks;
+        }
     }
 }

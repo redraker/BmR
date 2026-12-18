@@ -17,7 +17,9 @@ sealed class DispersedCondensedAero(BossModule module) : BossComponent(module)
         {
             var a = party[i];
             if (a != actor && a.Role == Role.Tank == tanks && a.Position.InCircle(actor.Position, radius))
+            {
                 return true;
+            }
         }
         return false;
     }
@@ -28,14 +30,14 @@ sealed class DispersedCondensedAero(BossModule module) : BossComponent(module)
         {
             if (Module.PrimaryActor.TargetID == actor.InstanceID)
             {
-                hints.Add("Stack with other tank or press invuln!", AnyInRadius(actor, _radiusCondensed, false));
+                hints.Add("다른 탱커와 쉐어하거나 무적기를 사용하세요!", AnyInRadius(actor, _radiusCondensed, false));
             }
             else
             {
                 var tank = WorldState.Actors.Find(Module.PrimaryActor.TargetID);
                 if (tank != null && actor.Position.InCircle(tank.Position, _radiusCondensed))
                 {
-                    hints.Add("GTFO from tank!");
+                    hints.Add("탱커에게서 떨어지세요!");
                 }
             }
         }
@@ -43,11 +45,11 @@ sealed class DispersedCondensedAero(BossModule module) : BossComponent(module)
         {
             if (actor.Role == Role.Tank)
             {
-                hints.Add("GTFO from raid!", Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radiusDispersed));
+                hints.Add("파티에서 멀리 떨어지세요!", Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _radiusDispersed));
             }
             else if (Raid.WithoutSlot(false, true, true).CountInRadius(actor.Position, _radiusDispersed, Role.Tank) != 0)
             {
-                hints.Add("GTFO from tanks!");
+                hints.Add("탱커들에게서 떨어지세요!");
             }
         }
     }
@@ -61,25 +63,35 @@ sealed class DispersedCondensedAero(BossModule module) : BossComponent(module)
         {
             var tank = WorldState.Actors.Find(Module.PrimaryActor.TargetID);
             if (tank != null)
+            {
                 Arena.ZoneCircleOutline(tank.Position, _radiusCondensed, Colors.Danger);
+            }
         }
         else
         {
             foreach (var tank in Raid.WithoutSlot(false, true, true))
+            {
                 if (tank.Role == Role.Tank)
+                {
                     Arena.ZoneCircleOutline(tank.Position, _radiusDispersed, Colors.Danger);
+                }
+            }
         }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == (uint)AID.CondensedAero)
+        {
             _condensed = true;
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID is (uint)AID.CondensedAeroAOE or (uint)AID.DispersedAeroAOE)
+        {
             Done = true;
+        }
     }
 }

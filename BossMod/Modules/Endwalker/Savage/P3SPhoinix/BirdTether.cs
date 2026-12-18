@@ -18,7 +18,9 @@ sealed class BirdTether(BossModule module) : BossComponent(module)
         for (var i = 0; i < Math.Min(birdsLarge.Count, _chains.Length); ++i)
         {
             if (_chains[i].Item3 == 2)
+            {
                 continue; // this is finished
+            }
 
             var bird = birdsLarge[i];
             if (_chains[i].Item1 == null && bird.Tether.Target != 0)
@@ -66,7 +68,9 @@ sealed class BirdTether(BossModule module) : BossComponent(module)
             var bird = birdsLarge[zi];
             var (p1, p2, numCharges) = _chains[zi];
             if (numCharges == 2)
+            {
                 continue;
+            }
 
             var nextTarget = numCharges > 0 ? p2 : p1;
             if (actor == nextTarget)
@@ -75,14 +79,14 @@ sealed class BirdTether(BossModule module) : BossComponent(module)
                 var tetherSource = numCharges > 0 ? p1 : bird;
                 if (tetherSource?.Tether.ID != (uint)TetherID.LargeBirdFar)
                 {
-                    hints.Add("Too close!");
+                    hints.Add("너무 가깝습니다!");
                 }
             }
         }
 
         if (_playersInAOE[slot])
         {
-            hints.Add("GTFO from charge zone!");
+            hints.Add("돌진 범위에서 벗어나세요!");
         }
     }
 
@@ -95,7 +99,9 @@ sealed class BirdTether(BossModule module) : BossComponent(module)
             var bird = birdsLarge[zi];
             var (p1, p2, numCharges) = _chains[zi];
             if (numCharges == 2)
+            {
                 continue;
+            }
 
             var nextTarget = numCharges > 0 ? p2 : p1;
             if (nextTarget != null && nextTarget != pc && nextTarget.Position != bird.Position)
@@ -123,7 +129,9 @@ sealed class BirdTether(BossModule module) : BossComponent(module)
             var bird = birdsLarge[zi];
             var (p1, p2, numCharges) = _chains[zi];
             if (numCharges == 2)
+            {
                 continue;
+            }
 
             if (p1 == pc)
             {

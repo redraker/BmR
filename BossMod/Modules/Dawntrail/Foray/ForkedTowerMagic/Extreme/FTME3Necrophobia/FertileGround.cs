@@ -150,11 +150,11 @@ sealed class FertileGround(BossModule module) : Components.GenericAOEs(module)
         base.AddHints(slot, actor, hints);
         if (_dread[slot])
         {
-            hints.Add("Dread", false);
+            hints.Add("공포", false);
         }
         else if (_panic[slot])
         {
-            hints.Add("Panic", false);
+            hints.Add("패닉", false);
         }
     }
 #endif

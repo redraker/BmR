@@ -13,7 +13,9 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
             for (var i = 0; i < _adds.Count; ++i)
             {
                 if (AddActive(_adds[i].actor))
+                {
                     return true;
+                }
             }
             return false;
         }
@@ -35,17 +37,21 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
         {
             var (add, buff) = _adds[i];
             if (buff == Buff.Sword && add.CastInfo is ActorCastInfo cast && cast.TargetID == actor.InstanceID && cast.Action.ID == (uint)AID.HolyBladedance)
+            {
                 mitigate = true;
+            }
             else if (buff == Buff.Shield && add.TargetID != actor.InstanceID && add.InstanceID == actor.TargetID)
+            {
                 swap = true;
+            }
         }
         if (mitigate)
         {
-            hints.Add("Mitigate NOW!");
+            hints.Add("지금 피해 경감기를 사용하세요!");
         }
         if (swap)
         {
-            hints.Add("Swap target!");
+            hints.Add("대상을 전환하세요!");
         }
     }
 
@@ -58,21 +64,31 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
         {
             var (add, buff) = _adds[i];
             if (buff == Buff.Sword && focus == null)
+            {
                 focus = add;
+            }
+
             if (!AddActive(add))
+            {
                 continue;
+            }
+
             if (first == null)
+            {
                 first = add;
+            }
             else
+            {
                 second ??= add;
+            }
         }
         if (first != null && second != null && first.Position.InCircle(second.Position, 10f)) // TODO: verify range
         {
-            hints.Add("Separate adds!");
+            hints.Add("부하들을 서로 떨어뜨리세요!");
         }
         if (focus != null)
         {
-            hints.Add($"Focus on {focus.Name}!");
+            hints.Add($"{focus.Name}을(를) 집중 공격하세요!");
         }
     }
 
@@ -140,7 +156,9 @@ sealed class SkywardLeap(BossModule module) : Components.GenericBaitAway(module,
         {
             ++NumCasts;
             if (CurrentBaits.Count > 0)
+            {
                 CurrentBaits.RemoveAt(0);
+            }
         }
     }
 }

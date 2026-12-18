@@ -2,10 +2,10 @@
 
 public enum OID : uint
 {
-    VoidmancerPiece = 0x4C5C,
+    VoidmancerPiece = 0x4C5C, // R=2.340
     ZombiePiece = 0x4C5D, // R0.750, x20
     Malady = 0x4C5E, // R1.000, x0 (spawn during fight)
-    Helper = 0x233C,
+    Helper = 0x233C, // R=0.500
 }
 
 public enum AID : uint
@@ -99,7 +99,7 @@ sealed class DeathDriveBait(BossModule module) : Components.BaitAwayIcon(module,
             return;
         }
 
-        hints.Add("Avoid intersecting zombies hitboxes!");
+        hints.Add("좀비 공격 판정끼리 겹치지 않게 하세요!");
     }
 }
 
@@ -120,7 +120,9 @@ sealed class Malady(BossModule module) : Components.Voidzone(module, 8.0f, GetVo
         {
             var z = enemies[i];
             if (z.EventState != 7)
+            {
                 voidzones[index++] = z;
+            }
         }
         return voidzones[..index];
     }

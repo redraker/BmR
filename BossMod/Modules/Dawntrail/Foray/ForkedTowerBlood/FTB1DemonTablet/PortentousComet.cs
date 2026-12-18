@@ -43,7 +43,7 @@ sealed class PortentousCometeorBait(BossModule module) : Components.GenericBaitA
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Take bait to side with meteor!");
+            hints.Add("장판 대상은 운석이 있는 쪽으로 이동하세요!");
         }
     }
 
@@ -75,10 +75,16 @@ sealed class PortentousCometKnockback(BossModule module) : Components.GenericKno
     public override ReadOnlySpan<Knockback> ActiveKnockbacks(int slot, Actor actor)
     {
         if (_kb.Casters.Count != 0)
+        {
             return [];
+        }
+
         var count = targets.Count;
         if (count == 0)
+        {
             return [];
+        }
+
         var pos = actor.Position;
         var center = Arena.Center;
         var dirRect = new WDir(default, 1f);

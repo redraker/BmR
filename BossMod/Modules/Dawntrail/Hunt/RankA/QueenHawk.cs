@@ -18,12 +18,12 @@ public enum AID : uint
 
 public enum SID : uint
 {
-    BeeBeHere = 4148,
-    BeeBeGone = 4147,
-    RightFace = 2164,
-    LeftFace = 2163,
-    ForwardMarch = 2161,
-    AboutFace = 2162
+    BeeBeHere = 4148, // Boss->Boss, extra=0x0
+    BeeBeGone = 4147, // Boss->Boss, extra=0x0
+    RightFace = 2164, // Boss->player, extra=0x0
+    LeftFace = 2163, // Boss->player, extra=0x0
+    ForwardMarch = 2161, // Boss->player, extra=0x0
+    AboutFace = 2162 // Boss->player, extra=0x0
 }
 
 sealed class ResonantBuzz(BossModule module) : Components.RaidwideCast(module, (uint)AID.ResonantBuzz, "Apply forced march!");
@@ -55,7 +55,7 @@ sealed class ResonantBuzzMarch(BossModule module) : Components.StatusDrivenForce
         ref var last = ref movements[len - 1];
         if (last.from != last.to && DestinationUnsafe(slot, actor, last.to))
         {
-            hints.Add("Aim outside of the AOE!");
+            hints.Add("장판 바깥을 향해 조준하세요!");
         }
     }
 }

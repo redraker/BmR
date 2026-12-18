@@ -132,11 +132,11 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isElectrocuted)
         {
-            hints.Add($"Cleanse Electrocution!");
+            hints.Add($"감전을 해제하세요!");
         }
         if (isHeavy)
         {
-            hints.Add("Use Loom to dodge AOEs!");
+            hints.Add("도약 이동으로 장판을 피하세요!");
         }
 
         var fires = Module.Enemies((uint)OID.BallOfFire);
@@ -150,7 +150,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
             var fire = fires[i];
             if (!fire.IsDead)
             {
-                hints.Add("Destroy at least one fireball to create a safe spot!");
+                hints.Add("안전 지대를 만들려면 화염구를 하나 이상 파괴하세요!");
                 return;
             }
         }

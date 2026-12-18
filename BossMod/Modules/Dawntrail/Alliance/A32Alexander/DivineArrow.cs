@@ -453,11 +453,11 @@ sealed class DivineArrowLines(BossModule module) : Components.SimpleAOEGroupsByT
 
         if (_safePolygon.Contains(actor.Position - Arena.Center))
         {
-            hints.Add("Stay in safe zone!", false);
+            hints.Add("안전 지대에 머무르세요!", false);
         }
         else
         {
-            hints.Add("Move to safe zone!");
+            hints.Add("안전 지대로 이동하세요!");
         }
     }
 

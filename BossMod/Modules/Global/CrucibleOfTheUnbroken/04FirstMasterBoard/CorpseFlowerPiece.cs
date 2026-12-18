@@ -2,8 +2,8 @@
 
 public enum OID : uint
 {
-    CorpseFlowerPiece = 0x4CBD,
-    Helper = 0x233C,
+    CorpseFlowerPiece = 0x4CBD, // R=3.200
+    Helper = 0x233C, // R=0.500
     SaplingPiece = 0x4CBE, // R0.750, x0 (spawn during fight)
     QueenHawkPiece = 0x4CBF, // R0.720, x0 (spawn during fight)
     ThornPuddle = 0x1EC0E2, // R0.500, x0 (spawn during fight), EventObj type
@@ -115,11 +115,11 @@ public class FloralTrap(BossModule module) : Components.CastCounter(module, (uin
 
         if (Inverted)
         {
-            hints.Add(inVoidzone ? "Stay in voidzone" : "Go to voidzone!", !inVoidzone);
+            hints.Add(inVoidzone ? "공허 지대 안에 머무르세요" : "공허 지대로 이동하세요!", !inVoidzone);
         }
         else if (inVoidzone)
         {
-            hints.Add("GTFO from voidzone!");
+            hints.Add("공허 지대에서 벗어나세요!");
         }
     }
 
@@ -156,7 +156,9 @@ public class FloralTrap(BossModule module) : Components.CastCounter(module, (uin
             foreach (var s in puddles)
             {
                 if (ArenaProjectionLayerParticipantApplies(s, ArenaProjectionLayer, RestrictToArenaProjectionLayer))
+                {
                     ShapeSize(s).Draw(Arena, s.Position, s.Rotation, color);
+                }
             }
         }
     }

@@ -8,7 +8,7 @@ public enum OID : uint
     VodorigaMinion = 0x48EC, // R1.2
     Crystal = 0x1EBE70, // R0.5
     BallOfFire = 0x48ED, // R1.0
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -219,7 +219,7 @@ sealed class LightAndDark(BossModule module) : LightAndDarkBase(module)
             }
             else
             {
-                hints.Add($"Target {(darkBuff[slot] ? bossmod.BossEater?.Name : Module.PrimaryActor.Name)}!", false);
+                hints.Add($"대상: {(darkBuff[slot] ? bossmod.BossEater?.Name : Module.PrimaryActor.Name)}!", false);
             }
         }
     }
@@ -412,7 +412,7 @@ sealed class SpinelashBaitHint(BossModule module) : Components.GenericAOEs(modul
         if (target == actor)
         {
             ref var aoe = ref _aoe[0];
-            hints.Add("Avoid breaking windows!", aoe.Check(actor.Position));
+            hints.Add("창문을 깨뜨리지 마세요!", aoe.Check(actor.Position));
         }
     }
 

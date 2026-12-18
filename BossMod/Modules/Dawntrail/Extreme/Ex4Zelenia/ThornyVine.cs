@@ -17,7 +17,7 @@ sealed class ThornyVine(BossModule module) : Components.Chains(module, (uint)Tet
     {
         if (!TethersAssigned && _emblazon.WedgeCenterDirection != default)
         {
-            hints.Add("Meet at marked spot for chains!");
+            hints.Add("사슬 기믹을 위해 표식된 위치에 모이세요!");
         }
         else
         {

@@ -2,42 +2,42 @@ namespace BossMod.Heavensward.Dungeon.D10PharosSiriusHard.D103Progenitrix;
 
 public enum OID : uint
 {
-    Boss = 0x1447,
-    Progenitor = 0x1448,
-    LargeBombIncubator = 0x1449,
-    GreyBomb1 = 0x144A,
-    GreyBomb2 = 0x14C9,
-    LavaBomb = 0x144C,
-    RemedyBomb = 0x144B
+    Boss = 0x1447, // R=3.750
+    Progenitor = 0x1448, // R=3.750
+    LargeBombIncubator = 0x1449, // R=2.000
+    GreyBomb1 = 0x144A, // R=0.600
+    GreyBomb2 = 0x14C9, // R=0.900
+    LavaBomb = 0x144C, // R=0.900
+    RemedyBomb = 0x144B // R=0.900
 }
 
 public enum AID : uint
 {
-    AutoAttack = 872,
+    AutoAttack = 872, // Boss/LavaBomb/Progenitor->player, no cast, single-target
 
-    ScaldingScolding = 5322,
-    Sap = 5323,
-    BombshellDrop = 5324,
-    BigBurstGrey = 5326,
-    BigBurstLava = 5327,
-    BigBurstLongVisual = 5328,
-    BigBurstLong = 5371,
-    BigBurst = 5331,
-    BigBurstRemedy = 5474,
-    BlueFlame = 5329,
-    ScorchedEarth = 5399,
-    Incubation = 5321,
-    SelfDestruct = 5330
+    ScaldingScolding = 5322, // Boss/Progenitor->self, no cast, range 8+R ?-degree cone
+    Sap = 5323, // Boss/Progenitor->location, 5.0s cast, range 8 circle
+    BombshellDrop = 5324, // Boss->self, 3.0s cast, single-target
+    BigBurstGrey = 5326, // GreyBomb2->self, 10.0s cast, range 50 circle
+    BigBurstLava = 5327, // LavaBomb->self, 4.0s cast, range 6+R circle
+    BigBurstLongVisual = 5328, // Boss->self, 15.0s cast, single-target
+    BigBurstLong = 5371, // Boss->self, no cast, range 50 circle
+    BigBurst = 5331, // Progenitor->self, 5.0s cast, range 50 circle
+    BigBurstRemedy = 5474, // RemedyBomb->self, no cast, range 50 circle
+    BlueFlame = 5329, // Progenitor->self, 3.0s cast, range 50 circle
+    ScorchedEarth = 5399, // LargeBombIncubator->self, no cast, range 50 circle
+    Incubation = 5321, // LargeBombIncubator->self, no cast, single-target
+    SelfDestruct = 5330 // RemedyBomb->self, no cast, range 2+R circle
 }
 
 public enum SID : uint
 {
-    FireResistanceDown = 621
+    FireResistanceDown = 621 // Fire resistance is reduced.
 }
 
 public enum TetherID : uint
 {
-    RemedyBomb = 46
+    RemedyBomb = 46 // RemedyBomb->GreyBomb2
 }
 
 sealed class ScaldingScolding(BossModule module) : Components.Cleave(module, (uint)AID.ScaldingScolding, new AOEShapeCone(11.75f, 60f.Degrees()), [(uint)OID.Boss, (uint)OID.Progenitor]);
@@ -99,7 +99,7 @@ sealed class RemedyBomb(BossModule module) : Components.Adds(module, (uint)OID.R
     {
         if (_tethers.Count != 0)
         {
-            hints.Add("Knock Remedy Bombs away from Grey Bombs!");
+            hints.Add("치료 폭탄을 회색 폭탄에서 멀리 밀어내세요!");
         }
     }
 
@@ -124,7 +124,7 @@ sealed class GreyBombs(BossModule module) : Components.AddsMulti(module, [(uint)
     {
         if (ActiveActors.Count != 0)
         {
-            hints.Add("Kill the Grey Bombs first!");
+            hints.Add("회색 폭탄을 먼저 처치하세요!");
         }
     }
 }

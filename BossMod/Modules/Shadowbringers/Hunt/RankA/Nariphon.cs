@@ -20,6 +20,12 @@ public enum SID : uint
     PiercingResistanceDownII = 1435 // Boss->player, extra=0x0
 }
 
+public enum IconID : uint
+{
+    Baitaway = 140, // player
+    Stackmarker = 62, // player
+}
+
 class OdiousMiasma(BossModule module) : Components.SimpleAOEs(module, (uint)AID.OdiousMiasma, new AOEShapeCone(12f, 60f.Degrees()));
 
 class AllergenInjection(BossModule module) : Components.BaitAwayCast(module, (uint)AID.AllergenInjection, 6f)
@@ -29,7 +35,7 @@ class AllergenInjection(BossModule module) : Components.BaitAwayCast(module, (ui
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away!");
+            hints.Add("떨어져서 유도하세요!");
         }
     }
 }
@@ -41,25 +47,33 @@ class RootsOfAtopy(BossModule module) : Components.GenericStackSpread(module)
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == (uint)AID.RootsOfAtopy)
+        {
             Stacks.Add(new(WorldState.Actors.Find(spell.TargetID)!, 6f, 8, 8, activation: Module.CastFinishAt(spell), forbiddenPlayers: _forbidden));
+        }
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
     {
         if (status.ID == (uint)SID.PiercingResistanceDownII)
+        {
             _forbidden[Raid.FindSlot(actor.InstanceID)] = true;
+        }
     }
 
     public override void OnStatusLose(Actor actor, ref ActorStatus status)
     {
         if (status.ID == (uint)SID.PiercingResistanceDownII)
+        {
             _forbidden[Raid.FindSlot(actor.InstanceID)] = false;
+        }
     }
 
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == (uint)AID.RootsOfAtopy)
+        {
             Stacks.RemoveAt(0);
+        }
     }
 }
 

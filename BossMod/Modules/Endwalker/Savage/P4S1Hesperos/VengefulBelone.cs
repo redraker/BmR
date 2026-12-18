@@ -19,7 +19,9 @@ sealed class VengefulBelone(BossModule module) : BossComponent(module)
         {
             var orb = orbs[i];
             if (orb.Position.InCircle(actor.Position, _burstRadius) && IsOrbLethal(slot, actor, OrbTarget(orb.InstanceID)))
+            {
                 return true;
+            }
         }
         return false;
     }
@@ -27,41 +29,47 @@ sealed class VengefulBelone(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_orbTargets.Count == 0 || _orbsExploded == _orbTargets.Count)
+        {
             return; // inactive
+        }
 
         var ruinCount = _playerRuinCount[slot];
         if (ruinCount > 2 || ruinCount == 2 && _playerActingRole[slot] != Role.None)
         {
-            hints.Add("Failed orbs...");
+            hints.Add("구슬 처리 실패...");
         }
 
         if (NearLethalOrb(slot, actor))
         {
-            hints.Add("GTFO from wrong orb!");
+            hints.Add("잘못된 구슬에서 벗어나세요!");
         }
 
         if (ruinCount < 2)
         {
             // TODO: stack check...
-            hints.Add($"Pop next orb {ruinCount + 1}/2!", false);
+            hints.Add($"다음 구슬을 터뜨리세요 {ruinCount + 1}/2!", false);
         }
         else if (ruinCount == 2 && _playerActingRole[slot] == Role.None)
         {
-            hints.Add($"Avoid orbs", false);
+            hints.Add($"구슬을 피하세요", false);
         }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         if (_orbTargets.Count == 0 || _orbsExploded == _orbTargets.Count)
+        {
             return;
+        }
 
         var orbs = Module.Enemies((uint)OID.Orb);
         foreach (var orb in orbs)
         {
             var orbRole = OrbTarget(orb.InstanceID);
             if (orbRole == Role.None)
+            {
                 continue; // this orb has already exploded
+            }
 
             var lethal = IsOrbLethal(pcSlot, pc, orbRole);
             Arena.Actor(orb, lethal ? Colors.Enemy : Colors.Danger, true);
@@ -75,12 +83,19 @@ sealed class VengefulBelone(BossModule module) : BossComponent(module)
             int goodInRange = 0, badInRange = 0;
             foreach ((var i, var player) in Raid.WithSlot(false, true, true))
             {
-                if (!(player.Position.InCircle(orb.Position, _burstRadius)))
+                if (!player.Position.InCircle(orb.Position, _burstRadius))
+                {
                     continue;
+                }
+
                 if (IsOrbLethal(i, player, orbRole))
+                {
                     ++badInRange;
+                }
                 else
+                {
                     ++goodInRange;
+                }
             }
 
             var goodToExplode = goodInRange == 2 && badInRange == 0;
@@ -155,11 +170,15 @@ sealed class VengefulBelone(BossModule module) : BossComponent(module)
     {
         var ruinCount = _playerRuinCount[slot];
         if (ruinCount >= 2)
+        {
             return true; // any orb is now lethal
+        }
 
         var actingRole = _playerActingRole[slot];
         if (ruinCount == 1 && actingRole != Role.None)
+        {
             return orbRole != actingRole; // player must clear acting debuff, or he will die
+        }
 
         var playerRole = player.Role == Role.Ranged ? Role.Melee : player.Role;
         return orbRole == playerRole;
@@ -169,13 +188,17 @@ sealed class VengefulBelone(BossModule module) : BossComponent(module)
     {
         var slot = Raid.FindSlot(actor.InstanceID);
         if (slot >= 0)
+        {
             _playerRuinCount[slot] = count;
+        }
     }
 
     private void ModifyActingRole(Actor actor, Role role)
     {
         var slot = Raid.FindSlot(actor.InstanceID);
         if (slot >= 0)
+        {
             _playerActingRole[slot] = role;
+        }
     }
 }

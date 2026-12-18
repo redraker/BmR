@@ -75,11 +75,11 @@ sealed class RevoltingRuinIIIFirst : Components.BaitAwayIcon
         var baiter = dmuConfig.P1RevoltingRuinIIIBait1OT ? PartyRolesConfig.Assignment.OT : PartyRolesConfig.Assignment.MT;
         if (assignment == baiter || IsBaitTarget(actor))
         {
-            hints.Add("Bait TB North", false);
+            hints.Add("탱크버스터를 북쪽으로 유도하세요", false);
         }
         else
         {
-            hints.Add("Stay South (avoid TB)", false);
+            hints.Add("탱크버스터를 피하려면 남쪽에 머무르세요", false);
         }
     }
 
@@ -230,11 +230,11 @@ sealed class RevoltingRuinIIISecond : Components.GenericBaitAway
         var baiter = dmuConfig.P1RevoltingRuinIIIBait1OT ? PartyRolesConfig.Assignment.OT : PartyRolesConfig.Assignment.MT;
         if (assignment == baiter || IsBaitTarget(actor))
         {
-            hints.Add("Bait TB North", false);
+            hints.Add("탱크버스터를 북쪽으로 유도하세요", false);
         }
         else
         {
-            hints.Add("Stay South (avoid TB)", false);
+            hints.Add("탱크버스터를 피하려면 남쪽에 머무르세요", false);
         }
     }
 
@@ -349,11 +349,11 @@ sealed class HyperDrive(BossModule module) : Components.GenericBaitAway(module, 
         var baiter = baitOT ? PartyRolesConfig.Assignment.OT : PartyRolesConfig.Assignment.MT;
         if (assignment == baiter || IsBaitTarget(actor))
         {
-            hints.Add("Bait Hyperdrive North", false);
+            hints.Add("하이퍼드라이브를 북쪽으로 유도하세요", false);
         }
         else
         {
-            hints.Add("Stay South (avoid Hyperdrive)", false);
+            hints.Add("하이퍼드라이브를 피하려면 남쪽에 머무르세요", false);
         }
     }
 

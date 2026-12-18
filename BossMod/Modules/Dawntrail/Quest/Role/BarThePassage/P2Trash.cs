@@ -69,7 +69,7 @@ sealed class IceAegis(BossModule module) : Components.GenericAOEs(module)
             return;
         }
         ref var aoe = ref _aoe[0];
-        hints.Add("Go behind shield!", !aoe.Check(actor.Position));
+        hints.Add("보호막 뒤로 이동하세요!", !aoe.Check(actor.Position));
     }
 }
 

@@ -154,7 +154,7 @@ sealed class GazeOfTheVoidSoaks(BossModule module) : BossComponent(module)
     {
         if (_orbs.Count != 0)
         {
-            hints.Add("Soak the orbs in pairs!");
+            hints.Add("구슬을 두 명씩 나눠 받으세요!");
         }
     }
 
@@ -181,13 +181,13 @@ sealed class GazeOfTheVoidSoaks(BossModule module) : BossComponent(module)
                 }
                 else
                 {
-                    hints.Add("GTFO from orb!");
+                    hints.Add("구슬에서 벗어나세요!");
                 }
             }
         }
         if (allowed && !soaking)
         {
-            hints.Add("Soak an orb!");
+            hints.Add("구슬 하나를 받아내세요!");
         }
     }
 

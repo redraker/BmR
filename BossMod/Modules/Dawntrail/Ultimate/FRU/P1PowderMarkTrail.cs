@@ -22,7 +22,10 @@ sealed class P1PowderMarkTrail(BossModule module) : Components.GenericBaitAway(m
             {
                 var p = party[i];
                 if (p == _target)
+                {
                     continue;
+                }
+
                 var distSq = (p.Position - _target.Position).LengthSq();
                 if (distSq < bestDistSq)
                 {
@@ -32,20 +35,29 @@ sealed class P1PowderMarkTrail(BossModule module) : Components.GenericBaitAway(m
             }
         }
         if (_target != null)
+        {
             CurrentBaits.Add(new(Module.PrimaryActor, _target, _shape, _activation));
+        }
+
         if (_closest != null)
+        {
             CurrentBaits.Add(new(Module.PrimaryActor, _closest, _shape, _activation));
+        }
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_target == null || _closest == null)
+        {
             return; // no baits active
+        }
 
         if (actor.Role == Role.Tank)
         {
             if (actor != _closest && actor != _target)
-                hints.Add("Get closer to co-tank!");
+            {
+                hints.Add("서브 탱커에게 더 가까이 가세요!");
+            }
             else
             {
                 var party = Raid.WithoutSlot(false, true, true);
@@ -54,7 +66,7 @@ sealed class P1PowderMarkTrail(BossModule module) : Components.GenericBaitAway(m
                     var p = party[i];
                     if (p != actor && p.Position.InCircle(actor.Position, _shape.Radius) && (!AllowTankStacking || p.Role != Role.Tank))
                     {
-                        hints.Add("Bait away from raid!");
+                        hints.Add("파티에서 떨어진 곳에 장판을 유도하세요!");
                         break;
                     }
                 }
@@ -62,27 +74,36 @@ sealed class P1PowderMarkTrail(BossModule module) : Components.GenericBaitAway(m
         }
         else if (actor == _closest || actor.Position.InCircle(_target.Position, _shape.Radius) || actor.Position.InCircle(_closest.Position, _shape.Radius))
         {
-            hints.Add("GTFO from tanks!");
+            hints.Add("탱커에게서 떨어지세요!");
         }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
-        if (WorldState.FutureTime(2) < _activation)
+        if (_target == null || WorldState.FutureTime(2) < _activation)
+        {
             return; // start micro adjusts only when activation is imminent; before that we have other components providing coarse positioning
+        }
+
         var isTank = actor.Role == Role.Tank;
         var party = Raid.WithoutSlot(false, true, true);
         for (var i = 0; i < party.Length; ++i)
         {
             var p = party[i];
             if (p == actor)
+            {
                 continue;
+            }
+
             var otherTank = p.Role == Role.Tank;
             if (isTank && otherTank)
             {
                 // tanks should stay near but not too near other tank
                 if (!AllowTankStacking)
+                {
                     hints.AddForbiddenZone(_shape.Distance(p.Position, default), _activation);
+                }
+
                 hints.AddForbiddenZone(new SDInvertedCircle(p.Position, _avoidBaitDistance), _activation);
             }
             else if (isTank != otherTank)

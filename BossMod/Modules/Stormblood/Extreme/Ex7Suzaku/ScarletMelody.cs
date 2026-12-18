@@ -26,7 +26,10 @@ sealed class RapturousEchoTowers(BossModule module) : Components.GenericTowers(m
     {
         var count = Towers.Count;
         if (count == 0)
+        {
             return;
+        }
+
         var isRisky = true;
         for (var i = 0; i < count; ++i)
         {
@@ -37,7 +40,7 @@ sealed class RapturousEchoTowers(BossModule module) : Components.GenericTowers(m
                 break;
             }
         }
-        hints.Add("Stand in a tower and match the arrow direction!", isRisky);
+        hints.Add("탑에 들어가 화살표 방향을 맞추세요!", isRisky);
     }
 }
 
@@ -49,7 +52,10 @@ sealed class ScarletMelody(BossModule module) : BossComponent(module)
     public override void OnActorEAnim(Actor actor, uint state)
     {
         if (actor.OID != (uint)OID.RapturousEchoPlatform)
+        {
             return;
+        }
+
         Angle? direction = state switch
         {
             0x00080004u => new Angle(), // north
@@ -59,15 +65,21 @@ sealed class ScarletMelody(BossModule module) : BossComponent(module)
             _ => null
         };
         if (direction != null)
+        {
             _towerData[actor.InstanceID] = (actor.Position, direction.Value, WorldState.FutureTime(1d));
+        }
         else
+        {
             _towerData.Remove(actor.InstanceID);
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         if (_towerData.Count == 0)
+        {
             return;
+        }
 
         foreach (var tower in _towerData)
         {

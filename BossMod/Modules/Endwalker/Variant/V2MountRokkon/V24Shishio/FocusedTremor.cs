@@ -83,7 +83,7 @@ sealed class FocusedTremorYokiUzu(BossModule module) : Components.GenericAOEs(mo
             }
             else if (!aoe.Check(actor.Position))
             {
-                hints.Add("Go into quicksand to avoid AOE!");
+                hints.Add("장판을 피하려면 유사에 들어가세요!");
             }
         }
     }

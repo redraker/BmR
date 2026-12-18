@@ -86,7 +86,9 @@ sealed class Adds(BossModule module) : BossComponent(module)
         if (pc.Role == Role.Tank && stonepack != default)
         {
             if (FontPosition(Windpack[pcSlot]) is WPos font)
+            {
                 Arena.ZoneCircleOutline(font, 1.5f, Colors.Vulnerable, 2f);
+            }
         }
     }
 
@@ -95,15 +97,18 @@ sealed class Adds(BossModule module) : BossComponent(module)
         if (stonepack == default)
         {
             if (windtether == default)
+            {
                 return;
+            }
+
             var tether = windtether[slot] ? "Earth" : "Wind";
-            hints.Add($"Target: {tether} wolf", false);
+            hints.Add($"대상: {tether} 늑대", false);
         }
         else if (actor.Role == Role.Tank)
         {
             var badOrb = Windpack[slot] ? "wind" : "earth";
             var goodWolf = Windpack[slot] ? "earth" : "wind";
-            hints.Add($"Don't let the {badOrb} orb catch the {goodWolf} wolf", false);
+            hints.Add($"{badOrb} 구슬이 {goodWolf} 늑대를 잡지 못하게 하세요.", false);
         }
     }
 }
@@ -120,7 +125,7 @@ sealed class EarthWindborneEnd(BossModule module) : BossComponent(module)
         ref readonly var player = ref expirationBySlot[slot];
         if (player != default)
         {
-            hints.Add($"Order: {player.Order} - {(player.wind ? "wind" : "earth")}", Math.Max(0d, (player.Expiration - WorldState.CurrentTime).TotalSeconds) < 9d);
+            hints.Add($"순서: {player.Order} - {(player.wind ? "바람" : "땅")}", Math.Max(0d, (player.Expiration - WorldState.CurrentTime).TotalSeconds) < 9d);
         }
     }
 
@@ -132,7 +137,9 @@ sealed class EarthWindborneEnd(BossModule module) : BossComponent(module)
             var remaining = Math.Max(0d, (player.Expiration - WorldState.CurrentTime).TotalSeconds);
             var fonts = Module.Enemies(player.wind ? (uint)OID.FontOfWindAether : (uint)OID.FontOfEarthAether);
             if (fonts.Count != 0)
+            {
                 Arena.ZoneCircleOutline(fonts[0].Position, 1.5f, remaining < 9d && vulnerability == default ? Colors.Safe : default, 2f);
+            }
         }
     }
 
@@ -142,7 +149,10 @@ sealed class EarthWindborneEnd(BossModule module) : BossComponent(module)
         {
             var slot = WorldState.Party.FindSlot(actor.InstanceID);
             if (slot < 0)
+            {
                 return;
+            }
+
             var order = (status.ExpireAt - WorldState.CurrentTime).TotalSeconds switch
             {
                 < 22d => 1,
@@ -163,7 +173,10 @@ sealed class EarthWindborneEnd(BossModule module) : BossComponent(module)
         {
             var slot = WorldState.Party.FindSlot(actor.InstanceID);
             if (slot < 0)
+            {
                 return;
+            }
+
             expirationBySlot[slot] = default;
         }
         else if (status.ID == (uint)SID.MagicVulnerabilityUp)

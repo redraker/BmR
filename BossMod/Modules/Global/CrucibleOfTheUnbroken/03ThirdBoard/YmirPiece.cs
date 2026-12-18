@@ -2,10 +2,10 @@
 
 public enum OID : uint
 {
-    YmirPiece = 0x4C93,
+    YmirPiece = 0x4C93, // R=4.000
     SahaginPiece = 0x4C95, // R2.000, x1
     YmirShell = 0x4C94, // R2.000, x1, Part type
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -28,7 +28,7 @@ public enum AID : uint
 
 public enum SID : uint
 {
-    VulnerabilityDown = 2198,
+    VulnerabilityDown = 2198, // none->YmirPiece, extra=0x0
     ParalyzingSpikes = 5434, // none->4C95, extra=0x64
 }
 
@@ -91,7 +91,7 @@ sealed class ParalyzingSpikes(BossModule module) : Components.Adds(module, (uint
         {
             if (avoidBosses[i].InstanceID == actor.TargetID)
             {
-                hints.Add("Attacking boss with spikes debuff!");
+                hints.Add("가시 디버프 상태로 보스를 공격하고 있습니다!");
             }
         }
     }
@@ -145,7 +145,7 @@ sealed class VulnDown(BossModule module) : Components.Adds(module, (uint)OID.Ymi
         {
             if (avoidBosses[i].InstanceID == actor.TargetID)
             {
-                hints.Add("Attacking invincible target!");
+                hints.Add("무적 대상에게 공격하고 있습니다!");
             }
         }
     }

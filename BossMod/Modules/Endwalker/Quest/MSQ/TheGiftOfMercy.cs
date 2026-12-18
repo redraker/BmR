@@ -23,7 +23,7 @@ public enum AID : uint
     FulminousTorment = 26685, // Boss->FordolaLupis, 5.0s cast, single-target
     FulminousTormentHit = 26686, // Helper->FordolaLupis, no cast, single-target, applies esunable Electrocution
     LethalLevin = 26689, // Boss->self, 5.0s cast, single-target
-    LethalLevinStack = 26690, // Helper->FordolaLupis, 5.0s cast, range 6 circle stack
+    LethalLevinStack = 26690, // Helper->FordolaLupis, 5.0s cast, range 6 circle 쉐어
     Shock = 26691, // Boss->self, 6.0s cast, single-target
     ShockTower = 26692, // Helper->self, 7.0s cast, range 4 circle tower
     Electrify = 26693, // Helper->self, no cast, range 40 circle, unsoaked tower
@@ -63,7 +63,7 @@ sealed class Electrocution(BossModule module) : BossComponent(module)
         {
             if (party[i].FindStatus((uint)SID.Electrocution) != null)
             {
-                hints.Add("Esuna Fordola!");
+                hints.Add("포르돌라에게 에스나를 사용하세요!");
                 return;
             }
         }
@@ -72,8 +72,12 @@ sealed class Electrocution(BossModule module) : BossComponent(module)
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         foreach (var (i, p) in Raid.WithSlot())
+        {
             if (p.FindStatus((uint)SID.Electrocution) != null)
+            {
                 hints.ShouldCleanse.Set(i);
+            }
+        }
     }
 }
 
@@ -87,13 +91,17 @@ sealed class TizonasBastion(BossModule module) : Components.GenericAOEs(module, 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_aoe is AOEInstance aoe && !aoe.Check(actor.Position))
+        {
             hints.Add(WarningText);
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID == (uint)AID.TizonasBastion)
+        {
             _aoe = new(new AOEShapeCircle(6.5f, true), caster.Position, color: Colors.SafeFromAOE);
+        }
     }
 }
 
@@ -117,5 +125,5 @@ sealed class CharletStates : StateMachineBuilder
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Contributed, Contributors = "Kagekazu (ported from upstream by LTS)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 820, NameID = 10341)]
+[ModuleInfo(BossModuleInfo.Maturity.Contributed, Contributors = "Kagekazu (ported from upstream and modified by The Combat Reborn Team - LTS)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 820, NameID = 10341)]
 public sealed class Charlet(WorldState ws, Actor primary) : BossModule(ws, primary, new(-130, 130), new ArenaBoundsCircle(20));

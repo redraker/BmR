@@ -9,15 +9,17 @@ sealed class P1DeathSentence(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_caster == null || _caster.TargetID != _targetId)
+        {
             return;
+        }
 
         if (actor.InstanceID == _targetId)
         {
-            hints.Add("Pass aggro!");
+            hints.Add("적개심을 넘기세요!");
         }
         else if (actor.Role == Role.Tank)
         {
-            hints.Add("Taunt!");
+            hints.Add("도발하세요!");
         }
     }
 

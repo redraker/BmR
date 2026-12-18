@@ -384,7 +384,7 @@ sealed class P2BahamutsFavorDeathstorm(BossModule module) : BossComponent(module
     {
         if (_doomArray[slot] is Doom d && !d.Cleansed)
         {
-            hints.Add($"Doom {d.Order + 1}", false);
+            hints.Add($"죽음의 선고 {d.Order + 1}", false);
         }
     }
 

@@ -4,7 +4,7 @@ public enum OID : uint
 {
     Boss = 0x316A, // R8.4
     LunarNail = 0x316B, // R1.0
-    Helper = 0x233C
+    Helper = 0x233C // R0.500, x24, Helper type
 }
 
 public enum AID : uint
@@ -97,7 +97,7 @@ sealed class KanRhaiBait(BossModule module) : Components.GenericBaitAway(module,
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away and move!");
+            hints.Add("떨어져서 유도한 뒤 이동하세요!");
         }
     }
 }

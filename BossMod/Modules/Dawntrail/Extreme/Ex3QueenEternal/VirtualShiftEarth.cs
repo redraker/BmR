@@ -58,7 +58,7 @@ abstract class LawsOfEarthBurst(BossModule module) : Components.GenericTowers(mo
             {
                 if (!towers[i].ForbiddenSoakers[slot])
                 {
-                    hints.Add("Go to ground!");
+                    hints.Add("지면으로 이동하세요!");
                     break;
                 }
             }
@@ -182,11 +182,15 @@ sealed class MeteorImpact(BossModule module) : Components.CastCounter(module, de
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (!_activeMeteors[slot])
+        {
             return;
+        }
 
         var shouldBeAbovePlatform = _numPlacedMeteors < 8;
         if (_meteorsAbovePlatforms[slot] != shouldBeAbovePlatform)
-            hints.Add(shouldBeAbovePlatform ? "Fly above platform!" : "GTFO from platform!");
+        {
+            hints.Add(shouldBeAbovePlatform ? "발판 위로 날아오르세요!" : "발판에서 벗어나세요!");
+        }
 
         var showHint = false;
         var origin = actor.Position;
@@ -198,7 +202,10 @@ sealed class MeteorImpact(BossModule module) : Components.CastCounter(module, de
             {
                 var p = partyWithoutSlot[i];
                 if (p == actor)
+                {
                     continue;
+                }
+
                 if (p.Position.InCircle(origin, 4f))
                 {
                     showHint = true;
@@ -221,7 +228,9 @@ sealed class MeteorImpact(BossModule module) : Components.CastCounter(module, de
             }
         }
         if (showHint)
-            hints.Add("Spread!");
+        {
+            hints.Add("산개하세요!");
+        }
 
         // TODO: don't overlap with previous meteors?..
     }
@@ -258,7 +267,9 @@ sealed class MeteorImpact(BossModule module) : Components.CastCounter(module, de
             _activeMeteors = default; // assume all meteors fall at the same time
             ++NumCasts;
             if (spell.Action.ID == (uint)AID.MeteorImpactPlatform)
+            {
                 ++_numPlacedMeteors;
+            }
         }
     }
 }
@@ -281,7 +292,7 @@ sealed class WeightyBlow(BossModule module) : Components.CastCounter(module, (ui
 
         if (_virtualShift != null && _virtualShift.Flying[slot])
         {
-            hints.Add("Go to ground!");
+            hints.Add("지면으로 이동하세요!");
         }
 
         var origin = BaitSource(actor);
@@ -293,7 +304,7 @@ sealed class WeightyBlow(BossModule module) : Components.CastCounter(module, (ui
                 return;
             }
         }
-        hints.Add("Hide behind boulder!");
+        hints.Add("바위 뒤에 숨으세요!");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

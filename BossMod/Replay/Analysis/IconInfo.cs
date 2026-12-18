@@ -1,7 +1,7 @@
 ﻿using Dalamud.Bindings.ImGui;
 using Lumina.Excel.Sheets;
 
-namespace BossMod.ReplayAnalysis;
+namespace BossMod.Replays.Analysis;
 
 sealed class IconInfo : CommonEnumInfo
 {
@@ -60,21 +60,23 @@ sealed class IconInfo : CommonEnumInfo
 
     public void DrawContextMenu()
     {
-        if (ImGui.MenuItem("Generate enum for boss module"))
+        if (ImGui.MenuItem("보스 모듈 열거형 생성"))
         {
             ImGui.SetClipboardText(EnumText("IconID", EnumMembers(false)));
         }
 
-        if (ImGui.MenuItem("Generate merged enum for boss module (keeps existing values)"))
+        if (ImGui.MenuItem("보스 모듈 통합 열거형 생성 (기존 값 유지)"))
         {
             ImGui.SetClipboardText(EnumText("IconID", EnumMembers(false), _iidType, SeenValues(_data.Keys)));
         }
 
-        if (ImGui.MenuItem("Generate missing enum values for boss module"))
+        if (ImGui.MenuItem("보스 모듈에 누락된 열거형 값 생성"))
         {
             ImGui.SetClipboardText(MemberLinesText(EnumMembers(true)));
         }
     }
+
+    public List<string> MissingEnumMembers() => EnumMembers(true);
 
     private List<string> EnumMembers(bool missingOnly)
     {

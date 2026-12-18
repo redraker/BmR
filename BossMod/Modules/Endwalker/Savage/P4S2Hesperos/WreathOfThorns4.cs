@@ -46,16 +46,18 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (!ReadyToBreak)
+        {
             return;
+        }
 
         if (_doneTowers < 4)
         {
             if (_playerIcons[slot] == (uint)IconID.AkanthaiWater)
             {
-                hints.Add("Break tether!");
+                hints.Add("연결선을 끊으세요!");
                 if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _waterExplosionRange))
                 {
-                    hints.Add("GTFO from others!");
+                    hints.Add("다른 플레이어에게서 떨어지세요!");
                 }
             }
             else if (_playerIcons[slot] == (uint)IconID.AkanthaiDark)
@@ -70,7 +72,7 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
                         break;
                     }
                 }
-                hints.Add("Soak the tower!", soakedTower == null);
+                hints.Add("기둥을 밟으세요!", soakedTower == null);
             }
         }
         else
@@ -80,11 +82,11 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
             {
                 if (nextAOE.Tether.Target == actor.InstanceID)
                 {
-                    hints.Add("Break tether!");
+                    hints.Add("연결선을 끊으세요!");
                 }
                 if (actor.Position.InCircle(nextAOE.Position, P4S2.WreathAOERadius))
                 {
-                    hints.Add("GTFO from AOE!");
+                    hints.Add("장판에서 벗어나세요!");
                 }
             }
         }
@@ -99,20 +101,28 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
             for (var i = skip; i < _darkOrder.Count; ++i)
             {
                 if (i > skip)
+                {
                     sb.Append(" -> ");
+                }
+
                 sb.Append(WorldState.Actors.Find(_darkOrder[i].Tether.Target)?.Name ?? "???");
             }
-            hints.Add($"Dark order: {sb}");
+            hints.Add($"어둠 순서: {sb}");
         }
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         if (_doneTowers < 4)
+        {
             return;
+        }
+
         var nextAOE = NextAOE();
         if (nextAOE != null)
+        {
             Arena.ZoneCircle(nextAOE.Position, P4S2.WreathAOERadius, Colors.AOE);
+        }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -132,7 +142,9 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
         // tether
         var pcTetherSource = _playerTetherSource[pcSlot];
         if (pcTetherSource == null)
+        {
             return; // pc is not tethered anymore, nothing to draw...
+        }
 
         var pcIcon = _playerIcons[pcSlot];
         Arena.AddLine(pc.Position, pcTetherSource.Position, pcIcon == (uint)IconID.AkanthaiWater ? Colors.Other8 : Colors.Vulnerable);
@@ -193,14 +205,18 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == (uint)AID.AkanthaiExplodeTower)
+        {
             ++_doneTowers;
+        }
     }
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)
     {
         var slot = Raid.FindSlot(actor.InstanceID);
         if (slot >= 0)
+        {
             _playerIcons[slot] = iconID;
+        }
     }
 
     private void AddAOETargetToOrder(List<Actor> order, Predicate<WPos> sourcePred)
@@ -237,7 +253,9 @@ sealed class WreathOfThorns4(BossModule module) : BossComponent(module)
         {
             var x = _playerTetherSource[i];
             if (x != null && x.Position.InCircle(pos, 4f))
+            {
                 return x;
+            }
         }
         return null;
     }

@@ -8,13 +8,16 @@ sealed class ShieldProtocol(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (slot is < 0 or >= PartyState.MaxAllianceSize)
+        {
             return;
+        }
+
         ref var assignedSlot = ref AssignedBoss[slot];
         if (assignedSlot != null && WorldState.Actors.Find(actor.TargetID) is Actor target)
         {
             if (target != assignedSlot && target.OID is (uint)OID.FlightUnitALpha or (uint)OID.FlightUnitBEta or (uint)OID.FlightUnitCHi)
             {
-                hints.Add($"Target {assignedSlot?.Name}!");
+                hints.Add($"{assignedSlot?.Name}을(를) 대상으로 하세요!");
             }
         }
     }
@@ -54,7 +57,10 @@ sealed class ShieldProtocol(BossModule module) : BossComponent(module)
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         if (slot is < 0 or >= PartyState.MaxAllianceSize)
+        {
             return;
+        }
+
         ref var assignedSlot = ref AssignedBoss[slot];
         if (assignedSlot != null)
         {
@@ -63,7 +69,9 @@ sealed class ShieldProtocol(BossModule module) : BossComponent(module)
             {
                 var enemy = hints.PotentialTargets[i];
                 if (enemy.Actor != assignedSlot)
+                {
                     enemy.Priority = AIHints.Enemy.PriorityInvincible;
+                }
             }
         }
     }

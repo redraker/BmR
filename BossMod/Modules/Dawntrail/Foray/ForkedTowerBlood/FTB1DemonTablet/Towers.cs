@@ -14,9 +14,13 @@ sealed class GravityTowers(BossModule module) : Components.GenericTowersOpenWorl
     public override ReadOnlySpan<Tower> ActiveTowers(int slot, Actor actor)
     {
         if (groundedPlayers.Contains(actor))
+        {
             return CollectionsMarshal.AsSpan(towersGround);
+        }
         else
+        {
             return CollectionsMarshal.AsSpan(towersFlying);
+        }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -84,7 +88,7 @@ sealed class EraseGravity(BossModule module) : Components.GenericAOEs(module)
     {
         if (_aoes.Count != 0)
         {
-            hints.Add("Stand under a statue if assigned for floating towers!");
+            hints.Add("공중에 뜨는 탑에 배정됐다면 석상 아래에 서세요!");
         }
     }
 

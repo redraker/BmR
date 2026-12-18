@@ -7,7 +7,7 @@ public enum OID : uint
     Platform = 0x1E8729, // x13
     Regorge = 0x1E8B20, // EventObj type, spawn during fight
     Syrup = 0x1E88F1, // EventObj type, spawn during fight
-    Helper = 0x1B2
+    Helper = 0x1B2 // x1
 }
 
 public enum AID : uint
@@ -37,20 +37,22 @@ class HoodSwing(BossModule module) : Components.Cleave(module, (uint)AID.HoodSwi
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Next cleave in ~{SecondsUntilNextCast():f1}s");
+        hints.Add($"다음 부채꼴 공격까지 약 {SecondsUntilNextCast():f1}초");
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         base.OnEventCast(caster, spell);
         if (spell.Action.ID == WatchedAction && caster == Module.PrimaryActor)
+        {
             _lastBossCast = WorldState.CurrentTime;
+        }
     }
 }
 
 class WhipBack(BossModule module) : Components.SimpleAOEs(module, (uint)AID.WhipBack, new AOEShapeCone(9, 60.Degrees()));
-class Regorge(BossModule module) : Components.VoidzoneAtCastTarget(module, 4, (uint)AID.Regorge, m => m.Enemies((uint)OID.Regorge).Where(z => z.EventState != 7), 2.1f);
-class Syrup(BossModule module) : Components.VoidzoneAtCastTarget(module, 4, (uint)AID.Syrup, m => m.Enemies((uint)OID.Syrup).Where(z => z.EventState != 7), 0.3f);
+class Regorge(BossModule module) : Components.VoidzoneAtCastTarget(module, 4, (uint)AID.Regorge, static m => Components.Voidzone.ActiveEventObjects(m, (uint)OID.Regorge), 2.1f);
+class Syrup(BossModule module) : Components.VoidzoneAtCastTarget(module, 4, (uint)AID.Syrup, static m => Components.Voidzone.ActiveEventObjects(m, (uint)OID.Syrup), 0.3f);
 
 // TODO: merge happens if bosses are 'close enough' (threshold is >20.82 at least) or have high enough hp difference (>5% at least) and more than 20s passed since split
 class CloneMerge(BossModule module) : BossComponent(module)
@@ -62,10 +64,15 @@ class CloneMerge(BossModule module) : BossComponent(module)
     public override void Update()
     {
         if (Clone != null || Module.PrimaryActor.HPMP.CurHP > Module.PrimaryActor.HPMP.MaxHP / 2)
+        {
             return;
-        Clone = Module.Enemies((uint)OID.Boss).FirstOrDefault(a => a != Module.PrimaryActor);
+        }
+
+        Clone = Module.Enemies((uint)OID.Boss).Find(a => a != Module.PrimaryActor);
         if (Clone != null)
+        {
             CloneSpawnTime = WorldState.CurrentTime;
+        }
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
@@ -75,7 +82,7 @@ class CloneMerge(BossModule module) : BossComponent(module)
         {
             var hpDiff = (int)(clone.HPMP.CurHP - Module.PrimaryActor.HPMP.CurHP) * 100.0f / Module.PrimaryActor.HPMP.MaxHP;
             var checkIn = Math.Max(0, 20 - (WorldState.CurrentTime - CloneSpawnTime).TotalSeconds);
-            hints.Add($"Clone HP: {(hpDiff > 0 ? "+" : "")}{hpDiff:f1}%, distance: {(clone.Position - Module.PrimaryActor.Position).Length():f2}, check in {checkIn:f1}s");
+            hints.Add($"분신 HP 차이: {(hpDiff > 0 ? "+" : "")}{hpDiff:f1}%, 거리: {(clone.Position - Module.PrimaryActor.Position).Length():f2}m, 다음 확인까지 {checkIn:f1}초");
         }
     }
 
@@ -100,7 +107,7 @@ class T01CaduceusStates : StateMachineBuilder
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Verified, GroupType = BossModuleInfo.GroupType.CFC, GroupID = 93, NameID = 1466, SortOrder = 2, PlanLevel = 50)]
+[ModuleInfo(BossModuleInfo.Maturity.Verified, Contributors = "veyn (ported from upstream and modified by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 93, NameID = 1466, SortOrder = 2, PlanLevel = 50)]
 public class T01Caduceus : BossModule
 {
     public T01Caduceus(WorldState ws, Actor primary) : base(ws, primary, new(-26, -407), new ArenaBoundsRect(35, 43))

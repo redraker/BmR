@@ -23,7 +23,7 @@ sealed class FellForces(DMU module) : Components.GenericBaitStack(module)
     {
         base.AddHints(slot, actor, hints);
 
-        if (!active || NumCasts >= expectedCasts || dmuConfig.P5Strat != DMUConfig.P5Strategy.KefkaBin)
+        if (!active || NumCasts >= expectedCasts || dmuConfig.FinalPhaseStrat != DMUConfig.P5Strategy.KefkaBin)
         {
             return;
         }
@@ -40,7 +40,7 @@ sealed class FellForces(DMU module) : Components.GenericBaitStack(module)
     {
         base.DrawArenaForeground(pcSlot, pc);
 
-        if (!active || NumCasts >= expectedCasts || dmuConfig.P5Strat != DMUConfig.P5Strategy.KefkaBin)
+        if (!active || NumCasts >= expectedCasts || dmuConfig.FinalPhaseStrat != DMUConfig.P5Strategy.KefkaBin)
         {
             return;
         }
@@ -208,7 +208,7 @@ sealed class ChaoticFlood(BossModule module) : Components.SimpleAOEs(module, (ui
     {
         if (clockwise != null && NumCasts < 8)
         {
-            hints.Add(clockwise.Value ? "Chaotic Flood: Rotate CW" : "Chaotic Flood: Rotate CCW");
+            hints.Add(clockwise.Value ? "혼돈의 해일: 시계 방향으로 회전" : "혼돈의 해일: 반시계 방향으로 회전");
         }
     }
 
@@ -270,7 +270,10 @@ sealed class ChaoticFlood(BossModule module) : Components.SimpleAOEs(module, (ui
                         }
                     }
                     if (other == waymark)
+                    {
                         continue;
+                    }
+
                     var otherWaymark = other - Module.Center;
                     clockwise = otherWaymark.X * (waymark - Module.Center).Z - otherWaymark.Z * (waymark - Module.Center).X > 0;
                     currentDirection = (waymark - Module.Center).Normalized();
@@ -385,11 +388,14 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
         }
 
         if (targets.Count > 3)
+        {
             targets.RemoveRange(3, targets.Count - 3);
+        }
+
         BitMask forbiddenPlayers = default;
         var party = Raid.WithSlot(true, true, true);
         var slotsValid = partyConfig.SlotsPerAssignment(Raid).Length > 0;
-        var prioValid = dmuConfig.P5MaddeningOrchestraPriority.Validate();
+        var prioValid = dmuConfig.MaddeningOrchestraPriority.Validate();
         for (var i = 0; i < party.Length; ++i)
         {
             var p = party[i];
@@ -400,7 +406,7 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
             else if (!p.Item2.IsDead)
             {
                 var prio = slotsValid && prioValid
-                    ? dmuConfig.P5MaddeningOrchestraPriority[partyConfig[Raid.Members[p.Item1].ContentId]]
+                    ? dmuConfig.MaddeningOrchestraPriority[partyConfig[Raid.Members[p.Item1].ContentId]]
                     : p.Item1;
                 _wave2Baiters.Add((p.Item1, prio));
             }
@@ -430,7 +436,7 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
     {
         base.DrawArenaForeground(pcSlot, pc);
 
-        if (!active || dmuConfig.P5Strat == DMUConfig.P5Strategy.P5None)
+        if (!active || dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.P5None)
         {
             return;
         }
@@ -443,7 +449,7 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
                 return;
             }
             var assignment = partyConfig[Raid.Members[pcSlot].ContentId];
-            var spot = dmuConfig.P5Strat == DMUConfig.P5Strategy.KefkaBin
+            var spot = dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.KefkaBin
                 ? assignment switch
                 {
                     PartyRolesConfig.Assignment.MT => new WPos(95.5f, 92.0f),
@@ -495,32 +501,32 @@ sealed class MaddeningOrchestra(DMU module) : Components.GenericBaitAway(module,
     {
         base.AddHints(slot, actor, hints);
 
-        if (!active || dmuConfig.P5Strat == DMUConfig.P5Strategy.P5None)
+        if (!active || dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.P5None)
         {
             return;
         }
 
         if (!firstWave)
         {
-            hints.Add("Spread in role position", false);
+            hints.Add("역할별 위치에서 산개", false);
             return;
         }
 
         if (actor.Role == Role.Tank)
         {
-            hints.Add("Stack North (Shared TB)", false);
+            hints.Add("북쪽에서 쉐어 (공유 탱크버스터)", false);
             return;
         }
 
         if (!ForbiddenPlayers[slot])
         {
             var idx = Wave2BaitIndex(slot);
-            var side = idx switch { 0 => "Left", 1 => "Mid", 2 => "Right", _ => "Close" };
-            hints.Add($"Bait CLOSE ({side})!", !IsBaitTarget(actor));
+            var side = idx switch { 0 => "왼쪽", 1 => "중앙", 2 => "오른쪽", _ => "가까운 쪽" };
+            hints.Add($"가까운 쪽으로 유도 ({side})!", !IsBaitTarget(actor));
         }
         else
         {
-            hints.Add("Already hit — Move FAR OUT!", false);
+            hints.Add("이미 맞았다면 최대한 멀리 이동하세요!", false);
         }
     }
 }
@@ -632,22 +638,22 @@ sealed class ChaoticHolyFlareDiffusion(BossModule module) : Components.GenericBa
     {
         base.AddHints(slot, actor, hints);
 
-        if (dmuConfig.P5Strat == DMUConfig.P5Strategy.P5None || CurrentBaits.Count == 0)
+        if (dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.P5None || CurrentBaits.Count == 0)
         {
             return;
         }
 
         if (flareTargets[slot])
         {
-            hints.Add("Flare: Run to NORTH WALL!", false);
+            hints.Add("플레어: 북쪽 벽으로 달리세요!", false);
         }
         else if (holyTargets[slot])
         {
-            hints.Add("Holy: Max Melee North + Invuln!", false);
+            hints.Add("홀리: 북쪽 최대 근접 거리에 모이고 무적기를 사용하세요!", false);
         }
         else
         {
-            hints.Add("Move South (away from Flare)", false);
+            hints.Add("플레어에서 멀어지도록 남쪽으로 이동하세요", false);
         }
     }
 
@@ -655,7 +661,7 @@ sealed class ChaoticHolyFlareDiffusion(BossModule module) : Components.GenericBa
     {
         base.DrawArenaForeground(pcSlot, pc);
 
-        if (dmuConfig.P5Strat == DMUConfig.P5Strategy.P5None || CurrentBaits.Count == 0)
+        if (dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.P5None || CurrentBaits.Count == 0)
         {
             return;
         }
@@ -784,7 +790,9 @@ sealed class Celestriad(BossModule module) : Components.GenericTowers(module)
         for (var i = 0; i < debuffs.Length; ++i)
         {
             if (debuffs[i] != Elements.NONE)
+            {
                 ++numDebuffs;
+            }
         }
         if (numDebuffs == 6)
         {
@@ -843,10 +851,13 @@ sealed class Celestriad(BossModule module) : Components.GenericTowers(module)
             var a2 = (Towers[secondIdx].Position - Arena.Center).ToAngle();
             var cw12 = (a1 - a2).Normalized().Deg;
             if (cw12 < 0f)
+            {
                 cw12 += 360f;
+            }
+
             var cwFirst = cw12 < 180f ? firstIdx : secondIdx;
             var cwSecond = cw12 < 180f ? secondIdx : firstIdx;
-            dupeIndex = dmuConfig.P5Strat == DMUConfig.P5Strategy.LPDU ? cwFirst : cwSecond;
+            dupeIndex = dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.LPDU ? cwFirst : cwSecond;
         }
 
         // Set up the forbidden players for each tower
@@ -903,15 +914,16 @@ sealed class Celestriad(BossModule module) : Components.GenericTowers(module)
 
         if (debuff == Elements.NO_ELEMENT)
         {
-            hints.Add(dmuConfig.P5Strat == DMUConfig.P5Strategy.LPDU
-                ? "No Debuff -> 1st CW of double element"
-                : "No Debuff -> 2nd CW (1st CCW) of double element", false);
+            hints.Add(dmuConfig.FinalPhaseStrat == DMUConfig.P5Strategy.LPDU
+                ? "디버프 없음 → 중복 속성의 첫 번째 시계 방향 기둥"
+                : "디버프 없음 → 중복 속성의 두 번째 시계 방향(첫 번째 반시계 방향) 기둥", false);
         }
         else
         {
             var set = NumCasts / 4;
             var targetElement = towerOrder[(towerOrder.IndexOf(debuff) + set + 1) % 3];
-            hints.Add($"Soak {targetElement} tower (1st CW if doubled)", false);
+            var targetElementName = targetElement switch { Elements.ICE => "얼음", Elements.FIRE => "불", Elements.THUNDER => "번개", _ => targetElement.ToString() };
+            hints.Add($"{targetElementName} 속성 기둥을 밟으세요 (중복 시 첫 번째 시계 방향)", false);
         }
     }
 }
@@ -1186,28 +1198,28 @@ sealed class P5ForsakenBait(BossModule module) : Components.GenericAOEs(module, 
     {
         base.AddHints(slot, actor, hints);
 
-        if (dmuConfig.P5Strat != DMUConfig.P5Strategy.KefkaBin || NumCasts >= 4 && castingCount == 0)
+        if (dmuConfig.FinalPhaseStrat != DMUConfig.P5Strategy.KefkaBin || NumCasts >= 4 && castingCount == 0)
         {
             return;
         }
 
         if (NumCasts == 0 && castingCount == 0)
         {
-            hints.Add("Bait 1st AoE South (C)", false);
+            hints.Add("첫 장판을 남쪽(C)으로 유도하세요", false);
         }
         else if (castingCount > 0)
         {
-            hints.Add("Move to green (CW) & stack!", false);
+            hints.Add("초록 위치(시계 방향)로 이동해 쉐어하세요!", false);
         }
         else
         {
-            hints.Add("STAY here to bait next AoE!", false);
+            hints.Add("다음 장판을 유도하도록 여기 머무르세요!", false);
         }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
-        if (dmuConfig.P5Strat != DMUConfig.P5Strategy.KefkaBin || NumCasts >= 4 && castingCount == 0)
+        if (dmuConfig.FinalPhaseStrat != DMUConfig.P5Strategy.KefkaBin || NumCasts >= 4 && castingCount == 0)
         {
             return;
         }

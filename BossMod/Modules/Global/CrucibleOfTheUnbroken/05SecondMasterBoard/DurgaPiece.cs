@@ -2,11 +2,11 @@
 
 public enum OID : uint
 {
-    DurgaPiece = 0x4CF6,
+    DurgaPiece = 0x4CF6, // R=7.500
     ElectricPillar = 0x4EA8, // R1.000, x4
     Missile = 0x4CF7, // R1.300, x8
     SpinnerRookPiece = 0x4CF8, // R0.750, x0 (spawn during fight)
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -128,7 +128,7 @@ sealed class ThermobaricChargeBait(BossModule module) : Components.BaitAwayIcon(
             return;
         }
 
-        hints.Add("Drop the bait at a corner of the map!");
+        hints.Add("맵 모서리에 유도 장판을 놓으세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

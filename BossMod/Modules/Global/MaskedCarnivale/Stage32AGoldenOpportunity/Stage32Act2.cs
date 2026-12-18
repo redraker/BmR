@@ -107,7 +107,7 @@ sealed class GoldenBeam(BossModule module) : Components.GenericAOEs(module)
         base.AddHints(slot, actor, hints);
         if (_aoe.Length != 0 && Module.Enemies((uint)OID.GildedMarionette).Count > 1)
         {
-            hints.Add("Use Diamondback outside of marked area!");
+            hints.Add("표시된 구역 밖에서 다이아몬드백을 사용하세요!");
         }
     }
 }
@@ -209,7 +209,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isShielded)
         {
-            hints.Add($"{Module.PrimaryActor.Name} is immune to magic damage! (Destroy crystal to remove buff)");
+            hints.Add($"{Module.PrimaryActor.Name}은(는) 마법 피해에 면역입니다! (수정을 파괴하면 강화 효과가 사라집니다)");
         }
     }
 
@@ -217,11 +217,11 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isElectrocuted)
         {
-            hints.Add($"Cleanse Electrocution!");
+            hints.Add($"감전을 해제하세요!");
         }
         if (isHeavy)
         {
-            hints.Add("Use Loom to dodge AOEs!");
+            hints.Add("도약 이동으로 장판을 피하세요!");
         }
     }
 }

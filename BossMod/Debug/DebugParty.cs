@@ -19,7 +19,7 @@ sealed class DebugParty
         ImGui.TableSetupColumn("Index");
         ImGui.TableSetupColumn("ContentId");
         ImGui.TableSetupColumn("EntityId");
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableSetupColumn("Zone");
         ImGui.TableSetupColumn("World");
         ImGui.TableSetupColumn("Position");

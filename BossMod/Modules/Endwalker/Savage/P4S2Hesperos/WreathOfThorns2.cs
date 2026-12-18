@@ -27,11 +27,11 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
         {
             if (!isTowerSoaker)
             {
-                hints.Add("Stay in center", false);
+                hints.Add("중앙에 머무르세요", false);
             }
             else if (_darkTH.Item1!.Tether.ID != default) // tether not broken yet
             {
-                hints.Add("Break tether!");
+                hints.Add("연결선을 끊으세요!");
             }
         }
         else
@@ -40,12 +40,12 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
             var isFromCurrentPair = actor == curFirePair.Item1 || actor == curFirePair.Item2;
             if (isFromCurrentPair)
             {
-                hints.Add("Break tether!");
+                hints.Add("연결선을 끊으세요!");
             }
             else if (curFirePair.Item1 != null && !isTowerSoaker)
             {
                 var nearFire = actor.Position.InCircle(curFirePair.Item1!.Position, _fireExplosionRadius) || actor.Position.InCircle(curFirePair.Item2!.Position, _fireExplosionRadius);
-                hints.Add("Stack with breaking tether!", !nearFire);
+                hints.Add("연결선을 끊는 대상과 쉐어하세요!", !nearFire);
             }
 
             if (CurState != State.Done)
@@ -57,23 +57,27 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
                 {
                     var helper = relevantHelpers[h];
                     if (IsAOE(helper))
+                    {
                         inAOE |= helper.Position.InCircle(actor.Position, P4S2.WreathAOERadius);
+                    }
                     else if (soakedTower == null && IsTower(helper) && helper.Position.InCircle(actor.Position, P4S2.WreathTowerRadius))
+                    {
                         soakedTower = helper;
+                    }
                 }
                 if (inAOE)
                 {
-                    hints.Add("GTFO from AOE!");
+                    hints.Add("장판에서 벗어나세요!");
                 }
 
                 if (isTowerSoaker)
                 {
                     // note: we're assuming that players with 'dark' soak all towers
-                    hints.Add("Soak the tower!", soakedTower == null);
+                    hints.Add("기둥을 밟으세요!", soakedTower == null);
                 }
                 else if (soakedTower != null)
                 {
-                    hints.Add("GTFO from tower!");
+                    hints.Add("기둥에서 벗어나세요!");
                 }
             }
         }
@@ -82,11 +86,17 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         if (CurState == State.Done)
+        {
             return;
+        }
 
-        foreach (var aoe in (CurState == State.SecondSet ? SecondSet : FirstSet))
+        foreach (var aoe in CurState == State.SecondSet ? SecondSet : FirstSet)
+        {
             if (IsAOE(aoe))
+            {
                 Arena.ZoneCircle(aoe.Position, P4S2.WreathAOERadius, Colors.AOE);
+            }
+        }
     }
 
     private Actor? TetheredTo(Actor pc)
@@ -95,7 +105,9 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
         for (var i = 0; i < party.Length; ++i)
         {
             if (party[i].Tether.Target == pc.InstanceID)
+            {
                 return party[i];
+            }
         }
         return null;
     }
@@ -104,8 +116,12 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
     {
         // draw players
         foreach (var player in Raid.WithoutSlot(false, true, true))
+        {
             if (player != pc)
+            {
                 Arena.Actor(player, Colors.PlayerGeneric);
+            }
+        }
 
         // draw pc's tether
         var pcPartner = pc.Tether.Target != 0
@@ -125,9 +141,15 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
         // draw towers for designated tower soakers
         var isTowerSoaker = pc == _darkTH.Item1 || pc == _darkTH.Item2;
         if (isTowerSoaker && CurState != State.Done)
-            foreach (var tower in (CurState == State.SecondSet ? SecondSet : FirstSet))
+        {
+            foreach (var tower in CurState == State.SecondSet ? SecondSet : FirstSet)
+            {
                 if (IsTower(tower))
+                {
                     Arena.ZoneCircleOutline(tower.Position, P4S2.WreathTowerRadius, CurState == State.DarkDesign ? default : Colors.Safe);
+                }
+            }
+        }
 
         // draw circles around next imminent fire explosion
         if (CurState != State.DarkDesign)
@@ -156,18 +178,26 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (CurState == State.DarkDesign && spell.Action.ID == (uint)AID.DarkDesign)
+        {
             CurState = State.FirstSet;
+        }
         else if (CurState == State.FirstSet && spell.Action.ID == (uint)AID.AkanthaiExplodeAOE && ++_numAOECasts >= 2)
+        {
             CurState = State.SecondSet;
+        }
         else if (CurState == State.SecondSet && spell.Action.ID == (uint)AID.AkanthaiExplodeAOE && ++_numAOECasts >= 4)
+        {
             CurState = State.Done;
+        }
     }
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)
     {
         var slot = Raid.FindSlot(actor.InstanceID);
         if (slot == -1)
+        {
             return;
+        }
 
         _playerIcons[slot] = iconID;
         PlayerTetherOrIconAssigned(slot, actor);
@@ -176,11 +206,15 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
     private void PlayerTetherOrIconAssigned(int slot, Actor actor)
     {
         if (slot == -1 || _playerIcons[slot] == default || actor.Tether.Target == default)
+        {
             return; // icon or tether not assigned yet
+        }
 
         var tetherTarget = WorldState.Actors.Find(actor.Tether.Target);
         if (tetherTarget == null)
+        {
             return; // weird
+        }
 
         if (_playerIcons[slot] == (uint)IconID.AkanthaiDark)
         {
@@ -189,9 +223,13 @@ sealed class WreathOfThorns2(BossModule module) : BossComponent(module)
         else if (_playerIcons[slot] == (uint)IconID.AkanthaiFire)
         {
             if (actor.Role is Role.Tank or Role.Healer)
+            {
                 _fireTH = (actor, tetherTarget);
+            }
             else
+            {
                 _fireDD = (actor, tetherTarget);
+            }
         }
     }
 
