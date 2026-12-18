@@ -8,30 +8,30 @@ namespace BossMod.Pathfinding;
 [ConfigDisplay(Name = "Developer settings", Order = 9)]
 public sealed class DeveloperConfig : ConfigNode
 {
-    [PropertyDisplay("Obstacle maps: load from source")]
+    [PropertyDisplay("장애물 지도: 소스에서 불러오기")]
     public bool MapLoadFromSource;
 
-    [PropertyDisplay("Obstacle maps: source path", tooltip: "Should be <repo root>/BossModReborn/Pathfinding/ObstacleMaps/maplist.json", depends: nameof(MapLoadFromSource))]
+    [PropertyDisplay("장애물 지도: 소스 경로", tooltip: "Should be <repo root>/BossModReborn/Pathfinding/ObstacleMaps/maplist.json", depends: nameof(MapLoadFromSource))]
     public string MapSourcePath = "";
 
-    [SectionStart("Replay packets", icon: Dalamud.Interface.FontAwesomeIcon.NetworkWired)]
-    [PropertyDisplay("Record and store server packets in the replay")]
+    [SectionStart("리플레이 패킷", icon: Dalamud.Interface.FontAwesomeIcon.NetworkWired)]
+    [PropertyDisplay("서버 패킷을 리플레이에 기록 및 저장")]
     public bool RecordServerPackets = false;
 
-    [PropertyDisplay("Filter noisy server packets (movement, HP/MP, inventory) when recording", depends: nameof(RecordServerPackets))]
+    [PropertyDisplay("녹화 중 불필요한 서버 패킷 필터링 (이동, HP/MP, 소지품)", depends: nameof(RecordServerPackets))]
     public bool FilterNoisyServerPackets = false;
 
-    [PropertyDisplay("Dump server packets into dalamud.log")]
+    [PropertyDisplay("서버 패킷을 dalamud.log에 기록")]
     public bool DumpServerPackets = false;
 
-    [PropertyDisplay("Ignore packets for other players when dumping to dalamud.log", depends: nameof(DumpServerPackets))]
+    [PropertyDisplay("dalamud.log 기록 시 다른 플레이어 패킷 무시", depends: nameof(DumpServerPackets))]
     public bool DumpServerPacketsPlayerOnly = false;
 
-    [PropertyDisplay("Dump client packets into dalamud.log")]
+    [PropertyDisplay("클라이언트 패킷을 dalamud.log에 기록")]
     public bool DumpClientPackets = false;
 
-    [SectionStart("Replay library", icon: Dalamud.Interface.FontAwesomeIcon.Database)]
-    [PropertyDisplay("Save downloaded replays in a 'library' subfolder", tooltip: "Keeps downloaded replays apart from your own recordings, so they don't count toward the replay limit and don't show up in the upload list.")]
+    [SectionStart("리플레이 보관함", icon: Dalamud.Interface.FontAwesomeIcon.Database)]
+    [PropertyDisplay("다운로드한 리플레이를 library 하위 폴더에 저장", tooltip: "다운로드한 리플레이를 직접 녹화한 기록과 별도로 보관하며 저장 개수 제한 및 업로드 목록에 포함하지 않습니다.")]
     public bool LibrarySubfolder = true;
 
     public string ReplayLibraryKey = "";

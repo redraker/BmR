@@ -31,7 +31,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         public readonly List<Use> Uses = [];
     }
 
-    private static readonly M3Segment[] _modes = [new("My plan", FontAwesomeIcon.User, "Edit this plan, one column per cooldown"), new("Whole party", FontAwesomeIcon.Users, "Every job's active plan (or its first plan) for this fight, read-only")];
+    private static readonly M3Segment[] _modes = [new("내 계획", FontAwesomeIcon.User, "쿨다운별 열을 통해 현재 계획을 편집합니다."), new("파티 전체", FontAwesomeIcon.Users, "이 전투에 대한 모든 직업의 활성 계획(또는 첫 계획)을 읽기 전용으로 표시합니다.")];
 
     private static uint PartyColor => M3.U32(M3.Scheme.Primary);
     private static uint PersonalColor => M3.U32(M3.Scheme.Tertiary);
@@ -64,7 +64,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         var rows = _rows = BuildRows();
         if (rows.Count == 0)
         {
-            M3Widgets.EmptyState("##nomechanics", "No mechanics to list", _allMechanics ? "The selected branches have no named mechanics." : "The selected branches have no raid-wides, tank-busters or knockbacks. Tick 'All mechanics' to list every named mechanic.", FontAwesomeIcon.Table);
+            M3Widgets.EmptyState("##nomechanics", "표시할 기믹 없음", _allMechanics ? "선택한 전투 분기에 이름이 있는 기믹이 없습니다." : "선택한 분기에 광역 공격, 탱크 버스터 또는 넉백이 없습니다. 모든 기믹을 체크하면 이름이 있는 모든 기믹을 표시합니다.", FontAwesomeIcon.Table);
             return;
         }
 
@@ -91,14 +91,14 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
             _party = mode == 1;
         }
         ImGui.SameLine(0, M3.Space3);
-        M3Widgets.LabeledCheckbox("All mechanics", ref _allMechanics, tooltip: "Lists every named mechanic instead of only raid-wides, tank-busters and knockbacks");
+        M3Widgets.LabeledCheckbox("모든 기믹", ref _allMechanics, tooltip: "이름이 있는 모든 기믹을 표시합니다.");
         if (!_party)
         {
             ImGui.SameLine(0, M3.Space3);
-            M3Widgets.LabeledCheckbox("All tracks", ref _allTracks, tooltip: "Shows every track with a usable option instead of only mitigation and tracks with entries");
+            M3Widgets.LabeledCheckbox("모든 기술", ref _allTracks, tooltip: "사용 가능한 모든 기술 항목을 표시합니다.");
         }
         ImGui.SameLine(0, M3.Space3);
-        M3Widgets.LabeledCheckbox("Color by type", ref _tintRows, tooltip: "Tints each row by mechanic type: tank-busters, raid-wides and knockbacks. A mechanic with several types uses the first of those three.");
+        M3Widgets.LabeledCheckbox("기믹 유형별 색상", ref _tintRows, tooltip: "탱크 버스터, 광역 공격, 넉백 등의 유형으로 행의 색상을 구분합니다.");
 
         LegendItem(PartyColor, "party mitigation");
         ImGui.SameLine(0, M3.Space2);
@@ -329,7 +329,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         var s = ImGuiHelpers.GlobalScale;
         ImGui.TableSetupScrollFreeze(3, 1);
         ImGui.TableSetupColumn("Time", ImGuiTableColumnFlags.WidthFixed, 46 * s);
-        ImGui.TableSetupColumn("Mechanic", ImGuiTableColumnFlags.WidthFixed, 230 * s);
+        ImGui.TableSetupColumn("기믹", ImGuiTableColumnFlags.WidthFixed, 230 * s);
         ImGui.TableSetupColumn(coverageHeader, ImGuiTableColumnFlags.WidthFixed, 120 * s);
     }
 
@@ -339,7 +339,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         ImGui.TableSetColumnIndex(0);
         M3Table.Header("Time", center: false);
         ImGui.TableSetColumnIndex(1);
-        M3Table.Header("Mechanic", "Click a mechanic for the full list of cooldowns you can add before it", false);
+        M3Table.Header("기믹", "기믹을 클릭하면 미리 추가할 수 있는 쿨다운 기술 목록을 표시합니다.", false);
         ImGui.TableSetColumnIndex(2);
         M3Table.Header(coverageHeader, coverageTooltip, false);
     }
@@ -381,7 +381,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
             if (ImGui.IsItemHovered())
             {
                 HoveredPressTime = planner.PressTimeFor(row.Node);
-                M3Tooltip.Show("Click for the full list of cooldowns you can add before this mechanic");
+                M3Tooltip.Show("이 기믹 전에 추가할 수 있는 쿨다운 기술 목록을 확인하려면 클릭하세요.");
             }
         }
         else
@@ -416,7 +416,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         var columns = BuildColumns(rows);
         if (columns.Count == 0)
         {
-            M3Widgets.EmptyState("##notracks", "No mitigation tracks", "This plan has no mitigation tracks for the job. Tick 'All tracks' to see the rest, or add modules with the Tracks button.", FontAwesomeIcon.Columns);
+            M3Widgets.EmptyState("##notracks", "생존기 항목 없음", "This plan has no mitigation tracks for the job. Tick 'All tracks' to see the rest, or add modules with the Tracks button.", FontAwesomeIcon.Columns);
             return;
         }
 
@@ -427,13 +427,13 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         {
             return;
         }
-        SetupFixedColumns("Coverage");
+        SetupFixedColumns("생존기 적용");
         foreach (var col in columns)
         {
             ImGui.TableSetupColumn(col.Track.Config.UIName, ImGuiTableColumnFlags.WidthFixed, ColumnWidth(col.Track.Config.UIName));
         }
 
-        DrawFixedHeaders("Coverage", "Mitigation from this plan that is active when the mechanic hits; 'none' marks a raid-wide (or a tank-buster for tanks) with nothing planned");
+        DrawFixedHeaders("생존기 적용", "Mitigation from this plan that is active when the mechanic hits; 'none' marks a raid-wide (or a tank-buster for tanks) with nothing planned");
         for (var ci = 0; ci < columns.Count; ++ci)
         {
             var col = columns[ci];
@@ -792,7 +792,7 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         var columns = BuildParty();
         if (columns.Count <= 1)
         {
-            M3Text.Draw("No other job has a plan for this fight yet.", M3TextStyle.Muted);
+            M3Text.Draw("이 전투에 대한 다른 직업의 계획이 아직 없습니다.", M3TextStyle.Muted);
         }
 
         var flags = ImGuiTableFlags.ScrollX | ImGuiTableFlags.ScrollY | ImGuiTableFlags.BordersInner | ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingFixedFit;
@@ -802,13 +802,13 @@ public sealed class PlanSheetView(PlanDatabase db, CooldownPlannerColumns planne
         {
             return;
         }
-        SetupFixedColumns("Party coverage");
+        SetupFixedColumns("파티 생존기 적용");
         foreach (var col in columns)
         {
             ImGui.TableSetupColumn(col.Job.ToString(), ImGuiTableColumnFlags.WidthFixed, 150 * ImGuiHelpers.GlobalScale);
         }
 
-        DrawFixedHeaders("Party coverage", "Mitigation from every job's plan that is active when the mechanic hits; 'none' marks a raid-wide without party mitigation or a tank-buster without any tank cooldown");
+        DrawFixedHeaders("파티 생존기 적용", "Mitigation from every job's plan that is active when the mechanic hits; 'none' marks a raid-wide without party mitigation or a tank-buster without any tank cooldown");
         for (var ci = 0; ci < columns.Count; ++ci)
         {
             var col = columns[ci];

@@ -57,70 +57,70 @@ sealed class AIConfig : ConfigNode
     public bool ForbidAIMovementMounted = false;
 
     [SectionStart("따라가기", icon: FontAwesomeIcon.Users)]
-    [PropertyDisplay("전투 중 따라가기", tooltip: "Keep following while the followed party member is in combat. Following your target needs this too.")]
+    [PropertyDisplay("전투 중 따라가기", tooltip: "따라가는 파티원이 전투 중일 때도 계속 따라갑니다. 공격 대상 추적에도 이 설정이 필요합니다.")]
     public bool FollowDuringCombat = true;
 
-    [PropertyDisplay("보스 전투 중 따라가기", tooltip: "Keep following while a boss module is running. When this is off, the boss module alone decides where you stand.", depends: nameof(FollowDuringCombat))]
+    [PropertyDisplay("보스 전투 중 따라가기", tooltip: "보스 모듈이 실행 중일 때도 계속 따라갑니다. 끄면 보스 모듈이 위치를 결정합니다.", depends: nameof(FollowDuringCombat))]
     public bool FollowDuringActiveBossModule = true;
 
     [PropertyDisplay("비전투 중 따라가기")]
     public bool FollowOutOfCombat = false;
 
-    [PropertyDisplay("따라가기 거리", tooltip: "How close to stay to the followed party member.", format: "%.1f y", step: 0.1f)]
+    [PropertyDisplay("따라가기 거리", tooltip: "따라가는 파티원과 유지할 거리입니다.", format: "%.1f y", step: 0.1f)]
     [PropertySlider(0f, 30f, Speed = 0.1f)]
     public float MaxDistanceToSlot = 1f;
 
     [PropertyDisplay("따라가는 파티원을 주시 대상으로 지정")]
     public bool FocusTargetMaster = false;
 
-    [PropertyDisplay("공격 대상 따라가기", tooltip: "When you have a target, stay near it instead of near the followed party member. The follow switches above still decide when this happens.")]
+    [PropertyDisplay("공격 대상 따라가기", tooltip: "대상이 있으면 파티원을 따라가는 대신 공격 대상 근처에 머무릅니다. 실행 조건은 위의 따라가기 설정을 따릅니다.")]
     public bool FollowTarget = true;
 
     [PropertyDisplay("역할별 거리 설정", tooltip: "역할별로 대상과의 최소 및 최대 거리를 설정합니다. 최소값 0은 최소 거리 제한을 비활성화합니다.", depends: nameof(FollowTarget), tags: ["방어 역할", "회복 역할", "근거리 공격 역할", "원거리 공격 역할"], renderer: typeof(AIDistanceThresholdsRenderer))]
     public RoleDistanceThresholds DistanceThresholds = new(TargetDistanceRange.MeleeDefault, TargetDistanceRange.RangedDefault, TargetDistanceRange.MeleeDefault, TargetDistanceRange.RangedDefault);
 
     [SectionStart("측후면", icon: FontAwesomeIcon.Crosshairs)]
-    [PropertyDisplay("공격 방향", tooltip: "Where to stand around your target. Used by Positional only movement, and by Full movement while following your target unless the preset sets a positional or target range. Flank and rear are skipped while the target is attacking you, unless it's casting.")]
+    [PropertyDisplay("공격 방향", tooltip: "대상 주변에서 머무를 위치입니다. 측후면 전용 이동과 전체 이동의 대상 추적에 적용되며 프리셋이 지정하면 해당 설정을 따릅니다. 대상이 자신을 공격 중이면 시전 중인 경우를 제외하고 측후면 이동을 생략합니다.")]
     [PropertyCombo(["무관", "측면", "후면", "정면"])]
     [PropertyRadio]
     public Positional DesiredPositional = Positional.Any;
 
-    [PropertyDisplay("RSR의 측후면 요구 사항 사용", tooltip: "Whenever Rotation Solver Reborn asks for a positional, use it instead of the one above.")]
+    [PropertyDisplay("RSR의 측후면 요구 사항 사용", tooltip: "Rotation Solver Reborn에서 측후면을 요청하면 해당 방향을 우선 사용합니다.")]
     public bool FollowRSRDesiredPositional = true;
 
     [SectionStart("고급", icon: FontAwesomeIcon.Cogs)]
-    [PropertyDisplay("반응 지연", tooltip: "How long to wait before moving once a new safe spot is found. Keep this low: too high and you won't reach safety in time. Fights with fast mechanics may need a lower value.", format: "%.2f s", step: 0.05f)]
+    [PropertyDisplay("반응 지연", tooltip: "새 안전 위치를 찾은 뒤 이동을 시작하기까지 대기할 시간입니다. 값이 너무 크면 회피가 늦어질 수 있습니다.", format: "%.2f s", step: 0.05f)]
     [PropertySlider(0f, 2f, Speed = 0.01f)]
     public double MoveDelay = default;
 
-    [PropertyDisplay("위험 범위와 추가 거리", tooltip: "Prefer spots at least this far from danger zones. Capped at 3 y so pathfinding still finds a spot.", format: "%.1f y", step: 0.1f)]
+    [PropertyDisplay("위험 범위와 추가 거리", tooltip: "위험 범위에서 설정 거리 이상 떨어진 위치를 우선합니다. 경로 탐색을 위해 최대 3얄름으로 제한됩니다.", format: "%.1f y", step: 0.1f)]
     [PropertySlider(0f, 3f, Speed = 0.1f)]
     public float PreferredDistance = 0f;
 
-    [PropertyDisplay("장애물 지도 사용", tooltip: "Obstacle maps tell pathfinding where walls and ledges are. Only turn this off if movement gets stuck, e.g. in some deep dungeons.")]
+    [PropertyDisplay("장애물 지도 사용", tooltip: "장애물 지도를 통해 벽과 낭떠러지를 확인합니다. 일부 딥 던전 등에서 이동이 멈출 때만 끄세요.")]
     public bool UseObstacleMaps = true;
 
 #if DEBUG
-    [PropertyDisplay("Use NavReborn for dynamic obstacle avoidance", tooltip: "When no module or obstacle map covers the area, use NavReborn's walkable terrain to plan around walls and ledges. Requires NavReborn to be loaded.", depends: nameof(UseObstacleMaps))]
+    [PropertyDisplay("NavReborn으로 동적 장애물 회피", tooltip: "모듈이나 장애물 지도가 없는 지역에서 NavReborn의 이동 가능한 지형 데이터를 사용합니다. NavReborn이 로드되어 있어야 합니다.", depends: nameof(UseObstacleMaps))]
     public bool UseNavReborn = true;
 #else
     public bool UseNavReborn => false;
 #endif
 
-    [PropertyDisplay("다른 게임 창에 키 입력 전달", tooltip: "Only useful for multiboxing. Can cause hitching on some computers, so leave it off unless you need it.")]
+    [PropertyDisplay("다른 게임 창에 키 입력 전달", tooltip: "여러 게임 창을 동시에 조작할 때 사용합니다. 일부 PC에서 끊김이 발생할 수 있습니다.")]
     public bool BroadcastToSlaves = false;
 
     [SectionStart("프리셋", icon: FontAwesomeIcon.Bolt)]
-    [PropertyDisplay("기술 사용", tooltip: "Lets automovement pick targets and use actions such as Sprint. With this off, automovement still moves you but leaves targeting and actions to you.")]
+    [PropertyDisplay("기술 사용", tooltip: "자동 이동이 대상을 선택하고 전력 질주 같은 기술을 사용하도록 허용합니다. 끄면 이동만 수행하고 대상 지정 및 기술은 직접 조작합니다.")]
     public bool AllowActions = false;
 
-    [PropertyDisplay("수동 대상 지정", tooltip: "Automovement stays on whatever you target instead of picking targets itself.")]
+    [PropertyDisplay("수동 대상 지정", tooltip: "자동 이동 중 직접 선택한 대상을 유지합니다.")]
     public bool ManualTarget2 = true;
 
-    [PropertyDisplay("비전투 중 자동 대기", tooltip: "Once the followed party member has stood still out of combat for a while, the AI stops picking targets. Any movement wakes it up.")]
+    [PropertyDisplay("비전투 중 자동 대기", tooltip: "비전투 중 따라가는 파티원이 일정 시간 움직이지 않으면 AI의 대상 선택을 중지합니다. 다시 움직이면 재개합니다.")]
     public bool AutoAFK = false;
 
-    [PropertyDisplay("대기 전 시간", tooltip: "Seconds out of combat without movement before the AI goes idle.", depends: nameof(AutoAFK), format: "%.0f s", step: 1f)]
+    [PropertyDisplay("대기 전 시간", tooltip: "비전투 중 움직이지 않은 상태에서 자동 대기하기까지의 시간(초)입니다.", depends: nameof(AutoAFK), format: "%.0f s", step: 1f)]
     [PropertySlider(0f, 300f)]
     public float AFKModeTimer = 10f;
 

@@ -38,7 +38,7 @@ public sealed class UIPresetEditor
         }
         else
         {
-            Preset = new("New");
+            Preset = new("새로 만들기");
             NameConflict = CheckNameConflict();
             MakeNameUnique();
             Modified = false; // don't bother...
@@ -181,7 +181,7 @@ public sealed class UIPresetEditor
             ImGui.OpenPopup("add_module");
         }
 
-        if (UIMisc.Button("Remove##module", width.X, (_selectedModuleIndex < 0, "Select any module to remove"), (!ImGui.GetIO().KeyShift, "Hold shift")))
+        if (UIMisc.Button("제거##module", width.X, (_selectedModuleIndex < 0, "제거할 모듈을 선택하세요."), (!ImGui.GetIO().KeyShift, "Shift 키를 누르세요.")))
         {
             var m = Preset.Modules[_selectedModuleIndex];
             AddAvailableModule(m.Type, m.Definition, m.Builder, _availableModules);
@@ -310,7 +310,7 @@ public sealed class UIPresetEditor
         ImGui.Text("단축키 재정의");
         ImGui.TableNextColumn();
         ImGui.Dummy(new(1, 24));
-        using (var combo = M3Widgets.BeginCombo("###selectover", "Add new...", 200 * ImGuiHelpers.GlobalScale, placeholder: true))
+        using (var combo = M3Widgets.BeginCombo("###selectover", "새로 추가...", 200 * ImGuiHelpers.GlobalScale, placeholder: true))
         {
             if (combo.IsOpen)
             {

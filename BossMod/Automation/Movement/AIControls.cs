@@ -17,10 +17,10 @@ internal static class AIControls
         const string field = nameof(AIConfig.DistanceThresholds);
         M3Widgets.SectionLabel(Label(field));
         M3Tooltip.Hovered(Tooltip(field));
-        var modified = DistanceThresholdRow(config, Role.Tank, "Tank", enabled);
-        modified |= DistanceThresholdRow(config, Role.Healer, "Healer", enabled);
-        modified |= DistanceThresholdRow(config, Role.Melee, "Melee DPS", enabled);
-        modified |= DistanceThresholdRow(config, Role.Ranged, "Ranged DPS", enabled);
+        var modified = DistanceThresholdRow(config, Role.Tank, "방어 역할", enabled);
+        modified |= DistanceThresholdRow(config, Role.Healer, "회복 역할", enabled);
+        modified |= DistanceThresholdRow(config, Role.Melee, "근거리 공격 역할", enabled);
+        modified |= DistanceThresholdRow(config, Role.Ranged, "원거리 공격 역할", enabled);
         return modified;
     }
 
@@ -63,7 +63,7 @@ internal static class AIControls
     }
 
     public static string ShortStatus(AIManager ai)
-        => ai.Beh == null ? "꺼짐" : _config.ForbidMovement ? "일시 정지" : _config.MovementMode == AIMovementMode.PositionalOnly ? "방향 맞춤 전용" : "켜짐";
+        => ai.Beh == null ? "꺼짐" : _config.ForbidMovement ? "일시 정지" : _config.MovementMode == AIMovementMode.PositionalOnly ? "측후면 전용" : "켜짐";
 
     public static void SetEnabled(AIManager ai, bool enabled)
     {
@@ -125,7 +125,7 @@ internal static class AIControls
     public static void PresetRow(AIManager ai, string? supporting)
     {
         var (names, index) = PresetChoices(ai);
-        if (M3Widgets.RowCombo("Preset###ai_preset", ref index, names, supporting, search: names.Count > 12))
+        if (M3Widgets.RowCombo("프리셋###ai_preset", ref index, names, supporting, search: names.Count > 12))
         {
             SelectPreset(ai, names, index);
         }

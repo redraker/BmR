@@ -337,7 +337,7 @@ internal static class SettingsRenderer
 
     private static string TransientTooltip(string tooltip)
     {
-        const string note = "Temporarily changed by another plugin (e.g. AutoDuty). Your own value is kept in the config file and restored when that plugin is done; changing it here keeps your new value.";
+        const string note = "다른 플러그인(예: AutoDuty)이 임시로 변경한 설정입니다. 기존 값은 설정 파일에 저장되며 플러그인 작업 종료 후 복원됩니다. 여기서 변경하면 새 값을 저장합니다.";
         return tooltip.Length > 0 ? $"{tooltip}\n{note}" : note;
     }
 
@@ -388,10 +388,10 @@ internal static class SettingsRenderer
         return _defaults.TryGetValue(node.GetType(), out var defaults) ? field.Getter(defaults) : null;
     }
 
-    public static void DrawPrePullHintSetting(BossModuleRegistry.Info info, string label = "Show pre-fight hint popup for this encounter")
+    public static void DrawPrePullHintSetting(BossModuleRegistry.Info info, string label = "이 전투의 전투 시작 전 힌트 팝업 표시")
     {
         var show = BossModuleManager.Config.ShowPrePullHintsFor(info.PrimaryActorOID);
-        var supporting = BossModuleManager.Config.ShowPrePullHints ? null : "Pre-fight hint popups are turned off for every encounter in Radar and hints.";
+        var supporting = BossModuleManager.Config.ShowPrePullHints ? null : "레이더 및 힌트 설정에서 모든 전투의 시작 전 힌트 팝업이 꺼져 있습니다.";
         if (M3Widgets.RowSwitch($"{label}###PrePullHints{info.PrimaryActorOID:X8}", ref show, supporting))
         {
             BossModuleManager.Config.SetShowPrePullHintsFor(info.PrimaryActorOID, show);
@@ -688,14 +688,14 @@ internal static class SettingsRenderer
         var controls = new Vector2(button * (hasPresets ? 2 : 1) + (hasPresets ? M3.Space1 : 0), button);
 
         var valid = v.IsValid();
-        var text = valid ? row : row with { LabelColor = M3.Scheme.Error, Supporting = row.Supporting.Length > 0 ? $"{row.Supporting}\nEvery role needs a valid, unique group." : "Every role needs a valid, unique group." };
+        var text = valid ? row : row with { LabelColor = M3.Scheme.Error, Supporting = row.Supporting.Length > 0 ? $"{row.Supporting}\n모든 역할에 유효한 그룹을 중복 없이 배정해야 합니다." : "모든 역할에 유효한 그룹을 중복 없이 배정해야 합니다." };
         var info = BeginRow(text, controls);
 
         var modified = false;
         if (hasPresets)
         {
             var popup = $"##{row.Id}presets";
-            if (M3Widgets.IconButton($"##{row.Id}preset", FontAwesomeIcon.ListUl, "Apply a preset", enabled: row.Enabled))
+            if (M3Widgets.IconButton($"##{row.Id}preset", FontAwesomeIcon.ListUl, "프리셋 적용", enabled: row.Enabled))
             {
                 M3Menu.Open(popup);
             }
@@ -722,7 +722,7 @@ internal static class SettingsRenderer
             ImGui.SameLine(0f, M3.Space1);
         }
 
-        if (M3Widgets.IconButton($"##{row.Id}expand", expanded ? FontAwesomeIcon.ChevronUp : FontAwesomeIcon.ChevronDown, expanded ? "Hide assignments" : "Edit assignments"))
+        if (M3Widgets.IconButton($"##{row.Id}expand", expanded ? FontAwesomeIcon.ChevronUp : FontAwesomeIcon.ChevronDown, expanded ? "배정 숨기기" : "배정 편집"))
         {
             _expandedGroups[key] = expanded = !expanded;
         }
@@ -860,7 +860,7 @@ internal static class SettingsRenderer
         if (canReset)
         {
             ImGui.SetCursorScreenPos(origin + new Vector2(swatch + M3.Space1, (size.Y - reset) * 0.5f));
-            if (M3Widgets.IconButton($"##{row.Id}reset", FontAwesomeIcon.Undo, "Reset to default", diameter: reset, enabled: row.Enabled))
+            if (M3Widgets.IconButton($"##{row.Id}reset", FontAwesomeIcon.Undo, "기본값 초기화", diameter: reset, enabled: row.Enabled))
             {
                 color = fallback!.Value;
                 changed = true;

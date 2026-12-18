@@ -170,11 +170,11 @@ public sealed class PlanWindow : UIWindow
         var execution = _mgr.Planner;
         if (execution?.Plan == null)
         {
-            ImGui.TextUnformatted("The plan starts with the countdown or the pull");
+            ImGui.TextUnformatted("카운트다운 또는 전투 시작 시 계획이 실행됩니다.");
             return;
         }
 
-        ImGui.TextUnformatted(_mgr.BossModPressesPlannedActions ? "BossMod presses the planned actions" : "Rotation Solver Reborn presses the planned actions");
+        ImGui.TextUnformatted(_mgr.BossModPressesPlannedActions ? "BMR이 계획된 기술을 실행합니다." : "RSR이 계획된 기술을 실행합니다.");
         var upcoming = execution.GetUpcomingPlannedActions(_mgr.WorldState, _mgr.PlayerSlot, 60);
         var shown = 0;
         foreach (var a in upcoming)
@@ -191,7 +191,7 @@ public sealed class PlanWindow : UIWindow
         }
         if (shown == 0)
         {
-            ImGui.TextUnformatted("Nothing planned in the next minute");
+            ImGui.TextUnformatted("다음 1분 동안 예정된 기술이 없습니다.");
         }
     }
 

@@ -10,7 +10,7 @@ public class PartyRolesConfig : ConfigNode
     [PropertyDisplay("지역 변경 시 역할 자동 배정")]
     public bool AutoAssignOnDutyEnter = true;
 
-    [PropertyDisplay("선호 자동 배정 역할", tooltip: "Used only when roles are auto-assigned, either with the auto-assign button or on zone change. If your job fits this role, auto-assign prefers to give it to you; otherwise roles are assigned as usual.")]
+    [PropertyDisplay("선호 자동 배정 역할", tooltip: "자동 배정 버튼 또는 지역 변경으로 역할을 자동 배정할 때만 사용합니다. 현재 직업이 역할에 맞으면 우선 배정합니다.")]
     public Assignment PreferredAutoAssignedRole = Assignment.Unassigned;
 
     public Dictionary<ulong, Assignment> Assignments = [];

@@ -53,9 +53,9 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase presets, PlanDatabase 
             return;
         }
 
-        ImGui.OpenPopup("Unsaved modifications"); // TODO: why do i have to do it every frame???
+        ImGui.OpenPopup("저장하지 않은 변경 사항"); // TODO: why do i have to do it every frame???
         var modalOpen = true;
-        using var modal = ImRaii.PopupModal("Unsaved modifications", ref modalOpen, ImGuiWindowFlags.AlwaysAutoResize);
+        using var modal = ImRaii.PopupModal("저장하지 않은 변경 사항", ref modalOpen, ImGuiWindowFlags.AlwaysAutoResize);
         if (!modal)
         {
             return;
@@ -70,7 +70,7 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase presets, PlanDatabase 
             CompleteChangeCurrentPreset();
         }
         ImGui.SameLine();
-        if (UIMisc.Button("Save as copy", _selectedPresetIndex < 0, "Can't save new preset as copy"))
+        if (UIMisc.Button("사본으로 저장", _selectedPresetIndex < 0, "새 프리셋은 사본으로 저장할 수 없습니다."))
         {
             SaveCurrentPresetAsCopy();
             CompleteChangeCurrentPreset();
@@ -131,43 +131,43 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase presets, PlanDatabase 
         }
 
         ImGui.SameLine();
-        if (UIMisc.Button("Save as copy", _selectedPresetIndex < 0, "Can't save new preset as copy"))
+        if (UIMisc.Button("사본으로 저장", _selectedPresetIndex < 0, "새 프리셋은 사본으로 저장할 수 없습니다."))
         {
             SaveCurrentPresetAsCopy();
         }
 
         ImGui.SameLine();
-        if (UIMisc.Button("Revert", 0, (!HaveUnsavedModifications, "Current preset is not modified"), (_selectedPresetIndex < 0, "No preset is selected")))
+        if (UIMisc.Button("되돌리기", 0, (!HaveUnsavedModifications, "현재 프리셋에 변경 사항이 없습니다."), (_selectedPresetIndex < 0, "선택한 프리셋이 없습니다.")))
         {
             RevertCurrentPreset();
         }
 
         ImGui.SameLine();
-        if (UIMisc.Button("New", HaveUnsavedModifications, "Current preset is modified, save or discard changes"))
+        if (UIMisc.Button("새로 만들기", HaveUnsavedModifications, "현재 프리셋이 수정되었습니다. 변경 사항을 저장하거나 취소하세요."))
         {
             CreateNewPreset(-1, false);
         }
 
         ImGui.SameLine();
-        if (UIMisc.Button("Copy", 0, (HaveUnsavedModifications, "Current preset is modified, save or discard changes"), (_selectedPresetIndex < 0, "No preset is selected")))
+        if (UIMisc.Button("복사", 0, (HaveUnsavedModifications, "현재 프리셋이 수정되었습니다. 변경 사항을 저장하거나 취소하세요."), (_selectedPresetIndex < 0, "선택한 프리셋이 없습니다.")))
         {
             CreateNewPreset(_selectedPresetIndex, _selectedPresetDefault);
         }
 
         ImGui.SameLine();
-        if (UIMisc.Button("삭제", 0, (_selectedPresetDefault, "Default presets can't be deleted."), (!ImGui.GetIO().KeyShift, "Hold shift to delete"), (_selectedPresetIndex < 0, "No preset is selected")))
+        if (UIMisc.Button("삭제", 0, (_selectedPresetDefault, "기본 프리셋은 삭제할 수 없습니다."), (!ImGui.GetIO().KeyShift, "삭제하려면 Shift 키를 누르세요."), (_selectedPresetIndex < 0, "선택한 프리셋이 없습니다.")))
         {
             DeleteCurrentPreset();
         }
 
         ImGui.SameLine();
-        if (UIMisc.Button("Export", _selectedPreset == null, "No preset is selected"))
+        if (UIMisc.Button("내보내기", _selectedPreset == null, "선택한 프리셋이 없습니다."))
         {
             ExportToClipboard();
         }
 
         ImGui.SameLine();
-        if (UIMisc.Button("Import", HaveUnsavedModifications, "Current preset is modified, save or discard changes"))
+        if (UIMisc.Button("가져오기", HaveUnsavedModifications, "현재 프리셋이 수정되었습니다. 변경 사항을 저장하거나 취소하세요."))
         {
             ImportNewPresetFromClipboard();
         }
@@ -207,7 +207,7 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase presets, PlanDatabase 
         }
     }
 
-    private bool DrawSaveCurrentPresetButton() => UIMisc.Button("저장", 0, (!HaveUnsavedModifications, "Current preset is not modified"), (_selectedPreset?.NameConflict ?? false, "Current preset name is empty or duplicates name of other existing preset"));
+    private bool DrawSaveCurrentPresetButton() => UIMisc.Button("저장", 0, (!HaveUnsavedModifications, "현재 프리셋에 변경 사항이 없습니다."), (_selectedPreset?.NameConflict ?? false, "프리셋 이름이 비어 있거나 기존 프리셋과 중복됩니다."));
 
     private void RevertCurrentPreset() => _selectedPreset = new(PresetDB, _selectedPresetIndex, _selectedPresetDefault, _selectedModuleType);
 
@@ -335,7 +335,7 @@ public sealed class UIPresetDatabaseEditor(PresetDatabase presets, PlanDatabase 
             Service.Logger.Warning(ex, $"Failed to parse preset");
             Service.Notifications.AddNotification(new()
             {
-                Title = "Error while importing preset",
+                Title = "프리셋 가져오기 오류",
                 Content = ex.Message,
                 Type = Dalamud.Interface.ImGuiNotification.NotificationType.Warning
             });

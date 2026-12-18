@@ -82,7 +82,7 @@ public sealed partial class ModuleViewer
 
     private void DrawMaterialFilters()
     {
-        M3Widgets.SearchField("##search", "Search fights, e.g. \"Ultimate\"", ref _searchText, ImGui.GetContentRegionAvail().X, 100);
+        M3Widgets.SearchField("##search", "전투 검색 (예: 절)", ref _searchText, ImGui.GetContentRegionAvail().X, 100);
 
         M3Widgets.SectionLabel("Expansions");
         for (var e = BossModuleInfo.Expansion.RealmReborn; e < BossModuleInfo.Expansion.Count; ++e)
@@ -105,7 +105,7 @@ public sealed partial class ModuleViewer
             }
         }
 
-        M3Widgets.SectionLabel("Content types");
+        M3Widgets.SectionLabel("콘텐츠 종류");
         for (var c = BossModuleInfo.Category.Uncategorized; c < BossModuleInfo.Category.Count; ++c)
         {
             ref var category = ref Categories[(int)c];
@@ -147,7 +147,7 @@ public sealed partial class ModuleViewer
         var texture = GetIconWrap(icon);
         var room = ImGui.GetContentRegionAvail().X - (M3Widgets.ChipWidth("", texture: texture) + 1f);
         var label = M3Navigation.Truncate(name, MathF.Max(16f * M3.Scale, room));
-        var tooltip = label != name ? $"{name}\nClick to show or hide. Right-click to show only this one." : "Click to show or hide. Right-click to show only this one.";
+        var tooltip = label != name ? $"{name}\n클릭하여 표시하거나 숨깁니다. 우클릭하면 이 항목만 표시합니다." : "클릭하여 표시하거나 숨깁니다. 우클릭하면 이 항목만 표시합니다.";
         if (M3Widgets.Chip("##filter", label, visible, tooltip: tooltip, texture: texture))
         {
             action = MaterialFilterAction.Toggle;
@@ -207,8 +207,8 @@ public sealed partial class ModuleViewer
 
         if (!anyShown)
         {
-            M3Widgets.EmptyState("##nofights", "No fights to show",
-                _searchText.Length > 0 ? $"Nothing matches \"{_searchText}\" with the current filters." : "Every expansion or content type is hidden by the filters.", FontAwesomeIcon.Filter);
+            M3Widgets.EmptyState("##nofights", "표시할 전투 없음",
+                _searchText.Length > 0 ? $"현재 필터에서 \"{_searchText}\" 검색 결과가 없습니다." : "필터에서 모든 확장팩 또는 콘텐츠 종류가 숨겨져 있습니다.", FontAwesomeIcon.Filter);
         }
     }
 
@@ -279,7 +279,7 @@ public sealed partial class ModuleViewer
         var x = start.X + hit + M3.Space1;
         ImGui.SetCursorScreenPos(new(x, start.Y));
         var hasConfig = mod.Info.ConfigType != null || mod.Info.HasPrePullHints;
-        if (M3Widgets.IconButton(mod.ConfigID, FontAwesomeIcon.Cog, hasConfig ? "Encounter settings" : "This module has no settings", diameter: height, enabled: hasConfig))
+        if (M3Widgets.IconButton(mod.ConfigID, FontAwesomeIcon.Cog, hasConfig ? "전투별 설정" : "설정이 없는 모듈입니다.", diameter: height, enabled: hasConfig))
         {
             _ = new EncounterSettingsWindow(mod.Info, ws);
         }
@@ -287,7 +287,7 @@ public sealed partial class ModuleViewer
         x += height;
         ImGui.SetCursorScreenPos(new(x, start.Y));
         var hasPlans = mod.Info.PlanLevel > 0 && _planDB != null;
-        if (M3Widgets.IconButton(mod.PlansID, FontAwesomeIcon.ClipboardList, hasPlans ? "Cooldown plans" : "This module doesn't support cooldown planning", diameter: height, enabled: hasPlans))
+        if (M3Widgets.IconButton(mod.PlansID, FontAwesomeIcon.ClipboardList, hasPlans ? "쿨다운 계획" : "쿨다운 계획을 지원하지 않는 모듈입니다.", diameter: height, enabled: hasPlans))
         {
             OpenPlans?.Invoke(mod.Info);
         }

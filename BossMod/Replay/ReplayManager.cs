@@ -251,7 +251,7 @@ public sealed class ReplayManager(PlanDatabase plans, string logDirectory) : IDi
 
     public void Draw()
     {
-        using (M3Card.Begin("replay_import", "Open replays", FontAwesomeIcon.FolderOpen))
+        using (M3Card.Begin("replay_import", "리플레이 열기", FontAwesomeIcon.FolderOpen))
         {
             DrawNewEntry();
             var active = Volatile.Read(ref _activeConversions);
@@ -262,7 +262,7 @@ public sealed class ReplayManager(PlanDatabase plans, string logDirectory) : IDi
             }
         }
 
-        using (M3Card.Begin("replay_entries", "Loaded replays", FontAwesomeIcon.List))
+        using (M3Card.Begin("replay_entries", "불러온 리플레이", FontAwesomeIcon.List))
         {
             if (_replayEntries.Count == 0)
             {
@@ -330,7 +330,7 @@ public sealed class ReplayManager(PlanDatabase plans, string logDirectory) : IDi
             }
             else if (!entry.Replay.IsCompletedSuccessfully || entry.Replay.Result.Ops.Count == 0)
             {
-                M3Text.Draw("Could not load this replay.", M3TextStyle.Error);
+                M3Text.Draw("이 리플레이를 불러올 수 없습니다.", M3TextStyle.Error);
             }
             else
             {
@@ -396,7 +396,7 @@ public sealed class ReplayManager(PlanDatabase plans, string logDirectory) : IDi
         }
 
         M3Menu.Divider();
-        M3Widgets.LabeledCheckbox("Anonymize during conversion", ref _convertAnonymize);
+        M3Widgets.LabeledCheckbox("변환 시 익명화", ref _convertAnonymize);
     }
 
     private void DrawEntriesOperations()

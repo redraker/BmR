@@ -69,12 +69,12 @@ public sealed class PlanPartyWindow : RebornWindow
     public override void Draw()
     {
         M3Text.Draw($"Party plans for {_encounterName}", M3TextStyle.Heading);
-        M3Text.Draw("Each job's active plan (or its first plan), using the phase timings of the plan you're editing. Empty tracks are hidden. Read-only.", M3TextStyle.Muted, true);
+        M3Text.Draw("편집 중인 계획의 페이즈 시간을 기준으로 각 직업의 활성 계획(또는 첫 계획)을 읽기 전용으로 표시합니다.", M3TextStyle.Muted, true);
         ImGui.Dummy(new(0, M3.Space2));
 
         if (_jobs.Count <= 1)
         {
-            M3Widgets.Banner("##alone", "No other job has a plan for this fight yet; create them from the Cooldown plans page.", M3Severity.Info, FontAwesomeIcon.InfoCircle);
+            M3Widgets.Banner("##alone", "다른 직업의 계획이 아직 없습니다. 쿨다운 계획 페이지에서 생성하세요.", M3Severity.Info, FontAwesomeIcon.InfoCircle);
             ImGui.Dummy(new(0, M3.Space1));
         }
 

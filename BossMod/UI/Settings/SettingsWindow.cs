@@ -33,7 +33,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
     private static readonly M3WindowAction[] _windowActions =
     [
-        new("##window_discord", FontAwesomeIcon.Comments, "Join the Discord"),
+        new("##window_discord", FontAwesomeIcon.Comments, "Discord 참가"),
         M3Support.KofiAction,
         new("##window_github", FontAwesomeIcon.CodeBranch, "BossMod Reborn on GitHub"),
     ];
@@ -192,8 +192,8 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     {
         "About" => HomePageId,
         "지원 전투" => FightsPage,
-        "Presets" or "자동 로테이션 프리셋" => PresetsPage,
-        "Cooldown plans" => CooldownPlansPage,
+        "Presets" or "프리셋" or "자동 로테이션 프리셋" => PresetsPage,
+        "Cooldown plans" or "쿨다운 계획" => CooldownPlansPage,
         "슬래시 명령어" => CommandsPage,
         _ => tab,
     };
@@ -259,7 +259,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
         AddNodePage(typeof(BossModuleConfig), SectionBossModules);
         AddPage(new(FightsPage, "지원 전투", FontAwesomeIcon.Dungeon, SectionBossModules, "모듈이 제공되는 모든 전투입니다. 모듈을 켜거나 끄고 설정과 쿨다운 계획을 엽니다", () => _mv.DrawMaterial(_ws), scrolls: false));
-        AddPage(new(CooldownPlansPage, "Cooldown plans", FontAwesomeIcon.CalendarAlt, SectionBossModules, "Cooldown plans for every fight that supports them: create, activate, share and edit", _plansPage.Draw, scrolls: false));
+        AddPage(new(CooldownPlansPage, "쿨다운 계획", FontAwesomeIcon.CalendarAlt, SectionBossModules, "지원 전투의 쿨다운 계획 생성, 활성화, 공유 및 편집", _plansPage.Draw, scrolls: false));
         AddNodePage(typeof(ModuleConfig), SectionBossModules);
         AddNodePage(typeof(PartyRolesConfig), SectionBossModules);
         AddNodePage(typeof(ColorConfig), SectionBossModules);
@@ -267,7 +267,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
         AddNodePage(typeof(AI.AIConfig), SectionAutomation);
         if (_presets != null)
         {
-            AddPage(new(PresetsPage, "Presets", FontAwesomeIcon.LayerGroup, SectionAutomation, "Presets choose automovement's movement and targeting modules and configure their strategies", _presets.Draw));
+            AddPage(new(PresetsPage, "프리셋", FontAwesomeIcon.LayerGroup, SectionAutomation, "자동 이동의 이동 및 대상 지정 모듈과 공략을 설정합니다.", _presets.Draw));
         }
         AddNodePage(typeof(PlannerConfig), SectionAutomation);
         AddNodePage(typeof(ZoneModuleConfig), SectionAutomation);
@@ -562,44 +562,44 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
     private void DrawAppearancePage(InterfaceConfig config)
     {
-        using (M3Card.Begin("appearance_theme", "Theme", FontAwesomeIcon.Palette,
-            subtitle: "Applies to every BossMod Reborn window."))
+        using (M3Card.Begin("appearance_theme", "테마", FontAwesomeIcon.Palette,
+            subtitle: "모든 BossMod Reborn 창에 적용됩니다."))
         {
             var accent = config.AccentColor.ToFloat4();
-            if (M3Widgets.RowColorChoices("Accent color", ref accent, SettingsLayout.AccentChoices,
-                "The whole color scheme is built from this one color. Pick a preset, or the last swatch for your own color."))
+            if (M3Widgets.RowColorChoices("강조 색상", ref accent, SettingsLayout.AccentChoices,
+                "이 색상을 기준으로 전체 색상 테마가 구성됩니다. 프리셋을 선택하거나 마지막 색상 칸에서 직접 지정하세요."))
             {
                 config.AccentColor = Color.FromFloat4(accent with { W = 1f });
                 _appearanceSavePending = true;
             }
 
             var text = config.TextScale;
-            if (M3Widgets.RowDragFloat("Text size", ref text, 0.75f, 2f, "%.2fx",
-                "Scales the text, on top of Dalamud's own font size.", step: 0.05f))
+            if (M3Widgets.RowDragFloat("텍스트 크기", ref text, 0.75f, 2f, "%.2fx",
+                "Dalamud의 기본 글꼴 크기를 기준으로 텍스트 크기를 조정합니다.", step: 0.05f))
             {
                 config.TextScale = MathF.Round(text, 2);
                 _appearanceSavePending = true;
             }
 
             var contrast = config.TextContrast * 100f;
-            if (M3Widgets.RowDragFloat("Text contrast", ref contrast, M3.MinTextContrast * 100f, M3.MaxTextContrast * 100f, "%.0f%%",
-                "Brightens text and descriptions against the background. 0% is the standard look.", step: M3Appearance.ContrastStepPercent))
+            if (M3Widgets.RowDragFloat("텍스트 대비", ref contrast, M3.MinTextContrast * 100f, M3.MaxTextContrast * 100f, "%.0f%%",
+                "배경 대비 텍스트 및 설명을 밝게 표시합니다. 0%는 기본값입니다.", step: M3Appearance.ContrastStepPercent))
             {
                 config.TextContrast = MathF.Round(contrast) / 100f;
                 _appearanceSavePending = true;
             }
 
             var element = config.ElementScale;
-            if (M3Widgets.RowDragFloat("Control size", ref element, 0.75f, 2f, "%.2fx",
-                "Scales buttons, switches, fields and the other controls.", step: 0.05f))
+            if (M3Widgets.RowDragFloat("조작 요소 크기", ref element, 0.75f, 2f, "%.2fx",
+                "버튼, 스위치, 입력란 등 조작 요소의 크기를 조정합니다.", step: 0.05f))
             {
                 config.ElementScale = MathF.Round(element, 2);
                 _appearanceSavePending = true;
             }
 
             var padding = config.PaddingScale;
-            if (M3Widgets.RowDragFloat("Spacing", ref padding, 0.5f, 2f, "%.2fx",
-                "Scales the space around and between things, without resizing them.", step: 0.05f))
+            if (M3Widgets.RowDragFloat("여백", ref padding, 0.5f, 2f, "%.2fx",
+                "요소의 크기를 유지하면서 요소 사이의 여백을 조정합니다.", step: 0.05f))
             {
                 config.PaddingScale = MathF.Round(padding, 2);
                 _appearanceSavePending = true;
@@ -607,10 +607,10 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
 
             var dalamudReducedMotion = MaterialUI.ReducedMotion;
             var motion = config.MotionScale * 100f;
-            if (M3Widgets.RowDragFloat("Animation length", ref motion, 0f, 200f, "%.0f%%",
+            if (M3Widgets.RowDragFloat("애니메이션 길이", ref motion, 0f, 200f, "%.0f%%",
                 dalamudReducedMotion
-                    ? "Dalamud's Reduced Motion setting is active, so animations are currently off."
-                    : "How long animations take, such as folding a window or opening a card. 0% turns them off.",
+                    ? "Dalamud의 움직임 줄이기 설정이 켜져 있어 애니메이션이 비활성화되어 있습니다."
+                    : "창 접기나 카드 열기 등의 애니메이션 지속 시간을 조정합니다. 0%는 사용 안 함입니다.",
                 step: 5f, enabled: !dalamudReducedMotion))
             {
                 config.MotionScale = MathF.Round(motion) / 100f;
@@ -618,31 +618,31 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
             }
 
             var compactLayout = config.CompactSettings;
-            if (M3Widgets.RowSwitch("Compact layout", ref compactLayout,
-                "Tighter padding and shorter rows, so more fits on screen."))
+            if (M3Widgets.RowSwitch("간결한 배치", ref compactLayout,
+                "여백과 항목 높이를 줄여 더 많은 내용을 화면에 표시합니다."))
             {
                 config.CompactSettings = compactLayout;
                 _appearanceSavePending = true;
             }
 
             var inlineDescriptions = config.InlineDescriptions;
-            if (M3Widgets.RowSwitch("Inline descriptions", ref inlineDescriptions,
-                "Show each setting's description under its name. Turn it off to show descriptions on hover instead."))
+            if (M3Widgets.RowSwitch("항목 아래 설명 표시", ref inlineDescriptions,
+                "설정 이름 아래에 설명을 표시합니다. 끄면 마우스를 올렸을 때 설명이 표시됩니다."))
             {
                 config.InlineDescriptions = inlineDescriptions;
                 _appearanceSavePending = true;
             }
 
             var iconSidebar = config.IconSidebar;
-            if (M3Widgets.RowSwitch("Icons-only sidebar", ref iconSidebar,
-                "Turn the sidebar into a narrow strip of icons. Hover an icon to see its name."))
+            if (M3Widgets.RowSwitch("아이콘만 표시하는 사이드바", ref iconSidebar,
+                "사이드바를 아이콘만 표시하는 좁은 영역으로 변경합니다. 아이콘에 마우스를 올리면 이름이 표시됩니다."))
             {
                 config.IconSidebar = iconSidebar;
                 _appearanceSavePending = true;
             }
 
             var isDefault = config is { TextScale: 1f, ElementScale: 1f, PaddingScale: 1f, MotionScale: 1f };
-            if (M3Widgets.Button("##appearance_reset_sizes", "Reset sizes", M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: !isDefault))
+            if (M3Widgets.Button("##appearance_reset_sizes", "크기 초기화", M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: !isDefault))
             {
                 config.TextScale = 1f;
                 config.ElementScale = 1f;
@@ -652,41 +652,41 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
             }
         }
 
-        using (M3Card.Begin("appearance_window", "Window", FontAwesomeIcon.WindowMaximize, M3.Scheme.Secondary,
-            subtitle: "Also available from the window options menu in the top-right bar."))
+        using (M3Card.Begin("appearance_window", "창", FontAwesomeIcon.WindowMaximize, M3.Scheme.Secondary,
+            subtitle: "창 오른쪽 상단의 옵션 메뉴에서도 설정할 수 있습니다."))
         {
             var pinned = IsPinned;
-            if (AllowPinning && M3Widgets.RowSwitch("Pin window", ref pinned,
-                "Locks the window in place and keeps Escape from closing it."))
+            if (AllowPinning && M3Widgets.RowSwitch("창 고정", ref pinned,
+                "창의 위치를 고정하고 Esc 키로 닫히지 않도록 합니다."))
             {
                 IsPinned = pinned;
             }
 
             var clickthrough = IsClickthrough;
-            if (AllowClickthrough && M3Widgets.RowSwitch("Clickthrough", ref clickthrough,
-                "Lets clicks pass through the window. Use the top-right toggle to turn it back off."))
+            if (AllowClickthrough && M3Widgets.RowSwitch("클릭 통과", ref clickthrough,
+                "클릭이 창을 통과하도록 허용합니다. 오른쪽 상단 버튼으로 해제할 수 있습니다."))
             {
                 IsClickthrough = clickthrough;
             }
 
             var opacity = (WindowOpacity ?? 1f) * 100f;
-            if (M3Widgets.RowDragFloat("Window opacity", ref opacity, 10f, 100f, "%.0f%%",
-                "Fades the window and its controls. Text stays solid so it remains readable.", step: 5f))
+            if (M3Widgets.RowDragFloat("창 불투명도", ref opacity, 10f, 100f, "%.0f%%",
+                "창과 조작 요소의 투명도를 변경합니다. 텍스트는 읽기 쉽도록 유지합니다.", step: 5f))
             {
                 var normalized = MathF.Round(opacity) / 100f;
                 WindowOpacity = normalized >= 0.995f ? null : normalized;
             }
 
             var blur = (BackgroundBlur ?? 0f) * 100f;
-            if (AllowBackgroundBlur && M3Widgets.RowDragFloat("Background blur", ref blur, 0f, 100f, "%.0f%%",
-                "Blurs the game world behind the window.", step: 5f))
+            if (AllowBackgroundBlur && M3Widgets.RowDragFloat("배경 흐림", ref blur, 0f, 100f, "%.0f%%",
+                "창 뒤의 게임 화면을 흐리게 표시합니다.", step: 5f))
             {
                 var normalized = MathF.Round(blur) / 100f;
                 BackgroundBlur = normalized <= 0.005f ? null : normalized;
             }
 
             var hasWindowOverrides = IsPinned || IsClickthrough || IsTopMost || BgAlpha.HasValue || WindowOpacity.HasValue || BackgroundBlur.HasValue;
-            if (M3Widgets.Button("##appearance_reset_window", "Reset window", M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: hasWindowOverrides))
+            if (M3Widgets.Button("##appearance_reset_window", "창 설정 초기화", M3ButtonStyle.Text, FontAwesomeIcon.Undo, enabled: hasWindowOverrides))
             {
                 IsPinned = false;
                 IsClickthrough = false;
@@ -850,7 +850,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     {
         if (_searchResults.Count == 0)
         {
-            M3Widgets.EmptyState("##bmr_search_empty", "설정을 찾을 수 없습니다", $"Nothing matches \"{_searchText}\". Try a shorter or different word.", FontAwesomeIcon.Search);
+            M3Widgets.EmptyState("##bmr_search_empty", "설정을 찾을 수 없습니다", $"\"{_searchText}\" 검색 결과가 없습니다. 더 짧거나 다른 검색어로 시도하세요.", FontAwesomeIcon.Search);
             return;
         }
 
@@ -899,7 +899,7 @@ internal sealed partial class SettingsWindow : RebornFoldWindow
     }
 
     private static string PrePullHintSettingLabel(BossModuleRegistry.Info info, bool disambiguate)
-        => disambiguate ? $"Show pre-fight hint popup for {GenerateNodeName(info.ModuleType)}" : "Show pre-fight hint popup for this encounter";
+        => disambiguate ? $"Show pre-fight hint popup for {GenerateNodeName(info.ModuleType)}" : "이 전투의 전투 시작 전 힌트 팝업 표시";
 
     private static Type ExpansionConfigType(BossModuleInfo.Expansion expansion) => expansion switch
     {

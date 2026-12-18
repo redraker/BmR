@@ -160,7 +160,7 @@ public sealed class ReplayLibrary : IDisposable
 
     public void Draw()
     {
-        M3Text.Draw("Browse and download anonymized replays that players have uploaded. You need an invite code from the project maintainer to use this.", M3TextStyle.Muted, wrap: true);
+        M3Text.Draw("플레이어가 업로드한 익명화 리플레이를 찾아 다운로드합니다. 사용하려면 프로젝트 관리자의 초대 코드가 필요합니다.", M3TextStyle.Muted, wrap: true);
 
         var token = Token();
         if (token == null)
@@ -211,10 +211,10 @@ public sealed class ReplayLibrary : IDisposable
 
     private void DrawRedeem()
     {
-        M3Widgets.TextField("##invite_code", "Invite code", ref _inviteCode, ContentWidth(), 64);
+        M3Widgets.TextField("##invite_code", "초대 코드", ref _inviteCode, ContentWidth(), 64);
         var flow = new M3Flow();
         var code = _inviteCode.Trim();
-        if (ReplayManager.ActionButton(ref flow, "##redeem", _busy ? "Redeeming…" : "Redeem", M3ButtonStyle.Filled, FontAwesomeIcon.Key, !_busy && code.Length > 0))
+        if (ReplayManager.ActionButton(ref flow, "##redeem", _busy ? "등록 중…" : "등록", M3ButtonStyle.Filled, FontAwesomeIcon.Key, !_busy && code.Length > 0))
         {
             _busy = true;
             _status = null;
@@ -234,19 +234,19 @@ public sealed class ReplayLibrary : IDisposable
         }
 
         var label = _config.ReplayLibraryLabel;
-        M3Text.Draw(label.Length > 0 ? $"Signed in as {label}" : "Signed in", M3TextStyle.Label);
+        M3Text.Draw(label.Length > 0 ? $"Signed in as {label}" : "로그인됨", M3TextStyle.Label);
         var flow = new M3Flow();
-        if (ReplayManager.ActionButton(ref flow, "##refresh", _busy ? "Loading…" : "Refresh", M3ButtonStyle.Tonal, FontAwesomeIcon.SyncAlt, !_busy))
+        if (ReplayManager.ActionButton(ref flow, "##refresh", _busy ? "불러오는 중…" : "새로 고침", M3ButtonStyle.Tonal, FontAwesomeIcon.SyncAlt, !_busy))
         {
             StartLoad(token);
         }
-        if (ReplayManager.ActionButton(ref flow, "##open_library", "Open folder", M3ButtonStyle.Outlined, FontAwesomeIcon.FolderOpen))
+        if (ReplayManager.ActionButton(ref flow, "##open_library", "폴더 열기", M3ButtonStyle.Outlined, FontAwesomeIcon.FolderOpen))
         {
             OpenFolder();
         }
-        flow.Next(M3Widgets.ButtonWidth(FontAwesomeIcon.SignOutAlt, "Hold to forget key"));
-        if (M3Widgets.HoldButton("##forget_key", "Hold to forget key", icon: FontAwesomeIcon.SignOutAlt, enabled: !_busy,
-            tooltip: "Removes your library key from this PC. You will need a new invite code to use the library again."))
+        flow.Next(M3Widgets.ButtonWidth(FontAwesomeIcon.SignOutAlt, "길게 눌러 키 삭제"));
+        if (M3Widgets.HoldButton("##forget_key", "길게 눌러 키 삭제", icon: FontAwesomeIcon.SignOutAlt, enabled: !_busy,
+            tooltip: "이 PC에서 보관함 키를 제거합니다. 다시 사용하려면 새 초대 코드가 필요합니다."))
         {
             ForgetKey("");
             return;
@@ -263,20 +263,20 @@ public sealed class ReplayLibrary : IDisposable
         }
 
         M3Widgets.Divider();
-        if (M3Widgets.TextField("##library_search", "Search by duty, job or date", ref _search, ContentWidth(), 128))
+        if (M3Widgets.TextField("##library_search", "임무, 직업 또는 날짜 검색", ref _search, ContentWidth(), 128))
         {
             _shown = PageSize;
             _filteredSource = null;
         }
 
-        if (M3Widgets.Chip("##library_clears", "Clears", _clearsOnly))
+        if (M3Widgets.Chip("##library_clears", "클리어", _clearsOnly))
         {
             _clearsOnly = !_clearsOnly;
             _filteredSource = null;
             _shown = PageSize;
         }
         ImGui.SameLine();
-        if (M3Widgets.Chip("##library_errors", "Module errors", _errorsOnly))
+        if (M3Widgets.Chip("##library_errors", "모듈 오류", _errorsOnly))
         {
             _errorsOnly = !_errorsOnly;
             _filteredSource = null;
@@ -310,12 +310,12 @@ public sealed class ReplayLibrary : IDisposable
         }
         if (!_busy && _cursor != null)
         {
-            M3Text.Draw("More replays are available. Search and sorting only cover the pages loaded so far.", M3TextStyle.Muted, wrap: true);
-            if (M3Widgets.Button("##continue", "Load next page", M3ButtonStyle.Tonal, FontAwesomeIcon.Download))
+            M3Text.Draw("추가 리플레이가 있습니다. 검색과 정렬은 불러온 페이지에만 적용됩니다.", M3TextStyle.Muted, wrap: true);
+            if (M3Widgets.Button("##continue", "다음 페이지 불러오기", M3ButtonStyle.Tonal, FontAwesomeIcon.Download))
             {
                 StartLoad(token, true);
             }
-            if (!_busy && M3Widgets.Button("##load_all", "Load remaining pages", M3ButtonStyle.Text, FontAwesomeIcon.Download))
+            if (!_busy && M3Widgets.Button("##load_all", "남은 페이지 불러오기", M3ButtonStyle.Text, FontAwesomeIcon.Download))
             {
                 StartLoad(token, true, true);
             }
@@ -339,14 +339,14 @@ public sealed class ReplayLibrary : IDisposable
         using var id = ImRaii.PushId(item.File);
         M3Widgets.Divider();
         M3Text.Draw(item.Duty, M3TextStyle.Label);
-        var start = item.Start is { } s ? s.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) : "unknown date";
+        var start = item.Start is { } s ? s.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) : "알 수 없는 날짜";
         M3Text.Draw($"{start} · {FormatDuration(item.DurationSeconds)} · {ReplayUploader.FormatSize(item.Size)} · uploaded {item.Uploaded.ToLocalTime():yyyy-MM-dd}", M3TextStyle.Muted);
         M3Text.Draw(item.DisplayName, M3TextStyle.Faint, wrap: true);
         if (item.Kind.Length > 0)
             M3Text.Draw($"{item.Kind} · {item.Errors} errors · {item.Crashes} crashes · BMR {item.Version}", M3TextStyle.Muted, wrap: true);
         if (item.Damaged)
         {
-            M3Text.Draw("This log was cut off or damaged when it was uploaded.", M3TextStyle.Warning, wrap: true);
+            M3Text.Draw("업로드 시 기록 일부가 잘렸거나 손상되었습니다.", M3TextStyle.Warning, wrap: true);
         }
 
         var (state, message, savedPath) = item.Snapshot();
@@ -363,7 +363,7 @@ public sealed class ReplayLibrary : IDisposable
                 var progress = Math.Clamp(Volatile.Read(ref item.Progress), 0f, 1f);
                 M3Text.Draw($"Downloading ({progress:P0})", M3TextStyle.Muted);
                 M3Widgets.LinearProgress(new(ContentWidth(), 4f * M3.Scale), progress);
-                if (M3Widgets.Button("##cancel", "Cancel", M3ButtonStyle.Text, FontAwesomeIcon.Times))
+                if (M3Widgets.Button("##cancel", "취소", M3ButtonStyle.Text, FontAwesomeIcon.Times))
                 {
                     item.CancelDownload();
                 }
@@ -380,7 +380,7 @@ public sealed class ReplayLibrary : IDisposable
 
         if (state is DownloadState.Idle or DownloadState.Failed or DownloadState.Invalid)
         {
-            var label = state == DownloadState.Invalid ? "Repair" : state == DownloadState.Failed ? "Retry" : "Download";
+            var label = state == DownloadState.Invalid ? "복구" : state == DownloadState.Failed ? "다시 시도" : "다운로드";
             if (M3Widgets.Button("##download", label, M3ButtonStyle.Tonal, FontAwesomeIcon.Download))
             {
                 if (_downloads.TryAdd(item.Path, item))
@@ -393,7 +393,7 @@ public sealed class ReplayLibrary : IDisposable
         }
         else if (state is DownloadState.Done or DownloadState.OpenFailed && savedPath != null)
         {
-            if (M3Widgets.Button("##view", state == DownloadState.Done ? "View" : "Retry viewing", M3ButtonStyle.Tonal, FontAwesomeIcon.Play, tooltip: "Opens this replay in the replay viewer."))
+            if (M3Widgets.Button("##view", state == DownloadState.Done ? "보기" : "다시 보기", M3ButtonStyle.Tonal, FontAwesomeIcon.Play, tooltip: "리플레이 뷰어에서 해당 기록을 엽니다."))
             {
                 StartCheck(item, true);
             }
@@ -423,7 +423,7 @@ public sealed class ReplayLibrary : IDisposable
         catch (Exception ex)
         {
             Service.Log($"[ReplayLibrary] Failed to open folder: {ex.Message}");
-            _status = new("Could not open the folder. Open it manually.", M3Severity.Error);
+            _status = new("폴더를 열 수 없습니다. 직접 열어 주세요.", M3Severity.Error);
         }
     }
 
@@ -617,7 +617,7 @@ public sealed class ReplayLibrary : IDisposable
         var clear = Number(meta, "clear") == 1;
         var errors = Number(meta, "errors");
         var crashes = Number(meta, "crashes");
-        var kind = meta.ContainsKey("clear") ? Number(meta, "clip") == 1 ? "Clear pull" : clear ? "Clear · Full recording" : "Full recording" : "";
+        var kind = meta.ContainsKey("clear") ? Number(meta, "clip") == 1 ? "클리어 전투" : clear ? "클리어 · 전체 녹화" : "전체 녹화" : "";
         var isDamaged = meta.TryGetValue("damaged", out var damaged) && damaged == "1";
         var sha = meta.GetValueOrDefault("sha256") ?? "";
         if (sha.Length == 0 && file.Length == 68)

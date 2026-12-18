@@ -5,7 +5,7 @@ namespace BossMod;
 [ConfigDisplay(Name = "색상 구성", Order = -1)]
 public sealed class ColorConfig : ConfigNode
 {
-    [SectionStart("Arena", icon: FontAwesomeIcon.Bullseye)]
+    [SectionStart("투기장", icon: FontAwesomeIcon.Bullseye)]
     [PropertyDisplay("투기장: 배경")]
     public Color ArenaBackground = new(0xc00f0f0f);
 
@@ -121,7 +121,7 @@ public sealed class ColorConfig : ConfigNode
     [PropertyDisplay("방향 위치 색상")]
     public Color[] PositionalColors = [new(0xff00ff00), new(0xff0000ff), new(0xffffffff), new(0xff00ffff)];
 
-    [SectionStart("Cooldown planner", icon: FontAwesomeIcon.CalendarAlt)]
+    [SectionStart("쿨다운 플래너", icon: FontAwesomeIcon.CalendarAlt)]
     [PropertyDisplay("계획기: 배경")]
     public Color PlannerBackground = new(0x80362b00);
 

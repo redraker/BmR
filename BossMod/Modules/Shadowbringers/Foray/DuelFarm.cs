@@ -16,15 +16,15 @@ public sealed class DuelAttribute(uint nameID, uint prepNameID, uint fateID = de
 [ConfigDisplay(Name = "Bozja duel farming", Parent = typeof(ShadowbringersConfig))]
 public class DuelFarmConfig : ConfigNode
 {
-    [PropertyDisplay("Max range to look for new mobs to pull")]
+    [PropertyDisplay("새 몬스터를 찾을 최대 범위")]
     [PropertySlider(20, 100, Speed = 0.1f)]
     public float MaxPullDistance = 30f;
 
-    [PropertyDisplay("Max number of mobs to pull at once (0 for no limit)")]
+    [PropertyDisplay("한 번에 유인할 최대 몬스터 수 (0은 제한 없음)")]
     [PropertySlider(0, 30, Speed = 0.1f)]
     public int MaxPullCount = 10;
 
-    [PropertyDisplay("Show auto farm window")]
+    [PropertyDisplay("자동 사냥 창 표시")]
     public bool ShowAutoFarmWindow = false;
 
     public bool AssistMode;

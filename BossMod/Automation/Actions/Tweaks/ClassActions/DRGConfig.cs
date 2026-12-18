@@ -19,7 +19,7 @@ class DRGConfig : ConfigNode
         CameraForward = 3,
     }
 
-    [PropertyDisplay("교묘한 점프 방향", tooltip: "Only works while 'Use custom queueing for manually pressed actions' is on.")]
+    [PropertyDisplay("교묘한 점프 방향", tooltip: "'직접 누른 기술에 사용자 지정 입력 대기열 사용'을 켠 경우에만 작동합니다.")]
     public ElusiveJumpBehavior ElusiveJump = ElusiveJumpBehavior.Default;
 }
 

@@ -7,7 +7,7 @@ namespace BossMod.RebornUI;
 
 internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, WorldState ws) : RebornWindow($"{info.ModuleType.Name} config", true, new(900, 700))
 {
-    private static readonly M3Tab[] _tabs = [new("Encounter", FontAwesomeIcon.SlidersH), new("Party roles", FontAwesomeIcon.Users)];
+    private static readonly M3Tab[] _tabs = [new("전투", FontAwesomeIcon.SlidersH), new("파티 역할", FontAwesomeIcon.Users)];
 
     private readonly BossModuleRegistry.Info _info = info;
     private readonly ConfigNode? _node = info.ConfigType != null ? Service.Config.Get<ConfigNode>(info.ConfigType) : null;

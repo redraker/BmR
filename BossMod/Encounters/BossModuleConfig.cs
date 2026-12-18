@@ -17,7 +17,7 @@ public sealed class BossModuleConfig : ConfigNode
         }
     }
 
-    [SectionStart("Boss modules", icon: FontAwesomeIcon.PuzzlePiece)]
+    [SectionStart("보스 모듈", icon: FontAwesomeIcon.PuzzlePiece)]
     // boss module settings
     [PropertyCombo(["Dummy (dev work only)", "Work in progress", "Contributed", "Verified", "AI support"])]
     [PropertyDisplay("모듈을 불러올 최소 완성도", tooltip: "일부 모듈은 '작업 중' 상태이며 이 값을 변경하지 않으면 자동으로 불러오지 않습니다.")]
@@ -34,11 +34,11 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("임무 찾기에 지원 콘텐츠 표시", tooltip: "보스 모듈을 지원하는 일반 및 고난도 임무의 레벨 제한 옆에 'BMR' 표시를 추가합니다.\n표시 색상은 해당 임무에서 불러올 수 있는 보스 모듈 중 가장 낮은 완성도를 나타냅니다. 빨강 = 작업 중, 파랑 = 기여됨, 초록 = 검증됨, 금색 = AI 지원.")]
     public bool ShowDutyFinderIndicator = true;
 
-    [PropertyDisplay("최대 모듈 거리", tooltip: "A boss module loads only when its boss is within this many yalms of you. Outside duties, a loaded module also unloads once its boss is farther away than this. Values below 100 y are treated as 100 y.", format: "%.0f y")]
+    [PropertyDisplay("최대 모듈 거리", tooltip: "보스가 설정한 거리 이내에 진입하면 모듈을 불러옵니다. 임무 외 지역에서는 이 거리보다 멀어지면 모듈을 해제합니다. 100얄름 미만은 100으로 처리합니다.", format: "%.0f y")]
     [PropertySlider(100f, 500f, Speed = 0.1f, Logarithmic = true)]
     public float MaxLoadDistance = 500f;
 
-    [SectionStart("Radar window", icon: FontAwesomeIcon.WindowMaximize)]
+    [SectionStart("레이더 창", icon: FontAwesomeIcon.WindowMaximize)]
     // radar window settings
     [PropertyDisplay("레이더 사용", separator: true)]
     public bool EnableRadar = true;
@@ -65,15 +65,15 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("지도 회전이 꺼져 있으면 180° 회전")]
     public bool FlipArena = false;
 
-    [PropertyDisplay("회전을 위해 레이더 여백 추가", tooltip: "Extra space on the sides of the radar, so its edges aren't clipped while it rotates with your camera, and so the cardinal directions have room.", format: "%.2fx")]
+    [PropertyDisplay("회전을 위해 레이더 여백 추가", tooltip: "카메라와 함께 레이더가 회전할 때 가장자리나 방위 표시가 잘리지 않도록 여백을 추가합니다.", format: "%.2fx")]
     [PropertySlider(1f, 2f, Speed = 0.1f, Logarithmic = true)]
     public float SlackForRotations = 1.5f;
 
-    [SectionStart("Radar contents", icon: FontAwesomeIcon.MapMarkedAlt)]
+    [SectionStart("레이더 표시 내용", icon: FontAwesomeIcon.MapMarkedAlt)]
     [PropertyDisplay("레이더에 투기장 테두리 표시")]
     public bool ShowBorder = true;
 
-    [PropertyDisplay("위험 시 투기장 테두리 색상 변경", tooltip: "Draws the arena border in the Enemy color while you stand where a mechanic is likely to hit you.", depends: nameof(ShowBorder))]
+    [PropertyDisplay("위험 시 투기장 테두리 색상 변경", tooltip: "기믹에 맞을 가능성이 있는 위치에 서 있으면 투기장 테두리를 적 색상으로 표시합니다.", depends: nameof(ShowBorder))]
     public bool ShowBorderRisk = true;
 
     [PropertyDisplay("레이더 표시에 테두리와 그림자 표시")]
@@ -116,7 +116,7 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertyDisplay("근접 공격 거리 표시")]
     public bool ShowMeleeRangeIndicator = false;
 
-    [SectionStart("Hints", icon: FontAwesomeIcon.CommentDots)]
+    [SectionStart("힌트", icon: FontAwesomeIcon.CommentDots)]
     // hint window settings
     [PropertyDisplay("전투 전 공략 메모 팝업 표시", tooltip: "전투 시작 전에 해당 전투의 메모를 표시합니다. 각 전투의 팝업에서 다시 표시하지 않도록 설정할 수 있으며, 해당 전투의 설정 창에서 다시 켤 수 있습니다.")]
     public bool ShowPrePullHints = true;
@@ -148,20 +148,20 @@ public sealed class BossModuleConfig : ConfigNode
     [JsonIgnore]
     internal HashSet<uint>? _suppressedPrePullHintOIDs;
 
-    [SectionStart("3D world projection", icon: FontAwesomeIcon.Cube)]
+    [SectionStart("3D 월드 투영", icon: FontAwesomeIcon.Cube)]
     [PropertyDisplay("3D 월드에 레이더 투영")]
     public bool ProjectRadarInto3DWorld = false;
 
-    [PropertyDisplay("Stream-safe world overlays", tooltip: "Draw world overlays through Dalamud instead of the native game UI, for capture tools such as Masked Carnivale. Overlays may appear above the game HUD.", depends: nameof(ProjectRadarInto3DWorld))]
+    [PropertyDisplay("방송 캡처용 월드 오버레이", tooltip: "Masked Carnivale 같은 캡처 도구를 위해 Dalamud를 통해 월드 오버레이를 그립니다. 오버레이가 게임 HUD 위에 표시될 수 있습니다.", depends: nameof(ProjectRadarInto3DWorld))]
     public bool StreamSafeWorldOverlays = true;
 
     [PropertyDisplay("3D 월드에 액터 삼각형 표시", tooltip: "일반 액터 삼각형을 표시합니다. 끄더라도 넉백 목적지를 포함한 기믹 표시는 계속 보입니다.", depends: nameof(ProjectRadarInto3DWorld))]
     public bool ShowActorTrianglesIn3DWorld = true;
 
-    [PropertyDisplay("투기장 테두리도 3D 월드에 표시", tooltip: "If projecting the radar into the 3D world is enabled, the outline can also be drawn", depends: nameof(ProjectRadarInto3DWorld))]
+    [PropertyDisplay("투기장 테두리도 3D 월드에 표시", tooltip: "레이더의 3D 월드 투영을 켰을 때 투기장 테두리도 표시합니다.", depends: nameof(ProjectRadarInto3DWorld))]
     public bool EnableArenaOutlineIn3DWorld = true;
 
-    [PropertyDisplay("3D 월드에 텍스트와 아이콘 표시 허용", tooltip: "If projecting the radar into the 3D world is enabled, text and icons can also be drawn", depends: nameof(ProjectRadarInto3DWorld))]
+    [PropertyDisplay("3D 월드에 텍스트와 아이콘 표시 허용", tooltip: "레이더의 3D 월드 투영을 켰을 때 텍스트와 아이콘도 표시합니다.", depends: nameof(ProjectRadarInto3DWorld))]
     public bool EnableTextIconBillboards = true;
 
     [PropertyDisplay("표지판 높이 오프셋", tooltip: "표지판을 지면에서 몇 얄름 위에 표시할지 설정합니다. 시선 표식, 텍스트와 아이콘을 포함합니다.", depends: nameof(EnableTextIconBillboards), format: "%.1f y")]
@@ -178,7 +178,7 @@ public sealed class BossModuleConfig : ConfigNode
     [PropertySlider(17f, 250f, Speed = 0.5f, Logarithmic = true)]
     public float IconBillboardFontSize = 110f;
 
-    [SectionStart("Screen and world", icon: FontAwesomeIcon.Desktop)]
+    [SectionStart("화면 및 월드", icon: FontAwesomeIcon.Desktop)]
     [PropertyDisplay("위험 시 화면 가장자리 점멸", tooltip: "플레이어 경고가 활성화되면 위험 투기장 테두리 색상(적 색상)으로 화면 가장자리가 빛납니다. 레이더와 3D 투영 설정에 관계없이 작동합니다.")]
     public bool ShowScreenRiskBorder = false;
 

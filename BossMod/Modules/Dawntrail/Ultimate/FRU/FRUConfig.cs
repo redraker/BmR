@@ -5,19 +5,19 @@ public sealed class FRUConfig() : ConfigNode()
 {
     public enum NAURUtopianSkyTethers
     {
-        [PropertyDisplay("Role + fixed tethers (short tether S, long tether N, T1/M1 flex)")]
+        [PropertyDisplay("역할 및 고정 연결선 (짧은 줄 남쪽, 긴 줄 북쪽, T1/M1 유동)")]
         RoleFixedTethers,
 
-        [PropertyDisplay("Role only (T1/M1 swap with the highest priority tethered player)")]
+        [PropertyDisplay("역할 기준 (T1/M1이 우선순위가 가장 높은 연결 대상과 교대)")]
         RoleOnly
     }
 
     public enum NAURFallOfFaithConga
     {
-        [PropertyDisplay("Light party conga R1-H1-M1-T1-T2-M2-H2-R2 (G1 W, G2 E)")]
+        [PropertyDisplay("4인 파티별 일렬 배치 R1-H1-M1-T1-T2-M2-H2-R2 (1파티 서쪽, 2파티 동쪽)")]
         LightParty,
 
-        [PropertyDisplay("Role conga H1-H2-T1-T2-M1-M2-R1-R2 (supports W, DPS E)")]
+        [PropertyDisplay("역할별 일렬 배치 H1-H2-T1-T2-M1-M2-R1-R2 (서포터 서쪽, 딜러 동쪽)")]
         Role
     }
 
@@ -38,41 +38,41 @@ public sealed class FRUConfig() : ConfigNode()
 
     public enum NAURDarkestDance
     {
-        [PropertyDisplay("OT baits")]
+        [PropertyDisplay("서브 탱커 유도")]
         OffTank,
 
-        [PropertyDisplay("MT baits")]
+        [PropertyDisplay("메인 탱커 유도")]
         MainTank
     }
 
     public enum NAURSomberDance
     {
-        [PropertyDisplay("Split (MT baits the far hit, OT takes the close hit)")]
+        [PropertyDisplay("분담 (메인 탱커는 먼 공격, 서브 탱커는 가까운 공격)")]
         Split,
 
-        [PropertyDisplay("MT invulns and takes both hits")]
+        [PropertyDisplay("메인 탱커가 무적으로 두 공격 처리")]
         MainTankInvuln,
 
-        [PropertyDisplay("OT invulns and takes both hits")]
+        [PropertyDisplay("서브 탱커가 무적으로 두 공격 처리")]
         OffTankInvuln
     }
 
-    [PropertyDisplay("Use NAUR strats (North American PF, naurffxiv.com/ultimate/fru)", tooltip: "Overrides the assignment settings below with NAUR role positions and draws NAUR position indicators and hint text for your role. Needs party roles to be assigned.")]
+    [PropertyDisplay("NAUR 공략 사용 (북미 파티 찾기, naurffxiv.com/ultimate/fru)", tooltip: "아래 배정 설정을 NAUR 역할별 위치로 재정의하고 해당 위치 및 힌트를 표시합니다. 파티 역할 배정이 필요합니다.")]
     public bool UseNAUR;
 
-    [PropertyDisplay("NAUR P1 Utopian Sky tethers", depends: nameof(UseNAUR))]
+    [PropertyDisplay("NAUR 1페이즈 유토피아의 하늘 연결선", depends: nameof(UseNAUR))]
     public NAURUtopianSkyTethers NAURUtopianSkyTetherStrategy = NAURUtopianSkyTethers.RoleFixedTethers;
 
-    [PropertyDisplay("NAUR P1 Fall of Faith conga", depends: nameof(UseNAUR))]
+    [PropertyDisplay("NAUR 1페이즈 신앙의 종말 일렬 배치", depends: nameof(UseNAUR))]
     public NAURFallOfFaithConga NAURFallOfFaithCongaStrategy = NAURFallOfFaithConga.LightParty;
 
-    [PropertyDisplay("NAUR P3 Darkest Dance baiter", depends: nameof(UseNAUR))]
+    [PropertyDisplay("NAUR 3페이즈 가장 어두운 춤 유도 담당", depends: nameof(UseNAUR))]
     public NAURDarkestDance NAURDarkestDanceBaiter = NAURDarkestDance.OffTank;
 
-    [PropertyDisplay("NAUR P4 Somber Dance", depends: nameof(UseNAUR))]
+    [PropertyDisplay("NAUR 4페이즈 침울한 춤", depends: nameof(UseNAUR))]
     public NAURSomberDance NAURSomberDanceStrategy = NAURSomberDance.Split;
 
-    [PropertyDisplay("NAUR P4 Akh Morn", depends: nameof(UseNAUR))]
+    [PropertyDisplay("NAUR 4페이즈 아크 몬", depends: nameof(UseNAUR))]
     public NAURAkhMorn NAURAkhMornStrategy = NAURAkhMorn.TankOut;
 
     // TODO: fixed tethers option
@@ -179,7 +179,7 @@ public sealed class FRUConfig() : ConfigNode()
     [GroupPreset("NAUR (T2/R2 swap)", [0, 1, 6, 4, 5, 3, 7, 2])]
     public GroupAssignmentUnique P1UtopianSkyInitialSpots = new() { Assignments = [0, 1, 6, 2, 5, 3, 7, 4] };
 
-    [PropertyDisplay("P1 Utopian Sky: spread spots (G1 C시계 방향 from N, G2 시계 방향 from NE)", tooltip: "AI에서만 사용합니다.")]
+    [PropertyDisplay("1페이즈 유토피아의 하늘: 산개 위치 (1파티 북쪽부터 반시계 방향, 2파티 북동쪽부터 시계 방향)", tooltip: "AI에서만 사용합니다.")]
     [GroupDetails(["1파티 가까이", "1파티 멀리 중앙", "1파티 멀리 왼쪽", "1파티 멀리 오른쪽", "2파티 가까이", "2파티 멀리 중앙", "2파티 멀리 왼쪽", "2파티 멀리 오른쪽"])]
     [GroupPreset("기본값", [1, 5, 0, 4, 2, 6, 3, 7])]
     public GroupAssignmentUnique P1UtopianSkySpreadSpots = new() { Assignments = [1, 5, 0, 4, 2, 6, 3, 7] };
@@ -189,7 +189,7 @@ public sealed class FRUConfig() : ConfigNode()
     [GroupPreset("기본값", [0, 1, 4, 5, 2, 3, 6, 7])]
     public GroupAssignmentUnique P2MirrorMirror1SpreadSpots = new() { Assignments = [0, 1, 4, 5, 2, 3, 6, 7] };
 
-    [PropertyDisplay("P2 Mirror Mirror: spread spots for second proteans (looking toward red mirror, if both red mirrors are symmetrical assume 시계 방향 rotation)", tooltip: "AI에서만 사용합니다.")]
+    [PropertyDisplay("2페이즈 미러 미러: 두 번째 산개 위치 (빨간 거울을 바라보며, 양쪽 거울이 대칭이면 시계 방향으로 회전)", tooltip: "AI에서만 사용합니다.")]
     [GroupDetails(["보스 벽 반대편", "보스 벽에서 서로 마주 보는 쪽", "보스 중앙", "보스 대각선", "거울 벽 오른쪽", "거울 벽 왼쪽", "거울 중앙 오른쪽", "거울 중앙 왼쪽"])]
     [GroupPreset("기본값", [1, 0, 6, 7, 2, 3, 4, 5])]
     public GroupAssignmentUnique P2MirrorMirror2SpreadSpots = new() { Assignments = [1, 0, 6, 7, 2, 3, 4, 5] };

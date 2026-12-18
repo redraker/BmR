@@ -30,31 +30,31 @@ internal sealed class HomePage
         [
             new("레이더", FontAwesomeIcon.Bullseye, nameof(BossModuleConfig), "레이더 설정",
             [
-                "An on-screen mini-map of the arena showing players, bosses, imminent AOEs and other mechanics.",
-                "Shows whether an incoming AOE will clip you, so you don't need to remember what every ability does.",
-                "Works in every fight listed under Supported fights.",
+                "플레이어, 보스, 범위 공격 및 기믹을 표시하는 투기장 미니맵입니다.",
+                "예정된 범위 공격에 맞을 가능성이 있는지 표시합니다.",
+                "지원 콘텐츠에 표시된 전투에서 사용할 수 있습니다.",
             ]),
             new("프리셋", FontAwesomeIcon.LayerGroup, SettingsWindow.PresetsPage, "프리셋 편집",
             [
-                "Override automovement's settings with movement and targeting modules.",
-                "Other plugins can create and select presets over IPC.",
+                "이동 및 대상 지정 모듈로 자동 이동 설정을 재정의합니다.",
+                "다른 플러그인이 IPC를 통해 프리셋을 생성하거나 선택할 수 있습니다.",
             ]),
             new("쿨다운 플래너", FontAwesomeIcon.CalendarAlt, SettingsWindow.FightsPage, "지원 콘텐츠",
             [
-                "Creates cooldown plans for supported bosses.",
-                "Uses the abilities you choose at the moments you choose. Rotation Solver Reborn can press the planned actions instead of BossMod.",
+                "지원하는 보스의 쿨다운 계획을 생성합니다.",
+                "선택한 시점에 지정한 기술을 사용합니다. Rotation Solver Reborn으로 계획된 기술을 실행할 수도 있습니다.",
             ]),
             new("자동 이동", FontAwesomeIcon.Robot, nameof(AI.AIConfig), "자동 이동 설정",
             [
-                "Moves your character to the safe spots that a fight module shows on the radar.",
-                "Positional only mode just moves you to your target's flank or rear and ignores mechanics.",
-                "Shouldn't be used when playing with players you don't know.",
+                "전투 모듈이 레이더에 표시하는 안전 위치로 캐릭터를 이동합니다.",
+                "측후면 전용 모드는 대상의 측면 또는 후면으로 이동합니다.",
+                "모르는 플레이어와 함께 전투할 때는 사용하지 않는 것을 권장합니다.",
             ]),
             new("리플레이", FontAwesomeIcon.Film, nameof(ReplayManagementConfig), "리플레이 설정",
             [
-                "Used to create fight modules, analyse problems with them and make cooldown plans.",
-                "When asking for help, include a replay. Replays contain your character's name unless anonymised.",
-                "Turn on the replay management window or automatic recording in Replays.",
+                "전투 모듈 개발, 오류 분석 및 쿨다운 계획 작성에 사용합니다.",
+                "문제를 문의할 때 리플레이를 첨부하세요. 익명화하지 않은 리플레이에는 캐릭터 이름이 포함됩니다.",
+                "리플레이 설정에서 관리 창 표시 또는 자동 녹화를 켤 수 있습니다.",
             ]),
         ];
         _featureHeights = new float[_features.Length];
@@ -97,7 +97,7 @@ internal sealed class HomePage
             ImGui.Dummy(new(0f, M3.Space1 - ImGui.GetStyle().ItemSpacing.Y));
             M3Widgets.Pill("##home_version", M3Brand.Version, s.Primary, FontAwesomeIcon.InfoCircle);
             ImGui.SameLine(0f, M3.Space1);
-            M3Widgets.Pill("##home_fork", "Fork of BossMod (VBM)", s.Tertiary, FontAwesomeIcon.CodeBranch);
+            M3Widgets.Pill("##home_fork", "BossMod(VBM) 포크", s.Tertiary, FontAwesomeIcon.CodeBranch);
         }
 
         ImGui.SetCursorScreenPos(new(origin.X, MathF.Max(origin.Y + logoSize, ImGui.GetCursorScreenPos().Y)));
@@ -112,7 +112,7 @@ internal sealed class HomePage
         M3Support.KofiButton("##home_kofi");
 
         ImGui.Dummy(new(0f, M3.Space2));
-        M3Widgets.Banner("##home_fork_warning", "Only ask for support on the Combat Reborn Discord, and don't load VBM and BMR at the same time. Running both is untested and unsupported.",
+        M3Widgets.Banner("##home_fork_warning", "지원 문의는 Combat Reborn Discord에서 해 주세요. VBM과 BMR을 동시에 로드하는 것은 지원되지 않습니다.",
             M3Severity.Warning, FontAwesomeIcon.ExclamationTriangle);
     }
 
@@ -183,16 +183,16 @@ internal sealed class HomePage
 
     private void DrawResources()
     {
-        using var card = M3Card.Begin("home_resources", "Resources", FontAwesomeIcon.Link, M3.Scheme.Secondary);
+        using var card = M3Card.Begin("home_resources", "관련 자료", FontAwesomeIcon.Link, M3.Scheme.Secondary);
         var width = MathF.Max(1f, ImGui.GetContentRegionAvail().X - M3Card.RightInset);
         var error = "";
 
-        if (M3List.Item("##home_github", "GitHub", "Source code, releases and issue tracker", leadingIcon: FontAwesomeIcon.CodeBranch, trailingIcon: FontAwesomeIcon.ExternalLinkAlt, width: width))
+        if (M3List.Item("##home_github", "GitHub", "소스 코드, 릴리스 및 문제 보고", leadingIcon: FontAwesomeIcon.CodeBranch, trailingIcon: FontAwesomeIcon.ExternalLinkAlt, width: width))
         {
             error = OpenLink(GitHubUrl);
         }
 
-        if (M3List.Item("##home_replays", "Replay folder", _replayDir?.FullName ?? "No replay folder is set", leadingIcon: FontAwesomeIcon.FolderOpen, trailingIcon: FontAwesomeIcon.ExternalLinkAlt,
+        if (M3List.Item("##home_replays", "리플레이 폴더", _replayDir?.FullName ?? "리플레이 폴더가 설정되지 않았습니다.", leadingIcon: FontAwesomeIcon.FolderOpen, trailingIcon: FontAwesomeIcon.ExternalLinkAlt,
             enabled: _replayDir != null, width: width, tooltip: _replayDir?.FullName))
         {
             error = OpenDirectory(_replayDir!);

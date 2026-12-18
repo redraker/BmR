@@ -117,7 +117,7 @@ public sealed class DSW2Config() : ConfigNode()
     [GroupPreset("NA", [1, 3, 4, 6, 0, 2, 5, 7])]
     public GroupAssignmentUnique P3DarkdragonDiveCounterGroups = GroupAssignmentUnique.Default();
 
-    [PropertyDisplay("P3 enumeration towers: prefer flexing to 반시계 방향 tower (rather than to 시계 방향)")]
+    [PropertyDisplay("3페이즈 열거 탑: 반시계 방향 탑으로 우선 조정")]
     public bool P3DarkdragonDiveCounterPreferCCWFlex = false;
 
     public enum P5HeavensflameStrategy
@@ -147,15 +147,15 @@ public sealed class DSW2Config() : ConfigNode()
     [PropertyDisplay("P6 필멸의 맹세 전달 순서")]
     public P6MortalVow P6MortalVowOrder = P6MortalVow.None;
 
-    [PropertyDisplay("P6 Wroth Flames: assign a personal NAUR spread/stack position")]
+    [PropertyDisplay("6페이즈: Wroth Flames 개인별 NAUR 산개/쉐어 위치 배정")]
     public bool P6WrothNaurAssignments = false;
 
-    [PropertyDisplay("P6 Wroth Flames: west-to-east priority within each debuff group")]
+    [PropertyDisplay("6페이즈: Wroth Flames 약화 효과별 서쪽에서 동쪽 우선순위")]
     [GroupDetails(["1", "2", "3", "4", "5", "6", "7", "8"])]
     [GroupPreset("NAUR: M1 M2 R1 R2 H1 H2 MT OT", [6, 7, 4, 5, 0, 1, 2, 3])]
     public GroupAssignmentUnique P6WrothPriority = new() { Assignments = [6, 7, 4, 5, 0, 1, 2, 3] };
 
-    [PropertyDisplay("P6 Wroth Flames: respect overhead attack and bind/ignore markers")]
+    [PropertyDisplay("6페이즈: Wroth Flames 머리 위 공격 및 속박/무시 징표 사용")]
     public bool P6WrothRespectSigns = true;
 }
 

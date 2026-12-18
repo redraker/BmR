@@ -21,16 +21,16 @@ public sealed class DMUConfig : ConfigNode
 
     public enum NAURForsaken
     {
-        [PropertyDisplay("Kroxy-Rinon (AAABBBBA, tanks/melees flex)")]
+        [PropertyDisplay("Kroxy-Rinon (AAABBBBA, 탱커/근딜 유동)")]
         KroxyRinon,
 
-        [PropertyDisplay("South Adjust (AAABBBBA, rear player in the tower flexes)")]
+        [PropertyDisplay("South Adjust (AAABBBBA, 탑 뒤쪽 플레이어 유동)")]
         SouthAdjust,
 
-        [PropertyDisplay("p3Z / Meow (AAABBBBA, set 1 stack follows buddy)")]
+        [PropertyDisplay("p3Z / Meow (AAABBBBA, 첫 쉐어는 짝 추적)")]
         P3Z,
 
-        [PropertyDisplay("LPDU (AAABBBBA, fixed set 1, melees flex)")]
+        [PropertyDisplay("LPDU (AAABBBBA, 첫 세트 고정, 근딜 유동)")]
         LPDU,
     }
 
@@ -42,16 +42,16 @@ public sealed class DMUConfig : ConfigNode
         [PropertyDisplay("SG3K (리미트 브레이크 미사용)")]
         SG3K,
 
-        [PropertyDisplay("Eq0 (Walldeath)")]
+        [PropertyDisplay("Eq0 (벽에서 사망 처리)")]
         Eq0,
 
-        [PropertyDisplay("LPDU (Middeath)")]
+        [PropertyDisplay("LPDU (중앙에서 사망 처리)")]
         LPDU,
     }
 
     public enum NAURBlackHole
     {
-        [PropertyDisplay("D>S>A (old)")]
+        [PropertyDisplay("D>S>A (기존 공략)")]
         DSA,
 
         [PropertyDisplay("DSA Double (1·4번 세트의 이중 연결을 각각 한 명이 담당)")]
@@ -60,7 +60,7 @@ public sealed class DMUConfig : ConfigNode
         [PropertyDisplay("S>D>A")]
         SDA,
 
-        [PropertyDisplay("LPDU (D>S>A, role stomps)")]
+        [PropertyDisplay("LPDU (D>S>A, 역할별 스톰프)")]
         LPDU,
     }
 
@@ -144,10 +144,10 @@ public sealed class DMUConfig : ConfigNode
         [PropertyDisplay("프리키 애로우 시계 방향 박스 (메리고라운드)")]
         Freaky_Arrow,
 
-        [PropertyDisplay("Static Freaky (CW box, knockback stack inside the arrow ring)")]
+        [PropertyDisplay("Static Freaky (시계 방향 사각형, 화살표 고리 안에서 넉백 쉐어)")]
         Static_Freaky,
 
-        [PropertyDisplay("Filipino (four small boxes on the intercards, fixed tether spots)")]
+        [PropertyDisplay("Filipino (대각선 작은 사각형 4개, 고정 연결선 위치)")]
         Filipino_Box,
     }
 
@@ -186,10 +186,10 @@ public sealed class DMUConfig : ConfigNode
         [PropertyDisplay("NA Kroxy-Rinon 공략 (근접 341 유동 배치)")]
         Kroxy_Rinon_Melee_Flex,
 
-        [PropertyDisplay("NA South Adjust (rear player in the tower flexes)")]
+        [PropertyDisplay("북미 South Adjust (탑 뒤쪽 플레이어 유동)")]
         South_Adjust,
 
-        [PropertyDisplay("LPDU (fixed set 1, melees flex)")]
+        [PropertyDisplay("LPDU (첫 세트 고정, 근딜 유동)")]
         LPDU,
     }
 
@@ -231,13 +231,13 @@ public sealed class DMUConfig : ConfigNode
         [PropertyDisplay("Kefka Bin (북미) - 8-Stack TLB3")]
         KefkaBinLB3,
 
-        [PropertyDisplay("LPDU (EU) - Middeath")]
+        [PropertyDisplay("LPDU (유럽) - 중앙 사망 처리")]
         LPDU,
 
         [PropertyDisplay("SG3K (리미트 브레이크 미사용)")]
         SG3K,
 
-        [PropertyDisplay("Eq0 (EU) - Walldeath")]
+        [PropertyDisplay("Eq0 (유럽) - 벽에서 사망 처리")]
         Eq0,
     }
 
@@ -255,7 +255,7 @@ public sealed class DMUConfig : ConfigNode
         [PropertyDisplay("S>D>A")]
         SDA,
 
-        [PropertyDisplay("DSA Double (1st DPS takes both set 1 tethers, 3rd support both set 4 tethers)")]
+        [PropertyDisplay("DSA Double (첫 딜러가 첫 세트 연결선 2개, 세 번째 서포터가 네 번째 세트 연결선 2개 담당)")]
         DSADouble,
     }
 
@@ -267,7 +267,7 @@ public sealed class DMUConfig : ConfigNode
         [PropertyDisplay("시계 방향")]
         Clockwise,
 
-        [PropertyDisplay("Counter-시계 방향")]
+        [PropertyDisplay("반시계 방향")]
         CounterClockwise,
 
         [PropertyDisplay("바깥쪽")]
