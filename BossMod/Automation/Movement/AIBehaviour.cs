@@ -34,6 +34,8 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
     private WPos _masterMovementStart;
     private DateTime _masterLastMoved;
     private DateTime _navStartTime; // if current time is < this, navigation won't start
+    private (ulong TargetID, Positional Pos) _positionalIntent;
+    private bool _positionalMoving;
 
     public void Dispose()
     {
@@ -289,7 +291,7 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
         {
             targeting.PreferredPosition = wrath;
         }
-        else if (pos.Target != null && targeting.Target.Actor == pos.Target)
+        else if (!_config.FollowWrathDesiredPositional && pos.Target != null && targeting.Target.Actor == pos.Target)
         {
             targeting.PreferredPosition = pos.Pos;
         }
@@ -376,6 +378,19 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
             hints.GoalZones.Add(AIHints.GoalProximity(forceDestination, 5f, 100f));
         }
         AddTargetControlGoals(player, primaryTarget);
+        // When following is off or a preset controls the target, Wrath still provides
+        // an optional positional goal. Encounter forbidden zones retain priority.
+        if (_config.FollowWrathDesiredPositional && playerTarget != null && primaryTarget == playerTarget && interactTarget == null
+            && (!_followMaster || !_config.FollowTarget || _presetMovement.PositionsTarget))
+        {
+            var positional = AchievablePositional(player, playerTarget, hints.WrathPositionalFor(playerTarget));
+            var meleeRange = playerTarget.HitboxRadius + player.HitboxRadius + 3f;
+            if (positional != Positional.Any && (_config.FollowTarget || (player.Position - playerTarget.Position).LengthSq() <= meleeRange * meleeRange)
+                && !(hints.RecommendedPositional.Target == playerTarget && hints.RecommendedPositional.Pos == positional))
+            {
+                hints.GoalZones.Add(AIHints.GoalSingleTarget(playerTarget, positional, cushion: _config.WrathPositionalEdgeBuffer));
+            }
+        }
         if (_followMaster)
         {
             var target = playerTarget;
@@ -387,14 +402,15 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
             else if (_config.FollowTarget && target != null && !_presetMovement.PositionsTarget)
             {
                 var positional = ExternalPositional(target);
-                if (positional == Positional.Any)
+                if (!_config.FollowWrathDesiredPositional && positional == Positional.Any)
                     positional = _config.DesiredPositional;
                 if (positional is Positional.Rear or Positional.Flank && (target.CastInfo == null && target.NameID != 541u && target.TargetID == player.InstanceID || target.Omnidirectional)) // if player is target, rear/flank is usually impossible unless target is casting
                 {
                     positional = Positional.Any;
                 }
 
-                hints.GoalZones.Add(AIHints.GoalSingleTarget(target, positional, positional != Positional.Any ? 2.6f : maxdist + player.HitboxRadius));
+                hints.GoalZones.Add(AIHints.GoalSingleTarget(target, positional, positional != Positional.Any ? 2.6f : maxdist + player.HitboxRadius,
+                    _config.FollowWrathDesiredPositional ? _config.WrathPositionalEdgeBuffer : 0f));
 
                 if (mindist != default && target.InstanceID != player.InstanceID && interactTarget == null)
                 {
@@ -422,14 +438,25 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
     private NavigationDecision? PlanPositional(Actor player, Actor? target)
     {
         const float positionalRange = 2.6f;
-        const float positionalCushion = 0.5f;
+        var positionalCushion = _config.FollowWrathDesiredPositional ? _config.WrathPositionalEdgeBuffer : 0.5f;
         var idle = new NavigationDecision() { LeewaySeconds = float.MaxValue };
         if (target == null || target.IsAlly || target.IsDead || target.Omnidirectional || !player.InCombat || player.FindStatus((uint)ClassShared.SID.TrueNorth) != null)
         {
+            _positionalIntent = default;
+            _positionalMoving = false;
             return idle;
         }
 
         var positional = AchievablePositional(player, target, WantedPositional(target));
+        var intent = (target.InstanceID, positional);
+        if (_positionalIntent != intent)
+        {
+            // Never accept an asynchronous path result for the previous target or side.
+            _positionalIntent = intent;
+            _positionalMoving = false;
+            ++_pathfindGeneration;
+            _naviDecision = idle;
+        }
         if (positional == Positional.Any)
         {
             return idle;
@@ -437,8 +464,12 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
 
         var pos = player.Position;
         var meleeRange = target.HitboxRadius + player.HitboxRadius + 3f;
-        if ((pos - target.Position).LengthSq() > meleeRange * meleeRange || AIHints.InPositional(pos, target, positional, positionalRange))
+        // Start only outside the valid sector; once moving, settle slightly inside
+        // it. Use the actual melee range for arrival, rather than the stricter goal radius.
+        var arrivalCushion = _positionalMoving ? positionalCushion * 0.75f : _config.FollowWrathDesiredPositional ? positionalCushion * 0.25f : 0f;
+        if ((pos - target.Position).LengthSq() > meleeRange * meleeRange || AIHints.InPositional(pos, target, positional, 3f + player.HitboxRadius, arrivalCushion))
         {
+            _positionalMoving = false;
             return idle;
         }
 
@@ -448,10 +479,12 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
         {
             if (forbidden[i].shapeDistance.Contains(pos))
             {
+                _positionalMoving = false;
                 return idle;
             }
         }
 
+        _positionalMoving = true;
         hints.GoalZones.Clear();
         hints.GoalZones.Add(AIHints.GoalSingleTarget(target, positional, positionalRange, positionalCushion));
         return null;
@@ -551,6 +584,8 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
 
     private Positional WantedPositional(Actor target)
     {
+        if (_config.FollowWrathDesiredPositional)
+            return hints.WrathPositionalFor(target);
         var external = ExternalPositional(target);
         if (external != Positional.Any)
             return external;
@@ -561,8 +596,7 @@ sealed class AIBehaviour(AIController ctrl, WorldState ws, AIHints hints, BossMo
 
     private Positional ExternalPositional(Actor target)
     {
-        var wrath = hints.WrathPositionalFor(target);
-        return wrath != Positional.Any ? wrath : _config.FollowRSRDesiredPositional ? hints.RSRDesiredPositional : Positional.Any;
+        return _config.FollowWrathDesiredPositional ? hints.WrathPositionalFor(target) : _config.FollowRSRDesiredPositional ? hints.RSRDesiredPositional : Positional.Any;
     }
 
     private static Positional AchievablePositional(Actor player, Actor target, Positional positional)

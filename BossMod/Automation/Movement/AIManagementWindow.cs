@@ -59,7 +59,7 @@ sealed class AIManagementWindow : UIWindow
     private void DrawThemed()
     {
         var full = _config.MovementMode == AIMovementMode.Full;
-        var positionalsUsed = !full || _config.FollowTarget;
+        var positionalsUsed = !_config.FollowWrathDesiredPositional && (!full || _config.FollowTarget);
         var modified = false;
 
         AIControls.EnabledRow(_manager, false);
@@ -90,7 +90,13 @@ sealed class AIManagementWindow : UIWindow
             modified = true;
         }
         modified |= M3Widgets.RowSwitch($"{AIControls.Label(nameof(AIConfig.FollowRSRDesiredPositional))}###ai_rsr", ref _config.FollowRSRDesiredPositional, enabled: positionalsUsed);
-        modified |= M3Widgets.RowSwitch($"{AIControls.Label(nameof(AIConfig.FollowWrathDesiredPositional))}###ai_wrath", ref _config.FollowWrathDesiredPositional, AIControls.Tooltip(nameof(AIConfig.FollowWrathDesiredPositional)), enabled: positionalsUsed);
+        modified |= M3Widgets.RowSwitch($"{AIControls.Label(nameof(AIConfig.FollowWrathDesiredPositional))}###ai_wrath", ref _config.FollowWrathDesiredPositional, AIControls.Tooltip(nameof(AIConfig.FollowWrathDesiredPositional)));
+        if (_config.FollowWrathDesiredPositional)
+        {
+            var direction = _manager.WrathPositional switch { Positional.Flank => "측면", Positional.Rear => "후면", _ => "대기 중" };
+            M3Text.Draw($"WrathCombo 측후면: {direction}", M3TextStyle.Label);
+            modified |= M3Widgets.RowDragFloat($"{AIControls.Label(nameof(AIConfig.WrathPositionalEdgeBuffer))}###ai_wrath_buffer", ref _config.WrathPositionalEdgeBuffer, 0.5f, 2f, "%.1f y", AIControls.Tooltip(nameof(AIConfig.WrathPositionalEdgeBuffer)), step: 0.1f);
+        }
 
         using (var card = M3ExpandableCard.Begin("ai_distances", "거리 및 타이밍", ref _distancesExpanded, FontAwesomeIcon.RulerHorizontal))
         {

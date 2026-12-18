@@ -28,6 +28,7 @@ sealed class AICommands : IDisposable
         ("followtarget on/off", "공격 대상 따라가기를 켜거나 끕니다."),
         ("targetmaster", "따라가는 파티원을 주시 대상으로 지정하는 기능을 전환합니다."),
         ("positional X", "공격 방향을 설정합니다. any(무관), flank(측면), rear(후면), front(정면)."),
+        ("wrathpositional on/off", "WrathCombo 측후면 자동 연동을 켜거나 끕니다."),
         ("maxdistancetarget X", "현재 역할의 최대 대상 거리를 얄름 단위로 설정합니다."),
         ("maxdistanceslot X", "따라가기 거리를 얄름 단위로 설정합니다. (기본값 1)"),
         ("mindistance X", "현재 역할의 최소 대상 거리를 얄름 단위로 설정합니다. (기본값 0)"),
@@ -67,6 +68,7 @@ sealed class AICommands : IDisposable
             }
         }),
         new("FOLLOWTARGET", "공격 대상 따라가기", c => c.FollowTarget, (c, v) => c.FollowTarget = v),
+        new("WRATHPOSITIONAL", "WrathCombo 측후면 자동 연동", c => c.FollowWrathDesiredPositional, (c, v) => c.FollowWrathDesiredPositional = v),
         new("USEACTIONS", "기술 사용", c => c.AllowActions, (c, v) => c.AllowActions = v),
         new("FORBIDACTIONS", "기술 사용 금지", c => !c.AllowActions, (c, v) => c.AllowActions = !v),
         new("MANUALTARGET", "수동 대상 지정", c => c.ManualTarget2, (c, v) => c.ManualTarget2 = v),

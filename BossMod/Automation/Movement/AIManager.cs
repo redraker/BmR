@@ -25,6 +25,7 @@ sealed class AIManager : IDisposable
 
     public float ForceMovementIn => Beh?.ForceMovementIn ?? float.MaxValue;
     public string GetAIPreset => Preset?.Name ?? string.Empty;
+    public Positional WrathPositional => _hints.WrathDesiredPositional.Pos;
 
     public AIManager(WorldState ws, AIHints hints, BossModuleManager bossmods, PresetDatabase presets, PlanManager planner, ActionManagerEx amex, MovementOverride movement)
     {

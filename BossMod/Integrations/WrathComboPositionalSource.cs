@@ -25,7 +25,9 @@ sealed class WrathComboPositionalSource(IDalamudPluginInterface pluginInterface)
     {
         // Wire fields: direction, action, GCDs until action, target, remaining ms,
         // current angle, and whether the player is already in the correct position.
-        if (hint is not { Length: >= 7 } || hint[1] == 0 || hint[2] is < 1 or > 3 || targetId == 0 || hint[3] != targetId || hint[4] is 0 or > int.MaxValue)
+        // Earlier predictions can change when a combo chooses its finisher based on
+        // the player's current angle. Only move for the next confirmed positional.
+        if (hint is not { Length: >= 7 } || hint[1] == 0 || hint[2] != 1 || targetId == 0 || hint[3] != targetId || hint[4] is 0 or > int.MaxValue)
             return Positional.Any;
 
         return hint[0] switch

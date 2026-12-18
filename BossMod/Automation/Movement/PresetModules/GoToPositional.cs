@@ -44,10 +44,10 @@ public sealed class GoToPositional(IRotationModuleHost manager, Actor player) : 
             return;
         }
 
-        // Use the current target's Wrath hint first, then the existing RSR/manual setting.
-        var positional = Hints.WrathPositionalFor(primaryTarget);
-        if (positional == Positional.Any)
-            positional = _config.FollowRSRDesiredPositional ? Hints.RSRDesiredPositional : strategy.Option(Tracks.Positional).As<Positional>();
+        // When Wrath is selected, wait for its next confirmed positional rather than
+        // moving back to the preset's fixed side between hints.
+        var positional = _config.FollowWrathDesiredPositional ? Hints.WrathPositionalFor(primaryTarget)
+            : _config.FollowRSRDesiredPositional ? Hints.RSRDesiredPositional : strategy.Option(Tracks.Positional).As<Positional>();
         if (positional == Positional.Any)
         {
             return;
@@ -68,6 +68,8 @@ public sealed class GoToPositional(IRotationModuleHost manager, Actor player) : 
             EdgeBufferStrategy.Large => 3.0f,
             _ => 0f
         };
+        if (_config.FollowWrathDesiredPositional)
+            cushion = Math.Max(cushion, _config.WrathPositionalEdgeBuffer);
 
         Hints.RecommendedPositional = (primaryTarget, positional, true, correct);
         Hints.GoalZones.Add(Hints.GoalSingleTarget(primaryTarget, positional, Player, World.Actors, cushion: cushion));

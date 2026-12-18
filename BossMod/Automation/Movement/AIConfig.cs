@@ -88,8 +88,12 @@ sealed class AIConfig : ConfigNode
     [PropertyDisplay("RSR의 측후면 요구 사항 사용", tooltip: "Rotation Solver Reborn에서 측후면을 요청하면 해당 방향을 우선 사용합니다.")]
     public bool FollowRSRDesiredPositional = true;
 
-    [PropertyDisplay("WrathCombo 측후면 자동 연동", tooltip: "WrathCombo가 제공하는 다음 단일 대상 연계 기술의 측후면에 맞춰 이동합니다. 유효한 정보가 없으면 기존 RSR 또는 공격 방향 설정을 사용합니다. 진북 효과가 적용된 동안에는 연동 이동을 생략합니다.")]
+    [PropertyDisplay("WrathCombo 측후면 자동 연동", tooltip: "WrathCombo의 다음 확정된 측후면 기술에 맞춰 이동합니다. 유효한 정보가 없거나 진북 효과가 적용된 동안에는 측후면 이동을 대기합니다. 대상 따라가기 설정과 독립적으로 작동합니다.")]
     public bool FollowWrathDesiredPositional = false;
+
+    [PropertyDisplay("WrathCombo 측후면 경계 여유", tooltip: "측면과 후면의 경계에서 이 거리만큼 안쪽으로 이동합니다. 경계에서 위치 이동이 반복될 때 값을 높일 수 있습니다.", depends: nameof(FollowWrathDesiredPositional), format: "%.1f y", step: 0.1f)]
+    [PropertySlider(0.5f, 2f, Speed = 0.1f)]
+    public float WrathPositionalEdgeBuffer = 1.2f;
 
     [SectionStart("고급", icon: FontAwesomeIcon.Cogs)]
     [PropertyDisplay("반응 지연", tooltip: "새 안전 위치를 찾은 뒤 이동을 시작하기까지 대기할 시간입니다. 값이 너무 크면 회피가 늦어질 수 있습니다.", format: "%.2f s", step: 0.05f)]
@@ -165,7 +169,7 @@ sealed class AIConfig : ConfigNode
     public override bool IsFieldEnabled(string fieldName) => fieldName switch
     {
         nameof(FollowDuringCombat) or nameof(FollowOutOfCombat) or nameof(MaxDistanceToSlot) or nameof(FollowTarget) => MovementMode == AIMovementMode.Full,
-        nameof(DesiredPositional) or nameof(FollowRSRDesiredPositional) or nameof(FollowWrathDesiredPositional) => MovementMode == AIMovementMode.PositionalOnly || FollowTarget,
+        nameof(DesiredPositional) or nameof(FollowRSRDesiredPositional) => !FollowWrathDesiredPositional && (MovementMode == AIMovementMode.PositionalOnly || FollowTarget),
         _ => true
     };
 }
