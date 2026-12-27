@@ -1,13 +1,14 @@
 namespace BossMod.Dawntrail.Savage.M12S2Lindwurm;
 
-[ConfigDisplay(Order = 0x160, Parent = typeof(DawntrailConfig))]
+[ConfigKey("encounter.m12s2lindwurm")]
+[ConfigDisplay(Order = 0x180, Parent = typeof(DawntrailConfig))]
 public sealed class M12S2LindwurmConfig : ConfigNode
 {
     // ============================================================
     // Replication 1 — Strategy Selection
     // ============================================================
 
-    [PropertyDisplay("복제 1 공략")]
+    [PropertyDisplay("Replication 1 strategy")]
     public Replication1Strategy Rep1Strategy = Replication1Strategy.CloneRelative;
 
     public Replication1Effective GetReplication1()
@@ -15,14 +16,20 @@ public sealed class M12S2LindwurmConfig : ConfigNode
 
     public enum Replication1Strategy
     {
-        [PropertyDisplay("분신 기준")]
+        [PropertyDisplay("Clone Relative")]
         CloneRelative,
 
         [PropertyDisplay("DN")]
         DN,
 
-        [PropertyDisplay("고정 위치")]
-        Static
+        [PropertyDisplay("Static")]
+        Static,
+
+        [PropertyDisplay("Caro/Zenith")]
+        Caro,
+
+        [PropertyDisplay("Banana Codex")]
+        BananaCodex
     }
 
     public readonly struct Replication1Effective(Replication1Strategy strat)
@@ -33,20 +40,22 @@ public sealed class M12S2LindwurmConfig : ConfigNode
         public bool IsDN => Strategy == Replication1Strategy.DN;
 
         public bool IsStatic => Strategy == Replication1Strategy.Static;
+        public bool IsCaro => Strategy == Replication1Strategy.Caro;
+        public bool IsBananaCodex => Strategy == Replication1Strategy.BananaCodex;
     }
 
     // ============================================================
     // Replication 2 — Strategy Selection
     // ============================================================
 
-    [PropertyDisplay("복제 2 공략")]
+    [PropertyDisplay("Replication 2 strategy")]
     public Replication2Strategy Rep2Strategy = Replication2Strategy.DN;
 
     // ============================================================
     // Replication 3 — Idyllic Dream
     // ============================================================
 
-    [PropertyDisplay("복제 3: 시계 위치별 기믹 담당")]
+    [PropertyDisplay("Replication 3: clockspot → mechanic roles")]
     [GroupDetails(["N", "NE", "E", "SE", "S", "SW", "W", "NW"])]
     public Replication3Role[] Rep3Roles =
     [
@@ -60,11 +69,38 @@ public sealed class M12S2LindwurmConfig : ConfigNode
         Replication3Role.Defam4
     ];
 
-    [PropertyDisplay("이상적인 꿈 탑 배정을 실수에 맞게 조정 시도")]
+    [PropertyDisplay("Attempt to adjust Idyllic Dream tower logic to mistakes")]
     public bool IdyllicDreamAdjustToMistakes = true;
 
-    [PropertyDisplay("탑 처리에 따라 린드의 징조 위치 표시")]
+    [PropertyDisplay("Show Lindwurm's Portent positional hints based on towers taken")]
     public bool ShowLindwurmsPortentHints = true;
+
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/74/m12s)", tooltip: "Draws your positions and shows hint text for the Replication 1 and 2 strategies selected above and the Idyllic Dream strategy below, in place of the default position hints. Needs party roles to be assigned.")]
+    public bool UseWTFDIG;
+
+    public enum IdyllicStrategy
+    {
+        [PropertyDisplay("DN")]
+        DN,
+
+        [PropertyDisplay("DN Uptime")]
+        DNUptime,
+
+        [PropertyDisplay("DN + Cozy Clone")]
+        Cozy,
+
+        [PropertyDisplay("Caro")]
+        Caro,
+
+        [PropertyDisplay("Caro Uptime (Hector)")]
+        CaroUptime,
+
+        [PropertyDisplay("Emergency Meeting")]
+        EmergencyMeeting
+    }
+
+    [PropertyDisplay("WTFDIG Idyllic Dream (replaces the clockspot roles above)", depends: nameof(UseWTFDIG))]
+    public IdyllicStrategy WTFDIGIdyllic = IdyllicStrategy.DN;
 
     // ============================================================
     // Effective Runtime Views (USED BY MODULE CODE)
@@ -76,12 +112,13 @@ public sealed class M12S2LindwurmConfig : ConfigNode
         {
             Replication2Strategy.DN => Replication2Effective.FromPreset(Replication2Presets.DN),
             Replication2Strategy.BananaCodex => Replication2Effective.FromPreset(Replication2Presets.BC),
+            Replication2Strategy.CloneZone => Replication2Effective.FromPreset(Replication2Presets.DN),
             _ => Replication2Effective.FromPreset(Replication2Presets.DN)
         };
     }
 
     public Replication3Effective GetReplication3()
-        => new(Rep3Roles);
+        => new(!UseWTFDIG ? Rep3Roles : WTFDIGIdyllic is IdyllicStrategy.Caro or IdyllicStrategy.CaroUptime ? Replication3Presets.Caro : Replication3Presets.DN);
 }
 
 //
@@ -92,11 +129,14 @@ public sealed class M12S2LindwurmConfig : ConfigNode
 
 public enum Replication2Strategy
 {
-    [PropertyDisplay("DN (정북 기준)")]
+    [PropertyDisplay("DN (true north)")]
     DN,
 
-    [PropertyDisplay("Banana Codex (서쪽을 북쪽으로 간주)")]
-    BananaCodex
+    [PropertyDisplay("Banana Codex (west = north)")]
+    BananaCodex,
+
+    [PropertyDisplay("Clone Zone/Caro (same tethers as DN)")]
+    CloneZone
 }
 
 //
@@ -107,14 +147,14 @@ public enum Replication2Strategy
 
 public enum Clockspot
 {
-    [PropertyDisplay("북쪽")] N,
-    [PropertyDisplay("북동쪽")] NE,
-    [PropertyDisplay("동쪽")] E,
-    [PropertyDisplay("남동쪽")] SE,
-    [PropertyDisplay("남쪽")] S,
-    [PropertyDisplay("남서쪽")] SW,
-    [PropertyDisplay("서쪽")] W,
-    [PropertyDisplay("북서쪽")] NW
+    [PropertyDisplay("North")] N,
+    [PropertyDisplay("Northeast")] NE,
+    [PropertyDisplay("East")] E,
+    [PropertyDisplay("Southeast")] SE,
+    [PropertyDisplay("South")] S,
+    [PropertyDisplay("Southwest")] SW,
+    [PropertyDisplay("West")] W,
+    [PropertyDisplay("Northwest")] NW
 }
 
 //
@@ -125,17 +165,17 @@ public enum Clockspot
 
 public enum Replication2Role
 {
-    [PropertyDisplay("보스")] Boss,
-    [PropertyDisplay("사용 안 함")] None,
+    [PropertyDisplay("Boss")] Boss,
+    [PropertyDisplay("None")] None,
 
-    [PropertyDisplay("부채꼴 (시계 방향)")] Cone1,
-    [PropertyDisplay("부채꼴 (반시계 방향)")] Cone2,
+    [PropertyDisplay("Cone (CW)")] Cone1,
+    [PropertyDisplay("Cone (CCW)")] Cone2,
 
-    [PropertyDisplay("쉐어 (시계 방향)")] Stack1,
-    [PropertyDisplay("쉐어 (반시계 방향)")] Stack2,
+    [PropertyDisplay("Stack (CW)")] Stack1,
+    [PropertyDisplay("Stack (CCW)")] Stack2,
 
-    [PropertyDisplay("산개 징 (시계 방향)")] Defam1,
-    [PropertyDisplay("산개 징 (반시계 방향)")] Defam2,
+    [PropertyDisplay("Defamation (CW)")] Defam1,
+    [PropertyDisplay("Defamation (CCW)")] Defam2,
 }
 
 //
@@ -146,15 +186,15 @@ public enum Replication2Role
 
 public enum Replication3Role
 {
-    [PropertyDisplay("쉐어 북쪽 1")] Stack1,
-    [PropertyDisplay("쉐어 북쪽 2")] Stack2,
-    [PropertyDisplay("쉐어 남쪽 1")] Stack3,
-    [PropertyDisplay("쉐어 남쪽 2")] Stack4,
+    [PropertyDisplay("Stack N1")] Stack1,
+    [PropertyDisplay("Stack N2")] Stack2,
+    [PropertyDisplay("Stack S1")] Stack3,
+    [PropertyDisplay("Stack S2")] Stack4,
 
-    [PropertyDisplay("산개 징 북쪽 1")] Defam1,
-    [PropertyDisplay("산개 징 북쪽 2")] Defam2,
-    [PropertyDisplay("산개 징 남쪽 1")] Defam3,
-    [PropertyDisplay("산개 징 남쪽 2")] Defam4,
+    [PropertyDisplay("Defamation N1")] Defam1,
+    [PropertyDisplay("Defamation N2")] Defam2,
+    [PropertyDisplay("Defamation S1")] Defam3,
+    [PropertyDisplay("Defamation S2")] Defam4,
 }
 
 //
@@ -228,6 +268,57 @@ public static class Replication2Presets
     );
 }
 
+public static class Replication3Presets
+{
+    public static readonly Replication3Role[] DN =
+    [
+        Replication3Role.Stack1,
+        Replication3Role.Stack2,
+        Replication3Role.Stack3,
+        Replication3Role.Stack4,
+        Replication3Role.Defam1,
+        Replication3Role.Defam2,
+        Replication3Role.Defam3,
+        Replication3Role.Defam4
+    ];
+
+    public static readonly Replication3Role[] Caro =
+    [
+        Replication3Role.Defam1,
+        Replication3Role.Stack1,
+        Replication3Role.Stack2,
+        Replication3Role.Defam2,
+        Replication3Role.Defam3,
+        Replication3Role.Stack3,
+        Replication3Role.Stack4,
+        Replication3Role.Defam4
+    ];
+
+    public static readonly Replication3Role[] EmergencyMeetingCardinalStacks =
+    [
+        Replication3Role.Stack1,
+        Replication3Role.Stack3,
+        Replication3Role.Stack2,
+        Replication3Role.Defam2,
+        Replication3Role.Defam1,
+        Replication3Role.Defam3,
+        Replication3Role.Defam4,
+        Replication3Role.Stack4
+    ];
+
+    public static readonly Replication3Role[] EmergencyMeetingIntercardinalStacks =
+    [
+        Replication3Role.Stack3,
+        Replication3Role.Stack1,
+        Replication3Role.Stack2,
+        Replication3Role.Defam2,
+        Replication3Role.Defam3,
+        Replication3Role.Defam1,
+        Replication3Role.Defam4,
+        Replication3Role.Stack4
+    ];
+}
+
 //
 // ============================================================
 // Other Shared Types (unchanged)
@@ -272,7 +363,7 @@ public static class WurmExtensions
             var bestDist = float.MaxValue;
             for (var i = 0; i < values.Length; ++i)
             {
-                var d = Math.Abs(values[i].Angle.Rad - input.Rad);
+                var d = Math.Abs((values[i].Angle - input).Normalized().Rad);
                 if (d < bestDist)
                 {
                     bestDist = d;
@@ -290,4 +381,3 @@ public static class WurmExtensions
         public bool IsCone => r is Replication2Role.Cone1 or Replication2Role.Cone2;
     }
 }
-

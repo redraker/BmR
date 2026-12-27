@@ -20,7 +20,13 @@ internal static class SettingsRenderer
         public readonly float Step = meta.Display!.Step;
         public readonly float Factor = meta.Display!.Factor;
         public readonly (float Min, float Max, bool Logarithmic)? Slider = meta.Slider is { } slider ? (slider.Min, slider.Max, slider.Logarithmic) : null;
+        public readonly string ResetId = $"##reset{meta.Name}";
+        public readonly string OverrideId = $"##override{meta.Name}";
         public string Section = "";
+        public string? ResetTooltip;
+        public (string Owner, string Text) OverrideNote;
+        public (string Source, string Owner, string Text) OverrideText;
+        public (string Source, string Text) DisabledText;
     }
 
     public sealed class NodeView
@@ -48,6 +54,7 @@ internal static class SettingsRenderer
     private static Dictionary<Type, ConfigNode>? _defaults;
 
     private static float Scale => M3.Scale;
+    private static float GutterSize => 22f * M3.Scale;
 
     private static void DrawNodeCustom(ConfigNode node, UITree tree, WorldState ws) => node.DrawCustom(tree, ws);
 
@@ -78,7 +85,7 @@ internal static class SettingsRenderer
 
             if (group.Label is { Length: > 0 } label)
             {
-                M3Widgets.SectionLabel(label);
+                M3Widgets.SectionLabel(Loc.T(label));
             }
 
             if (fields == null)
@@ -123,7 +130,7 @@ internal static class SettingsRenderer
             return;
         }
 
-        title ??= last > 0 ? "일반" : null;
+        title ??= last > 0 ? Loc.T("General") : null;
         var shown = 0;
         for (var i = 0; i <= last; ++i)
         {
@@ -134,7 +141,7 @@ internal static class SettingsRenderer
             }
 
             var named = group.Label is { Length: > 0 };
-            var cardTitle = named ? group.Label : shown == 0 ? title : null;
+            var cardTitle = named ? Loc.T(group.Label!) : shown == 0 ? title : null;
             var cardIcon = named ? group.Icon : shown == 0 ? icon : FontAwesomeIcon.None;
             using (M3Card.Begin($"{typeName}#{i}", cardTitle, cardIcon, M3.AccentFor(shown + accentOffset)))
             {
@@ -312,37 +319,130 @@ internal static class SettingsRenderer
     private static void DrawField(ConfigNode node, ConfigRoot root, UITree tree, WorldState ws, NodeView view, FieldView field)
     {
         var value = field.Meta.Getter(node);
-        var enabled = IsEnabled(node, view, field);
-        var transient = root.IsTransient(node, field.Meta);
+        var dependencyOff = field.Depends is { Length: > 0 } depends && IsDependencyEnabled(node, view, depends, view.Metadata.Fields.Length) == false;
+        var enabled = node.IsFieldEnabled(field.Meta.Name) && !dependencyOff;
+        var owner = root.OverrideOwner(node, field.Meta);
 
+        var start = ImGui.GetCursorScreenPos();
         bool modified;
-        if (field.Display.Renderer is { } rendererType)
+        M3SettingRow.ReserveNext(GutterSize);
+        try
         {
-            using (ImRaii.Disabled(!enabled))
+            if (field.Display.Renderer is { } rendererType)
             {
-                modified = GetPropertyRenderer(rendererType).Draw(field.Display, false, node, value!, root, tree, ws);
+                using (ImRaii.Disabled(!enabled))
+                {
+                    modified = GetPropertyRenderer(rendererType).Draw(field.Display, false, node, value!, root, tree, ws);
+                }
+            }
+            else
+            {
+                var tooltip = Loc.T(field.Tooltip);
+                if (dependencyOff)
+                {
+                    tooltip = DisabledTooltip(view, field, tooltip);
+                }
+                if (owner != null)
+                {
+                    tooltip = OverrideTooltip(field, owner, tooltip);
+                }
+                var row = new RowText(Loc.T(field.Label), field.Meta.Name, tooltip, enabled, owner != null ? M3.Scheme.Tertiary : null);
+                modified = DrawProperty(row, node, field, value, root, ws);
             }
         }
-        else
+        finally
         {
-            var row = new RowText(field.Label, field.Meta.Name, transient ? TransientTooltip(field.Tooltip) : field.Tooltip, enabled, transient ? M3.Scheme.Tertiary : null);
-            modified = DrawProperty(row, node, field, value, root, ws);
+            M3SettingRow.ReserveNext(0f);
         }
 
         if (modified)
         {
+            root.UserChanged(node, field.Meta, ImGui.IsAnyItemActive());
             node.Modified.Fire();
         }
+
+        DrawGutter(node, root, field, start, owner);
     }
 
-    private static string TransientTooltip(string tooltip)
+    private static void DrawGutter(ConfigNode node, ConfigRoot root, FieldView field, Vector2 start, string? owner)
     {
-        const string note = "다른 플러그인(예: AutoDuty)이 임시로 변경한 설정입니다. 기존 값은 설정 파일에 저장되며 플러그인 작업 종료 후 복원됩니다. 여기서 변경하면 새 값을 저장합니다.";
-        return tooltip.Length > 0 ? $"{tooltip}\n{note}" : note;
+        if (owner == null && !root.IsStored(node, field.Meta))
+        {
+            return;
+        }
+
+        var row = M3SettingRow.ReservedRow;
+        if (row.AccessorySize <= 0f || row.Min.Y < start.Y - 0.5f)
+        {
+            return;
+        }
+
+        var end = ImGui.GetCursorScreenPos();
+        var size = row.AccessorySize;
+        ImGui.SetCursorScreenPos(row.AccessoryPosition);
+        if (owner != null)
+        {
+            M3Widgets.IconButton(field.OverrideId, FontAwesomeIcon.Plug, OverrideNote(field, owner), tint: M3.Scheme.Tertiary, diameter: size);
+        }
+        else if (M3Widgets.IconButton(field.ResetId, FontAwesomeIcon.Undo, field.ResetTooltip ??= ResetTooltip(node, field), tint: M3.Scheme.Primary, diameter: size))
+        {
+            var previous = field.Meta.Getter(node);
+            root.Reset(node, field.Meta);
+            var label = Loc.T(field.Label);
+            M3Snackbar.Show(Loc.F("Reset '{0}' to its default.", label), Loc.T("Undo"), () =>
+            {
+                if (root.TryGetSetting(node, field.Meta, out var setting))
+                {
+                    root.Set(setting, previous);
+                }
+            });
+        }
+        ImGui.SetCursorScreenPos(end);
     }
 
-    private static bool IsEnabled(ConfigNode node, NodeView view, FieldView field)
-        => node.IsFieldEnabled(field.Meta.Name) && (field.Depends is not { Length: > 0 } depends || (IsDependencyEnabled(node, view, depends, view.Metadata.Fields.Length) ?? true));
+    private static string ResetTooltip(ConfigNode node, FieldView field)
+    {
+        var text = ConfigValues.Format(field.Meta, DefaultValue(node, field.Meta));
+        return text.Length is > 0 and <= 40 ? Loc.F("Reset to the default ({0}).", text) : Loc.T("Reset to the default.");
+    }
+
+    private static string OverrideTooltip(FieldView field, string owner, string tooltip)
+    {
+        var cached = field.OverrideText;
+        if (ReferenceEquals(cached.Source, tooltip) && ReferenceEquals(cached.Owner, owner))
+        {
+            return cached.Text;
+        }
+
+        var note = OverrideNote(field, owner);
+        var text = tooltip.Length > 0 ? $"{note}\n{tooltip}" : note;
+        field.OverrideText = (tooltip, owner, text);
+        return text;
+    }
+
+    private static string OverrideNote(FieldView field, string owner)
+    {
+        if (!ReferenceEquals(field.OverrideNote.Owner, owner))
+        {
+            field.OverrideNote = (owner, Loc.F("Set by {0} for now. Changing it here keeps your value.", owner));
+        }
+        return field.OverrideNote.Text;
+    }
+
+    private static string DisabledTooltip(NodeView view, FieldView field, string tooltip)
+    {
+        var cached = field.DisabledText;
+        if (ReferenceEquals(cached.Source, tooltip))
+        {
+            return cached.Text;
+        }
+
+        var dependency = view.FieldsByName.TryGetValue(field.Depends!, out var parent) ? Loc.T(parent.Label) : field.Depends!;
+        var note = Loc.F("Turn on '{0}' to change this.", dependency.TrimEnd(':'));
+        var text = tooltip.Length > 0 ? $"{tooltip}\n{note}" : note;
+        field.DisabledText = (tooltip, text);
+        return text;
+    }
 
     private static bool? IsDependencyEnabled(ConfigNode node, NodeView view, string fieldName, int remainingDepth)
     {
@@ -388,10 +488,11 @@ internal static class SettingsRenderer
         return _defaults.TryGetValue(node.GetType(), out var defaults) ? field.Getter(defaults) : null;
     }
 
-    public static void DrawPrePullHintSetting(BossModuleRegistry.Info info, string label = "이 전투의 전투 시작 전 힌트 팝업 표시")
+    public static void DrawPrePullHintSetting(BossModuleRegistry.Info info, string? label = null)
     {
+        label ??= Loc.T("Show pre-fight hint popup for this encounter");
         var show = BossModuleManager.Config.ShowPrePullHintsFor(info.PrimaryActorOID);
-        var supporting = BossModuleManager.Config.ShowPrePullHints ? null : "레이더 및 힌트 설정에서 모든 전투의 시작 전 힌트 팝업이 꺼져 있습니다.";
+        var supporting = BossModuleManager.Config.ShowPrePullHints ? null : Loc.T("Pre-fight hint popups are turned off for every encounter in Radar and hints.");
         if (M3Widgets.RowSwitch($"{label}###PrePullHints{info.PrimaryActorOID:X8}", ref show, supporting))
         {
             BossModuleManager.Config.SetShowPrePullHintsFor(info.PrimaryActorOID, show);
@@ -402,77 +503,9 @@ internal static class SettingsRenderer
 
     private static M3RowInfo BeginRow(in RowText text, Vector2 controlSize)
     {
-        // RebornMaterial's small supporting-text font uses the game's Axis font, which
-        // does not contain a complete Korean glyph set. Use Dalamud's default font for
-        // supporting text so Korean descriptions render correctly.
-        var scale = M3.Scale;
-        var paddingX = 12f * scale;
-        var paddingY = 9f * scale;
-        var controlGap = 16f * scale;
-        var width = MathF.Max(64f * scale, ImGui.GetContentRegionAvail().X);
-        var hasControl = controlSize.X > 0f && controlSize.Y > 0f;
-        var innerWidth = MathF.Max(32f * scale, width - (paddingX * 2f));
-        var controlBelow = hasControl && innerWidth - controlSize.X - controlGap < 120f * scale;
-        var labelWidth = hasControl && !controlBelow
-            ? MathF.Max(32f * scale, innerWidth - controlSize.X - controlGap)
-            : innerWidth;
-        var labelSize = string.IsNullOrEmpty(text.Label) ? Vector2.Zero : ImGui.CalcTextSize(text.Label, false, labelWidth);
-
-        var supportingHeight = 0f;
-        if (!string.IsNullOrEmpty(text.Supporting))
-        {
-            using var font = ImRaii.PushFont(UiBuilder.DefaultFont);
-            supportingHeight = ImGui.CalcTextSize(text.Supporting, false, innerWidth).Y + (4f * scale);
-        }
-
-        var headlineHeight = hasControl && !controlBelow
-            ? MathF.Max(labelSize.Y, controlSize.Y)
-            : labelSize.Y;
-        var belowHeight = hasControl && controlBelow ? controlSize.Y + (8f * scale) : 0f;
-        var height = (paddingY * 2f) + headlineHeight + supportingHeight + belowHeight;
-        var min = ImGui.GetCursorScreenPos();
-        ImGui.Dummy(new Vector2(width, height));
-        var max = ImGui.GetItemRectMax();
-        var hovered = M3Draw.MouseOver(min, max);
-        var disabled = text.Enabled == false || (ImGuiP.GetItemFlags() & ImGuiItemFlags.Disabled) != 0;
-        if (hovered && !disabled)
-        {
-            ImGui.GetWindowDrawList().AddRectFilled(min, max, M3.U32(M3.Scheme.OnSurface, 0.045f), M3.ShapeSmall);
-        }
-
-        var labelColor = disabled
-            ? M3.Alpha(M3.Scheme.OnSurface, M3.DisabledContent)
-            : text.LabelColor ?? M3.Alpha(M3.Scheme.OnSurface, 0.95f);
-        if (!string.IsNullOrEmpty(text.Label))
-        {
-            _ = M3Draw.WrappedText(text.Label, new Vector2(min.X + paddingX, min.Y + paddingY), labelWidth, labelColor);
-        }
-        if (!string.IsNullOrEmpty(text.Supporting))
-        {
-            using var font = ImRaii.PushFont(UiBuilder.DefaultFont);
-            _ = M3Draw.WrappedText(text.Supporting,
-                new Vector2(min.X + paddingX, min.Y + paddingY + headlineHeight + (4f * scale)),
-                innerWidth, M3.Alpha(M3.Scheme.OnSurfaceVariant, disabled ? M3.DisabledContent : 0.88f));
-        }
-
-        var controlPosition = controlBelow
-            ? new Vector2(min.X + paddingX, min.Y + paddingY + headlineHeight + supportingHeight + (8f * scale))
-            : new Vector2(max.X - paddingX - controlSize.X, min.Y + paddingY + ((headlineHeight - controlSize.Y) * 0.5f));
-        if (hasControl)
-        {
-            ImGui.SetCursorScreenPos(controlPosition);
-        }
-
-        return new M3RowInfo
-        {
-            Min = min,
-            Max = max,
-            ControlPosition = controlPosition,
-            ControlWidth = controlSize.X,
-            Hovered = hovered,
-            ControlBelow = controlBelow,
-            Tooltip = null,
-        };
+        var row = M3SettingRow.Begin(text.Label, text.Supporting.Length > 0 ? text.Supporting : null, controlSize, text.LabelColor, disabled: !text.Enabled);
+        ImGui.SetCursorScreenPos(row.ControlPosition);
+        return row;
     }
 
     private static bool DrawProperty(in RowText row, ConfigNode node, FieldView field, object? value, ConfigRoot root, WorldState ws) => value switch
@@ -494,7 +527,7 @@ internal static class SettingsRenderer
         if (field.Options is { Length: >= 2 } options)
         {
             var index = v ? 1 : 0;
-            if (DrawComboRow(row, ref index, options))
+            if (DrawComboRow(row, ref index, Loc.T(options)))
             {
                 field.Meta.Setter(node, index != 0);
                 return true;
@@ -519,7 +552,7 @@ internal static class SettingsRenderer
         var labels = EnumLabels(type);
         if (field.Options is { } options && options.Length == labels.Length)
         {
-            labels = options;
+            labels = Loc.T(options);
         }
 
         var index = GeneratedEnumMetadata.IndexOf(type, v);
@@ -688,14 +721,14 @@ internal static class SettingsRenderer
         var controls = new Vector2(button * (hasPresets ? 2 : 1) + (hasPresets ? M3.Space1 : 0), button);
 
         var valid = v.IsValid();
-        var text = valid ? row : row with { LabelColor = M3.Scheme.Error, Supporting = row.Supporting.Length > 0 ? $"{row.Supporting}\n모든 역할에 유효한 그룹을 중복 없이 배정해야 합니다." : "모든 역할에 유효한 그룹을 중복 없이 배정해야 합니다." };
+        var text = valid ? row : row with { LabelColor = M3.Scheme.Error, Supporting = row.Supporting.Length > 0 ? $"{row.Supporting}\n{Loc.T("Every role needs a valid, unique group.")}" : Loc.T("Every role needs a valid, unique group.") };
         var info = BeginRow(text, controls);
 
         var modified = false;
         if (hasPresets)
         {
             var popup = $"##{row.Id}presets";
-            if (M3Widgets.IconButton($"##{row.Id}preset", FontAwesomeIcon.ListUl, "프리셋 적용", enabled: row.Enabled))
+            if (M3Widgets.IconButton($"##{row.Id}preset", FontAwesomeIcon.ListUl, Loc.T("Apply a preset"), enabled: row.Enabled))
             {
                 M3Menu.Open(popup);
             }
@@ -706,7 +739,7 @@ internal static class SettingsRenderer
                 {
                     foreach (var preset in presets)
                     {
-                        if (M3Menu.Item($"##{preset.Name}", preset.Name))
+                        if (M3Menu.Item($"##{preset.Name}", Loc.T(preset.Name)))
                         {
                             var len = Math.Min(preset.Preset.Length, v.Assignments.Length);
                             for (var j = 0; j < len; ++j)
@@ -722,7 +755,7 @@ internal static class SettingsRenderer
             ImGui.SameLine(0f, M3.Space1);
         }
 
-        if (M3Widgets.IconButton($"##{row.Id}expand", expanded ? FontAwesomeIcon.ChevronUp : FontAwesomeIcon.ChevronDown, expanded ? "배정 숨기기" : "배정 편집"))
+        if (M3Widgets.IconButton($"##{row.Id}expand", expanded ? FontAwesomeIcon.ChevronUp : FontAwesomeIcon.ChevronDown, expanded ? Loc.T("Hide assignments") : Loc.T("Edit assignments")))
         {
             _expandedGroups[key] = expanded = !expanded;
         }
@@ -747,7 +780,7 @@ internal static class SettingsRenderer
     private static bool DrawGroupAssignmentTable(in RowText row, GroupAssignment v, GroupDetailsAttribute group, ConfigRoot root, WorldState ws)
     {
         var modified = false;
-        var names = group.Names;
+        var names = Loc.T(group.Names);
         var columns = names.Length;
         using var table = ImRaii.Table($"##{row.Id}table", columns + 2, ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg);
         if (!table)
@@ -760,8 +793,8 @@ internal static class SettingsRenderer
         {
             ImGui.TableSetupColumn(names[i], ImGuiTableColumnFlags.WidthFixed, MathF.Max(radioWidth, ImGui.CalcTextSize(names[i]).X));
         }
-        ImGui.TableSetupColumn("None", ImGuiTableColumnFlags.WidthFixed, MathF.Max(radioWidth, ImGui.CalcTextSize("None").X));
-        ImGui.TableSetupColumn("Role");
+        ImGui.TableSetupColumn(Loc.T("None"), ImGuiTableColumnFlags.WidthFixed, MathF.Max(radioWidth, ImGui.CalcTextSize(Loc.T("None")).X));
+        ImGui.TableSetupColumn(Loc.T("Role"));
         ImGui.TableHeadersRow();
 
         var assignments = root.Get<PartyRolesConfig>().SlotsPerAssignment(ws.Party);
@@ -860,7 +893,7 @@ internal static class SettingsRenderer
         if (canReset)
         {
             ImGui.SetCursorScreenPos(origin + new Vector2(swatch + M3.Space1, (size.Y - reset) * 0.5f));
-            if (M3Widgets.IconButton($"##{row.Id}reset", FontAwesomeIcon.Undo, "기본값 초기화", diameter: reset, enabled: row.Enabled))
+            if (M3Widgets.IconButton($"##{row.Id}reset", FontAwesomeIcon.Undo, Loc.T("Reset to default"), diameter: reset, enabled: row.Enabled))
             {
                 color = fallback!.Value;
                 changed = true;
@@ -888,11 +921,11 @@ internal static class SettingsRenderer
         return string.Concat(format.AsSpan(0, start), value.ToString($"F{digits}"), format.AsSpan(end + 1));
     }
 
-    private static string[] EnumLabels(Type type)
+    public static string[] EnumLabels(Type type)
     {
         if (_enumLabels.TryGetValue(type, out var labels))
         {
-            return labels;
+            return Loc.T(labels);
         }
 
         var values = GeneratedEnumMetadata.Values(type);
@@ -901,6 +934,6 @@ internal static class SettingsRenderer
         {
             labels[i] = GeneratedEnumMetadata.DisplayName(type, (Enum)values.GetValue(i)!);
         }
-        return _enumLabels[type] = labels;
+        return Loc.T(_enumLabels[type] = labels);
     }
 }

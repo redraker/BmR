@@ -1,9 +1,10 @@
 namespace BossMod.Endwalker.VariantCriterion.C03AAI.C033Statice;
 
+[ConfigKey("encounter.c033sstatice")]
 [ConfigDisplay(Order = 0x333, Parent = typeof(EndwalkerConfig))]
 public sealed class C033SStaticeConfig() : ConfigNode()
 {
-    [PropertyDisplay("다트 2: 서포터는 서쪽 기준, 딜러는 동쪽 기준")]
+    [PropertyDisplay("Darts 2: supports relative west, dd relative east")]
     public bool Fireworks2Invert = false;
 }
 

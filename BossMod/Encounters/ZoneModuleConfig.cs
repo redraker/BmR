@@ -2,28 +2,28 @@
 
 namespace BossMod;
 
-[ConfigDisplay(Name = "지역 콘텐츠 자동 진행", Order = 6)]
+[ConfigKey("zonemodules")]
+[ConfigDisplay(Name = "Full duty automation", Order = 6)]
 public sealed class ZoneModuleConfig : ConfigNode
 {
-    [SectionStart("일반", icon: FontAwesomeIcon.None)]
+    [SectionStart("General", icon: FontAwesomeIcon.None)]
     [PropertyCombo(["Dummy (dev work only)", "Work in progress", "Contributed", "Verified", "AI support"])]
-    [PropertyDisplay("지역 모듈을 불러올 최소 완성도")]
+    [PropertyDisplay("Required maturity for zone modules to be loaded")]
     public BossModuleInfo.Maturity MinMaturity = BossModuleInfo.Maturity.Contributed;
 
-    [PropertyDisplay("퀘스트 전투 및 임무 지원을 자동으로 실행")]
+    [PropertyDisplay("Enable automatic execution of quest battles / solo duties")]
     public bool EnableQuestBattles = false;
 
-    [PropertyDisplay("이동에 돌진 기술 사용 (스머지, 교묘한 점프 등)")]
+    [PropertyDisplay("Use dash abilities for navigation (Smudge, Elusive Jump, etc)")]
     public bool UseDash = true;
 
-    [SectionStart("표시", icon: FontAwesomeIcon.WindowMaximize)]
-    [PropertyDisplay("게임 월드에 경유 지점 표시")]
+    [SectionStart("Display", icon: FontAwesomeIcon.WindowMaximize)]
+    [PropertyDisplay("Draw waypoints in game world")]
     public bool ShowWaypoints = false;
 
-    [PropertyDisplay("지역 모듈 창 이동 및 마우스 조작 잠금")]
+    [PropertyDisplay("Lock zone module window movement and mouse interaction")]
     public bool Lock = false;
 
-    [PropertyDisplay("지역 모듈 창을 투명하게 표시", tooltip: "지역 모듈 창의 검은 배경을 제거합니다. 투명화는 게임이 표시되는 모니터에서 작동합니다.")]
+    [PropertyDisplay("Make zone module windows transparent", tooltip: "Removes the black background from zone module windows. Transparency works only on the game's monitor.")]
     public bool TransparentMode = false;
 }
-

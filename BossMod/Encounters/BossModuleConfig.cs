@@ -1,26 +1,26 @@
 ﻿using Dalamud.Interface;
-using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace BossMod;
 
-[ConfigDisplay(Name = "보스 모듈 및 레이더", Order = 1)]
+[ConfigKey("bossmodules")]
+[ConfigDisplay(Name = "Boss modules and radar", Order = 1)]
 public sealed class BossModuleConfig : ConfigNode
 {
     public bool RadarResize;
 
     public override void DrawCustom(UITree tree, WorldState ws)
     {
-        if (UIMisc.M3Button("창 가운데로 이동"))
+        if (UIMisc.M3Button("Recenter Window"))
         {
             Service.BossModWindow?.RecenterWindow();
         }
     }
 
-    [SectionStart("보스 모듈", icon: FontAwesomeIcon.PuzzlePiece)]
+    [SectionStart("Boss modules", icon: FontAwesomeIcon.PuzzlePiece)]
     // boss module settings
     [PropertyCombo(["Dummy (dev work only)", "Work in progress", "Contributed", "Verified", "AI support"])]
-    [PropertyDisplay("모듈을 불러올 최소 완성도", tooltip: "일부 모듈은 '작업 중' 상태이며 이 값을 변경하지 않으면 자동으로 불러오지 않습니다.")]
+    [PropertyDisplay("Minimal maturity for the module to be loaded", tooltip: "Some modules will have the \"WIP\" status and will not automatically load unless you change this")]
     public BossModuleInfo.Maturity MinMaturity = BossModuleInfo.Maturity.Contributed;
 
     // Modules explicitly disabled from Supported fights. Primary actor OIDs are used as unique module IDs.
@@ -28,118 +28,118 @@ public sealed class BossModuleConfig : ConfigNode
     [JsonIgnore]
     internal HashSet<uint>? _disabledModuleOIDs;
 
-    [PropertyDisplay("모듈의 기술 자동 사용 허용", tooltip: "예: 넉백이 발생하기 전에 넉백 방지 기술을 자동으로 사용할 수 있습니다.")]
+    [PropertyDisplay("Allow modules to automatically use actions", tooltip: "Example: modules can automatically use anti-knockback abilities before a knockback happens")]
     public bool AllowAutomaticActions = true;
 
-    [PropertyDisplay("임무 찾기에 지원 콘텐츠 표시", tooltip: "보스 모듈을 지원하는 일반 및 고난도 임무의 레벨 제한 옆에 'BMR' 표시를 추가합니다.\n표시 색상은 해당 임무에서 불러올 수 있는 보스 모듈 중 가장 낮은 완성도를 나타냅니다. 빨강 = 작업 중, 파랑 = 기여됨, 초록 = 검증됨, 금색 = AI 지원.")]
+    [PropertyDisplay("Mark supported duties in the Duty Finder", tooltip: "Shows a \"BMR\" label next to the level requirement of duties that have module support (Regular and High-end Duty).\nColor shows the lowest maturity among the duty's loadable boss modules: red = WIP, blue = Contributed, green = Verified, gold = AI support.")]
     public bool ShowDutyFinderIndicator = true;
 
-    [PropertyDisplay("최대 모듈 거리", tooltip: "보스가 설정한 거리 이내에 진입하면 모듈을 불러옵니다. 임무 외 지역에서는 이 거리보다 멀어지면 모듈을 해제합니다. 100얄름 미만은 100으로 처리합니다.", format: "%.0f y")]
+    [PropertyDisplay("Maximum load distance", tooltip: "A boss module loads only when its boss is within this many yalms of you. Outside duties, a loaded module also unloads once its boss is farther away than this. Values below 100 y are treated as 100 y.", format: "%.0f y")]
     [PropertySlider(100f, 500f, Speed = 0.1f, Logarithmic = true)]
     public float MaxLoadDistance = 500f;
 
-    [SectionStart("레이더 창", icon: FontAwesomeIcon.WindowMaximize)]
+    [SectionStart("Radar window", icon: FontAwesomeIcon.WindowMaximize)]
     // radar window settings
-    [PropertyDisplay("레이더 사용", separator: true)]
+    [PropertyDisplay("Enable radar", separator: true)]
     public bool EnableRadar = true;
 
-    [PropertyDisplay("테스트용 레이더와 힌트 창 표시", tooltip: "보스 전투 중이 아니어도 레이더와 힌트 창을 설정할 수 있습니다.", separator: true, depends: nameof(EnableRadar))]
+    [PropertyDisplay("Show testing radar and hint window", tooltip: "Useful for configuring your radar and hint windows without being inside of a boss encounter", separator: true, depends: nameof(EnableRadar))]
     public bool ShowDemo = false;
 
-    [PropertyDisplay("레이더와 힌트 창의 이동 및 마우스 조작 잠금")]
+    [PropertyDisplay("Lock radar and hint window movement and mouse interaction")]
     public bool Lock = false;
 
-    [PropertyDisplay("레이더 창 배경 투명화", tooltip: "투기장 바깥을 클릭하면 클릭이 통과합니다. 투기장을 드래그해 레이더를 이동하거나 마우스 오른쪽 버튼을 눌러 가운데로 옮기세요. 레이더를 잠그면 모든 클릭이 통과합니다. 투명 효과는 게임이 표시된 모니터에서만 작동합니다.")]
+    [PropertyDisplay("Transparent radar window background", tooltip: "Clicks outside the arena pass through. Drag the arena to move the radar or right-click it to recenter. Lock the radar to let all clicks pass through. Transparency works only on the game's monitor.")]
     public bool TrishaMode = true;
 
-    [PropertyDisplay("레이더 투기장에 불투명 배경 추가")]
+    [PropertyDisplay("Add opaque background to the arena in the radar")]
     public bool OpaqueArenaBackground = true;
 
-    [PropertyDisplay("레이더 투기장 배율", tooltip: "레이더 창 안에 표시되는 투기장의 크기입니다.", format: "%.2fx")]
+    [PropertyDisplay("Radar arena scale factor", tooltip: "Scale of the arena inside of the radar window", format: "%.2fx")]
     [PropertySlider(0.1f, 10f, Speed = 0.1f, Logarithmic = true)]
     public float ArenaScale = 1f;
 
-    [PropertyDisplay("카메라 방향에 맞춰 레이더 회전")]
+    [PropertyDisplay("Rotate radar to match camera orientation")]
     public bool RotateArena = true;
 
-    [PropertyDisplay("지도 회전이 꺼져 있으면 180° 회전")]
+    [PropertyDisplay("Rotate map by 180° if rotating map is off")]
     public bool FlipArena = false;
 
-    [PropertyDisplay("회전을 위해 레이더 여백 추가", tooltip: "카메라와 함께 레이더가 회전할 때 가장자리나 방위 표시가 잘리지 않도록 여백을 추가합니다.", format: "%.2fx")]
+    [PropertyDisplay("Give radar extra space for rotations", tooltip: "Extra space on the sides of the radar, so its edges aren't clipped while it rotates with your camera, and so the cardinal directions have room.", format: "%.2fx")]
     [PropertySlider(1f, 2f, Speed = 0.1f, Logarithmic = true)]
     public float SlackForRotations = 1.5f;
 
-    [SectionStart("레이더 표시 내용", icon: FontAwesomeIcon.MapMarkedAlt)]
-    [PropertyDisplay("레이더에 투기장 테두리 표시")]
+    [SectionStart("Radar contents", icon: FontAwesomeIcon.MapMarkedAlt)]
+    [PropertyDisplay("Show arena border in radar")]
     public bool ShowBorder = true;
 
-    [PropertyDisplay("위험 시 투기장 테두리 색상 변경", tooltip: "기믹에 맞을 가능성이 있는 위치에 서 있으면 투기장 테두리를 적 색상으로 표시합니다.", depends: nameof(ShowBorder))]
+    [PropertyDisplay("Change arena border color if player is at risk", tooltip: "Draws the arena border in the Enemy color while you stand where a mechanic is likely to hit you.", depends: nameof(ShowBorder))]
     public bool ShowBorderRisk = true;
 
-    [PropertyDisplay("레이더 표시에 테두리와 그림자 표시")]
+    [PropertyDisplay("Show outlines and shadows on various radar markings")]
     public bool ShowOutlinesAndShadows = true;
 
-    [PropertyDisplay("레이더 요소 두께 배율", tooltip: "레이더 요소 테두리의 전체 두께를 조절합니다.", format: "%.2fx")]
+    [PropertyDisplay("Radar element thickness scale factor", tooltip: "Globally scales the outline thickness of radar elements", format: "%.2fx")]
     [PropertySlider(0.1f, 10f, Speed = 0.1f, Logarithmic = true)]
     public float ThicknessScale = 1f;
 
-    [PropertyDisplay("액터 삼각형 배율", format: "%.2fx")]
+    [PropertyDisplay("Actor triangle scale factor", format: "%.2fx")]
     [PropertySlider(0.1f, 10f, Speed = 0.1f)]
     public float ActorScale = 1f;
 
-    [PropertyDisplay("레이더에 방위 표시")]
+    [PropertyDisplay("Show cardinal direction names on radar")]
     public bool ShowCardinals = false;
 
-    [PropertyDisplay("방위 글꼴 크기", depends: nameof(ShowCardinals))]
+    [PropertyDisplay("Cardinal direction font size", depends: nameof(ShowCardinals))]
     [PropertySlider(0.1f, 100f, Speed = 1f)]
     public float CardinalsFontSize = 17f;
 
-    [PropertyDisplay("레이더에 징표 표시")]
+    [PropertyDisplay("Show waymarks on radar")]
     public bool ShowWaymarks = false;
 
-    [PropertyDisplay("징표 글꼴 크기", depends: nameof(ShowWaymarks))]
+    [PropertyDisplay("Waymark font size", depends: nameof(ShowWaymarks))]
     [PropertySlider(0.1f, 100f, Speed = 1f)]
     public float WaymarkFontSize = 22f;
 
-    [PropertyDisplay("레이더에 표식 표시 (공격, 속박, 무시, 도형 표식)")]
+    [PropertyDisplay("Show signs on radar ('attack', 'bind', 'ignore', and shape markers)")]
     public bool ShowSigns = false;
 
-    [PropertyDisplay("생존한 모든 파티원 항상 표시")]
+    [PropertyDisplay("Always show all alive party members")]
     public bool ShowIrrelevantPlayers = false;
 
-    [PropertyDisplay("레이더에서 색상이 없는 플레이어에 역할별 색상 사용")]
+    [PropertyDisplay("Show role-based colors on otherwise uncolored players in the radar")]
     public bool ColorPlayersBasedOnRole = false;
 
-    [PropertyDisplay("주시 대상으로 지정한 파티원 항상 표시", separator: true)]
+    [PropertyDisplay("Always show focus targeted party member", separator: true)]
     public bool ShowFocusTargetPlayer = false;
 
-    [PropertyDisplay("근접 공격 거리 표시")]
+    [PropertyDisplay("Show melee range indicator")]
     public bool ShowMeleeRangeIndicator = false;
 
-    [SectionStart("힌트", icon: FontAwesomeIcon.CommentDots)]
+    [SectionStart("Hints", icon: FontAwesomeIcon.CommentDots)]
     // hint window settings
-    [PropertyDisplay("전투 전 공략 메모 팝업 표시", tooltip: "전투 시작 전에 해당 전투의 메모를 표시합니다. 각 전투의 팝업에서 다시 표시하지 않도록 설정할 수 있으며, 해당 전투의 설정 창에서 다시 켤 수 있습니다.")]
+    [PropertyDisplay("Show pre-fight encounter hint popup", tooltip: "Shows encounter-specific notes before a pull. Individual encounters can be hidden permanently from the popup itself and re-enabled from that encounter's config window.")]
     public bool ShowPrePullHints = true;
 
-    [PropertyDisplay("텍스트 힌트를 별도 창에 표시", tooltip: "레이더 창과 힌트 창을 분리해 힌트 창의 위치를 따로 조정할 수 있습니다.")]
+    [PropertyDisplay("Show text hints in separate window", tooltip: "Separates the radar window from the hints window, allowing you to reposition the hints window")]
     public bool HintsInSeparateWindow = false;
 
-    [PropertyDisplay("별도 힌트 창 투명화", depends: nameof(HintsInSeparateWindow))]
+    [PropertyDisplay("Make separate hints window transparent", depends: nameof(HintsInSeparateWindow))]
     public bool HintsInSeparateWindowTransparent = false;
 
-    [PropertyDisplay("기믹 순서와 타이머 힌트 표시")]
+    [PropertyDisplay("Show mechanic sequence and timer hints")]
     public bool ShowMechanicTimers = true;
 
-    [PropertyDisplay("광역 공격 힌트 표시")]
+    [PropertyDisplay("Show raidwide hints")]
     public bool ShowGlobalHints = true;
 
-    [PropertyDisplay("플레이어 대상 힌트와 경고 표시", separator: true)]
+    [PropertyDisplay("Show player hints and warnings", separator: true)]
     public bool ShowPlayerHints = true;
 
-    [PropertyDisplay("힌트 글자 굵게 표시")]
+    [PropertyDisplay("Bold hint text")]
     public bool BoldHintText = false;
 
-    [PropertyDisplay("텍스트 테두리", tooltip: "게임 화면 위에서 잘 보이도록 힌트 글자에 어두운 테두리를 추가합니다.")]
+    [PropertyDisplay("Text outline", tooltip: "Adds a dark outline to hint text for contrast over the game world.")]
     public HintOutline HintTextOutline = HintOutline.Off;
 
     // Persisted separately from module-specific config so every encounter can support "Never show again". Primary actor OIDs are used as unique module IDs.
@@ -148,51 +148,50 @@ public sealed class BossModuleConfig : ConfigNode
     [JsonIgnore]
     internal HashSet<uint>? _suppressedPrePullHintOIDs;
 
-    [SectionStart("3D 월드 투영", icon: FontAwesomeIcon.Cube)]
-    [PropertyDisplay("3D 월드에 레이더 투영")]
+    [SectionStart("3D world projection", icon: FontAwesomeIcon.Cube)]
+    [PropertyDisplay("Enable projecting radar into the 3D world")]
     public bool ProjectRadarInto3DWorld = false;
 
-    [PropertyDisplay("방송 캡처용 월드 오버레이", tooltip: "Masked Carnivale 같은 캡처 도구를 위해 Dalamud를 통해 월드 오버레이를 그립니다. 오버레이가 게임 HUD 위에 표시될 수 있습니다.", depends: nameof(ProjectRadarInto3DWorld))]
+    [PropertyDisplay("Stream-safe world overlays", tooltip: "Draw world overlays through Dalamud instead of the native game UI, for capture tools such as Masked Carnivale. Overlays may appear above the game HUD.", depends: nameof(ProjectRadarInto3DWorld))]
     public bool StreamSafeWorldOverlays = true;
 
-    [PropertyDisplay("3D 월드에 액터 삼각형 표시", tooltip: "일반 액터 삼각형을 표시합니다. 끄더라도 넉백 목적지를 포함한 기믹 표시는 계속 보입니다.", depends: nameof(ProjectRadarInto3DWorld))]
+    [PropertyDisplay("Show actor triangles in the 3D world", tooltip: "Show ordinary actor triangles. Mechanic markers, including knockback destinations, remain visible when this is disabled.", depends: nameof(ProjectRadarInto3DWorld))]
     public bool ShowActorTrianglesIn3DWorld = true;
 
-    [PropertyDisplay("투기장 테두리도 3D 월드에 표시", tooltip: "레이더의 3D 월드 투영을 켰을 때 투기장 테두리도 표시합니다.", depends: nameof(ProjectRadarInto3DWorld))]
+    [PropertyDisplay("Include drawing arena outline into the 3D world", tooltip: "If projecting the radar into the 3D world is enabled, the outline can also be drawn", depends: nameof(ProjectRadarInto3DWorld))]
     public bool EnableArenaOutlineIn3DWorld = true;
 
-    [PropertyDisplay("3D 월드에 텍스트와 아이콘 표시 허용", tooltip: "레이더의 3D 월드 투영을 켰을 때 텍스트와 아이콘도 표시합니다.", depends: nameof(ProjectRadarInto3DWorld))]
+    [PropertyDisplay("Allow drawing text and icon billboards into the 3D world", tooltip: "If projecting the radar into the 3D world is enabled, text and icons can also be drawn", depends: nameof(ProjectRadarInto3DWorld))]
     public bool EnableTextIconBillboards = true;
 
-    [PropertyDisplay("표지판 높이 오프셋", tooltip: "표지판을 지면에서 몇 얄름 위에 표시할지 설정합니다. 시선 표식, 텍스트와 아이콘을 포함합니다.", depends: nameof(EnableTextIconBillboards), format: "%.1f y")]
+    [PropertyDisplay("Billboard height offset", tooltip: "How many yalms billboards should appear above ground. Includes gazes, text and icons.", depends: nameof(EnableTextIconBillboards), format: "%.1f y")]
     [PropertySlider(0f, 20f, Speed = 0.1f, Logarithmic = true)]
     public float BillboardHeightOffset = 5f;
 
     public enum HintOutline { Off, Subtle, Strong }
 
-    [PropertyDisplay("텍스트 표지판 글꼴 크기", tooltip: "3D 월드 표지판의 텍스트 크기를 변경합니다.", depends: nameof(EnableTextIconBillboards))]
+    [PropertyDisplay("Text billboard font size", tooltip: "Change text size of 3D world billboards", depends: nameof(EnableTextIconBillboards))]
     [PropertySlider(17f, 250f, Speed = 0.5f, Logarithmic = true)]
     public float TextBillboardFontSize = 110f;
 
-    [PropertyDisplay("아이콘 표지판 크기", tooltip: "3D 월드 표지판의 아이콘 크기를 변경합니다.", separator: true, depends: nameof(EnableTextIconBillboards))]
+    [PropertyDisplay("Icon billboard font size", tooltip: "Change icon size of 3D world billboards", separator: true, depends: nameof(EnableTextIconBillboards))]
     [PropertySlider(17f, 250f, Speed = 0.5f, Logarithmic = true)]
     public float IconBillboardFontSize = 110f;
 
-    [SectionStart("화면 및 월드", icon: FontAwesomeIcon.Desktop)]
-    [PropertyDisplay("위험 시 화면 가장자리 점멸", tooltip: "플레이어 경고가 활성화되면 위험 투기장 테두리 색상(적 색상)으로 화면 가장자리가 빛납니다. 레이더와 3D 투영 설정에 관계없이 작동합니다.")]
+    [SectionStart("Screen and world", icon: FontAwesomeIcon.Desktop)]
+    [PropertyDisplay("Pulse screen edges when player is at risk", tooltip: "A glow pulses in the risky arena border color (Enemy color) while a player warning is active. Works independently of the radar and 3D projection settings.")]
     public bool ShowScreenRiskBorder = false;
 
-    [PropertyDisplay("화면 위험 표시 강도", depends: nameof(ShowScreenRiskBorder))]
+    [PropertyDisplay("Screen danger pulse intensity", depends: nameof(ShowScreenRiskBorder))]
     [PropertySlider(0f, 10f, Speed = 0.1f)]
     public float ScreenRiskBorderIntensity = 2.5f;
 
     // misc. settings
-    [PropertyDisplay("월드에 이동 방향 힌트 표시", tooltip: "일부 기믹에서 이동할 방향을 게임 월드의 화살표로 표시합니다.")]
+    [PropertyDisplay("Show movement hints in world", tooltip: "Not used very much, but can show you arrows in the game world to indicate where to move for certain mechanics")]
     public bool ShowWorldArrows = false;
 
-    public override void Deserialize(JsonElement j, JsonSerializerOptions ser)
+    public override void ValuesReplaced()
     {
-        base.Deserialize(j, ser);
         _disabledModuleOIDs = null;
         _expansionEnabledStates = null;
         _categoryEnabledStates = null;
@@ -262,7 +261,7 @@ public sealed class BossModuleConfig : ConfigNode
     {
         var set = DisabledModuleOIDSet();
         var changed = false;
-        foreach (var info in BossModuleRegistry.RegisteredModules.Values)
+        foreach (var info in BossModuleRegistry.OrderedModules)
         {
             if (info.Expansion != expansion || !IncludeInSupportedFightControls(info))
             {
@@ -282,7 +281,7 @@ public sealed class BossModuleConfig : ConfigNode
     {
         var set = DisabledModuleOIDSet();
         var changed = false;
-        foreach (var info in BossModuleRegistry.RegisteredModules.Values)
+        foreach (var info in BossModuleRegistry.OrderedModules)
         {
             if (info.Category != category || !IncludeInSupportedFightControls(info))
             {
@@ -327,7 +326,7 @@ public sealed class BossModuleConfig : ConfigNode
         }
 
         var set = DisabledModuleOIDSet();
-        foreach (var info in BossModuleRegistry.RegisteredModules.Values)
+        foreach (var info in BossModuleRegistry.OrderedModules)
         {
             if (!IncludeInSupportedFightControls(info))
             {
@@ -335,14 +334,14 @@ public sealed class BossModuleConfig : ConfigNode
             }
             var enabled = !set.Contains(info.PrimaryActorOID);
             var ei = (int)info.Expansion;
-            if ((uint)ei < (uint)expCount)
+            if ((uint)ei < expCount)
             {
                 expAny[ei] = true;
                 expStates[ei].anyEnabled |= enabled;
                 expStates[ei].allEnabled &= enabled;
             }
             var ci = (int)info.Category;
-            if ((uint)ci < (uint)catCount)
+            if ((uint)ci < catCount)
             {
                 catAny[ci] = true;
                 catStates[ci].anyEnabled |= enabled;

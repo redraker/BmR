@@ -13,18 +13,19 @@ public sealed class DuelAttribute(uint nameID, uint prepNameID, uint fateID = de
     public string Label => $"{ModuleViewer.BNpcName(nameID)} ({ModuleViewer.BNpcName(prepNameID)})";
 }
 
+[ConfigKey("foray.duelfarm")]
 [ConfigDisplay(Name = "Bozja duel farming", Parent = typeof(ShadowbringersConfig))]
 public class DuelFarmConfig : ConfigNode
 {
-    [PropertyDisplay("새 몬스터를 찾을 최대 범위")]
+    [PropertyDisplay("Max range to look for new mobs to pull")]
     [PropertySlider(20, 100, Speed = 0.1f)]
     public float MaxPullDistance = 30f;
 
-    [PropertyDisplay("한 번에 유인할 최대 몬스터 수 (0은 제한 없음)")]
+    [PropertyDisplay("Max number of mobs to pull at once (0 for no limit)")]
     [PropertySlider(0, 30, Speed = 0.1f)]
     public int MaxPullCount = 10;
 
-    [PropertyDisplay("자동 사냥 창 표시")]
+    [PropertyDisplay("Show auto farm window")]
     public bool ShowAutoFarmWindow = false;
 
     public bool AssistMode;
@@ -150,6 +151,7 @@ public abstract class DuelFarm<Duel> : ZoneModule where Duel : struct, Enum
     }
 }
 
+[ConfigKey("foray.bozjafarm")]
 [ConfigDisplay(Name = "Bozja", Parent = typeof(DuelFarmConfig))]
 public class BozjaFarmConfig : ConfigNode
 {
@@ -183,6 +185,7 @@ public class Bozja(WorldState ws) : DuelFarm<BozjaDuel>(ws, "Bozja")
     }
 }
 
+[ConfigKey("foray.zadnorfarm")]
 [ConfigDisplay(Name = "Zadnor", Parent = typeof(DuelFarmConfig))]
 public class ZadnorFarmConfig : ConfigNode
 {

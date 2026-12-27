@@ -141,18 +141,18 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
 
     public override void PreOpenCheck() => _manager.Update();
 
-    protected override string Title => "Replay Management";
+    protected override string Title => Loc.T("Replay Management");
 
     protected override (string Text, Vector4? Color) Status
-        => IsRecording() ? ("Recording", M3.Scheme.Error) : ("Idle", null);
+        => IsRecording() ? (Loc.T("Recording"), M3.Scheme.Error) : (Loc.T("Idle"), null);
 
     protected override void DrawContents()
     {
-        using (M3Card.Begin("replay_recording", "Recording", FontAwesomeIcon.Video))
+        using (M3Card.Begin("replay_recording", Loc.T("Recording"), FontAwesomeIcon.Video))
         {
             var recording = IsRecording();
             var flow = new M3Flow();
-            if (ReplayManager.ActionButton(ref flow, "##record", recording ? "녹화 중지" : "녹화 시작",
+            if (ReplayManager.ActionButton(ref flow, "##record", recording ? Loc.T("Stop recording") : Loc.T("Start recording"),
                     recording ? M3ButtonStyle.Tonal : M3ButtonStyle.Filled, recording ? FontAwesomeIcon.Stop : FontAwesomeIcon.Circle))
             {
                 if (recording)
@@ -162,13 +162,13 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
                 else
                 {
                     StartRecording("", true);
-                    _lastErrorMessage = IsRecording() ? "" : "Could not start recording. Check the replay folder and try again.";
+                    _lastErrorMessage = IsRecording() ? "" : Loc.T("Could not start recording. Check the replay folder and try again.");
                 }
             }
 
-            if (ReplayManager.ActionButton(ref flow, "##select_replay_folder", "Select folder", M3ButtonStyle.Outlined, FontAwesomeIcon.Folder))
+            if (ReplayManager.ActionButton(ref flow, "##select_replay_folder", Loc.T("Select folder"), M3ButtonStyle.Outlined, FontAwesomeIcon.Folder))
             {
-                _folderDialog.OpenFolderDialog("리플레이 폴더 선택", (success, path) =>
+                _folderDialog.OpenFolderDialog(Loc.T("Select replay folder"), (success, path) =>
                 {
                     if (success)
                     {
@@ -179,7 +179,7 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
                 }, _logDir.FullName);
             }
 
-            if (ReplayManager.ActionButton(ref flow, "##open_replay_folder", "Open folder", M3ButtonStyle.Text, FontAwesomeIcon.FolderOpen))
+            if (ReplayManager.ActionButton(ref flow, "##open_replay_folder", Loc.T("Open folder"), M3ButtonStyle.Text, FontAwesomeIcon.FolderOpen))
             {
                 _lastErrorMessage = OpenDirectory(_logDir);
             }
@@ -190,8 +190,8 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
             {
                 M3Widgets.Divider();
                 var width = MathF.Max(1f, ImGui.GetContentRegionAvail().X - M3Card.RightInset);
-                M3Widgets.TextField("##log_marker", "Log marker", ref _message, width, 1024);
-                if (M3Widgets.Button("##add_log_marker", "Add marker", M3ButtonStyle.Tonal, FontAwesomeIcon.Tag, enabled: _message.Length > 0))
+                M3Widgets.TextField("##log_marker", Loc.T("Log marker"), ref _message, width, 1024);
+                if (M3Widgets.Button("##add_log_marker", Loc.T("Add marker"), M3ButtonStyle.Tonal, FontAwesomeIcon.Tag, enabled: _message.Length > 0))
                 {
                     _ws.Execute(new WorldState.OpUserMarker(_message));
                     _message = "";
@@ -209,6 +209,8 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
     }
 
     public bool IsRecording() => _recorder != null;
+
+    public string? RecordingPath => _recorder?.LogPath;
 
     public override void OnClose()
     {
@@ -238,7 +240,7 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
             listener.Dispose();
         _listeners.Clear();
         UpdateAutomatic();
-        if (_config.ImportantDutyAlert && _duty.Missing && !IsRecording())
+        if (_config.ImportantDutyAlert && _duty is { Missing: true, Excluded: false } && !IsRecording())
         {
             _startLinkPayload ??= Service.ChatGui.AddChatLinkHandler(0u, (id, str) =>
             {
@@ -246,7 +248,7 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
                 {
                     StartRecording("", true);
                     if (IsRecording())
-                        Service.ChatGui.Print("[BMR] 리플레이 녹화가 시작되었습니다.");
+                        Service.ChatGui.Print("[BMR] Replay recording started");
                 }
             });
             _disableAlertLinkPayload ??= Service.ChatGui.AddChatLinkHandler(2u, (id, str) =>
@@ -255,13 +257,13 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
                 {
                     _config.ImportantDutyAlert = false;
                     _config.Modified.Fire();
-                    Service.ChatGui.Print("[BMR] 주요 콘텐츠 알림이 비활성화되었습니다.");
+                    Service.ChatGui.Print("[BMR] Important duty alert disabled");
                 }
             });
             var alertPayload =
-                new TextPayload("[BMR] 이 콘텐츠에는 완성된 모듈이 아직 없습니다. 리플레이를 녹화하고 업로드하면 모듈 제작에 도움이 됩니다. ");
-            var linkTextPayload = new TextPayload("[리플레이 녹화 시작]");
-            var disableTextPayload = new TextPayload("[이 알림을 영구적으로 끄기]");
+                new TextPayload("[BMR] This duty does not yet have a complete module. Recording and uploading a replay will help enable module creation. ");
+            var linkTextPayload = new TextPayload("[Start replay recording]");
+            var disableTextPayload = new TextPayload("[Permanently disable these alerts]");
 
             var seString = new SeStringBuilder()
                 .Add(alertPayload)
@@ -429,7 +431,7 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
             Service.Log($"Failed to finish recording: {ex}");
             return;
         }
-        if (notify && _config.ImportantDutyAlert && session.Duty.ForFate(summary.Fate).Missing && !summary.Mixed)
+        if (notify && _config.ImportantDutyAlert && session.Duty.ForFate(summary.Fate) is { Missing: true, Excluded: false } && !summary.Mixed)
         {
             _uploadLinkPayload ??= Service.ChatGui.AddChatLinkHandler(1u, (id, str) =>
             {
@@ -440,8 +442,8 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
             });
             var alertPayload =
                 new TextPayload(
-                    "[BMR] 완성된 모듈이 없는 콘텐츠를 기록했습니다. 이 리플레이를 업로드하면 모듈 개발에 도움이 됩니다. ");
-            var linkTextPayload = new TextPayload("[리플레이 업로드]");
+                    "[BMR] You recorded a duty without a complete module. Uploading this replay helps with module development. ");
+            var linkTextPayload = new TextPayload("[Upload the replay]");
             var seString = new SeStringBuilder().Add(alertPayload).Add(_uploadLinkPayload).Add(linkTextPayload).Add(RawPayload.LinkTerminator).Build();
             Service.ChatGui.Print(seString);
         }
@@ -523,7 +525,7 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
         {
             return null;
         }
-        foreach (var info in BossModuleRegistry.RegisteredModules.Values)
+        foreach (var info in BossModuleRegistry.OrderedModules)
         {
             if (info.GroupID != cfcId || info.GroupType is BossModuleInfo.GroupType.None or BossModuleInfo.GroupType.ForayFATE or BossModuleInfo.GroupType.Quest
                 or BossModuleInfo.GroupType.Fate or BossModuleInfo.GroupType.Hunt or BossModuleInfo.GroupType.GoldSaucer)
@@ -544,7 +546,7 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
     {
         if (!dir.Exists)
         {
-            return $"폴더 '{dir}'을(를) 찾을 수 없습니다.";
+            return Loc.F("Directory '{0}' not found.", dir);
         }
 
         try
@@ -555,7 +557,7 @@ public sealed class ReplayManagementWindow : RebornPanelWindow
         catch (Exception e)
         {
             Service.Log($"Error opening directory {dir}: {e}");
-            return $"Failed to open folder '{dir}', open it manually.";
+            return Loc.F("Failed to open folder '{0}', open it manually.", dir);
         }
     }
 }

@@ -1,9 +1,10 @@
 namespace BossMod.Dawntrail.Foray.ForkedTowerMagic.Normal.FTMN1TwoHeadedAevis;
 
+[ConfigKey("encounter.ftmn1twoheadedaevis")]
 [ConfigDisplay(Order = 0x171, Parent = typeof(DawntrailConfig))]
 public sealed class FTMN1TwoHeadedAevisConfig : ConfigNode
 {
-    [PropertyDisplay("AI가 지정된 머리를 대상으로 지정")]
+    [PropertyDisplay("Force AI to target assigned head")]
     public bool ForceTargeting = false;
 }
 

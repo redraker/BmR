@@ -20,24 +20,24 @@ public static class PlanEntryEditor
         switch (track)
         {
             case ColumnPlannerTrackStrategy strategy when e.Value is StrategyValueTrack value:
-                M3Widgets.SectionLabel("Action");
+                M3Widgets.SectionLabel(Loc.T("Action"));
                 modified |= DrawOption(strategy, value);
                 modified |= DrawTarget(value, strategy.Config.Options[value.Option].SupportedTargets, strategy.ModuleInfo);
-                modified |= M3Widgets.RowText("메모", ref value.Comment, "툴팁에 표시할 메모", maxLength: 512);
+                modified |= M3Widgets.RowText($"{Loc.T("Comment")}###Comment", ref value.Comment, Loc.T("Optional note shown in tooltips"), maxLength: 512);
                 break;
             case ColumnPlannerTrackTarget target when e.Value is StrategyValueTrack value:
-                M3Widgets.SectionLabel("Target");
+                M3Widgets.SectionLabel(Loc.T("Target"));
                 modified |= DrawTarget(value, ActionTargets.All, target.ModuleInfo);
-                modified |= M3Widgets.RowText("메모", ref value.Comment, "툴팁에 표시할 메모", maxLength: 512);
+                modified |= M3Widgets.RowText($"{Loc.T("Comment")}###Comment", ref value.Comment, Loc.T("Optional note shown in tooltips"), maxLength: 512);
                 break;
         }
 
-        M3Widgets.SectionLabel("Timing");
+        M3Widgets.SectionLabel(Loc.T("Timing"));
         modified |= DrawTiming(track, e);
 
         if (track is ColumnPlannerTrackStrategy && e.Value is StrategyValueTrack priorityValue)
         {
-            M3Widgets.SectionLabel("Advanced");
+            M3Widgets.SectionLabel(Loc.T("Advanced"));
             modified |= DrawPriority(priorityValue);
         }
 
@@ -71,12 +71,12 @@ public static class PlanEntryEditor
         {
             current = indices.Count;
             indices.Add(value.Option);
-            labels.Add($"{track.Config.Options[value.Option].UIName} (not available at level {track.Level})");
+            labels.Add(Loc.F("{0} (not available at level {1})", track.Config.Options[value.Option].UIName, track.Level));
         }
 
         var selected = track.Config.Options[value.Option];
-        var supporting = selected.Cooldown > 0 || selected.Effect > 0 ? $"Cooldown {selected.Cooldown:f0}s, effect {selected.Effect:f0}s" : null;
-        if (!M3Widgets.RowCombo("Option", ref current, labels, supporting) || indices[current] == value.Option)
+        var supporting = selected.Cooldown > 0 || selected.Effect > 0 ? Loc.F("Cooldown {0:f0}s, effect {1:f0}s", selected.Cooldown, selected.Effect) : null;
+        if (!M3Widgets.RowCombo($"{Loc.T("Option")}###Option", ref current, labels, supporting) || indices[current] == value.Option)
         {
             return false;
         }
@@ -84,7 +84,7 @@ public static class PlanEntryEditor
         return true;
     }
 
-    private static bool DrawTarget(StrategyValueTrack value, ActionTargets supported, BossModuleRegistry.Info? moduleInfo)
+    internal static bool DrawTarget(StrategyValueTrack value, ActionTargets supported, BossModuleRegistry.Info? moduleInfo)
     {
         var modified = false;
         List<StrategyTarget> targets = [];
@@ -103,7 +103,7 @@ public static class PlanEntryEditor
             targets.Add(t);
             labels.Add(UIStrategyValue.TargetName(t));
         }
-        if (M3Widgets.RowCombo("Target", ref current, labels) && targets[current] != value.Target)
+        if (M3Widgets.RowCombo($"{Loc.T("Target")}###Target", ref current, labels) && targets[current] != value.Target)
         {
             value.Target = targets[current];
             value.TargetParam = 0;
@@ -113,33 +113,33 @@ public static class PlanEntryEditor
         switch (value.Target)
         {
             case StrategyTarget.PartyByAssignment:
-                modified |= ParamCombo<PartyRolesConfig.Assignment>("Role", ref value.TargetParam);
+                modified |= ParamCombo<PartyRolesConfig.Assignment>(Loc.T("Role"), ref value.TargetParam);
                 break;
             case StrategyTarget.PartyWithLowestHP:
             case StrategyTarget.PartyByFilter:
                 if ((supported & ActionTargets.Self) != 0)
                 {
-                    modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.IncludeSelf, "자신 허용", false);
+                    modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.IncludeSelf, Loc.T("Allow yourself"), false);
                 }
-                modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.ExcludeTanks, "탱커 허용", true);
-                modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.ExcludeHealers, "힐러 허용", true);
-                modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.ExcludeMelee, "근접 딜러 허용", true);
-                modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.ExcludeRanged, "원거리 딜러 허용", true);
-                modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.ExcludeNoPredictedDamage, "피해를 받을 것으로 예상되는 플레이어만", false);
+                modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.ExcludeTanks, Loc.T("Allow tanks"), true);
+                modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.ExcludeHealers, Loc.T("Allow healers"), true);
+                modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.ExcludeMelee, Loc.T("Allow melee"), true);
+                modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.ExcludeRanged, Loc.T("Allow ranged"), true);
+                modified |= ParamFlag(ref value.TargetParam, StrategyPartyFiltering.ExcludeNoPredictedDamage, Loc.T("Only players expected to take damage"), false);
                 break;
             case StrategyTarget.EnemyWithHighestPriority:
-                modified |= ParamCombo<StrategyEnemySelection>("Criterion", ref value.TargetParam);
+                modified |= ParamCombo<StrategyEnemySelection>(Loc.T("Criterion"), ref value.TargetParam);
                 break;
             case StrategyTarget.EnemyByOID when moduleInfo?.ObjectIDType != null:
                 var oid = GeneratedEnumMetadata.ValueByRaw(moduleInfo.ObjectIDType, (uint)value.TargetParam);
-                if (M3Widgets.RowCombo("Enemy", moduleInfo.ObjectIDType, ref oid, search: true))
+                if (M3Widgets.RowCombo($"{Loc.T("Enemy")}###Enemy", moduleInfo.ObjectIDType, ref oid, search: true))
                 {
                     value.TargetParam = (int)(uint)(object)oid;
                     modified = true;
                 }
                 break;
             case StrategyTarget.PointWaymark:
-                modified |= ParamCombo<Waymark>("Waymark", ref value.TargetParam);
+                modified |= ParamCombo<Waymark>(Loc.T("Waymark"), ref value.TargetParam);
                 break;
         }
 
@@ -147,13 +147,13 @@ public static class PlanEntryEditor
         {
             if (value.Target == StrategyTarget.PointAbsolute)
             {
-                modified |= M3Widgets.RowNumber("X", ref value.Offset1, 0.5f, format: "%.1f");
-                modified |= M3Widgets.RowNumber("Z", ref value.Offset2, 0.5f, format: "%.1f");
+                modified |= M3Widgets.RowNumber($"{Loc.T("X")}###X", ref value.Offset1, 0.5f, format: "%.1f");
+                modified |= M3Widgets.RowNumber($"{Loc.T("Z")}###Z", ref value.Offset2, 0.5f, format: "%.1f");
             }
             else
             {
-                modified |= M3Widgets.RowNumber("오프셋", ref value.Offset1, 0.5f, 0, 30, "%.1f", "y", "대상 위치에서의 거리");
-                modified |= M3Widgets.RowNumber("Direction", ref value.Offset2, 5f, -180, 180, "%.0f", "°", "0 is south and it turns counter-clockwise: 90 east, 180 north, -90 west");
+                modified |= M3Widgets.RowNumber($"{Loc.T("Offset")}###Offset", ref value.Offset1, 0.5f, 0, 30, "%.1f", "y", Loc.T("Distance from the target point"));
+                modified |= M3Widgets.RowNumber($"{Loc.T("Direction")}###Direction", ref value.Offset2, 5f, -180, 180, "%.0f", "°", Loc.T("0 is south and it turns counter-clockwise: 90 east, 180 north, -90 west"));
             }
         }
         return modified;
@@ -161,12 +161,12 @@ public static class PlanEntryEditor
 
     private static bool ParamCombo<E>(string label, ref int param) where E : struct, Enum
     {
-        var value = (E)(object)param;
+        var value = EnumCast.FromInt32<E>(param);
         if (!M3Widgets.RowCombo(label, ref value))
         {
             return false;
         }
-        param = (int)(object)value;
+        param = EnumCast.ToInt32(value);
         return true;
     }
 
@@ -187,7 +187,7 @@ public static class PlanEntryEditor
         M3Text.Draw(track.TimingSummary(e), M3TextStyle.Muted, true);
 
         var start = e.Window.TimeSinceGlobalStart(track.Tree);
-        if (M3Widgets.RowNumber("실행 시점", ref start, 0.5f, -30, track.Tree.TotalMaxTime, "%.1f", "s", "전투 시작 후 경과 시간(초)"))
+        if (M3Widgets.RowNumber($"{Loc.T("Press at")}###Press at", ref start, 0.5f, -30, track.Tree.TotalMaxTime, "%.1f", "s", Loc.T("Seconds after the pull")))
         {
             (e.Window.AttachNode, e.Window.Delay) = track.Tree.AbsoluteTimeToNodeAndDelay(start, track.PhaseBranches);
             modified = true;
@@ -196,26 +196,26 @@ public static class PlanEntryEditor
         var phaseId = e.Window.AttachNode.PhaseID;
         var phase = track.Tree.Phases[phaseId];
         var startPhase = e.Window.TimeSincePhaseStart();
-        if (M3Widgets.RowNumber("실행 시점##phase", ref startPhase, 0.5f, 0, phase.MaxTime, "%.1f", "s", $"Seconds after {(phase.Name.Length > 0 ? phase.Name : $"phase {phaseId + 1}")} starts"))
+        if (M3Widgets.RowNumber($"{Loc.T("Press at")}##phase", ref startPhase, 0.5f, 0, phase.MaxTime, "%.1f", "s", Loc.F("Seconds after {0} starts", phase.Name.Length > 0 ? phase.Name : Loc.F("phase {0}", phaseId + 1))))
         {
             (e.Window.AttachNode, e.Window.Delay) = track.Tree.PhaseTimeToNodeAndDelay(startPhase, phaseId, track.PhaseBranches);
             modified = true;
         }
 
-        if (M3Widgets.RowNumber("창", ref e.WindowLength, 0.5f, 0.1f, 600f, "%.1f", "s", "BMR이 기술 사용을 시도하는 지속 시간"))
+        if (M3Widgets.RowNumber($"{Loc.T("Window")}###Window", ref e.WindowLength, 0.5f, 0.1f, 600f, "%.1f", "s", Loc.T("How long BossMod keeps trying to press it")))
         {
             e.WindowLength = Math.Max(e.WindowLength, 0.1f);
             modified = true;
         }
 
-        if (M3Widgets.RowCombo("조건", ref e.ConditionType, "조건이 충족될 때만 이 항목을 사용합니다."))
+        if (M3Widgets.RowCombo($"{Loc.T("Condition")}###Condition", ref e.ConditionType, Loc.T("Only use this entry when the condition holds")))
         {
             modified = true;
         }
         if (e.ConditionType == StrategyCondition.AssignedRole)
         {
             var role = (PartyRolesConfig.Assignment)e.ConditionParam;
-            if (M3Widgets.RowCombo("역할##condition", ref role, "배정된 파티 역할"))
+            if (M3Widgets.RowCombo($"{Loc.T("Role")}##condition", ref role, Loc.T("Your assigned party role")))
             {
                 e.ConditionParam = (int)role;
                 modified = true;
@@ -223,7 +223,7 @@ public static class PlanEntryEditor
         }
 
         var enabled = !e.Disabled;
-        if (M3Widgets.RowSwitch("활성화", ref enabled, "비활성화된 항목은 계획에 남지만 실행하지 않습니다."))
+        if (M3Widgets.RowSwitch($"{Loc.T("Enabled")}###Enabled", ref enabled, Loc.T("Disabled entries stay in the plan but are never pressed")))
         {
             e.Disabled = !enabled;
             modified = true;
@@ -235,7 +235,7 @@ public static class PlanEntryEditor
     {
         var modified = false;
         var custom = !float.IsNaN(value.PriorityOverride);
-        if (M3Widgets.RowSwitch("사용자 지정 우선순위", ref custom, out var hovered, "BMR이 해당 기술을 사용하는 상대적인 우선순위를 변경합니다. 마우스를 올려 상세 내용을 확인하세요."))
+        if (M3Widgets.RowSwitch($"{Loc.T("Custom priority")}###Custom priority", ref custom, out var hovered, Loc.T("Changes when BossMod presses this action compared to the rest of the rotation; hover for details")))
         {
             value.PriorityOverride = custom ? ActionQueue.Priority.Low : float.NaN;
             modified = true;
@@ -259,12 +259,12 @@ public static class PlanEntryEditor
         };
         var delta = value.PriorityOverride - baselines[index].Value;
         var names = Array.ConvertAll(baselines, b => b.Name);
-        if (M3Widgets.RowCombo("기본 우선순위", ref index, names))
+        if (M3Widgets.RowCombo($"{Loc.T("Base priority")}###Base priority", ref index, names))
         {
             value.PriorityOverride = baselines[index].Value + delta;
             modified = true;
         }
-        if (M3Widgets.RowNumber("보정값##priority", ref delta, 1f, -999f, 999f, "%.0f", supporting: "기본 우선순위가 같은 기술의 순서를 조정하는 값입니다."))
+        if (M3Widgets.RowNumber($"{Loc.T("Offset")}##priority", ref delta, 1f, -999f, 999f, "%.0f", supporting: Loc.T("Added to the base to order actions that share it")))
         {
             value.PriorityOverride = baselines[index].Value + delta;
             modified = true;

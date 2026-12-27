@@ -1,336 +1,337 @@
 namespace BossMod.Dawntrail.Ultimate.DMU;
 
+[ConfigKey("encounter.dmu")]
 [ConfigDisplay(Order = 0x400, Parent = typeof(DawntrailConfig))]
 public sealed class DMUConfig : ConfigNode
 {
-    [SectionStart("공략 설정")]
-    [PropertyDisplay("WTFDIG 공략 사용 (Kefkabin 또는 LPDU)", tooltip: "아래 공략 및 배정 설정을 재정의합니다. 파티 역할 배정이 필요합니다.")]
+    [SectionStart("Strategy Settings")]
+    [PropertyDisplay("Use WTFDIG strats (Kefkabin or LPDU)", tooltip: "Overrides the strategy and assignment settings below. Needs party roles to be assigned.")]
     public bool UseNAUR;
 
     public enum NAURArrows
     {
-        [PropertyDisplay("Merry-Go-Round (큰 사각형, 시계 방향)")]
+        [PropertyDisplay("Merry-Go-Round (big box, clockwise)")]
         MerryGoRound,
 
-        [PropertyDisplay("Filipino (대각선의 작은 사각형 4개)")]
+        [PropertyDisplay("Filipino (four small boxes on the intercards)")]
         Filipino,
 
-        [PropertyDisplay("Static Freaky (큰 사각형, 화살표 고리 안에서 넉백 쉐어)")]
+        [PropertyDisplay("Static Freaky (big box, knockback stack inside the arrow ring)")]
         StaticFreaky,
     }
 
     public enum NAURForsaken
     {
-        [PropertyDisplay("Kroxy-Rinon (AAABBBBA, 탱커/근딜 유동)")]
+        [PropertyDisplay("Kroxy-Rinon (AAABBBBA, tanks/melees flex)")]
         KroxyRinon,
 
-        [PropertyDisplay("South Adjust (AAABBBBA, 탑 뒤쪽 플레이어 유동)")]
+        [PropertyDisplay("South Adjust (AAABBBBA, rear player in the tower flexes)")]
         SouthAdjust,
 
-        [PropertyDisplay("p3Z / Meow (AAABBBBA, 첫 쉐어는 짝 추적)")]
+        [PropertyDisplay("p3Z / Meow (AAABBBBA, set 1 stack follows buddy)")]
         P3Z,
 
-        [PropertyDisplay("LPDU (AAABBBBA, 첫 세트 고정, 근딜 유동)")]
+        [PropertyDisplay("LPDU (AAABBBBA, fixed set 1, melees flex)")]
         LPDU,
     }
 
     public enum NAURBowels
     {
-        [PropertyDisplay("3단계 리미트 브레이크 공략")]
+        [PropertyDisplay("LB3 Cheese")]
         LB3Cheese,
 
-        [PropertyDisplay("SG3K (리미트 브레이크 미사용)")]
+        [PropertyDisplay("SG3K (no LB)")]
         SG3K,
 
-        [PropertyDisplay("Eq0 (벽에서 사망 처리)")]
+        [PropertyDisplay("Eq0 (Walldeath)")]
         Eq0,
 
-        [PropertyDisplay("LPDU (중앙에서 사망 처리)")]
+        [PropertyDisplay("LPDU (Middeath)")]
         LPDU,
     }
 
     public enum NAURBlackHole
     {
-        [PropertyDisplay("D>S>A (기존 공략)")]
+        [PropertyDisplay("D>S>A (old)")]
         DSA,
 
-        [PropertyDisplay("DSA Double (1·4번 세트의 이중 연결을 각각 한 명이 담당)")]
+        [PropertyDisplay("DSA Double (single player takes both set 1/4 double tethers)")]
         DSADouble,
 
         [PropertyDisplay("S>D>A")]
         SDA,
 
-        [PropertyDisplay("LPDU (D>S>A, 역할별 스톰프)")]
+        [PropertyDisplay("LPDU (D>S>A, role stomps)")]
         LPDU,
     }
 
-    [PropertyDisplay("WTFDIG 1페이즈 화살표", depends: nameof(UseNAUR))]
+    [PropertyDisplay("WTFDIG P1 Arrows", depends: nameof(UseNAUR))]
     public NAURArrows NAURArrowsStrategy = NAURArrows.MerryGoRound;
 
-    [PropertyDisplay("WTFDIG 2페이즈 Forsaken", depends: nameof(UseNAUR))]
+    [PropertyDisplay("WTFDIG P2 Forsaken", depends: nameof(UseNAUR))]
     public NAURForsaken NAURForsakenStrategy = NAURForsaken.KroxyRinon;
 
-    [PropertyDisplay("WTFDIG 3페이즈 Bowels/LC", depends: nameof(UseNAUR))]
+    [PropertyDisplay("WTFDIG P3 Bowels/LC", depends: nameof(UseNAUR))]
     public NAURBowels NAURBowelsStrategy = NAURBowels.LB3Cheese;
 
-    [PropertyDisplay("WTFDIG 3페이즈 블랙홀", depends: nameof(UseNAUR))]
+    [PropertyDisplay("WTFDIG P3 Black Hole", depends: nameof(UseNAUR))]
     public NAURBlackHole NAURBlackHoleStrategy = NAURBlackHole.DSA;
 
-    [PropertyDisplay("P1 그레이븐 이미지 1 공략", separator: true)]
+    [PropertyDisplay("P1 Graven Image 1 strategy", separator: true)]
     public P1GravenImage1Strategy P1GravenImage1 = P1GravenImage1Strategy.GravenImage1LPDU;
 
     public enum P1GravenImage1Strategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         GravenImage1None,
 
-        [PropertyDisplay("LPDU / Kefka Bin (북미)")]
+        [PropertyDisplay("LPDU / Kefka Bin (NA)")]
         GravenImage1LPDU,
     }
 
-    [PropertyDisplay("P1 웨이브 캐논 일렬 배치 순서", tooltip: "일렬 배치 순서는 서쪽에서 동쪽 방향입니다.")]
+    [PropertyDisplay("P1 Wave Cannon conga priority", tooltip: "Conga order is West to East")]
     [GroupDetails(["1", "2", "3", "4", "5", "6", "7", "8"])]
     [GroupPreset("HHTTMMRR", [3, 2, 1, 0, 4, 5, 6, 7])]
     [GroupPreset("H2 H1 MT OT M1 M2 R1 R2", [2, 3, 1, 0, 4, 5, 6, 7])]
     public GroupAssignmentUnique P1WaveCannonAssignment = new() { Assignments = [3, 2, 1, 0, 4, 5, 6, 7] };
 
-    [PropertyDisplay("P1 웨이브 캐논 안전 지점 안내", tooltip: "유도 역할의 대략적인 대기 위치를 표시합니다.")]
+    [PropertyDisplay("P1 Wave Cannon safe spot hints", tooltip: "Will display roughly where to stand for your bait")]
     public bool P1WaveCannonHints = true;
 
-    [PropertyDisplay("P1 그레이븐 이미지 1 넉백 대기 위치 안내", tooltip: "넉백 후 도착 위치와 함께 넉백 전 대기 위치도 표시합니다.")]
+    [PropertyDisplay("P1 Graven Image 1 knockback stand-spot hints", tooltip: "Displays the stand spot before knockback in addition to the destination")]
     public bool P1GravenImage1KnockbackAdditionalHints = true;
 
     public enum P1DoubleTroubleStrategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         DoubleTroubleNone,
 
         [PropertyDisplay("LPDU")]
         DoubleTroubleLPDU,
 
-        [PropertyDisplay("Kefka Bin (북미)")]
+        [PropertyDisplay("Kefka Bin (NA)")]
         DoubleTroubleKefkaBin
     }
 
-    [PropertyDisplay("P1 더블 트러블 공략")]
+    [PropertyDisplay("P1 DoubleTrouble strategy")]
     public P1DoubleTroubleStrategy P1DoubleTrouble = P1DoubleTroubleStrategy.DoubleTroubleLPDU;
 
-    [PropertyDisplay("P1 더블 트러블 넉백 안전 지점 안내", tooltip: "쉐어 공격 대기 위치를 대략 표시합니다. 상황에 따라 직접 조정해야 할 수 있습니다.")]
+    [PropertyDisplay("P1 DoubleTrouble Knockback safe spot hints", tooltip: "Will display roughly where to stand for the stack, but you may still need to adjust")]
     public bool P1DoubleTroubleKnockbackHints = true;
 
     public enum P1GravenImage2Strategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         GravenImage2None,
 
-        [PropertyDisplay("LPDU - 그레이븐 이미지 2 딜 유지 공략")]
+        [PropertyDisplay("LPDU - Uptime Graven Image 2")]
         GravenImage2LPDUUptime,
 
-        [PropertyDisplay("Kefka Bin (북미)")]
+        [PropertyDisplay("Kefka Bin (NA)")]
         GravenImage2KefkaBin,
     }
 
-    [PropertyDisplay("P1 그레이븐 이미지 2 공략")]
+    [PropertyDisplay("P1 Graven Image 2 strategy")]
     public P1GravenImage2Strategy P1GravenImage2 = P1GravenImage2Strategy.GravenImage2LPDUUptime;
 
     public enum P1TeleTrouncingStrategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         TeleTrouncingNone,
 
-        [PropertyDisplay("수정 Xolo 공략")]
+        [PropertyDisplay("Modified Xolo")]
         Modified_Xolo,
 
-        [PropertyDisplay("프리키 애로우 시계 방향 박스 (메리고라운드)")]
+        [PropertyDisplay("Freaky arrow CW box (Merry Go Round)")]
         Freaky_Arrow,
 
-        [PropertyDisplay("Static Freaky (시계 방향 사각형, 화살표 고리 안에서 넉백 쉐어)")]
+        [PropertyDisplay("Static Freaky (CW box, knockback stack inside the arrow ring)")]
         Static_Freaky,
 
-        [PropertyDisplay("Filipino (대각선 작은 사각형 4개, 고정 연결선 위치)")]
+        [PropertyDisplay("Filipino (four small boxes on the intercards, fixed tether spots)")]
         Filipino_Box,
     }
 
-    [PropertyDisplay("P1 텔레트라운싱 공략")]
+    [PropertyDisplay("P1 TeleTrouncing strategy")]
     public P1TeleTrouncingStrategy P1TeleTrouncing = P1TeleTrouncingStrategy.Freaky_Arrow;
 
-    [PropertyDisplay("P1 텔레트라운싱 고정 위치")]
+    [PropertyDisplay("P1 TeleTrouncing Static Spots")]
     public bool P1TeleTrouncingStaticSpots = true;
 
-    [PropertyDisplay("P1 그레이븐 이미지 3 공략")]
+    [PropertyDisplay("P1 Graven Image 3 strategy")]
     public P1GravenImage3Strategy P1GravenImage3 = P1GravenImage3Strategy.GravenImage3LPDU;
 
     public enum P1GravenImage3Strategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         GravenImage3None,
 
         [PropertyDisplay("LPDU")]
         GravenImage3LPDU,
 
-        [PropertyDisplay("Kefka Bin (북미)")]
+        [PropertyDisplay("Kefka Bin (NA)")]
         GravenImage3KefkaBin,
     }
 
     public enum P2ForsakenStrategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         ForsakenNone,
 
-        [PropertyDisplay("EU meow 간편 공략 (마커 사용 안 함)")]
+        [PropertyDisplay("EU meow braindead strategy using markerless")]
         Meow_Markerless,
 
-        [PropertyDisplay("EU meow 간편 공략 (DN ZENITH 마커 사용)")]
+        [PropertyDisplay("EU meow braindead strategy using DN ZENITH markers")]
         Meow_DN_ZENITH_Markers,
 
-        [PropertyDisplay("NA Kroxy-Rinon 공략 (근접 341 유동 배치)")]
+        [PropertyDisplay("NA Kroxy-Rinon (341 Melee Flex)")]
         Kroxy_Rinon_Melee_Flex,
 
-        [PropertyDisplay("북미 South Adjust (탑 뒤쪽 플레이어 유동)")]
+        [PropertyDisplay("NA South Adjust (rear player in the tower flexes)")]
         South_Adjust,
 
-        [PropertyDisplay("LPDU (첫 세트 고정, 근딜 유동)")]
+        [PropertyDisplay("LPDU (fixed set 1, melees flex)")]
         LPDU,
     }
 
-    [PropertyDisplay("P2 포세이큰 공략")]
+    [PropertyDisplay("P2 Forsaken strategy")]
     public P2ForsakenStrategy P2Forsaken = P2ForsakenStrategy.Meow_Markerless;
 
     public enum P2ForsakenFinalBaitStrategy
     {
-        [PropertyDisplay("8인 배치의 중앙 기준")]
+        [PropertyDisplay("Relative to Set 8 midpoint")]
         RelativeToSet8Midpoint,
 
-        [PropertyDisplay("A 징 기준 (WTFDIG)")]
+        [PropertyDisplay("At Waymark A (WTFDIG)")]
         AtWaymarkA,
     }
 
-    [PropertyDisplay("P2 포세이큰 마지막 유도 (9인 배치)")]
+    [PropertyDisplay("P2 Forsaken final bait (Set 9)")]
     public P2ForsakenFinalBaitStrategy P2ForsakenFinalBait = P2ForsakenFinalBaitStrategy.RelativeToSet8Midpoint;
 
     public enum P2TrineStrategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         TrineNone,
 
-        [PropertyDisplay("중앙 트라인 (A에서 시계 방향 첫 번째 / 1에서 반시계 방향 첫 번째)")]
+        [PropertyDisplay("Mid Trines (1st CW from A / CCW from 1)")]
         MidTrines,
     }
 
-    [PropertyDisplay("P2 트라인 공략")]
+    [PropertyDisplay("P2 Trine strategy")]
     public P2TrineStrategy P2Trine = P2TrineStrategy.MidTrines;
 
-    [PropertyDisplay("P3 결전에서 탱커 위치 교대", tooltip: "서브 탱커는 카오스, 메인 탱커는 엑스데스 담당으로 교대합니다.")]
+    [PropertyDisplay("P3 Decisive Battle swap tanks", tooltip: "Swap tanks so OT goes Chaos and MT goes Exdeath")]
     public bool P3DecisiveBattleSwapTanks = false;
 
     public enum P3CrystalsStrategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         CrystalsNone,
 
-        [PropertyDisplay("Kefka Bin (북미) - 8-Stack TLB3")]
+        [PropertyDisplay("Kefka Bin (NA) - 8-Stack TLB3")]
         KefkaBinLB3,
 
-        [PropertyDisplay("LPDU (유럽) - 중앙 사망 처리")]
+        [PropertyDisplay("LPDU (EU) - Middeath")]
         LPDU,
 
-        [PropertyDisplay("SG3K (리미트 브레이크 미사용)")]
+        [PropertyDisplay("SG3K (no LB)")]
         SG3K,
 
-        [PropertyDisplay("Eq0 (유럽) - 벽에서 사망 처리")]
+        [PropertyDisplay("Eq0 (EU) - Walldeath")]
         Eq0,
     }
 
-    [PropertyDisplay("P3 크리스털 공략")]
+    [PropertyDisplay("P3 Crystals strategy")]
     public P3CrystalsStrategy P3Crystals = P3CrystalsStrategy.KefkaBinLB3;
 
     public enum P3BlackHoleStrategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         BlackHoleNone,
 
-        [PropertyDisplay("D>S>A (북미 Kefka Bin / 구 블랙홀 공략)")]
+        [PropertyDisplay("D>S>A (NA Kefka Bin / Old BH)")]
         DSA,
 
         [PropertyDisplay("S>D>A")]
         SDA,
 
-        [PropertyDisplay("DSA Double (첫 딜러가 첫 세트 연결선 2개, 세 번째 서포터가 네 번째 세트 연결선 2개 담당)")]
+        [PropertyDisplay("DSA Double (1st DPS takes both set 1 tethers, 3rd support both set 4 tethers)")]
         DSADouble,
     }
 
-    [PropertyDisplay("P3 블랙홀 순서")]
+    [PropertyDisplay("P3 Black Hole order")]
     public P3BlackHoleStrategy P3BlackHole = P3BlackHoleStrategy.DSA;
 
     public enum P3BlackHoleAimStrategy
     {
-        [PropertyDisplay("시계 방향")]
+        [PropertyDisplay("Clockwise")]
         Clockwise,
 
-        [PropertyDisplay("반시계 방향")]
+        [PropertyDisplay("Counter-Clockwise")]
         CounterClockwise,
 
-        [PropertyDisplay("바깥쪽")]
+        [PropertyDisplay("Outward")]
         Outward,
     }
 
-    [PropertyDisplay("P3 블랙홀 레이저 방향")]
+    [PropertyDisplay("P3 Black Hole laser aim")]
     public P3BlackHoleAimStrategy P3BlackHoleAim = P3BlackHoleAimStrategy.Clockwise;
 
     public enum P3StompAMoleStrategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         StompAMoleNone,
 
-        [PropertyDisplay("Kefka Bin (북미) - G1 Left / G2 Right")]
+        [PropertyDisplay("Kefka Bin (NA) - G1 Left / G2 Right")]
         KefkaBinSplit,
 
-        [PropertyDisplay("LPDU (유럽) - Tanks+Melee Left / Healer+Ranged Right")]
+        [PropertyDisplay("LPDU (EU) - Tanks+Melee Left / Healer+Ranged Right")]
         LPDURole,
     }
 
-    [PropertyDisplay("P3 스톰프 어 몰 / 블리자드 공략")]
+    [PropertyDisplay("P3 Stomp-a-Mole / Blizzard strategy")]
     public P3StompAMoleStrategy P3StompAMole = P3StompAMoleStrategy.KefkaBinSplit;
 
-    [PropertyDisplay("P4 케프카 세이즈 안내")]
+    [PropertyDisplay("P4 Kefka Says hints")]
     public bool P4KefkaSaysHints = true;
 
     public enum P5Strategy
     {
-        [PropertyDisplay("사용 안 함")]
+        [PropertyDisplay("None")]
         P5None,
 
-        [PropertyDisplay("Kefka Bin (북미)")]
+        [PropertyDisplay("Kefka Bin (NA)")]
         KefkaBin,
 
-        [PropertyDisplay("LPDU (유럽)")]
+        [PropertyDisplay("LPDU (EU)")]
         LPDU,
     }
 
-    [PropertyDisplay("P5 공략")]
+    [PropertyDisplay("P5 Strategy")]
     public P5Strategy P5Strat = P5Strategy.KefkaBin;
 
-    [PropertyDisplay("P5 매드닝 오케스트라 2차 유도 우선순위 (왼쪽 -> 중앙 -> 오른쪽)")]
+    [PropertyDisplay("P5 Maddening Orchestra Wave 2 bait priority (Left -> Mid -> Right)")]
     [GroupDetails(["1", "2", "3", "4", "5", "6", "7", "8"])]
     [GroupPreset("H1 H2 M1 M2 R1 R2 (Left->Right)", [6, 7, 0, 1, 2, 3, 4, 5])]
     public GroupAssignmentUnique P5MaddeningOrchestraPriority = new() { Assignments = [6, 7, 0, 1, 2, 3, 4, 5] };
 
-    [SectionStart("AI ??")]
-    [PropertyDisplay("P1 리볼팅 루인 III를 항상 정북 기준으로 처리", tooltip: "AI 및 탱크 버스터 안내에 사용합니다.")]
+    [SectionStart("AI Settings")]
+    [PropertyDisplay("P1 RevoltingRuinIII always around true north?", tooltip: "Used by AI and tankbuster hints")]
     public bool P1RevoltingRuinIIIAlwaysAroundTrueNorth = true;
 
-    [PropertyDisplay("P1 리볼팅 루인 III 첫 번째 유도 담당", tooltip: "첫 리볼팅 루인 III를 유도할 탱커를 지정합니다.")]
+    [PropertyDisplay("P1 RevoltingRuinIII 1st bait", tooltip: "Tank assigned to bait the opening Revolting Ruin III")]
     [PropertyCombo("MT", "OT")]
     public bool P1RevoltingRuinIIIBait1OT = false;
 
-    [PropertyDisplay("P1 하이퍼드라이브를 항상 정북 기준으로 처리", tooltip: "AI 및 탱크 버스터 안내에 사용합니다.")]
+    [PropertyDisplay("P1 HyperDrive always around true north?", tooltip: "Used by AI and tankbuster hints")]
     public bool P1HyperDriveAlwaysAroundTrueNorth = true;
 
-    [PropertyDisplay("P1 하이퍼드라이브 첫 번째 유도 담당", tooltip: "첫 번째 하이퍼드라이브를 유도할 탱커를 지정합니다.")]
+    [PropertyDisplay("P1 HyperDrive 1st bait", tooltip: "Tank assigned to bait the first Hyperdrive")]
     [PropertyCombo("MT", "OT")]
     public bool P1HyperDriveBait1OT = false;
 
-    [PropertyDisplay("P1 하이퍼드라이브 두 번째 유도 담당", tooltip: "두 번째 하이퍼드라이브를 유도할 탱커를 지정합니다.")]
+    [PropertyDisplay("P1 HyperDrive 2nd bait", tooltip: "Tank assigned to bait the second Hyperdrive")]
     [PropertyCombo("MT", "OT")]
     public bool P1HyperDriveBait2OT = false;
 

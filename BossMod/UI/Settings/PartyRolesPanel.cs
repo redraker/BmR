@@ -11,31 +11,31 @@ internal static class PartyRolesPanel
 
     public static void Draw(PartyRolesConfig config, WorldState ws)
     {
-        if (M3Widgets.RowButton("역할 자동 배정###autoassign", "자동 배정", "각 파티원의 직업과 파티 순서에 따라 역할을 자동 배정합니다.", M3ButtonStyle.Filled, FontAwesomeIcon.Magic))
+        if (M3Widgets.RowButton($"{Loc.T("Auto-assign roles")}###autoassign", Loc.T("Auto-assign"), Loc.T("Assigns party roles from each member's job and their order in the party."), M3ButtonStyle.Filled, FontAwesomeIcon.Magic))
         {
             config.AutoAssignRoles(ws.Party);
         }
 
-        M3Widgets.SectionLabel("현재 파티");
+        M3Widgets.SectionLabel(Loc.T("Current party"));
         DrawPartyAssignments(config, ws);
 
-        M3Widgets.SectionLabel("탱커 자동 배정 우선순위");
-        M3Text.Draw("높은 우선순위부터 낮은 우선순위 순서로 끌어서 정렬하세요.", M3TextStyle.Muted, true);
+        M3Widgets.SectionLabel(Loc.T("Tank auto-assign priority"));
+        M3Text.Draw(Loc.T("Drag to reorder, from highest to lowest priority."), M3TextStyle.Muted, true);
         using (var table = ImRaii.Table("tankpriority", 2, ImGuiTableFlags.SizingStretchSame))
         {
             if (table)
             {
                 ImGui.TableNextColumn();
-                M3Text.Draw("메인 탱커", M3TextStyle.Label);
+                M3Text.Draw(Loc.T("Main tank"), M3TextStyle.Label);
                 DrawTankPriority(config, "mt", config.MainTankPriority);
                 ImGui.TableNextColumn();
-                M3Text.Draw("서브 탱커", M3TextStyle.Label);
+                M3Text.Draw(Loc.T("Off tank"), M3TextStyle.Label);
                 DrawTankPriority(config, "ot", config.OffTankPriority);
             }
         }
 
         ImGui.Dummy(new(0f, M3.Space1));
-        if (M3Widgets.RowHoldButton("모든 배정 초기화###clearassignments", "길게 눌러 초기화", "저장된 모든 배정을 삭제합니다.",
+        if (M3Widgets.RowHoldButton($"{Loc.T("Clear all assignments")}###clearassignments", Loc.T("Hold to clear"), Loc.T("Forgets every saved assignment, for example to shrink the config file."),
             1f, M3ButtonStyle.Danger, FontAwesomeIcon.TrashAlt, enabled: config.Assignments.Count > 0))
         {
             config.Assignments.Clear();
@@ -70,7 +70,7 @@ internal static class PartyRolesPanel
 
         if (party.Count == 0)
         {
-            M3Text.Draw("접속 후 역할을 배정할 수 있습니다.", M3TextStyle.Muted, true);
+            M3Text.Draw(Loc.T("Roles can be assigned once you're logged in."), M3TextStyle.Muted, true);
             return;
         }
 
@@ -85,11 +85,11 @@ internal static class PartyRolesPanel
                 var radio = M3Widgets.RadioSize().X;
                 for (var i = 0; i < len; ++i)
                 {
-                    var name = i == (int)PartyRolesConfig.Assignment.Unassigned ? "None" : names[i];
+                    var name = i == (int)PartyRolesConfig.Assignment.Unassigned ? Loc.T("None") : names[i];
                     ImGui.TableSetupColumn(name, ImGuiTableColumnFlags.WidthFixed, MathF.Max(radio, ImGui.CalcTextSize(name).X));
                 }
 
-                ImGui.TableSetupColumn("이름");
+                ImGui.TableSetupColumn(Loc.T("Name"));
                 ImGui.TableHeadersRow();
 
                 party.Sort(static (a, b) =>
@@ -124,7 +124,7 @@ internal static class PartyRolesPanel
                     }
                     ImGui.TableNextColumn();
                     ImGui.AlignTextToFramePadding();
-                    M3Text.Draw(assignable ? $"({RoleLetter(p.role)}) {p.name}" : $"({RoleLetter(p.role)}) {p.name} - NPCs can't be assigned", assignable ? M3TextStyle.Body : M3TextStyle.Muted);
+                    M3Text.Draw(assignable ? $"({RoleLetter(p.role)}) {p.name}" : Loc.F("({0}) {1} - NPCs can't be assigned", RoleLetter(p.role), p.name), assignable ? M3TextStyle.Body : M3TextStyle.Muted);
                 }
             }
         }
@@ -132,11 +132,11 @@ internal static class PartyRolesPanel
         ImGui.Dummy(new(0f, M3.Space1));
         if (config.AssignmentsPerSlot(ws.Party).Length == 0)
         {
-            M3Widgets.Banner("##assignmentstatus", "잘못된 역할 배정입니다. 8인 파티에서는 각 역할을 한 명씩 배정해야 합니다.", M3Severity.Warning, FontAwesomeIcon.ExclamationTriangle);
+            M3Widgets.Banner("##assignmentstatus", Loc.T("Invalid assignments: a full party of eight players needs exactly one member per role."), M3Severity.Warning, FontAwesomeIcon.ExclamationTriangle);
         }
         else
         {
-            M3Widgets.Banner("##assignmentstatus", "모든 역할이 한 명씩 배정되었습니다.", M3Severity.Success, FontAwesomeIcon.CheckCircle);
+            M3Widgets.Banner("##assignmentstatus", Loc.T("Every role is assigned exactly once."), M3Severity.Success, FontAwesomeIcon.CheckCircle);
         }
     }
 

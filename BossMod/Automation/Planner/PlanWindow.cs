@@ -1,5 +1,4 @@
-﻿using BossMod.AI;
-using Dalamud.Bindings.ImGui;
+﻿using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
 
@@ -54,12 +53,12 @@ public sealed class PlanWindow : UIWindow
             return;
         }
 
-        DrawRotationSelector(_mgr, AIManager.Instance);
+        DrawSuspendToggle(_mgr);
 
         var activeModule = _mgr.Bossmods.ActiveModule;
         if (activeModule != null)
         {
-            ImGui.TextUnformatted($"쿨다운 계획:");
+            ImGui.TextUnformatted(Loc.T("CD Plan:"));
 
             if (activeModule.Info?.PlanLevel > 0)
             {
@@ -73,7 +72,7 @@ public sealed class PlanWindow : UIWindow
                 }
 
                 ImGui.SameLine();
-                if (UIMisc.M3Button(plans.SelectedIndex >= 0 ? "편집" : "새로 만들기"))
+                if (UIMisc.M3Button(plans.SelectedIndex >= 0 ? Loc.T("Edit") : Loc.T("New")))
                 {
                     if (plans.SelectedIndex < 0)
                     {
@@ -85,7 +84,7 @@ public sealed class PlanWindow : UIWindow
                     UIPlanDatabaseEditor.StartPlanEditor(_mgr.Plans, plans.Plans[plans.SelectedIndex], activeModule.StateMachine);
                 }
                 ImGui.SameLine();
-                if (UIMisc.M3Button("Manage"))
+                if (UIMisc.M3Button(Loc.T("Manage")))
                 {
                     RebornUI.MaterialUI.OpenPlans(activeModule.GetType());
                 }
@@ -98,51 +97,9 @@ public sealed class PlanWindow : UIWindow
         }
 
         // TODO: more fancy action history/queue...
-        ImGui.TextUnformatted($"모듈: {_mgr}");
-        var activePreset = AIManager.Instance?.Preset;
-        var anyTransient = false;
-        if (activePreset != null)
-        {
-            foreach (var m in activePreset.Modules)
-            {
-                if (m.TransientSettings.Count > 0)
-                {
-                    anyTransient = true;
-                    break;
-                }
-            }
-        }
-        if (anyTransient)
-        {
-            ImGui.SameLine();
-            using (ImRaii.PushColor(ImGuiCol.Text, RebornUI.MaterialUI.TextColor(0xff00ff00)))
-            {
-                UIMisc.IconText(FontAwesomeIcon.BoltLightning);
-            }
+        ImGui.TextUnformatted(Loc.F("Modules: {0}", _mgr));
 
-            if (ImGui.IsItemHovered())
-            {
-                using var tooltip = ImRaii.Tooltip();
-                ImGui.TextUnformatted("임시 전략:");
-                foreach (var m in activePreset!.Modules)
-                {
-                    if (m.TransientSettings.Count == 0)
-                    {
-                        continue;
-                    }
-
-                    ImGui.TextUnformatted($"> {m.Type.FullName}");
-                    using var indent = ImRaii.PushIndent();
-                    foreach (var s in m.TransientSettings)
-                    {
-                        var track = m.Definition.Configs[s.Track];
-                        ImGui.TextUnformatted($"{track.InternalName} = {track.ToDisplayString(s.Value)}");
-                    }
-                }
-            }
-        }
-
-        ImGui.TextUnformatted($"재사용 대기시간={_mgr.WorldState.Client.Cooldowns[ActionDefinitions.GCDGroup].Remaining:f3}, 애니메이션 잠금={_amex.EffectiveAnimationLock:f3}+{_amex.AnimationLockDelayEstimate:f3}, 콤보={_amex.ComboTimeLeft:f3}, 전체 공격까지={_mgr.Bossmods.RaidCooldowns.NextDamageBuffIn():f3}");
+        ImGui.TextUnformatted(Loc.F("GCD={0:f3}, AnimLock={1:f3}+{2:f3}, Combo={3:f3}, RBIn={4:f3}", _mgr.WorldState.Client.Cooldowns[ActionDefinitions.GCDGroup].Remaining, _amex.EffectiveAnimationLock, _amex.AnimationLockDelayEstimate, _amex.ComboTimeLeft, _mgr.Bossmods.RaidCooldowns.NextDamageBuffIn()));
         foreach (var a in _mgr.Hints.ActionsToExecute.Entries)
         {
             ImGui.TextUnformatted($"> {a.Action} ({a.Priority:f2}) @ ({a.Target?.Name ?? "<none>"})");
@@ -157,10 +114,10 @@ public sealed class PlanWindow : UIWindow
         {
             using (ImRaii.PushColor(ImGuiCol.Text, RebornUI.MaterialUI.TextColor(Colors.TextColor2)))
             {
-                ImGui.TextUnformatted(_mgr.SuspendReason.Length > 0 ? _mgr.SuspendReason : "Suspended");
+                ImGui.TextUnformatted(_mgr.SuspendReason.Length > 0 ? _mgr.SuspendReason : Loc.T("Suspended"));
             }
             ImGui.SameLine();
-            if (UIMisc.M3Button("Resume"))
+            if (UIMisc.M3Button(Loc.T("Resume")))
             {
                 _mgr.PlanSuspended = false;
             }
@@ -170,11 +127,11 @@ public sealed class PlanWindow : UIWindow
         var execution = _mgr.Planner;
         if (execution?.Plan == null)
         {
-            ImGui.TextUnformatted("카운트다운 또는 전투 시작 시 계획이 실행됩니다.");
+            ImGui.TextUnformatted(Loc.T("The plan starts with the countdown or the pull"));
             return;
         }
 
-        ImGui.TextUnformatted(_mgr.BossModPressesPlannedActions ? "BMR이 계획된 기술을 실행합니다." : "RSR이 계획된 기술을 실행합니다.");
+        ImGui.TextUnformatted(_mgr.BossModPressesPlannedActions ? Loc.T("BossMod presses the planned actions") : Loc.T("Rotation Solver Reborn presses the planned actions"));
         var upcoming = execution.GetUpcomingPlannedActions(_mgr.WorldState, _mgr.PlayerSlot, 60);
         var shown = 0;
         foreach (var a in upcoming)
@@ -183,7 +140,7 @@ public sealed class PlanWindow : UIWindow
             {
                 continue;
             }
-            ImGui.BulletText(a.ActivationIn > 0 ? $"{a.OptionName} in {a.ActivationIn:f0}s" : $"{a.OptionName} now ({a.WindowEndIn:f0}s left)");
+            ImGui.BulletText(a.ActivationIn > 0 ? Loc.F("{0} in {1:f0}s", a.OptionName, a.ActivationIn) : Loc.F("{0} now ({1:f0}s left)", a.OptionName, a.WindowEndIn));
             if (++shown >= 3)
             {
                 break;
@@ -191,52 +148,27 @@ public sealed class PlanWindow : UIWindow
         }
         if (shown == 0)
         {
-            ImGui.TextUnformatted("다음 1분 동안 예정된 기술이 없습니다.");
+            ImGui.TextUnformatted(Loc.T("Nothing planned in the next minute"));
         }
     }
 
-    internal static bool DrawRotationSelector(PlanManager mgr, AIManager? ai = null)
+    internal static bool DrawSuspendToggle(PlanManager mgr)
     {
-        var modified = false;
         if (mgr.Player == null)
         {
-            return modified;
+            return false;
         }
 
-        ImGui.TextUnformatted("프리셋:");
-
-        ImGui.SameLine();
-
-        using (ImRaii.PushColor(ImGuiCol.Button, Colors.ButtonPushColor1, mgr.PlanSuspended))
-        using (ImRaii.PushColor(ImGuiCol.ButtonHovered, Colors.ButtonPushColor3, mgr.PlanSuspended))
-        using (ImRaii.PushColor(ImGuiCol.ButtonActive, Colors.ButtonPushColor4, mgr.PlanSuspended))
+        using var col = ImRaii.PushColor(ImGuiCol.Button, Colors.ButtonPushColor1, mgr.PlanSuspended);
+        using var colHovered = ImRaii.PushColor(ImGuiCol.ButtonHovered, Colors.ButtonPushColor3, mgr.PlanSuspended);
+        using var colActive = ImRaii.PushColor(ImGuiCol.ButtonActive, Colors.ButtonPushColor4, mgr.PlanSuspended);
+        if (!UIMisc.M3Button(mgr.PlanSuspended ? Loc.T("Resume cooldown plans") : Loc.T("Suspend cooldown plans")))
         {
-            if (UIMisc.M3Button("비활성화"))
-            {
-                mgr.PlanSuspended = !mgr.PlanSuspended;
-                modified |= true;
-            }
+            return false;
         }
 
-        if (ai == null)
-        {
-            return modified;
-        }
-
-        foreach (var p in ai.Presets.PresetsForClass(mgr.Player.Class))
-        {
-            ImGui.SameLine();
-            using var col = ImRaii.PushColor(ImGuiCol.Button, Colors.ButtonPushColor2, ai.Preset == p);
-            using var colHovered = ImRaii.PushColor(ImGuiCol.ButtonHovered, Colors.ButtonPushColor5, ai.Preset == p);
-            using var colActive = ImRaii.PushColor(ImGuiCol.ButtonActive, Colors.ButtonPushColor6, ai.Preset == p);
-            if (UIMisc.M3Button(p.Name))
-            {
-                ai.SetPreset(ai.Preset == p ? null : p, true);
-                modified |= true;
-            }
-        }
-
-        return modified;
+        mgr.PlanSuspended = !mgr.PlanSuspended;
+        return true;
     }
 
     private void DrawPositional()

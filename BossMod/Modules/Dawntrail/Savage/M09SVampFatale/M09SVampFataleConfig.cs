@@ -1,27 +1,41 @@
-namespace BossMod.Dawntrail.Savage.M09SVampFatale;
+﻿namespace BossMod.Dawntrail.Savage.M09SVampFatale;
 
+[ConfigKey("encounter.m09svampfatale")]
 [ConfigDisplay(Order = 0x140, Parent = typeof(DawntrailConfig))]
 public sealed class M09SVampFataleConfig : ConfigNode
 {
-    //[PropertyDisplay("추가 적 강제 대상 지정 활성화", tooltip: "데들리 도어네일을 우선 대상으로 지정합니다. 장판이 커지면 근접 역할은 도리깨로 이동합니다.")]
+    public enum WTFDIGStrat
+    {
+        [PropertyDisplay("Toxic Friends/Hector (NA/EU/OCE)")]
+        Toxic,
+        [PropertyDisplay("Game8 (JP)")]
+        Game8
+    }
+
+    [PropertyDisplay("Use WTFDIG strats (wtfdig.info/74/m9s)", tooltip: "Draws your positions and shows hint text for the selected strat. Needs party roles to be assigned.")]
+    public bool UseWTFDIG;
+
+    [PropertyDisplay("WTFDIG strat", depends: nameof(UseWTFDIG))]
+    public WTFDIGStrat WTFDIGStrategy = WTFDIGStrat.Toxic;
+
+    //[PropertyDisplay("Enable force targetting adds", tooltip: "Prioritizes Deadly Doornail; melee move to flails once puddle is too big")]
     //public bool EnableForcedTarget = false;
 
-    [PropertyDisplay("에테르 방출 고정 위치 표시 (북미 / Hector)", tooltip: "파티 역할을 설정한 경우 플레이어 위치만 표시합니다.")]
+    [PropertyDisplay("Show static Aetherletting positions (NA / Hector)", tooltip: "If party roles are configured, only show player's spot")]
     public bool ShowStaticAetherletting = false;
 
-    [PropertyDisplay("AI 에테르 방출 고정 산개 위치 활성화 (북미 / Hector)", tooltip: "파티 역할을 설정해야 작동합니다.")]
+    [PropertyDisplay("Enable AI static Aetherletting spread positions (NA / Hector)", tooltip: "Will not work unless party roles are configured")]
     public bool EnableStaticAetherlettingPuddle = false;
 
-    [PropertyDisplay("헬 인 어 셀 탑 처리 순서 표시 (북쪽부터 시계 방향 / Hector)", tooltip: "파티 역할을 설정한 경우 담당 탑만 표시합니다.")]
+    [PropertyDisplay("Show Hell In A Cell tower order (North CW / Hector)", tooltip: "If party roles are configured, only show own tower")]
     public bool ShowTowerOrder = false;
 
-    [PropertyDisplay("AI 헬 인 어 셀 탑 처리 순서 활성화 (북쪽부터 시계 방향 / Hector)", tooltip: "파티 역할을 설정해야 작동합니다.")]
+    [PropertyDisplay("Enable AI Hell In A Cell tower order (North CW / Hector)", tooltip: "Will not work unless party roles are configured")]
     public bool EnableTowerOrder = false;
 
-    //[PropertyDisplay("초음파 증폭기/산개 유도 위치 표시 (북미 / Hector)")]
+    //[PropertyDisplay("Show Ultrasonic Amp/Spread bait positions (NA / Hector)")]
     //public bool ShowUltrasonicBait = false;
 
-    [PropertyDisplay("AI 언데드 데스매치 활성화 (첫 빛 파티 북쪽/서쪽)", tooltip: "파티 역할을 설정해야 작동합니다.")]
+    [PropertyDisplay("Enable AI Undead Deathmatch (LP1 N/W)", tooltip: "Will not work unless party roles are configured")]
     public bool EnableDeathmatch = false;
 }
-

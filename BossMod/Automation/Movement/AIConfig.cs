@@ -1,13 +1,16 @@
+using BossMod.Autorotation;
+using BossMod.Autorotation.MiscAI;
 using Dalamud.Interface;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace BossMod.AI;
 
 public enum AIMovementMode
 {
-    [PropertyDisplay("전체")]
+    [PropertyDisplay("Full")]
     Full,
-    [PropertyDisplay("측후면만")]
+    [PropertyDisplay("Positional only")]
     PositionalOnly
 }
 
@@ -29,109 +32,230 @@ readonly record struct TargetDistanceRange(float Minimum, float Maximum)
 
 readonly record struct RoleDistanceThresholds(TargetDistanceRange Tank, TargetDistanceRange Healer, TargetDistanceRange Melee, TargetDistanceRange Ranged);
 
-[ConfigDisplay(Name = "자동 이동", Order = 7)]
+[ConfigKey("ai", Version = 2, Retired = ["PresetName"])]
+[ConfigDisplay(Name = "Automovement", Order = 7)]
 sealed class AIConfig : ConfigNode
 {
-    [SectionStart("인터페이스", icon: FontAwesomeIcon.Desktop)]
-    [PropertyDisplay("자동 이동 창 표시", tooltip: "자동 이동을 켜거나 끄고 자주 사용하는 설정을 변경합니다. /bmrai ui 명령으로도 열 수 있습니다.")]
+    [SectionStart("Interface", icon: FontAwesomeIcon.Desktop)]
+    [PropertyDisplay("Show automovement window", tooltip: "A small window to turn automovement on and off and change the settings you use most. Also /bmrai ui.")]
     public bool DrawUI = false;
 
-    [PropertyDisplay("서버 정보 표시줄에 상태 표시", tooltip: "자동 이동 상태를 표시합니다. 클릭하면 켜거나 끌 수 있습니다.")]
+    [PropertyDisplay("Show status in the server info bar", tooltip: "Shows whether automovement is on. Click it to turn automovement on or off.")]
     public bool ShowDTR = false;
 
-    [PropertyDisplay("채팅에 /bmrai 명령 실행 결과 표시")]
+    [PropertyDisplay("Confirm /bmrai commands in chat")]
     public bool EchoToChat = true;
 
-    [SectionStart("자동 이동", icon: FontAwesomeIcon.Robot)]
-    [PropertyDisplay("따라가기", tooltip: "자동 이동이 켜지면 따라가고 지원할 파티원입니다. 일반적으로 자신을 선택합니다.", renderer: typeof(AIFollowSlotRenderer))]
+    [SectionStart("Automovement", icon: FontAwesomeIcon.Robot)]
+    [PropertyDisplay("Follow", tooltip: "The party member the AI follows and assists once automovement is on. Usually yourself.", renderer: typeof(AIFollowSlotRenderer))]
     public int FollowSlot = 0;
 
-    [PropertyDisplay("이동 방식", tooltip: "전체: 기믹을 회피하고 선택한 파티원 또는 대상을 따라가며 측후면으로 이동합니다.\n측후면만: 근접 거리에서 대상의 측면 또는 후면으로 이동합니다. 기믹 회피나 추적은 수행하지 않으며 위험 범위에 서 있을 때는 이동하지 않습니다.")]
+    [PropertyDisplay("Movement", tooltip: "Full: dodges mechanics, follows the selected party member or your target, and goes to positionals.\nPositional only: only moves you around your target to its flank or rear while you're in melee range. It never dodges mechanics, follows anyone or walks you to the target, and it leaves you alone while you stand in a danger zone.")]
     [PropertyRadio]
     public AIMovementMode MovementMode = AIMovementMode.Full;
 
-    [PropertyDisplay("이동 일시 중지", tooltip: "자동 이동을 중지합니다. 대상 지정 및 프리셋은 계속 작동합니다.")]
+    [PropertyDisplay("Pause movement", tooltip: "Stops all automovement. Targeting keeps working. Other plugins can turn this on for a while.")]
     public bool ForbidMovement = false;
 
-    [PropertyDisplay("탈것 탑승 중 대기", tooltip: "탈것에 탑승 중에는 이동하거나 대상을 선택하지 않습니다.")]
+    [PropertyDisplay("Stay idle while mounted", tooltip: "While you're mounted, the AI neither moves nor picks targets.")]
     public bool ForbidAIMovementMounted = false;
 
-    [SectionStart("따라가기", icon: FontAwesomeIcon.Users)]
-    [PropertyDisplay("전투 중 따라가기", tooltip: "따라가는 파티원이 전투 중일 때도 계속 따라갑니다. 공격 대상 추적에도 이 설정이 필요합니다.")]
+    [SectionStart("Following", icon: FontAwesomeIcon.Users)]
+    [PropertyDisplay("Follow in combat", tooltip: "Keep following while the followed party member is in combat. Following your target needs this too.")]
     public bool FollowDuringCombat = true;
 
-    [PropertyDisplay("보스 전투 중 따라가기", tooltip: "보스 모듈이 실행 중일 때도 계속 따라갑니다. 끄면 보스 모듈이 위치를 결정합니다.", depends: nameof(FollowDuringCombat))]
+    [PropertyDisplay("Follow during boss fights", tooltip: "Keep following while a boss module is running. When this is off, the boss module alone decides where you stand.", depends: nameof(FollowDuringCombat))]
     public bool FollowDuringActiveBossModule = true;
 
-    [PropertyDisplay("비전투 중 따라가기")]
+    [PropertyDisplay("Follow out of combat")]
     public bool FollowOutOfCombat = false;
 
-    [PropertyDisplay("따라가기 거리", tooltip: "따라가는 파티원과 유지할 거리입니다.", format: "%.1f y", step: 0.1f)]
+    [PropertyDisplay("Follow distance", tooltip: "How close to stay to the followed party member.", format: "%.1f y", step: 0.1f)]
     [PropertySlider(0f, 30f, Speed = 0.1f)]
     public float MaxDistanceToSlot = 1f;
 
-    [PropertyDisplay("따라가는 파티원을 주시 대상으로 지정")]
+    [PropertyDisplay("Focus target the followed party member")]
     public bool FocusTargetMaster = false;
 
-    [PropertyDisplay("공격 대상 따라가기", tooltip: "대상이 있으면 파티원을 따라가는 대신 공격 대상 근처에 머무릅니다. 실행 조건은 위의 따라가기 설정을 따릅니다.")]
+    [PropertyDisplay("Follow your target", tooltip: "When you have a target, stay near it instead of near the followed party member. The follow switches above still decide when this happens.")]
     public bool FollowTarget = true;
 
-    [PropertyDisplay("역할별 거리 설정", tooltip: "역할별로 대상과의 최소 및 최대 거리를 설정합니다. 최소값 0은 최소 거리 제한을 비활성화합니다.", depends: nameof(FollowTarget), tags: ["방어 역할", "회복 역할", "근거리 공격 역할", "원거리 공격 역할"], renderer: typeof(AIDistanceThresholdsRenderer))]
+    [PropertyDisplay("Distance thresholds", tooltip: "Minimum and maximum gap between your hitbox and the target's hitbox, based on your role. A minimum of 0 turns off the minimum distance.", depends: nameof(FollowTarget), tags: ["Tank", "Healer", "Melee DPS", "Ranged DPS"], renderer: typeof(AIDistanceThresholdsRenderer))]
     public RoleDistanceThresholds DistanceThresholds = new(TargetDistanceRange.MeleeDefault, TargetDistanceRange.RangedDefault, TargetDistanceRange.MeleeDefault, TargetDistanceRange.RangedDefault);
 
-    [SectionStart("측후면", icon: FontAwesomeIcon.Crosshairs)]
-    [PropertyDisplay("공격 방향", tooltip: "대상 주변에서 머무를 위치입니다. 측후면 전용 이동과 전체 이동의 대상 추적에 적용되며 프리셋이 지정하면 해당 설정을 따릅니다. 대상이 자신을 공격 중이면 시전 중인 경우를 제외하고 측후면 이동을 생략합니다.")]
-    [PropertyCombo(["무관", "측면", "후면", "정면"])]
+    [SectionStart("Positionals", icon: FontAwesomeIcon.Crosshairs)]
+    [PropertyDisplay("Positional", tooltip: "Where to stand around your target. Used by Positional only movement, and by Full movement while following your target. Flank and rear are skipped while the target is attacking you, unless it's casting.")]
+    [PropertyCombo(["Any", "Flank", "Rear", "Front"])]
     [PropertyRadio]
     public Positional DesiredPositional = Positional.Any;
 
-    [PropertyDisplay("RSR의 측후면 요구 사항 사용", tooltip: "Rotation Solver Reborn에서 측후면을 요청하면 해당 방향을 우선 사용합니다.")]
+    [PropertyDisplay("Use Rotation Solver Reborn's positional", tooltip: "Whenever Rotation Solver Reborn asks for a positional, use it instead of the one above.")]
     public bool FollowRSRDesiredPositional = true;
 
-    [PropertyDisplay("WrathCombo 측후면 자동 연동", tooltip: "WrathCombo의 다음 확정된 측후면 기술에 맞춰 이동합니다. 유효한 정보가 없거나 진북 효과가 적용된 동안에는 측후면 이동을 대기합니다. 대상 따라가기 설정과 독립적으로 작동합니다.")]
+    [PropertyDisplay("Follow WrathCombo positionals", tooltip: "Use the next confirmed WrathCombo positional independently of target following. Wait if the hint is missing or True North is active.")]
     public bool FollowWrathDesiredPositional = false;
 
-    [PropertyDisplay("WrathCombo 측후면 경계 여유", tooltip: "측면과 후면의 경계에서 이 거리만큼 안쪽으로 이동합니다. 경계에서 위치 이동이 반복될 때 값을 높일 수 있습니다.", depends: nameof(FollowWrathDesiredPositional), format: "%.1f y", step: 0.1f)]
+    [PropertyDisplay("WrathCombo positional edge margin", tooltip: "Move this far inside the flank or rear. Increase the margin if movement oscillates at the boundary.", depends: nameof(FollowWrathDesiredPositional), format: "%.1f y", step: 0.1f)]
     [PropertySlider(0.5f, 2f, Speed = 0.1f)]
     public float WrathPositionalEdgeBuffer = 1.2f;
 
-    [SectionStart("고급", icon: FontAwesomeIcon.Cogs)]
-    [PropertyDisplay("반응 지연", tooltip: "새 안전 위치를 찾은 뒤 이동을 시작하기까지 대기할 시간입니다. 값이 너무 크면 회피가 늦어질 수 있습니다.", format: "%.2f s", step: 0.05f)]
+    [PropertyDisplay("Always go to the positional", tooltip: "Goes to the positional above in every fight, even when you aren't following your target. With Rotation Solver Reborn's positional turned on, only that one is used. Does nothing under True North.")]
+    public bool AlwaysGoToPositional = false;
+
+    [PropertyDisplay("Distance from positional edges", tooltip: "How far inside the flank or rear to stand.", depends: nameof(AlwaysGoToPositional))]
+    public GoToPositional.EdgeBufferStrategy PositionalEdgeBuffer = GoToPositional.EdgeBufferStrategy.None;
+
+    [SectionStart("Positioning", icon: FontAwesomeIcon.MapMarkerAlt)]
+    [PropertyDisplay("Stay near your target", tooltip: "Stays within the range below of your target, in and out of combat and whatever the follow settings are. Replaces the distance thresholds while you have a target.")]
+    public bool StayNearTarget = false;
+
+    [PropertyDisplay("Range to target", tooltip: "Measured from the edge of the target's hitbox. At 1 y you stay right on that edge.", depends: nameof(StayNearTarget), format: "%.1f y", step: 0.1f)]
+    [PropertySlider(1f, 30f, Speed = 0.1f)]
+    public float StayNearTargetRange = 1f;
+
+    [PropertyDisplay("Stay near a party role", tooltip: "Stays within the range below of the first party member with this role, on top of everything else. Has no effect if it's your own role.")]
+    public Role StayNearRole = Role.None;
+
+    [PropertyDisplay("Range to that party member", tooltip: "Measured from the edge of their hitbox. At 1 y you stay right on that edge.", format: "%.1f y", step: 0.1f)]
+    [PropertySlider(1f, 30f, Speed = 0.1f)]
+    public float StayNearRoleRange = 20f;
+
+    [PropertyDisplay("Stay in Ley Lines", tooltip: "Black Mage only: goes back into your Ley Lines while they're active.")]
+    public bool StayInLeylines = false;
+
+    [PropertyDisplay("Follow loosely", tooltip: "Walks into attack range of your target when nothing else decides where to stand, and leans towards the party member below without giving up a better spot.")]
+    public bool LooseFollow = false;
+
+    [PropertyDisplay("Lean towards", tooltip: "Uses the follow distance. Pick yourself to only stay in attack range.", depends: nameof(LooseFollow), renderer: typeof(AILooseFollowRenderer))]
+    public int LooseFollowSlot = 0;
+
+    [PropertyDisplay("Move to a fixed spot", tooltip: "Goes to the spot below and stays there instead of looking for a safe one. It doesn't dodge.")]
+    public bool MoveToFixedSpot = false;
+
+    [PropertyDisplay("Fixed spot", depends: nameof(MoveToFixedSpot), renderer: typeof(AIFixedSpotRenderer))]
+    public AITarget FixedSpot = new(StrategyTarget.PointCenter, 0, 0f, 0f);
+
+    [SectionStart("Uptime and casting", icon: FontAwesomeIcon.Stopwatch)]
+    [PropertyDisplay("Staying in range", tooltip: "What to do when the safe spot is out of attack range. The two options that wait for a last GCD or moment follow the times in a cooldown plan; without one they never leave range.")]
+    public NormalMovement.RangeStrategy UptimeRange = NormalMovement.RangeStrategy.Any;
+
+    [PropertyDisplay("Stay in range of", tooltip: "Automatic uses your current target.", renderer: typeof(AIUptimeTargetRenderer))]
+    public AITarget UptimeRangeTarget = default;
+
+    [PropertyDisplay("Casting while moving", tooltip: "What automovement tells the rotation about casts when you need to move.")]
+    public AICastHandling CastHandling = AICastHandling.Unmanaged;
+
+    [PropertyDisplay("Ignore special mechanics", tooltip: "Keeps moving through knockbacks, pyretics, freezing and misdirection instead of handling them.")]
+    public bool IgnoreSpecialModes = false;
+
+    [PropertyDisplay("Separate delay for dodging", tooltip: "Uses its own reaction delay when there's a danger zone to get out of. The normal one is used for everything else.")]
+    public bool SeparateDodgeDelay = false;
+
+    [PropertyDisplay("Dodge delay", tooltip: "How long to wait before dodging.", depends: nameof(SeparateDodgeDelay), format: "%.2f s", step: 0.05f)]
+    [PropertySlider(0f, 2f, Speed = 0.01f)]
+    public double DodgeDelay = default;
+
+    [SectionStart("Advanced", icon: FontAwesomeIcon.Cogs)]
+    [PropertyDisplay("Reaction delay", tooltip: "How long to wait before moving once a new safe spot is found. Keep this low: too high and you won't reach safety in time. Fights with fast mechanics may need a lower value.", format: "%.2f s", step: 0.05f)]
     [PropertySlider(0f, 2f, Speed = 0.01f)]
     public double MoveDelay = default;
 
-    [PropertyDisplay("위험 범위와 추가 거리", tooltip: "위험 범위에서 설정 거리 이상 떨어진 위치를 우선합니다. 경로 탐색을 위해 최대 3얄름으로 제한됩니다.", format: "%.1f y", step: 0.1f)]
+    [PropertyDisplay("Extra distance from danger zones", tooltip: "Prefer spots at least this far from danger zones. Capped at 3 y so pathfinding still finds a spot.", format: "%.1f y", step: 0.1f)]
     [PropertySlider(0f, 3f, Speed = 0.1f)]
     public float PreferredDistance = 0f;
 
-    [PropertyDisplay("장애물 지도 사용", tooltip: "장애물 지도를 통해 벽과 낭떠러지를 확인합니다. 일부 딥 던전 등에서 이동이 멈출 때만 끄세요.")]
+    [PropertyDisplay("Use obstacle maps", tooltip: "Obstacle maps tell pathfinding where walls and ledges are. Only turn this off if movement gets stuck, e.g. in some deep dungeons.")]
     public bool UseObstacleMaps = true;
 
-#if DEBUG
-    [PropertyDisplay("NavReborn으로 동적 장애물 회피", tooltip: "모듈이나 장애물 지도가 없는 지역에서 NavReborn의 이동 가능한 지형 데이터를 사용합니다. NavReborn이 로드되어 있어야 합니다.", depends: nameof(UseObstacleMaps))]
-    public bool UseNavReborn = true;
-#else
-    public bool UseNavReborn => false;
-#endif
+    [PropertyDisplay("Use NavReborn for dynamic obstacle avoidance", tooltip: "When no module or obstacle map covers the area, use NavReborn's walkable terrain to plan around walls and ledges. Requires NavReborn to be loaded.", depends: nameof(UseObstacleMaps))]
+    public bool UseNavReborn = false;
 
-    [PropertyDisplay("다른 게임 창에 키 입력 전달", tooltip: "여러 게임 창을 동시에 조작할 때 사용합니다. 일부 PC에서 끊김이 발생할 수 있습니다.")]
+    [PropertyDisplay("Override cooldown plan defaults", tooltip: "Uses the movement settings on this page instead of a cooldown plan's default ones. What the plan schedules still wins. Turn this on if a plan keeps automovement from moving between its entries.")]
+    public bool OverridePlanDefaults = false;
+
+    [PropertyDisplay("Broadcast keypresses to other game windows", tooltip: "Only useful for multiboxing. Can cause hitching on some computers, so leave it off unless you need it.")]
     public bool BroadcastToSlaves = false;
 
-    [SectionStart("프리셋", icon: FontAwesomeIcon.Bolt)]
-    [PropertyDisplay("기술 사용", tooltip: "자동 이동이 대상을 선택하고 전력 질주 같은 기술을 사용하도록 허용합니다. 끄면 이동만 수행하고 대상 지정 및 기술은 직접 조작합니다.")]
+    [SectionStart("Targeting and actions", icon: FontAwesomeIcon.Bolt)]
+    [PropertyDisplay("Use actions", tooltip: "Lets automovement pick targets and use actions such as Sprint. With this off, automovement still moves you but leaves targeting and actions to you.")]
     public bool AllowActions = false;
 
-    [PropertyDisplay("수동 대상 지정", tooltip: "자동 이동 중 직접 선택한 대상을 유지합니다.")]
+    [PropertyDisplay("Pick targets", tooltip: "Attacks the followed party member's target or the closest priority enemy, and walks into range of it.", depends: nameof(AllowActions))]
+    public bool PickTargets = false;
+
+    [PropertyDisplay("Manual targeting", tooltip: "Automovement stays on whatever you target instead of picking targets itself.", depends: nameof(PickTargets))]
     public bool ManualTarget2 = true;
 
-    [PropertyDisplay("비전투 중 자동 대기", tooltip: "비전투 중 따라가는 파티원이 일정 시간 움직이지 않으면 AI의 대상 선택을 중지합니다. 다시 움직이면 재개합니다.")]
+    [PropertyDisplay("Go idle out of combat", tooltip: "Once the followed party member has stood still out of combat for a while, the AI stops picking targets. Any movement wakes it up.")]
     public bool AutoAFK = false;
 
-    [PropertyDisplay("대기 전 시간", tooltip: "비전투 중 움직이지 않은 상태에서 자동 대기하기까지의 시간(초)입니다.", depends: nameof(AutoAFK), format: "%.0f s", step: 1f)]
+    [PropertyDisplay("Idle after", tooltip: "Seconds out of combat without movement before the AI goes idle.", depends: nameof(AutoAFK), format: "%.0f s", step: 1f)]
     [PropertySlider(0f, 300f)]
     public float AFKModeTimer = 10f;
 
-    public string? PresetName;
+    [SectionStart("Automatic targeting", icon: FontAwesomeIcon.Bullseye)]
+    [PropertyDisplay("Automatic targeting", tooltip: "Targets enemies by priority, and pulls the kinds you turn on below.", depends: nameof(AllowActions))]
+    public bool AutoTarget = false;
+
+    [PropertyDisplay("Switch targets", depends: nameof(AutoTarget))]
+    public AutoTarget.RetargetStrategy Retarget = Autorotation.MiscAI.AutoTarget.RetargetStrategy.NoTarget;
+
+    [PropertyDisplay("Most enemies to pull at once", tooltip: "0 means no limit.", depends: nameof(AutoTarget))]
+    [PropertySlider(0f, 30f)]
+    public int MaxPulledTargets = 0;
+
+    [PropertyDisplay("Everything", tooltip: "Pulls every enemy, whatever the options below say.", depends: nameof(AutoTarget))]
+    public bool TargetEverything = false;
+
+    [PropertyDisplay("Bosses in quest battles", depends: nameof(AutoTarget))]
+    public bool TargetQuestBattles = false;
+
+    [PropertyDisplay("Deep dungeon bosses", tooltip: "Only while you're alone.", depends: nameof(AutoTarget))]
+    public bool TargetDeepDungeons = false;
+
+    [PropertyDisplay("Everything in unsynced duties", depends: nameof(AutoTarget))]
+    public bool TargetUnsynced = false;
+
+    [PropertyDisplay("Hunt marks once they've been pulled", depends: nameof(AutoTarget))]
+    public bool TargetHunts = false;
+
+    [PropertyDisplay("Enemies in the current FATE", depends: nameof(AutoTarget))]
+    public bool TargetFates = false;
+
+    [PropertyDisplay("Ignore passive enemies in hand-in FATEs", depends: nameof(TargetFates))]
+    public bool IgnorePassiveFateMobs = false;
+
+    [PropertyDisplay("Enemies in treasure dungeons", depends: nameof(AutoTarget))]
+    public bool TargetTreasureHunts = false;
+
+    [PropertyDisplay("Enemies in your current Zodiac book", depends: nameof(AutoTarget))]
+    public bool TargetZodiac = false;
+
+    [PropertyDisplay("Field operation targets", tooltip: "Bozja, Eureka, Occult Crescent and other foray encounters with a module.", depends: nameof(AutoTarget))]
+    public bool TargetForays = false;
+
+    [PropertyDisplay("Open treasure coffers", tooltip: "Works without automatic targeting too.", depends: nameof(AllowActions))]
+    public bool OpenTreasure = false;
+
+    [SectionStart("FATEs", icon: FontAwesomeIcon.Flag)]
+    [PropertyDisplay("FATE helper", tooltip: "Helps with the FATE you're synced to, and gets you out of spots without line of sight.")]
+    public bool FateHelper = false;
+
+    [PropertyDisplay("Hand in items", tooltip: "Hands in once you're carrying 10.", depends: nameof(FateHelper))]
+    public bool FateHandIn = true;
+
+    [PropertyDisplay("Collect items", tooltip: "Picks up FATE items out of combat instead of starting fights.", depends: nameof(FateHandIn))]
+    public bool FateCollect = true;
+
+    [PropertyDisplay("Level sync", depends: nameof(FateHelper))]
+    public AIHints.FateSync FateSync = AIHints.FateSync.None;
+
+    [PropertyDisplay("Resummon your chocobo", tooltip: "Uses Gysahl Greens when less than a minute is left.", depends: nameof(FateHelper))]
+    public bool FateChocobo = true;
+
+    [SectionStart("Hotkey overrides", icon: FontAwesomeIcon.Keyboard)]
+    [PropertyDisplay("Hotkey overrides", tooltip: "Changes automovement settings while you hold Shift, Ctrl or Alt.", renderer: typeof(AIHotkeyOverridesRenderer))]
+    public AIHotkeyOverride[] HotkeyOverrides = [];
 
     public TargetDistanceRange TargetDistanceFor(Role role) => (role switch
     {
@@ -164,12 +288,21 @@ sealed class AIConfig : ConfigNode
         }
 
         base.Deserialize(j, ser);
+
+        if (AIPresetMigration.Convert(j.TryGetProperty(AIPresetMigration.PresetField, out var preset) && preset.ValueKind == JsonValueKind.String ? preset.GetString() : null) is JsonObject converted)
+        {
+            using var values = JsonDocument.Parse(converted.ToJsonString());
+            base.Deserialize(values.RootElement, ser);
+        }
     }
 
     public override bool IsFieldEnabled(string fieldName) => fieldName switch
     {
         nameof(FollowDuringCombat) or nameof(FollowOutOfCombat) or nameof(MaxDistanceToSlot) or nameof(FollowTarget) => MovementMode == AIMovementMode.Full,
-        nameof(DesiredPositional) or nameof(FollowRSRDesiredPositional) => !FollowWrathDesiredPositional && (MovementMode == AIMovementMode.PositionalOnly || FollowTarget),
+        nameof(DesiredPositional) or nameof(FollowRSRDesiredPositional) => !FollowWrathDesiredPositional && (MovementMode == AIMovementMode.PositionalOnly || FollowTarget || AlwaysGoToPositional),
+        nameof(AlwaysGoToPositional) or nameof(StayNearTarget) or nameof(StayNearRole) or nameof(StayInLeylines) or nameof(LooseFollow) or nameof(MoveToFixedSpot) or nameof(UptimeRange) => MovementMode == AIMovementMode.Full,
+        nameof(StayNearRoleRange) => MovementMode == AIMovementMode.Full && StayNearRole != Role.None,
+        nameof(UptimeRangeTarget) => MovementMode == AIMovementMode.Full && UptimeRange is not NormalMovement.RangeStrategy.Any and not NormalMovement.RangeStrategy.Drag,
         _ => true
     };
 }

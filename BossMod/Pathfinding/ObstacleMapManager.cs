@@ -5,33 +5,34 @@ using System.Threading;
 
 namespace BossMod.Pathfinding;
 
+[ConfigKey("developer")]
 [ConfigDisplay(Name = "Developer settings", Order = 9)]
 public sealed class DeveloperConfig : ConfigNode
 {
-    [PropertyDisplay("장애물 지도: 소스에서 불러오기")]
+    [PropertyDisplay("Obstacle maps: load from source")]
     public bool MapLoadFromSource;
 
-    [PropertyDisplay("장애물 지도: 소스 경로", tooltip: "Should be <repo root>/BossModReborn/Pathfinding/ObstacleMaps/maplist.json", depends: nameof(MapLoadFromSource))]
+    [PropertyDisplay("Obstacle maps: source path", tooltip: "Should be <repo root>/BossMod/Pathfinding/ObstacleMaps/maplist.json", depends: nameof(MapLoadFromSource))]
     public string MapSourcePath = "";
 
-    [SectionStart("리플레이 패킷", icon: Dalamud.Interface.FontAwesomeIcon.NetworkWired)]
-    [PropertyDisplay("서버 패킷을 리플레이에 기록 및 저장")]
+    [SectionStart("Replay packets", icon: Dalamud.Interface.FontAwesomeIcon.NetworkWired)]
+    [PropertyDisplay("Record and store server packets in the replay")]
     public bool RecordServerPackets = false;
 
-    [PropertyDisplay("녹화 중 불필요한 서버 패킷 필터링 (이동, HP/MP, 소지품)", depends: nameof(RecordServerPackets))]
+    [PropertyDisplay("Filter noisy server packets (movement, HP/MP, inventory) when recording", depends: nameof(RecordServerPackets))]
     public bool FilterNoisyServerPackets = false;
 
-    [PropertyDisplay("서버 패킷을 dalamud.log에 기록")]
+    [PropertyDisplay("Dump server packets into dalamud.log")]
     public bool DumpServerPackets = false;
 
-    [PropertyDisplay("dalamud.log 기록 시 다른 플레이어 패킷 무시", depends: nameof(DumpServerPackets))]
+    [PropertyDisplay("Ignore packets for other players when dumping to dalamud.log", depends: nameof(DumpServerPackets))]
     public bool DumpServerPacketsPlayerOnly = false;
 
-    [PropertyDisplay("클라이언트 패킷을 dalamud.log에 기록")]
+    [PropertyDisplay("Dump client packets into dalamud.log")]
     public bool DumpClientPackets = false;
 
-    [SectionStart("리플레이 보관함", icon: Dalamud.Interface.FontAwesomeIcon.Database)]
-    [PropertyDisplay("다운로드한 리플레이를 library 하위 폴더에 저장", tooltip: "다운로드한 리플레이를 직접 녹화한 기록과 별도로 보관하며 저장 개수 제한 및 업로드 목록에 포함하지 않습니다.")]
+    [SectionStart("Replay library", icon: Dalamud.Interface.FontAwesomeIcon.Database)]
+    [PropertyDisplay("Save downloaded replays in a 'library' subfolder", tooltip: "Keeps downloaded replays apart from your own recordings, so they don't count toward the replay limit and don't show up in the upload list.")]
     public bool LibrarySubfolder = true;
 
     public string ReplayLibraryKey = "";
@@ -68,8 +69,8 @@ public sealed class ObstacleMapManager : IDisposable
     private readonly Lock _tempMapLock = new();
     private TempMapHolder? _tempMap;
     private Task? _generationTask;
-
-    public bool LoadFromSource => _config.MapLoadFromSource;
+    private int _tempMapGeneration;
+    private string? _loadedKey;
 
     public ObstacleMapManager(WorldState ws)
     {
@@ -170,26 +171,31 @@ public sealed class ObstacleMapManager : IDisposable
         var tinyPassableClusters = 0;
         var tinyThreshold = Math.Max(8, totalCells / 500); // ~0.2% map area
 
-        int toIndex(int x, int y) => y * bitmap.Width + x;
+        void Visit(int x, int y)
+        {
+            if ((uint)x >= (uint)bitmap.Width || (uint)y >= (uint)bitmap.Height || bitmap[x, y])
+            {
+                return;
+            }
+            ref var seen = ref visited[y * bitmap.Width + x];
+            if (!seen)
+            {
+                seen = true;
+                queue.Enqueue(y * bitmap.Width + x);
+            }
+        }
 
         for (var y = 0; y < bitmap.Height; ++y)
         {
             for (var x = 0; x < bitmap.Width; ++x)
             {
-                if (bitmap[x, y])
-                {
-                    continue; // blocked
-                }
-
-                var start = toIndex(x, y);
-                if (visited[start])
+                Visit(x, y);
+                if (queue.Count == 0)
                 {
                     continue;
                 }
 
                 ++passableClusters;
-                visited[start] = true;
-                queue.Enqueue(start);
                 var clusterSize = 0;
 
                 while (queue.Count > 0)
@@ -199,42 +205,10 @@ public sealed class ObstacleMapManager : IDisposable
                     var cx = idx - cy * bitmap.Width;
                     ++clusterSize;
 
-                    if (cx > 0)
-                    {
-                        var n = idx - 1;
-                        if (!visited[n] && !bitmap[cx - 1, cy])
-                        {
-                            visited[n] = true;
-                            queue.Enqueue(n);
-                        }
-                    }
-                    if (cx + 1 < bitmap.Width)
-                    {
-                        var n = idx + 1;
-                        if (!visited[n] && !bitmap[cx + 1, cy])
-                        {
-                            visited[n] = true;
-                            queue.Enqueue(n);
-                        }
-                    }
-                    if (cy > 0)
-                    {
-                        var n = idx - bitmap.Width;
-                        if (!visited[n] && !bitmap[cx, cy - 1])
-                        {
-                            visited[n] = true;
-                            queue.Enqueue(n);
-                        }
-                    }
-                    if (cy + 1 < bitmap.Height)
-                    {
-                        var n = idx + bitmap.Width;
-                        if (!visited[n] && !bitmap[cx, cy + 1])
-                        {
-                            visited[n] = true;
-                            queue.Enqueue(n);
-                        }
-                    }
+                    Visit(cx - 1, cy);
+                    Visit(cx + 1, cy);
+                    Visit(cx, cy - 1);
+                    Visit(cx, cy + 1);
                 }
 
                 largestCluster = Math.Max(largestCluster, clusterSize);
@@ -251,31 +225,12 @@ public sealed class ObstacleMapManager : IDisposable
             for (var x = 0; x < bitmap.Width; ++x)
             {
                 var v = bitmap[x, y];
-                var hasNeighbor = false;
-                var hasSameNeighbor = false;
+                var hasSameNeighbor = x > 0 && bitmap[x - 1, y] == v
+                    || x + 1 < bitmap.Width && bitmap[x + 1, y] == v
+                    || y > 0 && bitmap[x, y - 1] == v
+                    || y + 1 < bitmap.Height && bitmap[x, y + 1] == v;
 
-                if (x > 0)
-                {
-                    hasNeighbor = true;
-                    hasSameNeighbor |= bitmap[x - 1, y] == v;
-                }
-                if (x + 1 < bitmap.Width)
-                {
-                    hasNeighbor = true;
-                    hasSameNeighbor |= bitmap[x + 1, y] == v;
-                }
-                if (y > 0)
-                {
-                    hasNeighbor = true;
-                    hasSameNeighbor |= bitmap[x, y - 1] == v;
-                }
-                if (y + 1 < bitmap.Height)
-                {
-                    hasNeighbor = true;
-                    hasSameNeighbor |= bitmap[x, y + 1] == v;
-                }
-
-                if (hasNeighbor && !hasSameNeighbor)
+                if (totalCells > 1 && !hasSameNeighbor)
                 {
                     ++isolatedCells;
                 }
@@ -299,8 +254,14 @@ public sealed class ObstacleMapManager : IDisposable
 
     private void ReloadDatabase(bool force)
     {
-        RootPath = _config.MapLoadFromSource ? _config.MapSourcePath[..(_config.MapSourcePath.LastIndexOfAny(['\\', '/']) + 1)] : "";
         var key = DatabaseKey();
+        if (!force && key == _loadedKey)
+        {
+            return;
+        }
+
+        RootPath = _config.MapLoadFromSource ? _config.MapSourcePath[..(_config.MapSourcePath.LastIndexOfAny(['\\', '/']) + 1)] : "";
+        _loadedKey = key;
         lock (_sharedLock)
         {
             if (force || key != _sharedDatabaseKey)
@@ -334,7 +295,7 @@ public sealed class ObstacleMapManager : IDisposable
         lock (_sharedLock)
         {
             Database.Save(_config.MapSourcePath);
-            _sharedDatabaseKey = DatabaseKey();
+            _sharedDatabaseKey = _loadedKey = DatabaseKey();
         }
         LoadMaps(World.CurrentZone, World.CurrentCFCID);
     }
@@ -430,6 +391,7 @@ public sealed class ObstacleMapManager : IDisposable
         var key = CurrentKey();
         var filename = writeToFile ? GeneratePersistentMapName() : Path.GetRandomFileName() + ".bmp";
         var rootPath = RootPath;
+        var generation = _tempMapGeneration;
         _generationTask = Task.Run(async () =>
         {
             try
@@ -463,7 +425,14 @@ public sealed class ObstacleMapManager : IDisposable
                 {
                     lock (_tempMapLock)
                     {
-                        Volatile.Write(ref _tempMap, new TempMapHolder(entry, result.Bitmap));
+                        if (generation == _tempMapGeneration)
+                        {
+                            Volatile.Write(ref _tempMap, new TempMapHolder(entry, result.Bitmap));
+                        }
+                        else
+                        {
+                            Service.Log($"Discarding obstacle map for zone {zone}: it was cleared while generating");
+                        }
                     }
                 }
             }
@@ -480,6 +449,7 @@ public sealed class ObstacleMapManager : IDisposable
     {
         lock (_tempMapLock)
         {
+            ++_tempMapGeneration;
             var has = _tempMap != null;
             Volatile.Write(ref _tempMap, null);
             return has;

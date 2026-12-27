@@ -2,15 +2,16 @@
 
 namespace BossMod;
 
-[ConfigDisplay(Name = "파티 역할 배정", Order = 2)]
+[ConfigKey("partyroles")]
+[ConfigDisplay(Name = "Party roles assignment", Order = 2)]
 public class PartyRolesConfig : ConfigNode
 {
     public enum Assignment { MT, OT, H1, H2, M1, M2, R1, R2, Unassigned }
 
-    [PropertyDisplay("지역 변경 시 역할 자동 배정")]
+    [PropertyDisplay("Automatically assign roles when entering a duty")]
     public bool AutoAssignOnDutyEnter = true;
 
-    [PropertyDisplay("선호 자동 배정 역할", tooltip: "자동 배정 버튼 또는 지역 변경으로 역할을 자동 배정할 때만 사용합니다. 현재 직업이 역할에 맞으면 우선 배정합니다.")]
+    [PropertyDisplay("Preferred auto-assigned role", tooltip: "Used only when roles are auto-assigned, either with the auto-assign button or when entering a duty. If your job fits this role, auto-assign prefers to give it to you; otherwise roles are assigned as usual.")]
     public Assignment PreferredAutoAssignedRole = Assignment.Unassigned;
 
     public Dictionary<ulong, Assignment> Assignments = [];
@@ -365,9 +366,8 @@ public class PartyRolesConfig : ConfigNode
         _ => 99
     };
 
-    public override void Deserialize(JsonElement j, JsonSerializerOptions ser)
+    public override void ValuesReplaced()
     {
-        base.Deserialize(j, ser);
         MainTankPriority = NormalizeTankPriority(MainTankPriority, _defaultMainTankPriority);
         OffTankPriority = NormalizeTankPriority(OffTankPriority, _defaultOffTankPriority);
         Assignments.Remove(0);

@@ -50,7 +50,7 @@ internal sealed class PlansPage(PlanDatabase db, WorldState ws, Func<BossModuleR
             if (_encounters == null)
             {
                 _encounters = [];
-                foreach (var info in BossModuleRegistry.RegisteredModules.Values)
+                foreach (var info in BossModuleRegistry.OrderedModules)
                 {
                     if (info.PlanLevel > 0)
                     {
@@ -75,7 +75,7 @@ internal sealed class PlansPage(PlanDatabase db, WorldState ws, Func<BossModuleR
 
     private void DrawList()
     {
-        M3Widgets.SearchField("##cdplans_search", "전투 검색", ref _search, ImGui.GetContentRegionAvail().X);
+        M3Widgets.SearchField("##cdplans_search", Loc.T("Search fights"), ref _search, ImGui.GetContentRegionAvail().X);
         ImGui.Dummy(new(0f, M3.Space1));
 
         BossModuleInfo.Expansion? lastExpansion = null;
@@ -94,7 +94,7 @@ internal sealed class PlansPage(PlanDatabase db, WorldState ws, Func<BossModuleR
             }
 
             var (count, active) = PlanSummary(info.ModuleType);
-            var suffix = count == 0 ? "" : active ? $"  ({count}, active)" : $"  ({count})";
+            var suffix = count == 0 ? "" : active ? Loc.F("  ({0}, active)", count) : $"  ({count})";
             if (ImGui.Selectable($"{name}{suffix}##{info.ModuleType.FullName}", _selected == info.ModuleType))
             {
                 _selected = info.ModuleType;
@@ -127,13 +127,13 @@ internal sealed class PlansPage(PlanDatabase db, WorldState ws, Func<BossModuleR
         var info = _selected != null ? BossModuleRegistry.FindByType(_selected) : null;
         if (info == null)
         {
-            M3Widgets.EmptyState("##cdplans_empty", "전투 선택", "왼쪽에서 전투를 선택하면 쿨다운 계획을 확인, 생성 및 편집할 수 있습니다.", FontAwesomeIcon.CalendarAlt);
+            M3Widgets.EmptyState("##cdplans_empty", Loc.T("Pick a fight"), Loc.T("Choose a fight on the left to see, create and edit its cooldown plans."), FontAwesomeIcon.CalendarAlt);
             return;
         }
 
         var (name, duty) = Names(info);
         M3Text.Draw(name, M3TextStyle.Heading);
-        M3Text.Draw($"{duty} - plans are made at level {info.PlanLevel}", M3TextStyle.Muted);
+        M3Text.Draw(Loc.F("{0} - plans are made at level {1}", duty, info.PlanLevel), M3TextStyle.Muted);
         ImGui.Dummy(new(0f, M3.Space2));
 
         DrawCreateRow(info);
@@ -160,7 +160,7 @@ internal sealed class PlansPage(PlanDatabase db, WorldState ws, Func<BossModuleR
 
         if (!any)
         {
-            M3Widgets.EmptyState("##cdplans_none", "계획 없음", "기본 계획을 생성해 광역 공격 및 탱크 버스터에 생존기를 자동 배치한 후 편집기에서 조정하세요.", FontAwesomeIcon.ClipboardList);
+            M3Widgets.EmptyState("##cdplans_none", Loc.T("No plans yet"), Loc.T("Create a starter plan to get your job's mitigation placed on raid-wides and tank-busters, then adjust it in the editor."), FontAwesomeIcon.ClipboardList);
         }
     }
 
@@ -174,17 +174,17 @@ internal sealed class PlansPage(PlanDatabase db, WorldState ws, Func<BossModuleR
 
         M3Widgets.Combo("##cdplans_job", ref _newJob, _jobLabels, 110f * M3.Scale);
         ImGui.SameLine();
-        if (M3Widgets.Button("##cdplans_starter", "기본 계획", M3ButtonStyle.Filled, FontAwesomeIcon.Magic, tooltip: "광역 공격에 직업별 생존기를 배치한 계획을 생성합니다. 탱커는 탱크 버스터에도 배치합니다."))
+        if (M3Widgets.Button("##cdplans_starter", Loc.T("Starter plan"), M3ButtonStyle.Filled, FontAwesomeIcon.Magic, tooltip: Loc.T("Creates a plan with your job's mitigation already placed on raid-wides (and tank-busters for tanks)")))
         {
             CreatePlan(info, PlanFactory.Jobs[_newJob], true);
         }
         ImGui.SameLine();
-        if (M3Widgets.Button("##cdplans_new", "빈 계획", M3ButtonStyle.Tonal, FontAwesomeIcon.Plus, tooltip: "직업별 유틸리티 기술 목록만 있는 빈 계획을 생성합니다."))
+        if (M3Widgets.Button("##cdplans_new", Loc.T("Empty plan"), M3ButtonStyle.Tonal, FontAwesomeIcon.Plus, tooltip: Loc.T("Creates a plan with your job's utility tracks and no entries")))
         {
             CreatePlan(info, PlanFactory.Jobs[_newJob], false);
         }
         ImGui.SameLine();
-        if (M3Widgets.Button("##cdplans_import", "가져오기", M3ButtonStyle.Outlined, FontAwesomeIcon.Paste, tooltip: "클립보드의 계획 공유 문자열 또는 JSON을 가져옵니다."))
+        if (M3Widgets.Button("##cdplans_import", Loc.T("Import"), M3ButtonStyle.Outlined, FontAwesomeIcon.Paste, tooltip: Loc.T("Imports a plan share string or plan JSON from the clipboard")))
         {
             Import();
         }
@@ -202,7 +202,7 @@ internal sealed class PlansPage(PlanDatabase db, WorldState ws, Func<BossModuleR
         UIPlanDatabaseEditor.StartPlanEditor(db, plan);
         if (starter)
         {
-            M3Snackbar.Show(added > 0 ? $"Placed {added} cooldowns on the fight's raid-wides and tank-busters" : "현재 직업 및 전투에 자동으로 배치할 생존기가 없습니다.");
+            M3Snackbar.Show(added > 0 ? Loc.F("Placed {0} cooldowns on the fight's raid-wides and tank-busters", added) : Loc.T("No mitigation could be placed automatically for this job and fight"));
         }
     }
 
@@ -231,7 +231,7 @@ internal sealed class PlansPage(PlanDatabase db, WorldState ws, Func<BossModuleR
         }
         AddPlan(plan);
         _selected = plan.Encounter;
-        M3Snackbar.Show($"Imported '{plan.Name}' for {plan.Class}", severity: M3Severity.Success);
+        M3Snackbar.Show(Loc.F("Imported '{0}' for {1}", plan.Name, plan.Class), severity: M3Severity.Success);
     }
 
     private bool DrawPlanRow(BossModuleRegistry.Info info, Class job, PlanDatabase.PlanList list, int index)
@@ -239,7 +239,7 @@ internal sealed class PlansPage(PlanDatabase db, WorldState ws, Func<BossModuleR
         var plan = list.Plans[index];
         var active = list.SelectedIndex == index;
         using var id = ImRaii.PushId(plan.Guid);
-        if (M3Widgets.IconButton("##active", active ? FontAwesomeIcon.CheckCircle : FontAwesomeIcon.Circle, active ? "활성 계획입니다. 클릭하면 중지합니다." : "이 전투에서 해당 계획 사용", tint: active ? M3.Scheme.Primary : null))
+        if (M3Widgets.IconButton("##active", active ? FontAwesomeIcon.CheckCircle : FontAwesomeIcon.Circle, active ? Loc.T("Active plan; click to stop using it") : Loc.T("Use this plan for this fight"), tint: active ? M3.Scheme.Primary : null))
         {
             list.SelectedIndex = active ? -1 : index;
             db.ModifyManifest(info.ModuleType, job);
@@ -250,36 +250,36 @@ internal sealed class PlansPage(PlanDatabase db, WorldState ws, Func<BossModuleR
         ImGui.TextUnformatted(plan.Name);
         var (entries, readable) = PlanFactory.CountEntries(plan);
         ImGui.SameLine();
-        M3Text.Draw($"{entries} entries, {readable} readable by Rotation Solver Reborn", M3TextStyle.Faint);
+        M3Text.Draw(Loc.F("{0} entries, {1} readable by Rotation Solver Reborn", entries, readable), M3TextStyle.Faint);
 
         var buttons = 4;
         var size = ImGui.GetFrameHeight();
         ImGui.SameLine(MathF.Max(ImGui.GetCursorPosX(), ImGui.GetContentRegionMax().X - buttons * (size + ImGui.GetStyle().ItemSpacing.X)));
-        if (M3Widgets.IconButton("##edit", FontAwesomeIcon.Edit, "Edit"))
+        if (M3Widgets.IconButton("##edit", FontAwesomeIcon.Edit, Loc.T("Edit")))
         {
             UIPlanDatabaseEditor.StartPlanEditor(db, plan);
         }
         ImGui.SameLine();
-        if (M3Widgets.IconButton("##dup", FontAwesomeIcon.Copy, "Duplicate"))
+        if (M3Widgets.IconButton("##dup", FontAwesomeIcon.Copy, Loc.T("Duplicate")))
         {
             db.ModifyPlan(null, PlanFactory.Duplicate(plan, $"{plan.Name} (copy)"));
             return true;
         }
         ImGui.SameLine();
-        if (M3Widgets.IconButton("##export", FontAwesomeIcon.ShareAlt, "공유 문자열을 클립보드에 복사"))
+        if (M3Widgets.IconButton("##export", FontAwesomeIcon.ShareAlt, Loc.T("Copy a share string to the clipboard")))
         {
             ImGui.SetClipboardText(PlanShare.Encode(plan));
-            M3Snackbar.Show($"Copied a share string for '{plan.Name}'");
+            M3Snackbar.Show(Loc.F("Copied a share string for '{0}'", plan.Name));
         }
         ImGui.SameLine();
-        if (M3Widgets.IconButton("##delete", FontAwesomeIcon.Trash, "삭제 (Shift 키를 누르고 클릭)"))
+        if (M3Widgets.IconButton("##delete", FontAwesomeIcon.Trash, Loc.T("Delete (hold Shift and click)")))
         {
             if (ImGui.GetIO().KeyShift)
             {
                 db.ModifyPlan(plan, null);
                 return true;
             }
-            M3Snackbar.Show("계획을 삭제하려면 Shift 키를 누르고 클릭하세요.");
+            M3Snackbar.Show(Loc.T("Hold Shift and click to delete a plan"));
         }
         return false;
     }

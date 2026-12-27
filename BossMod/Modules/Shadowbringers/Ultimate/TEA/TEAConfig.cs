@@ -33,36 +33,50 @@ public sealed class GroupAssignmentFourUnique : GroupAssignment
     }
 }
 
+[ConfigKey("encounter.tea")]
 [ConfigDisplay(Order = 0x200, Parent = typeof(ShadowbringersConfig))]
 public sealed class TEAConfig() : ConfigNode()
 {
-    [PropertyDisplay("1페이즈: 인형 담당 배정 (중앙 회오리를 상대적 남쪽으로 간주)")]
+    [PropertyDisplay("Use NAUR strats (Elinabin, naurffxiv.com/ultimate/tea)", tooltip: "Overrides the assignment settings below with NAUR: dolls M1 SW / M2 SE / R1 NW / R2 NE, limit cut W->NE for 1/2/5/6, nisi pairs MT-M1 / OT-R2 / H1-R1 / H2-M2, FFA far tethers in Temporal Stasis (BJ side wall, CC side marker), tanks + Shared Sentence left of True Heart in Inception, H1 south / H2 north Alpha Sword baits, plus position hints for the P1 proteans and the P2 opening clock, missile/mine baits and Super Jump. G1 is MT/H1/M1/R1. Needs party roles to be assigned.")]
+    public bool UseNAUR;
+
+    [PropertyDisplay("P1: Doll assignments (middle tornado = relative south)", separator: true)]
     [GroupDetails(["NW", "NE", "SE", "SW", "Ignore"])]
     [GroupPreset("NA standard", [4, 4, 4, 4, 3, 2, 1, 0])]
     //[GroupPreset("Ignore dolls", [4, 4, 4, 4, 4, 4, 4, 4])]
     public GroupAssignmentFourUnique P1DollAssignments = GroupAssignmentFourUnique.Default();
 
-    [PropertyDisplay("1페이즈: 다른 플레이어의 인형 공격 금지", tooltip: "Requires a valid configuration for 'Doll assignments' (the text must not be yellow).\n\nVBM autorot will not use actions on forbidden targets, and will also prevent you from doing so manually if you have 'Use custom queueing' enabled in the Action Tweaks settings.\n\nIf necessary, you can use actions on forbidden targets by pressing the action twice quickly.")]
+    [PropertyDisplay("P1: Mark other players' dolls as forbidden", tooltip: "Requires a valid configuration for 'Doll assignments' (the text must not be yellow).\n\nWill prevent you from attacking with a cast if you have 'Use custom queueing' enabled in the Action Tweaks settings.\n\nIf necessary, you can use actions on forbidden targets by pressing the action twice quickly.")]
     public bool P1DollPullSafety = true;
 
     public enum P2Intermission
     {
-        [PropertyDisplay("힌트 표시 안 함")]
+        [PropertyDisplay("Don't show any hints")]
         None,
 
-        [PropertyDisplay("항상 서쪽에서 북동쪽으로 이동하는 힌트 표시")]
+        [PropertyDisplay("Always show W->NE hints")]
         AlwaysFirst,
 
-        [PropertyDisplay("1/2/5/6번은 서쪽→북동쪽, 3/4/7/8번은 동쪽→남서쪽")]
+        [PropertyDisplay("W->NE for 1/2/5/6, E->SW for 3/4/7/8")]
         FirstForOddPairs,
     }
 
-    [PropertyDisplay("휴식 구간: 안전 위치 힌트")]
+    [PropertyDisplay("Intermission: safespot hints")]
     public P2Intermission P2IntermissionHints = P2Intermission.FirstForOddPairs;
 
-    [PropertyDisplay("2페이즈: 니시 짝 배정")]
+    [PropertyDisplay("P2: nisi pair assignments")]
     [GroupDetails(["Pair 1", "Pair 2", "Pair 3", "Pair 4"])]
     [GroupPreset("Melee together", [0, 1, 2, 3, 0, 1, 2, 3])]
     [GroupPreset("DD CCW", [0, 2, 1, 3, 1, 0, 2, 3])]
     public GroupAssignmentDDSupportPairs P2NisiPairs = GroupAssignmentDDSupportPairs.DefaultMeleeTogether();
+
+    public GroupAssignmentFourUnique DollAssignments => UseNAUR ? TEANaur.Dolls : P1DollAssignments;
+    public P2Intermission IntermissionHints => UseNAUR ? P2Intermission.FirstForOddPairs : P2IntermissionHints;
+    public GroupAssignmentDDSupportPairs NisiPairs => UseNAUR ? TEANaur.NisiPairs : P2NisiPairs;
+
+    public override bool IsFieldEnabled(string fieldName) => !UseNAUR || fieldName switch
+    {
+        nameof(P1DollAssignments) or nameof(P2IntermissionHints) or nameof(P2NisiPairs) => false,
+        _ => true
+    };
 }

@@ -408,10 +408,11 @@ public sealed class CatoblepasPiece(WorldState ws, Actor primary) : BossModule(w
     public override string[] PrePullHints => _prePullHints;
 }
 
+[ConfigKey("encounter.catoblepaspiece")]
 [ConfigDisplay(Order = 0x10, Parent = typeof(GlobalConfig))]
 public sealed class CatoblepasPieceConfig : ConfigNode
 {
-    [PropertyDisplay("도넛형 범위 공격 안으로 달려들어 일찍 발동시키기")]
+    [PropertyDisplay("Try to pop donut AOEs early by running into it")]
     public bool PopDonut = false;
 }
 

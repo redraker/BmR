@@ -13,18 +13,19 @@ public sealed class NMAttribute(uint nameID, uint prepNameID, uint fateID = 0) :
     public string Label => $"{ModuleViewer.BNpcName(nameID)} ({ModuleViewer.BNpcName(prepNameID)})";
 }
 
+[ConfigKey("foray.eureka")]
 [ConfigDisplay(Name = "Eureka", Parent = typeof(StormbloodConfig))]
 public class EurekaConfig : ConfigNode
 {
-    [PropertyDisplay("새로 끌어올 적을 찾을 최대 거리")]
+    [PropertyDisplay("Max range to look for new mobs to pull")]
     [PropertySlider(20, 100, Speed = 0.1f)]
     public float MaxPullDistance = 30f;
 
-    [PropertyDisplay("한 번에 끌어올 최대 적 수 (0은 제한 없음)")]
+    [PropertyDisplay("Max number of mobs to pull at once (0 for no limit)")]
     [PropertySlider(0, 30, Speed = 0.1f)]
     public int MaxPullCount = 10;
 
-    [PropertyDisplay("자동 사냥 창 표시")]
+    [PropertyDisplay("Show auto farm window")]
     public bool ShowAutoFarmWindow = false;
 
     public bool AssistMode;

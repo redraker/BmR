@@ -5,7 +5,7 @@ using System.Globalization;
 
 namespace BossMod;
 
-public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : IDisposable
+public sealed partial class ModuleViewer(PlanDatabase? planDB) : IDisposable
 {
     private readonly struct ModuleInfo
     {
@@ -16,7 +16,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         public readonly string ConfigID;
         public readonly string PlansID;
         public readonly string PopupID;
-        public readonly string HelpText;
+        public string HelpText => BuildModuleHelpText(Info);
 
         public ModuleInfo(BossModuleRegistry.Info info, string name, int sortOrder)
         {
@@ -29,7 +29,6 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
             ConfigID = $"{typeName}_cfg";
             PlansID = $"{typeName}_plans";
             PopupID = $"{typeName}_popup";
-            HelpText = BuildModuleHelpText(info);
         }
     }
 
@@ -68,7 +67,6 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
     }
 
     private readonly PlanDatabase? _planDB = planDB;
-    private readonly WorldState _ws = ws; // TODO: reconsider...
     private readonly BossModuleConfig _moduleConfig = Service.Config.Get<BossModuleConfig>();
 
     private BitMask _filterExpansions;
@@ -80,7 +78,6 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
     private uint _iconHunt;
     private List<ModuleGroup>?[,]? _groups;
     private bool _initialized;
-    private readonly Vector2 _iconSize = new(30f, 30f);
 
     private (string name, uint icon)[] Expansions => _expansions!;
     private (string name, uint icon)[] Categories => _categories!;
@@ -153,7 +150,7 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
         var groupInfoCache = new Dictionary<GroupClassificationKey, ModuleGroupInfo>();
         var groupCache = new Dictionary<(int Expansion, int Category, uint ID), ModuleGroup>();
 
-        foreach (var info in BossModuleRegistry.RegisteredModules.Values)
+        foreach (var info in BossModuleRegistry.OrderedModules)
         {
             var expansion = (int)info.Expansion;
             var category = (int)info.Category;
@@ -436,9 +433,9 @@ public sealed partial class ModuleViewer(PlanDatabase? planDB, WorldState ws) : 
 
     private static string BuildModuleHelpText(BossModuleRegistry.Info info)
     {
-        var planning = info.PlanLevel > 0 ? $"L{info.PlanLevel}" : "미지원";
+        var planning = info.PlanLevel > 0 ? $"L{info.PlanLevel}" : Loc.T("not supported");
         return info.Contributors.Length > 0
-            ? $"쿨다운 계획: {planning}\n기여자: {info.Contributors}\n"
-            : $"쿨다운 계획: {planning}\n";
+            ? Loc.F("Cooldown planning: {0}\nContributors: {1}", planning, info.Contributors)
+            : Loc.F("Cooldown planning: {0}", planning);
     }
 }

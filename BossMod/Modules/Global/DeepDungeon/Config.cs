@@ -5,57 +5,58 @@ using Lumina.Excel.Sheets;
 
 namespace BossMod.Global.DeepDungeon;
 
+[ConfigKey("deepdungeon")]
 [ConfigDisplay(Name = "Auto-DeepDungeon (Experimental)", Parent = typeof(ModuleConfig))]
 public sealed class AutoDDConfig : ConfigNode
 {
     public enum ClearBehavior
     {
-        [PropertyDisplay("자동 대상 지정 안 함")]
+        [PropertyDisplay("Do not auto target")]
         None,
-        [PropertyDisplay("통로가 열리면 중지")]
+        [PropertyDisplay("Stop when passage opens")]
         Passage,
-        [PropertyDisplay("레벨 상한 전에는 모든 적을 대상으로 지정하고, 상한 달성 후에는 통로가 열리면 중지")]
+        [PropertyDisplay("Target everything if not at level cap, otherwise stop when passage opens")]
         Leveling,
-        [PropertyDisplay("모든 적을 대상으로 지정")]
+        [PropertyDisplay("Target everything")]
         All,
     }
 
-    [PropertyDisplay("모듈 활성화", tooltip: "경고: 이 기능은 실험 단계이며 버그나 예상하지 못한 동작이 발생할 수 있습니다.\n현재 상태에서 기능을 사용하려면 '임무 완전 자동화' 탭에서 '개발 중' 완성도 모듈을 활성화해야 합니다.")]
+    [PropertyDisplay("Enable module", tooltip: "WARNING: This feature is very experimental and most likely will contain bugs or unintended behavior.\nTo enable this feature in its current state, you must activate 'Work-in-Progress' maturity modules in the `Full Duty Automation` tab.")]
     public bool Enable = true;
 
-    [PropertyDisplay("미니맵 활성화")]
+    [PropertyDisplay("Enable minimap")]
     public bool EnableMinimap = true;
 
-    [PropertyDisplay("미니맵 크기")]
+    [PropertyDisplay("Minimap scale")]
     [PropertySlider(min: 0.2f, max: 3, Speed = 0.05f)]
     public float MinimapScale = 1.0f;
 
-    [PropertyDisplay("함정 회피 시도", tooltip: "PalacePal 데이터를 기반으로 알려진 함정 위치를 피합니다. 데이터가 BMR에 포함되어 있어 PalacePal 설치는 필요하지 않습니다. (시야의 향로로 드러난 함정은 이 설정과 관계없이 항상 피합니다.)")]
+    [PropertyDisplay("Try to avoid traps", tooltip: "Avoid known trap locations sourced from PalacePal data. Does not need PalacePal installed since data is included in BMR. (Traps revealed by a Pomander of Sight will always be avoided regardless of this setting.)")]
     public bool TrapHints = true;
-    [PropertyDisplay("전송의 비석으로 자동 이동")]
+    [PropertyDisplay("Automatically navigate to Cairn of Passage")]
     public bool AutoPassage = true;
 
-    [PropertyDisplay("적 자동 대상 지정 방식")]
+    [PropertyDisplay("Automatic mob targeting behavior")]
     public ClearBehavior AutoClear = ClearBehavior.Leveling;
 
-    [PropertyDisplay("이동을 멈추기 전까지 끌어올 최대 적 수 (0 = 전투 중 이동 안 함)")]
+    [PropertyDisplay("Max number of mobs to pull before pausing navigation (0 = do not navigate while in combat)")]
     [PropertySlider(0, 15)]
     public int MaxPull = 0;
-    [PropertyDisplay("지형을 이용해 공격의 시야 차단 시도")]
+    [PropertyDisplay("Try to use terrain to LOS attacks")]
     public bool AutoLOS = false;
 
-    [PropertyDisplay("보물상자로 자동 이동")]
+    [PropertyDisplay("Automatically navigate to coffers")]
     public bool AutoMoveTreasure = true;
-    [PropertyDisplay("전송의 비석보다 보물상자 열기를 우선")]
+    [PropertyDisplay("Prioritize opening coffers over Cairn of Passage")]
     public bool OpenChestsFirst = false;
-    [PropertyDisplay("금 보물상자 열기")]
+    [PropertyDisplay("Open gold coffers")]
     public bool GoldCoffer = true;
-    [PropertyDisplay("은 보물상자 열기")]
+    [PropertyDisplay("Open silver coffers")]
     public bool SilverCoffer = true;
-    [PropertyDisplay("동 보물상자 열기")]
+    [PropertyDisplay("Open bronze coffers")]
     public bool BronzeCoffer = true;
 
-    [PropertyDisplay("다음 층으로 이동하기 전에 모든 방 탐색")]
+    [PropertyDisplay("Reveal all rooms before proceeding to next floor")]
     public bool FullClear = false;
 
     public BitMask AutoPoms;

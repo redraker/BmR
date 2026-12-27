@@ -1,23 +1,39 @@
 ﻿namespace BossMod.Shadowbringers.Ultimate.TEA;
 
-sealed class P3TemporalStasis(BossModule module) : Components.GenericBaitAway(module, (uint)AID.FlarethrowerP3)
+sealed class P3TemporalStasis(BossModule module) : Components.GenericBaitAway(module, (uint)AID.FlarethrowerP3, damageType: AIHints.PredictedDamageType.Raidwide)
 {
     public enum Mechanic { None, AvoidDamage, StayClose, StayFar }
 
     public bool Frozen;
+    private readonly TEAConfig _config = Service.Config.Get<TEAConfig>();
     private readonly Mechanic[] _playerMechanics = new Mechanic[PartyState.MaxPartySize];
 
-    private readonly AOEShapeCone _shapeBJ = new(100f, 45f.Degrees()); // TODO: verify angle
-    private readonly AOEShapeCone _shapeCC = new(30f, 45f.Degrees()); // TODO: verify angle
+    private readonly AOEShapeCone _shapeBJ = new(100f, 45f.Degrees());
+    private readonly AOEShapeCone _shapeCC = new(30f, 45f.Degrees());
 
     private readonly List<Actor> _sorted = [];
+    private DateTime _firstHit;
 
-    private void AddClosest(Actor source, int count, AOEShape shape)
+    private void AddClosest(Actor source, int count, AOEShape shape, double firstDelay, double repeatDelay)
     {
         Raid.WithoutSlot(false, true, true).SortedByRange(source.Position, _sorted);
         for (var i = 0; i < _sorted.Count && i < count; ++i)
         {
-            CurrentBaits.Add(new(source, _sorted[i], shape));
+            var hit = i;
+            while (hit < count - 1 && _firstHit != default && _firstHit.AddSeconds(firstDelay + hit * repeatDelay) < WorldState.CurrentTime)
+            {
+                ++hit;
+            }
+
+            CurrentBaits.Add(new(source, _sorted[i], shape, _firstHit != default ? _firstHit.AddSeconds(firstDelay + hit * repeatDelay) : default));
+        }
+    }
+
+    public override void OnCastStarted(Actor caster, ActorCastInfo spell)
+    {
+        if (spell.Action.ID == (uint)AID.TemporalStasis)
+        {
+            _firstHit = Module.CastFinishAt(spell, 5d);
         }
     }
 
@@ -26,12 +42,12 @@ sealed class P3TemporalStasis(BossModule module) : Components.GenericBaitAway(mo
         CurrentBaits.Clear();
         if (BJ() is var bj && bj != null)
         {
-            AddClosest(bj, 2, _shapeBJ);
+            AddClosest(bj, 2, _shapeBJ, 0.3d, 2.3d);
         }
 
         if (CC() is var cc && cc != null)
         {
-            AddClosest(cc, 3, _shapeCC);
+            AddClosest(cc, 3, _shapeCC, 0d, 1.1d);
         }
     }
 
@@ -137,9 +153,22 @@ sealed class P3TemporalStasis(BossModule module) : Components.GenericBaitAway(mo
         {
             Mechanic.AvoidDamage => new WDir(bjLeft ? -20f : +20f, default),
             Mechanic.StayClose => new WDir(6f, actor.Class.IsSupport() ? -2f : +2f),
-            Mechanic.StayFar => new WDir(actor.Class.IsSupport() ? (bjLeft ? 15f : 20f) : (bjLeft ? -20f : -15f), default),
+            Mechanic.StayFar => _config.UseNAUR ? NaurStayFarOffset(slot, actor, bjLeft) : new WDir(actor.Class.IsSupport() ? (bjLeft ? 15f : 20f) : (bjLeft ? -20f : -15f), default),
             _ => new WDir(-6f, actor.Class.IsSupport() ? -2f : +2f)
         };
+    }
+
+    private WDir NaurStayFarOffset(int slot, Actor actor, bool bjLeft)
+    {
+        var bjSign = bjLeft ? -1f : 1f;
+        var partner = FindPartner(slot);
+        var takesBJSide = true;
+        if (partner != null)
+        {
+            var delta = (actor.Position.X - partner.Position.X) * bjSign;
+            takesBJSide = delta > 0f || delta == 0f && slot < Raid.FindSlot(partner.InstanceID);
+        }
+        return new(takesBJSide ? 20f * bjSign : -13.75f * bjSign, default);
     }
 
     private void AssignMechanic(Actor actor, Mechanic mechanic)

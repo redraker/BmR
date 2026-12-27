@@ -6,41 +6,48 @@ sealed class AICommands : IDisposable
 {
     public static readonly (string, string)[] Help =
     [
-        ("on", "자동 이동을 켭니다."),
-        ("off", "자동 이동을 끕니다."),
-        ("toggle", "자동 이동을 켜거나 끕니다."),
-        ("ui", "자동 이동 창을 표시하거나 숨깁니다."),
-        ("follow slotX", "지정한 파티 슬롯의 파티원을 따라갑니다. 예: follow slot1."),
-        ("follow name", "지정한 이름의 파티원을 따라갑니다."),
-        ("movement", "전체 이동과 측후면 전용 이동을 전환합니다."),
-        ("movement full/positional", "전체 또는 측후면 전용 이동을 설정합니다."),
-        ("forbidmovement", "이동을 일시 중지하거나 재개합니다."),
-        ("forbidmovement on/off", "이동을 일시 중지(on) 또는 재개(off)합니다."),
-        ("idlewhilemounted", "탈것 탑승 중 대기 기능을 전환합니다."),
-        ("idlewhilemounted on/off", "탈것 탑승 중 대기 기능을 켜거나 끕니다."),
-        ("followcombat", "전투 중 따라가기 기능을 전환합니다. 끄면 보스 전투 중에도 따라가지 않습니다."),
-        ("followcombat on/off", "전투 중 따라가기 기능을 켜거나 끕니다. 끄면 보스 전투 중에도 따라가지 않습니다."),
-        ("followmodule", "보스 전투 중 따라가기 기능을 전환합니다. 켜면 전투 중 따라가기도 활성화합니다."),
-        ("followmodule on/off", "보스 전투 중 따라가기 기능을 켜거나 끕니다. 켜면 전투 중 따라가기도 활성화합니다."),
-        ("followoutofcombat", "비전투 중 따라가기를 전환합니다."),
-        ("followoutofcombat on/off", "비전투 중 따라가기를 켜거나 끕니다."),
-        ("followtarget", "공격 대상 따라가기를 전환합니다."),
-        ("followtarget on/off", "공격 대상 따라가기를 켜거나 끕니다."),
-        ("targetmaster", "따라가는 파티원을 주시 대상으로 지정하는 기능을 전환합니다."),
-        ("positional X", "공격 방향을 설정합니다. any(무관), flank(측면), rear(후면), front(정면)."),
-        ("wrathpositional on/off", "WrathCombo 측후면 자동 연동을 켜거나 끕니다."),
-        ("maxdistancetarget X", "현재 역할의 최대 대상 거리를 얄름 단위로 설정합니다."),
-        ("maxdistanceslot X", "따라가기 거리를 얄름 단위로 설정합니다. (기본값 1)"),
-        ("mindistance X", "현재 역할의 최소 대상 거리를 얄름 단위로 설정합니다. (기본값 0)"),
-        ("prefdistance X", "위험 범위와 추가 거리를 얄름 단위로 설정합니다. (기본값 0)"),
-        ("movedelay X", "반응 지연을 초 단위로 설정합니다. (기본값 0)"),
-        ("useactions", "자동 이동의 대상 선택 및 기술 사용을 전환합니다."),
-        ("useactions on/off", "자동 이동의 대상 선택 및 기술 사용을 켜거나 끕니다."),
-        ("manualtarget", "자동 이동의 수동 대상 지정을 전환합니다."),
-        ("manualtarget on/off", "자동 이동의 수동 대상 지정을 켜거나 끕니다."),
-        ("obstaclemaps", "장애물 지도 불러오기를 전환합니다."),
-        ("obstaclemaps on/off", "장애물 지도 불러오기를 켜거나 끕니다."),
-        ("setpresetname X", "프리셋을 설정하고 자동 이동을 켭니다. 예: setpresetname movement only. null로 해제합니다."),
+        ("on", Loc.N("Turns automovement on.")),
+        ("off", Loc.N("Turns automovement off.")),
+        ("toggle", Loc.N("Turns automovement on or off.")),
+        ("ui", Loc.N("Shows or hides the automovement window.")),
+        ("follow slotX", Loc.N("Follows the party member in that slot, e.g. follow slot1.")),
+        ("follow name", Loc.N("Follows the party member with that name.")),
+        ("movement", Loc.N("Switches movement between full and positional only.")),
+        ("movement full/positional", Loc.N("Sets movement to full or positional only.")),
+        ("forbidmovement", Loc.N("Pauses or resumes movement.")),
+        ("forbidmovement on/off", Loc.N("Pauses (on) or resumes (off) movement.")),
+        ("idlewhilemounted", Loc.N("Toggles staying idle while mounted.")),
+        ("idlewhilemounted on/off", Loc.N("Sets staying idle while mounted on or off.")),
+        ("followcombat", Loc.N("Toggles following in combat. Turning it off also stops following during boss fights.")),
+        ("followcombat on/off", Loc.N("Sets following in combat on or off. Off also stops following during boss fights.")),
+        ("followmodule", Loc.N("Toggles following during boss fights. Turning it on also turns on following in combat.")),
+        ("followmodule on/off", Loc.N("Sets following during boss fights on or off. On also turns on following in combat.")),
+        ("followoutofcombat", Loc.N("Toggles following out of combat.")),
+        ("followoutofcombat on/off", Loc.N("Sets following out of combat on or off.")),
+        ("followtarget", Loc.N("Toggles following your target.")),
+        ("followtarget on/off", Loc.N("Sets following your target on or off.")),
+        ("targetmaster", Loc.N("Toggles focus targeting the followed party member.")),
+        ("positional X", Loc.N("Sets the positional: any, flank, rear or front.")),
+        ("maxdistancetarget X", Loc.N("Sets the maximum target distance for your current role in yalms. (default = 2.6)")),
+        ("maxdistanceslot X", Loc.N("Sets the follow distance in yalms. (default = 1)")),
+        ("mindistance X", Loc.N("Sets the minimum target distance for your current role in yalms. (default = 0)")),
+        ("prefdistance X", Loc.N("Sets the extra distance from danger zones in yalms. (default = 0)")),
+        ("movedelay X", Loc.N("Sets the reaction delay in seconds. (default = 0)")),
+        ("useactions", Loc.N("Toggles whether automovement picks targets and uses actions.")),
+        ("wrathpositional on/off", Loc.N("Toggle WrathCombo positionals.")),
+        ("useactions on/off", Loc.N("Lets automovement pick targets and use actions (on), or stops it (off).")),
+        ("manualtarget", Loc.N("Toggles manual targeting for automovement.")),
+        ("manualtarget on/off", Loc.N("Sets manual targeting for automovement on or off.")),
+        ("obstaclemaps", Loc.N("Toggles loading obstacle maps.")),
+        ("obstaclemaps on/off", Loc.N("Sets loading obstacle maps on or off.")),
+        ("neartarget on/off", Loc.N("Sets staying near your target on or off.")),
+        ("neartargetrange X", Loc.N("Sets the range to stay within of your target in yalms. (default = 1)")),
+        ("alwayspositional on/off", Loc.N("Sets always going to the positional on or off.")),
+        ("leylines on/off", Loc.N("Sets staying in Ley Lines on or off.")),
+        ("loosefollow on/off", Loc.N("Sets following loosely on or off.")),
+        ("picktargets on/off", Loc.N("Sets picking targets on or off.")),
+        ("autotarget on/off", Loc.N("Sets automatic targeting on or off.")),
+        ("fatehelper on/off", Loc.N("Sets the FATE helper on or off.")),
     ];
 
     private readonly record struct Toggle(string Name, string Label, Func<AIConfig, bool> Get, Action<AIConfig, bool> Set);
@@ -48,10 +55,10 @@ sealed class AICommands : IDisposable
 
     private static readonly Toggle[] _toggles =
     [
-        new("FORBIDMOVEMENT", "이동 금지", c => c.ForbidMovement, (c, v) => c.ForbidMovement = v),
-        new("IDLEWHILEMOUNTED", "탈것 탑승 중 대기", c => c.ForbidAIMovementMounted, (c, v) => c.ForbidAIMovementMounted = v),
-        new("FOLLOWOUTOFCOMBAT", "비전투 중 따라가기", c => c.FollowOutOfCombat, (c, v) => c.FollowOutOfCombat = v),
-        new("FOLLOWCOMBAT", "전투 중 따라가기", c => c.FollowDuringCombat, (c, v) =>
+        new("FORBIDMOVEMENT", "Forbid movement", c => c.ForbidMovement, (c, v) => c.ForbidMovement = v),
+        new("IDLEWHILEMOUNTED", "Idle while mounted", c => c.ForbidAIMovementMounted, (c, v) => c.ForbidAIMovementMounted = v),
+        new("FOLLOWOUTOFCOMBAT", "Follow out of combat", c => c.FollowOutOfCombat, (c, v) => c.FollowOutOfCombat = v),
+        new("FOLLOWCOMBAT", "Follow during combat", c => c.FollowDuringCombat, (c, v) =>
         {
             c.FollowDuringCombat = v;
             if (!v)
@@ -59,7 +66,7 @@ sealed class AICommands : IDisposable
                 c.FollowDuringActiveBossModule = false;
             }
         }),
-        new("FOLLOWMODULE", "보스 전투 중 따라가기", c => c.FollowDuringActiveBossModule, (c, v) =>
+        new("FOLLOWMODULE", "Follow during active boss module", c => c.FollowDuringActiveBossModule, (c, v) =>
         {
             c.FollowDuringActiveBossModule = v;
             if (v)
@@ -67,24 +74,30 @@ sealed class AICommands : IDisposable
                 c.FollowDuringCombat = true;
             }
         }),
-        new("FOLLOWTARGET", "공격 대상 따라가기", c => c.FollowTarget, (c, v) => c.FollowTarget = v),
-        new("WRATHPOSITIONAL", "WrathCombo 측후면 자동 연동", c => c.FollowWrathDesiredPositional, (c, v) => c.FollowWrathDesiredPositional = v),
-        new("USEACTIONS", "기술 사용", c => c.AllowActions, (c, v) => c.AllowActions = v),
-        new("FORBIDACTIONS", "기술 사용 금지", c => !c.AllowActions, (c, v) => c.AllowActions = !v),
-        new("MANUALTARGET", "수동 대상 지정", c => c.ManualTarget2, (c, v) => c.ManualTarget2 = v),
-        new("OBSTACLEMAPS", "장애물 지도", c => c.UseObstacleMaps, (c, v) => c.UseObstacleMaps = v),
-#if DEBUG
-        new("NAVREBORN", "NavReborn 장애물 회피", c => c.UseNavReborn, (c, v) => c.UseNavReborn = v),
-#endif
+        new("FOLLOWTARGET", "Following targets", c => c.FollowTarget, (c, v) => c.FollowTarget = v),
+        new("WRATHPOSITIONAL", "Follow WrathCombo positionals", c => c.FollowWrathDesiredPositional, (c, v) => c.FollowWrathDesiredPositional = v),
+        new("USEACTIONS", "Use actions", c => c.AllowActions, (c, v) => c.AllowActions = v),
+        new("FORBIDACTIONS", "Forbid actions", c => !c.AllowActions, (c, v) => c.AllowActions = !v),
+        new("MANUALTARGET", "Manual targeting", c => c.ManualTarget2, (c, v) => c.ManualTarget2 = v),
+        new("OBSTACLEMAPS", "Obstacle maps", c => c.UseObstacleMaps, (c, v) => c.UseObstacleMaps = v),
+        new("NAVREBORN", "NavReborn obstacle avoidance", c => c.UseNavReborn, (c, v) => c.UseNavReborn = v),
+        new("NEARTARGET", "Stay near target", c => c.StayNearTarget, (c, v) => c.StayNearTarget = v),
+        new("ALWAYSPOSITIONAL", "Always go to the positional", c => c.AlwaysGoToPositional, (c, v) => c.AlwaysGoToPositional = v),
+        new("LEYLINES", "Stay in Ley Lines", c => c.StayInLeylines, (c, v) => c.StayInLeylines = v),
+        new("LOOSEFOLLOW", "Follow loosely", c => c.LooseFollow, (c, v) => c.LooseFollow = v),
+        new("PICKTARGETS", "Pick targets", c => c.PickTargets, (c, v) => c.PickTargets = v),
+        new("AUTOTARGET", "Automatic targeting", c => c.AutoTarget, (c, v) => c.AutoTarget = v),
+        new("FATEHELPER", "FATE helper", c => c.FateHelper, (c, v) => c.FateHelper = v),
     ];
 
     private static readonly Number[] _numbers =
     [
-        new("MAXDISTANCETARGET", "대상 최대 거리", "y", "distance", (c, role, v) => SetTargetDistance(c, role, v, false)),
-        new("MAXDISTANCESLOT", "파티원 최대 거리", "y", "distance", (c, _, v) => c.MaxDistanceToSlot = v),
-        new("MINDISTANCE", "대상 최소 거리", "y", "distance", (c, role, v) => SetTargetDistance(c, role, v, true)),
-        new("PREFDISTANCE", "위험 범위와 추가 거리", "y", "distance", (c, _, v) => c.PreferredDistance = v),
-        new("MOVEDELAY", "반응 지연", "s", "delay", (c, _, v) => (float)(c.MoveDelay = v)),
+        new("MAXDISTANCETARGET", "Max distance to target", "y", "distance", (c, role, v) => SetTargetDistance(c, role, v, false)),
+        new("MAXDISTANCESLOT", "Max distance to slot", "y", "distance", (c, _, v) => c.MaxDistanceToSlot = v),
+        new("MINDISTANCE", "Minimum distance to target", "y", "distance", (c, role, v) => SetTargetDistance(c, role, v, true)),
+        new("PREFDISTANCE", "Extra distance from danger zones", "y", "distance", (c, _, v) => c.PreferredDistance = v),
+        new("MOVEDELAY", "Reaction delay", "s", "delay", (c, _, v) => (float)(c.MoveDelay = v)),
+        new("NEARTARGETRANGE", "Range to target", "y", "distance", (c, _, v) => c.StayNearTargetRange = Math.Clamp(v, 1f, 30f)),
     ];
 
     private static readonly AIConfig _config = Service.Config.Get<AIConfig>();
@@ -93,7 +106,7 @@ sealed class AICommands : IDisposable
     public AICommands(AIManager ai)
     {
         _ai = ai;
-        Service.CommandManager.AddHandler("/bmrai", new Dalamud.Game.Command.CommandInfo(OnCommand) { HelpMessage = "자동 이동 모드 전환" });
+        Service.CommandManager.AddHandler("/bmrai", new Dalamud.Game.Command.CommandInfo(OnCommand) { HelpMessage = "Toggle AI mode" });
     }
 
     public void Dispose() => Service.CommandManager.RemoveHandler("/bmrai");
@@ -163,9 +176,6 @@ sealed class AICommands : IDisposable
             case "POSITIONAL":
                 Fire(HandlePositional(args));
                 break;
-            case "SETPRESETNAME":
-                Fire(HandleSetPreset(args));
-                break;
             default:
                 Echo($"[BMRAI] Unknown command: {args[0]}");
                 break;
@@ -206,7 +216,7 @@ sealed class AICommands : IDisposable
 
         var snapshot = (_config.FollowDuringCombat, _config.FollowDuringActiveBossModule);
         toggle.Set(_config, value);
-        Echo($"[BMRAI] {toggle.Label} is now {(toggle.Get(_config) ? "enabled" : "disabled")}");
+        Echo($"[BMRAI] {Loc.T(toggle.Label)} is now {(toggle.Get(_config) ? "enabled" : "disabled")}");
         return before != toggle.Get(_config) || snapshot != (_config.FollowDuringCombat, _config.FollowDuringActiveBossModule);
     }
 
@@ -320,38 +330,6 @@ sealed class AICommands : IDisposable
         _config.DesiredPositional = positional.Value;
         Echo($"[BMRAI] Desired positional set to {_config.DesiredPositional}");
         return before != _config.DesiredPositional;
-    }
-
-    private bool HandleSetPreset(string[] args)
-    {
-        if (args.Length < 2)
-        {
-            Echo("프리셋 이름을 지정하세요.");
-            return false;
-        }
-
-        var before = _config.PresetName;
-        var userInput = string.Join(" ", args, 1, args.Length - 1).Trim();
-        if (userInput == "null" || string.IsNullOrWhiteSpace(userInput))
-        {
-            _ai.SetPreset(null, true);
-            Echo("프리셋을 해제했습니다.");
-            return before != _config.PresetName;
-        }
-
-        var preset = _ai.FindPreset(userInput);
-        if (preset == null)
-        {
-            if (_config.EchoToChat)
-            {
-                Service.ChatGui.PrintError($"Failed to find preset '{userInput}'");
-            }
-            return false;
-        }
-
-        Echo($"Changed preset from '{_ai.Preset?.Name ?? "<n/a>"}' to '{preset.Name}'");
-        _ai.SetPreset(preset, true);
-        return before != _config.PresetName;
     }
 
     private int FindPartyMemberByName(string name)

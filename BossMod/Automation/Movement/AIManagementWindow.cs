@@ -1,4 +1,4 @@
-﻿using Dalamud.Interface;
+using Dalamud.Interface;
 using RebornMaterial;
 
 namespace BossMod.AI;
@@ -7,11 +7,11 @@ sealed class AIManagementWindow : UIWindow
 {
     private static readonly AIConfig _config = Service.Config.Get<AIConfig>();
     private const string _windowID = "###AI debug window";
-    private static readonly M3Segment[] _positionalSegments = [new("무관"), new("측면"), new("후면"), new("정면")];
-    private static readonly M3Segment[] _modeSegments =
+    private static M3Segment[] PositionalSegments => [new(Loc.T("Any")), new(Loc.T("Flank")), new(Loc.T("Rear")), new(Loc.T("Front"))];
+    private static M3Segment[] ModeSegments =>
     [
-        new("전체", FontAwesomeIcon.Running, "기믹을 회피하고 대상을 따라가며 지정한 방향을 잡습니다."),
-        new("측후면만", FontAwesomeIcon.Crosshairs, "근접 거리에서 대상의 측면 또는 후면으로 이동합니다. 기믹을 회피하거나 대상을 따라가지는 않습니다."),
+        new(Loc.T("Full"), FontAwesomeIcon.Running, Loc.T("Dodges mechanics, follows and goes to positionals.")),
+        new(Loc.T("Positional only"), FontAwesomeIcon.Crosshairs, Loc.T("Only moves you to your target's flank or rear while you're in melee range. Never dodges mechanics or follows.")),
     ];
 
     private readonly AIManager _manager;
@@ -20,7 +20,7 @@ sealed class AIManagementWindow : UIWindow
 
     public AIManagementWindow(AIManager manager) : base(_windowID, false, new(100f, 100f))
     {
-        WindowName = $"자동 이동: 꺼짐{_windowID}";
+        WindowName = $"Automovement: Off{_windowID}";
         _manager = manager;
         _subscriptions = new
         (
@@ -54,37 +54,39 @@ sealed class AIManagementWindow : UIWindow
 
     public override void OnClose() => SetVisible(false);
 
-    public void UpdateTitle() => WindowName = $"자동 이동: {(_manager.Beh != null ? "켜짐" : "꺼짐")}{_windowID}";
+    public void UpdateTitle() => WindowName = $"Automovement: {(_manager.Beh != null ? "On" : "Off")}{_windowID}";
 
     private void DrawThemed()
     {
         var full = _config.MovementMode == AIMovementMode.Full;
-        var positionalsUsed = !_config.FollowWrathDesiredPositional && (!full || _config.FollowTarget);
+        var positionalsUsed = !_config.FollowWrathDesiredPositional && (!full || _config.FollowTarget || _config.AlwaysGoToPositional);
         var modified = false;
 
         AIControls.EnabledRow(_manager, false);
         modified |= AIControls.FollowRow(AIControls.Label(nameof(AIConfig.FollowSlot)), null, _config, _manager.WorldState);
 
         var mode = (int)_config.MovementMode;
-        if (M3Widgets.RowSegmented($"{AIControls.Label(nameof(AIConfig.MovementMode))}###ai_mode", ref mode, _modeSegments) && mode != (int)_config.MovementMode)
+        if (M3Widgets.RowSegmented($"{AIControls.Label(nameof(AIConfig.MovementMode))}###ai_mode", ref mode, ModeSegments) && mode != (int)_config.MovementMode)
         {
             _config.MovementMode = (AIMovementMode)mode;
             modified = true;
         }
 
-        AIControls.PresetRow(_manager, null);
-
-        M3Widgets.SectionLabel("빠른 전환");
+        M3Widgets.SectionLabel(Loc.T("Quick toggles"));
         var flow = new M3Flow();
-        modified |= ToggleChip(ref flow, "##ai_pause", "이동 일시 정지", FontAwesomeIcon.Pause, ref _config.ForbidMovement, nameof(AIConfig.ForbidMovement));
-        modified |= ToggleChip(ref flow, "##ai_follow_target", "대상 따라가기", FontAwesomeIcon.Crosshairs, ref _config.FollowTarget, nameof(AIConfig.FollowTarget), full);
-        modified |= ToggleChip(ref flow, "##ai_mounted", "탈것 탑승 중 대기", FontAwesomeIcon.Horse, ref _config.ForbidAIMovementMounted, nameof(AIConfig.ForbidAIMovementMounted));
-        modified |= ToggleChip(ref flow, "##ai_actions", "기술 사용", FontAwesomeIcon.Bolt, ref _config.AllowActions, nameof(AIConfig.AllowActions));
-        modified |= ToggleChip(ref flow, "##ai_manual_target", "수동 대상 지정", FontAwesomeIcon.MousePointer, ref _config.ManualTarget2, nameof(AIConfig.ManualTarget2));
+        modified |= ToggleChip(ref flow, "##ai_pause", Loc.T("Pause movement"), FontAwesomeIcon.Pause, ref _config.ForbidMovement, nameof(AIConfig.ForbidMovement));
+        modified |= ToggleChip(ref flow, "##ai_follow_target", Loc.T("Follow target"), FontAwesomeIcon.Crosshairs, ref _config.FollowTarget, nameof(AIConfig.FollowTarget), full);
+        modified |= ToggleChip(ref flow, "##ai_mounted", Loc.T("Idle while mounted"), FontAwesomeIcon.Horse, ref _config.ForbidAIMovementMounted, nameof(AIConfig.ForbidAIMovementMounted));
+        modified |= ToggleChip(ref flow, "##ai_actions", Loc.T("Use actions"), FontAwesomeIcon.Bolt, ref _config.AllowActions, nameof(AIConfig.AllowActions));
+        modified |= ToggleChip(ref flow, "##ai_pick_targets", Loc.T("Pick targets"), FontAwesomeIcon.HandPointer, ref _config.PickTargets, nameof(AIConfig.PickTargets), _config.AllowActions);
+        modified |= ToggleChip(ref flow, "##ai_manual_target", Loc.T("Manual targeting"), FontAwesomeIcon.MousePointer, ref _config.ManualTarget2, nameof(AIConfig.ManualTarget2), _config.AllowActions && _config.PickTargets);
+        modified |= ToggleChip(ref flow, "##ai_auto_target", Loc.T("Automatic targeting"), FontAwesomeIcon.Bullseye, ref _config.AutoTarget, nameof(AIConfig.AutoTarget), _config.AllowActions);
+        modified |= ToggleChip(ref flow, "##ai_near_target", Loc.T("Stay near your target"), FontAwesomeIcon.CompressArrowsAlt, ref _config.StayNearTarget, nameof(AIConfig.StayNearTarget), full);
+        modified |= ToggleChip(ref flow, "##ai_fates", Loc.T("FATE helper"), FontAwesomeIcon.Flag, ref _config.FateHelper, nameof(AIConfig.FateHelper));
 
-        M3Widgets.SectionLabel("공격 방향");
+        M3Widgets.SectionLabel(Loc.T("Positional"));
         var positional = (int)_config.DesiredPositional;
-        if (M3Widgets.RowSegmented($"{AIControls.Label(nameof(AIConfig.DesiredPositional))}###ai_positional", ref positional, _positionalSegments, enabled: positionalsUsed) && positional != (int)_config.DesiredPositional)
+        if (M3Widgets.RowSegmented($"{AIControls.Label(nameof(AIConfig.DesiredPositional))}###ai_positional", ref positional, PositionalSegments, enabled: positionalsUsed) && positional != (int)_config.DesiredPositional)
         {
             _config.DesiredPositional = (Positional)positional;
             modified = true;
@@ -93,12 +95,12 @@ sealed class AIManagementWindow : UIWindow
         modified |= M3Widgets.RowSwitch($"{AIControls.Label(nameof(AIConfig.FollowWrathDesiredPositional))}###ai_wrath", ref _config.FollowWrathDesiredPositional, AIControls.Tooltip(nameof(AIConfig.FollowWrathDesiredPositional)));
         if (_config.FollowWrathDesiredPositional)
         {
-            var direction = _manager.WrathPositional switch { Positional.Flank => "측면", Positional.Rear => "후면", _ => "대기 중" };
-            M3Text.Draw($"WrathCombo 측후면: {direction}", M3TextStyle.Label);
+            var direction = _manager.WrathPositional switch { Positional.Flank => Loc.T("Flank"), Positional.Rear => Loc.T("Rear"), _ => Loc.T("Waiting for WrathCombo") };
+            M3Text.Draw(Loc.F("WrathCombo positional: {0}", direction), M3TextStyle.Label);
             modified |= M3Widgets.RowDragFloat($"{AIControls.Label(nameof(AIConfig.WrathPositionalEdgeBuffer))}###ai_wrath_buffer", ref _config.WrathPositionalEdgeBuffer, 0.5f, 2f, "%.1f y", AIControls.Tooltip(nameof(AIConfig.WrathPositionalEdgeBuffer)), step: 0.1f);
         }
 
-        using (var card = M3ExpandableCard.Begin("ai_distances", "거리 및 타이밍", ref _distancesExpanded, FontAwesomeIcon.RulerHorizontal))
+        using (var card = M3ExpandableCard.Begin("ai_distances", Loc.T("Distances and timing"), ref _distancesExpanded, FontAwesomeIcon.RulerHorizontal))
         {
             if (card.Expanded)
             {
@@ -111,15 +113,14 @@ sealed class AIManagementWindow : UIWindow
                     modified = true;
                 }
                 modified |= M3Widgets.RowSwitch($"{AIControls.Label(nameof(AIConfig.UseObstacleMaps))}###ai_obstacles", ref _config.UseObstacleMaps);
-#if DEBUG
                 modified |= M3Widgets.RowSwitch($"{AIControls.Label(nameof(AIConfig.UseNavReborn))}###ai_navreborn", ref _config.UseNavReborn, enabled: _config.UseObstacleMaps);
                 M3Tooltip.Hovered(AIControls.Tooltip(nameof(AIConfig.UseNavReborn)));
-#endif
                 modified |= AIControls.DistanceThresholdRows(_config, full && _config.FollowTarget);
             }
         }
 
         M3Text.Draw(NavigationText(), M3TextStyle.Faint);
+        AIControls.OverrideNote(_config);
 
         if (modified)
         {
@@ -146,12 +147,12 @@ sealed class AIManagementWindow : UIWindow
     {
         if (_manager.Controller.NaviTargetPos is not { } destination)
         {
-            return "이동 중 아님";
+            return Loc.T("Not moving");
         }
 
         var player = _manager.WorldState.Party.Player();
         return player != null
-            ? $"{destination.X:f1}, {destination.Z:f1}(까지 {(destination - player.Position).Length():f1} y) 이동 중"
-            : $"{destination.X:f1}, {destination.Z:f1}로 이동 중";
+            ? Loc.F("Moving to {0:f1}, {1:f1} ({2:f1} y away)", destination.X, destination.Z, (destination - player.Position).Length())
+            : Loc.F("Moving to {0:f1}, {1:f1}", destination.X, destination.Z);
     }
 }

@@ -16,14 +16,14 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         public float Value;
     }
 
-    private static readonly M3Tab[] _tabs =
-    [
-        new("타임라인", FontAwesomeIcon.Stream, Tooltip: "전투 타임라인에서 쿨다운 기술의 시간을 끌어서 조정합니다."),
-        new("기믹별 표", FontAwesomeIcon.Table, Tooltip: "기믹별 행과 쿨다운별 열을 표시합니다. 셀을 클릭하여 기술을 배치하거나 제거합니다.")
+    private static M3Tab[] Tabs
+    => [
+        new(Loc.T("Timeline"), FontAwesomeIcon.Stream, Tooltip: Loc.T("Drag cooldowns along a timeline of the fight")),
+        new(Loc.T("Mechanic sheet"), FontAwesomeIcon.Table, Tooltip: Loc.T("One row per mechanic and one column per cooldown; click a cell to place or remove that cooldown"))
     ];
-    private static readonly string[] _executorLabels = ["자동", "BossMod", "Rotation Solver Reborn"];
-    private static readonly M3DialogAction[] _deleteActions = [new("취소"), new("삭제", M3ButtonStyle.Danger, FontAwesomeIcon.Trash)];
-    private static readonly M3DialogAction[] _closeActions = [new("취소"), new("취소하고 닫기", M3ButtonStyle.Danger, FontAwesomeIcon.Trash), new("저장 후 닫기", M3ButtonStyle.Filled, FontAwesomeIcon.Save)];
+    private static string[] ExecutorLabels => [Loc.T("Automatic"), "BossMod", "Rotation Solver Reborn"];
+    private static M3DialogAction[] DeleteActions => [new(Loc.T("Cancel")), new(Loc.T("Delete"), M3ButtonStyle.Danger, FontAwesomeIcon.Trash)];
+    private static M3DialogAction[] CloseActions => [new(Loc.T("Cancel")), new(Loc.T("Discard"), M3ButtonStyle.Danger, FontAwesomeIcon.Trash), new(Loc.T("Save and close"), M3ButtonStyle.Filled, FontAwesomeIcon.Save)];
     private static readonly WindowSizeConstraints _constraints = new() { MinimumSize = new(900, 500), MaximumSize = new(10000, 10000) };
 
     private readonly PlanDatabase _db;
@@ -76,10 +76,10 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         base.Dispose(disposing);
     }
 
-    protected override string Title => $"Cooldown plan: {(_planner.Plan.Name.Length > 0 ? _planner.Plan.Name : "Unnamed plan")}";
+    protected override string Title => Loc.F("Cooldown plan: {0}", _planner.Plan.Name.Length > 0 ? _planner.Plan.Name : Loc.T("Unnamed plan"));
 
     protected override (string Text, Vector4? Color) Status
-        => ($"{_encounterName} - {_planner.Plan.Class} - level {_planner.Plan.Level}{(_planner.Modified ? " - unsaved changes" : "")}", _planner.Modified ? M3.Scheme.Warning : null);
+        => (Loc.F("{0} - {1} - level {2}", _encounterName, _planner.Plan.Class, _planner.Plan.Level) + (_planner.Modified ? Loc.T(" - unsaved changes") : ""), _planner.Modified ? M3.Scheme.Warning : null);
 
     protected override void OnCloseRequested()
     {
@@ -109,7 +109,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         DrawActions();
         DrawStatus();
 
-        var clicked = M3Navigation.Tabs("##views", _tabs, _tab);
+        var clicked = M3Navigation.Tabs("##views", Tabs, _tab);
         if (clicked >= 0)
         {
             _tab = clicked;
@@ -147,12 +147,12 @@ public sealed class PlanEditorWindow : RebornPanelWindow
             M3Dialog.Open("##confirmclose");
             _openClose = false;
         }
-        using var dialog = M3Dialog.Begin("##confirmclose", "저장하지 않고 닫으시겠습니까?", $"'{_planner.Plan.Name}' has changes that haven't been saved.", FontAwesomeIcon.ExclamationTriangle, 420f);
+        using var dialog = M3Dialog.Begin("##confirmclose", Loc.T("Close without saving?"), Loc.F("'{0}' has changes that haven't been saved.", _planner.Plan.Name), FontAwesomeIcon.ExclamationTriangle, 420f);
         if (!dialog.IsOpen)
         {
             return;
         }
-        switch (M3Dialog.Actions(_closeActions))
+        switch (M3Dialog.Actions(CloseActions))
         {
             case 1:
                 IsOpen = false;
@@ -166,65 +166,65 @@ public sealed class PlanEditorWindow : RebornPanelWindow
 
     private void DrawActions()
     {
-        if (M3Widgets.Button("##save", "저장", M3ButtonStyle.Filled, FontAwesomeIcon.Save, enabled: _planner.Modified, tooltip: "계획을 저장합니다. 다음 전투 시작 시 적용합니다."))
+        if (M3Widgets.Button("##save", Loc.T("Save"), M3ButtonStyle.Filled, FontAwesomeIcon.Save, enabled: _planner.Modified, tooltip: Loc.T("Saves the plan; it is used the next time the fight starts")))
         {
             Save();
         }
         ImGui.SameLine();
-        if (M3Widgets.Button("##revert", "되돌리기", M3ButtonStyle.Text, FontAwesomeIcon.UndoAlt, enabled: _planner.Modified, tooltip: "마지막 저장 이후의 모든 변경 사항을 취소합니다."))
+        if (M3Widgets.Button("##revert", Loc.T("Revert"), M3ButtonStyle.Text, FontAwesomeIcon.UndoAlt, enabled: _planner.Modified, tooltip: Loc.T("Throws away every change since the last save")))
         {
             _planner.Reset(_original.MakeClone());
         }
         ImGui.SameLine();
-        if (M3Widgets.IconButton("##undo", FontAwesomeIcon.Undo, "실행 취소 (Ctrl+Z)", enabled: _planner.CanUndo))
+        if (M3Widgets.IconButton("##undo", FontAwesomeIcon.Undo, Loc.T("Undo (Ctrl+Z)"), enabled: _planner.CanUndo))
         {
             _planner.Undo();
         }
         ImGui.SameLine();
-        if (M3Widgets.IconButton("##redo", FontAwesomeIcon.Redo, "다시 실행 (Ctrl+Y)", enabled: _planner.CanRedo))
+        if (M3Widgets.IconButton("##redo", FontAwesomeIcon.Redo, Loc.T("Redo (Ctrl+Y)"), enabled: _planner.CanRedo))
         {
             _planner.Redo();
         }
 
         ImGui.SameLine(0, M3.Space3);
-        if (M3Widgets.Button("##starter", "기본 생존기 배치", M3ButtonStyle.Tonal, FontAwesomeIcon.Magic, tooltip: "생존기가 배치되지 않은 광역 공격에 직업별 생존기를 추가합니다. 탱커는 탱크 버스터에도 적용합니다."))
+        if (M3Widgets.Button("##starter", Loc.T("Starter cooldowns"), M3ButtonStyle.Tonal, FontAwesomeIcon.Magic, tooltip: Loc.T("Places your job's mitigation on raid-wides (and tank-busters for tanks) that aren't covered yet")))
         {
             var added = _planner.AddStarterEntries();
-            SetStatus(added > 0 ? $"Placed {added} cooldowns on uncovered raid-wides and tank-busters" : "Nothing to add: every mechanic the job can mitigate is already covered, or the job has no mitigation tracks", added > 0 ? M3Severity.Success : M3Severity.Info);
+            SetStatus(added > 0 ? Loc.F("Placed {0} cooldowns on uncovered raid-wides and tank-busters", added) : Loc.T("Nothing to add: every mechanic the job can mitigate is already covered, or the job has no mitigation tracks"), added > 0 ? M3Severity.Success : M3Severity.Info);
         }
         ImGui.SameLine();
-        if (M3Widgets.Button("##replay", "리플레이와 비교", M3ButtonStyle.Tonal, FontAwesomeIcon.History, tooltip: "녹화된 전투의 기술 사용 기록을 계획 옆에 표시합니다."))
+        if (M3Widgets.Button("##replay", Loc.T("Compare with replay"), M3ButtonStyle.Tonal, FontAwesomeIcon.History, tooltip: Loc.T("Shows your casts from a recorded pull next to the plan")))
         {
             _replayFiles = null;
             M3Menu.Open("##replays");
         }
         DrawReplayMenu();
         ImGui.SameLine();
-        if (M3Widgets.Button("##replaytimings", "리플레이 시간 사용", M3ButtonStyle.Outlined, FontAwesomeIcon.Stopwatch, enabled: _replayEncounter != null, tooltip: _replayEncounter != null ? "페이즈 길이를 로드한 리플레이에 맞춥니다." : "먼저 리플레이를 불러오세요."))
+        if (M3Widgets.Button("##replaytimings", Loc.T("Use replay timings"), M3ButtonStyle.Outlined, FontAwesomeIcon.Stopwatch, enabled: _replayEncounter != null, tooltip: _replayEncounter != null ? Loc.T("Makes the phase lengths match the loaded replay") : Loc.T("Load a replay first")))
         {
             ApplyReplayTimings();
         }
         ImGui.SameLine();
-        if (M3Widgets.Button("##party", "파티 보기", M3ButtonStyle.Outlined, FontAwesomeIcon.Users, tooltip: "이 전투에 대한 모든 직업의 활성 계획을 나란히 읽기 전용으로 표시합니다."))
+        if (M3Widgets.Button("##party", Loc.T("Party view"), M3ButtonStyle.Outlined, FontAwesomeIcon.Users, tooltip: Loc.T("Shows the active plan of every job for this fight side by side on a timeline (read-only)")))
         {
             _ = new PlanPartyWindow(_db, _planner.Plan.MakeClone(), _stateMachine);
         }
 
         ImGui.SameLine(0, M3.Space3);
-        if (M3Widgets.Button("##tracks", "기술 항목", M3ButtonStyle.Outlined, FontAwesomeIcon.LayerGroup, tooltip: "현재 계획에 표시되는 모듈을 추가하거나 제거합니다."))
+        if (M3Widgets.Button("##tracks", Loc.T("Tracks"), M3ButtonStyle.Outlined, FontAwesomeIcon.LayerGroup, tooltip: Loc.T("Add or remove the modules whose tracks appear in this plan")))
         {
             M3Menu.Open("##modules");
         }
         DrawModulesMenu();
         ImGui.SameLine();
-        if (M3Widgets.Button("##columns", "열", M3ButtonStyle.Outlined, FontAwesomeIcon.Columns, tooltip: "타임라인에서 개별 기술 열을 표시하거나 숨깁니다."))
+        if (M3Widgets.Button("##columns", Loc.T("Columns"), M3ButtonStyle.Outlined, FontAwesomeIcon.Columns, tooltip: Loc.T("Show or hide individual tracks on the timeline")))
         {
             M3Menu.Open("##columns");
         }
         DrawColumnsMenu();
 
         ImGui.SameLine(MathF.Max(ImGui.GetCursorPosX(), ImGui.GetContentRegionMax().X - ImGui.GetFrameHeight()));
-        if (M3Widgets.IconButton("##more", FontAwesomeIcon.EllipsisV, "Share, import or delete"))
+        if (M3Widgets.IconButton("##more", FontAwesomeIcon.EllipsisV, Loc.T("Share, import or delete")))
         {
             M3Menu.Open("##more");
         }
@@ -236,13 +236,13 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         ImGui.Dummy(new(0, M3.Space1));
         if (_planner.UncoveredCount == 0 && _planner.IssueCount == 0)
         {
-            M3Widgets.Pill("##ok", "문제 없음", M3.Scheme.Success, FontAwesomeIcon.CheckCircle);
+            M3Widgets.Pill("##ok", Loc.T("No problems found"), M3.Scheme.Success, FontAwesomeIcon.CheckCircle);
         }
         else
         {
             if (_planner.UncoveredCount > 0)
             {
-                M3Widgets.Pill("##uncovered", $"{_planner.UncoveredCount} mechanics without mitigation", M3.Scheme.Error, FontAwesomeIcon.ExclamationCircle, "Raid-wides (and tank-busters for tanks) with nothing planned; they have red rings on the timeline and 'none' in the sheet");
+                M3Widgets.Pill("##uncovered", Loc.F("{0} mechanics without mitigation", _planner.UncoveredCount), M3.Scheme.Error, FontAwesomeIcon.ExclamationCircle, Loc.T("Raid-wides (and tank-busters for tanks) with nothing planned; they have red rings on the timeline and 'none' in the sheet"));
             }
             if (_planner.IssueCount > 0)
             {
@@ -250,7 +250,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
                 {
                     ImGui.SameLine();
                 }
-                M3Widgets.Pill("##issues", $"{_planner.IssueCount} entries with warnings", M3.Scheme.Warning, FontAwesomeIcon.ExclamationTriangle, "재사용 대기시간이 끝나기 전이거나 계획의 레벨보다 높은 기술은 빨간 테두리로 표시합니다.");
+                M3Widgets.Pill("##issues", Loc.F("{0} entries with warnings", _planner.IssueCount), M3.Scheme.Warning, FontAwesomeIcon.ExclamationTriangle, Loc.T("Entries used before their cooldown is ready or above the plan's level; they have red outlines"));
             }
         }
 
@@ -258,7 +258,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         {
             ImGui.SameLine(0, M3.Space3);
             ImGui.AlignTextToFramePadding();
-            M3Text.Draw($"Loading {_replayFile}...", M3TextStyle.Muted);
+            M3Text.Draw(Loc.F("Loading {0}...", _replayFile), M3TextStyle.Muted);
             ImGui.SameLine();
             M3Widgets.LinearProgress(new(160 * M3.Scale, 4 * M3.Scale), _replayProgress.Value);
         }
@@ -296,19 +296,19 @@ public sealed class PlanEditorWindow : RebornPanelWindow
 
     private void DrawInspector()
     {
-        using (var card = M3Card.Begin("selection", "선택한 항목", FontAwesomeIcon.MousePointer, M3.Scheme.Primary))
+        using (var card = M3Card.Begin("selection", Loc.T("Selected entry"), FontAwesomeIcon.MousePointer, M3.Scheme.Primary))
         {
             DrawSelection();
         }
-        using (var card = M3Card.Begin("plan", "Plan", FontAwesomeIcon.ClipboardList, M3.Scheme.Secondary))
+        using (var card = M3Card.Begin("plan", Loc.T("Plan"), FontAwesomeIcon.ClipboardList, M3.Scheme.Secondary))
         {
             DrawPlanSettings();
         }
-        using (var card = M3Card.Begin("phases", "페이즈", FontAwesomeIcon.ListOl, M3.Scheme.Tertiary, subtitle: "페이즈의 예상 길이와 표시할 기믹 순서"))
+        using (var card = M3Card.Begin("phases", Loc.T("Phases"), FontAwesomeIcon.ListOl, M3.Scheme.Tertiary, subtitle: Loc.T("Expected length of each phase, and which mechanic order to show")))
         {
             DrawPhases();
         }
-        using (var card = M3ExpandableCard.Begin("help", "편집기 사용 방법", ref _helpExpanded, FontAwesomeIcon.QuestionCircle))
+        using (var card = M3ExpandableCard.Begin("help", Loc.T("How to use the editor"), ref _helpExpanded, FontAwesomeIcon.QuestionCircle))
         {
             if (card.Expanded)
             {
@@ -322,30 +322,30 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         var selection = _planner.Selection;
         if (selection.Count == 0)
         {
-            M3Text.Draw("항목을 클릭하여 편집하거나 기술 열을 끌어서 생성합니다. 기믹을 클릭하면 해당 쿨다운 기술을 추가합니다.", M3TextStyle.Muted, true);
+            M3Text.Draw(Loc.T("Click an entry to edit it, drag in a track to create one, or click a mechanic to add a cooldown for it."), M3TextStyle.Muted, true);
             return;
         }
 
         if (selection.Count > 1)
         {
-            M3Text.Draw($"{selection.Count} entries selected", M3TextStyle.Title);
+            M3Text.Draw(Loc.F("{0} entries selected", selection.Count), M3TextStyle.Title);
             ImGui.Dummy(new(0, M3.Space1));
-            if (M3Widgets.Button("##dupmany", "Duplicate", M3ButtonStyle.Tonal, FontAwesomeIcon.Copy))
+            if (M3Widgets.Button("##dupmany", Loc.T("Duplicate"), M3ButtonStyle.Tonal, FontAwesomeIcon.Copy))
             {
                 _planner.DuplicateSelection();
             }
             ImGui.SameLine();
-            if (M3Widgets.Button("##disablemany", "Disable", M3ButtonStyle.Outlined, FontAwesomeIcon.EyeSlash))
+            if (M3Widgets.Button("##disablemany", Loc.T("Disable"), M3ButtonStyle.Outlined, FontAwesomeIcon.EyeSlash))
             {
                 _planner.SetSelectionDisabled(true);
             }
             ImGui.SameLine();
-            if (M3Widgets.Button("##enablemany", "Enable", M3ButtonStyle.Outlined, FontAwesomeIcon.Eye))
+            if (M3Widgets.Button("##enablemany", Loc.T("Enable"), M3ButtonStyle.Outlined, FontAwesomeIcon.Eye))
             {
                 _planner.SetSelectionDisabled(false);
             }
             ImGui.SameLine();
-            if (M3Widgets.Button("##deletemany", "삭제", M3ButtonStyle.Danger, FontAwesomeIcon.Trash))
+            if (M3Widgets.Button("##deletemany", Loc.T("Delete"), M3ButtonStyle.Danger, FontAwesomeIcon.Trash))
             {
                 _planner.DeleteSelection();
             }
@@ -361,12 +361,12 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         ImGui.Dummy(new(0, M3.Space1));
         PlanEntryEditor.Draw(track, element);
         ImGui.Dummy(new(0, M3.Space1));
-        if (M3Widgets.Button("##dup", "Duplicate", M3ButtonStyle.Tonal, FontAwesomeIcon.Copy, tooltip: "Ctrl+D"))
+        if (M3Widgets.Button("##dup", Loc.T("Duplicate"), M3ButtonStyle.Tonal, FontAwesomeIcon.Copy, tooltip: Loc.T("Ctrl+D")))
         {
             _planner.DuplicateSelection();
         }
         ImGui.SameLine();
-        if (M3Widgets.Button("##delete", "삭제", M3ButtonStyle.Danger, FontAwesomeIcon.Trash, tooltip: "Delete 키"))
+        if (M3Widgets.Button("##delete", Loc.T("Delete"), M3ButtonStyle.Danger, FontAwesomeIcon.Trash, tooltip: Loc.T("Delete key")))
         {
             _planner.DeleteSelection();
         }
@@ -376,18 +376,18 @@ public sealed class PlanEditorWindow : RebornPanelWindow
     {
         var plan = _planner.Plan;
         var width = ImGui.GetContentRegionAvail().X;
-        M3Text.Draw("Name", M3TextStyle.Label);
-        if (M3TextField.Draw("##name", "계획 이름", ref plan.Name, width))
+        M3Text.Draw(Loc.T("Name"), M3TextStyle.Label);
+        if (M3TextField.Draw("##name", Loc.T("Plan name"), ref plan.Name, width))
         {
             _planner.NotifyPlanChanged();
         }
 
         ImGui.Dummy(new(0, M3.Space1));
-        M3Text.Draw("계획된 기술 실행 주체", M3TextStyle.Label);
+        M3Text.Draw(Loc.T("Who presses planned actions"), M3TextStyle.Label);
         ImGui.SameLine();
-        M3Widgets.HelpMarker("계획된 기술은 한 플러그인에서 실행합니다.\n자동: RSR 자동 전투가 켜져 있으면 RSR, 그 외에는 BMR이 실행합니다.\nBossMod: BMR이 직접 기술을 실행합니다.\nRotation Solver Reborn: BMR은 IPC로 기술 정보를 전달합니다.");
+        M3Widgets.HelpMarker(Loc.T("Only one plugin should press the planned actions.\nAutomatic: Rotation Solver Reborn while its autorotation is on, otherwise BossMod.\nBossMod: BossMod presses them and Rotation Solver Reborn isn't told about them.\nRotation Solver Reborn: BossMod only reports them over IPC and never presses them itself."));
         var executor = (int)plan.Executor;
-        if (M3Widgets.Combo("##executor", ref executor, _executorLabels, width))
+        if (M3Widgets.Combo("##executor", ref executor, ExecutorLabels, width))
         {
             plan.Executor = (PlanExecutor)executor;
             _planner.NotifyPlanChanged();
@@ -403,7 +403,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
             var phase = tree.Phases[i];
             using var id = ImRaii.PushId(i);
             ImGui.AlignTextToFramePadding();
-            M3Text.Draw(phase.Name.Length > 0 ? phase.Name : $"Phase {i + 1}");
+            M3Text.Draw(phase.Name.Length > 0 ? phase.Name : Loc.F("Phase {0}", i + 1));
             ImGui.SameLine(MathF.Max(ImGui.GetCursorPosX(), ImGui.GetContentRegionAvail().X + ImGui.GetCursorPosX() - fieldWidth));
             var duration = phase.Duration;
             if (M3Widgets.NumberField("##duration", ref duration, fieldWidth, 1f, 0f, phase.MaxTime, "%.1f", "s"))
@@ -417,7 +417,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
                 var segments = new M3Segment[branches];
                 for (var b = 0; b < branches; ++b)
                 {
-                    segments[b] = new($"Order {(char)('A' + b)}", Tooltip: "이 페이즈에는 여러 기믹 순서가 있습니다. 표시할 순서를 선택하세요.");
+                    segments[b] = new(Loc.F("Order {0}", (char)('A' + b)), Tooltip: Loc.T("This phase has alternative mechanic orders; pick which one to show"));
                 }
                 var picked = M3Widgets.SegmentedButtons("##branch", segments, _planner.PhaseBranches[i], ImGui.GetContentRegionAvail().X);
                 if (picked >= 0 && picked != _planner.PhaseBranches[i])
@@ -430,12 +430,12 @@ public sealed class PlanEditorWindow : RebornPanelWindow
 
     private static void DrawHelp()
     {
-        M3Text.Bullet("기믹을 클릭하여 직전에 사용할 쿨다운 기술을 추가합니다.");
-        M3Text.Bullet("Timeline: drag in a track to create an entry, drag an entry to move it (it snaps to mechanics; hold Alt to place it freely) and drag its bottom edge to resize the window.");
-        M3Text.Bullet("클릭하여 선택하고 Ctrl+클릭으로 여러 항목을 선택합니다. 우클릭으로 비활성화하고 Shift+우클릭으로 삭제합니다.");
-        M3Text.Bullet("Ctrl+Z / Ctrl+Y undo and redo, Ctrl+C / Ctrl+V copy and paste at the mouse, Ctrl+D duplicates, Delete removes the selection.");
-        M3Text.Bullet("Mechanic sheet: a dot is a cooldown pressed for that mechanic, a line means one pressed earlier is still active, and a grey cell means the action would still be on cooldown. Click a cell to add or remove, Ctrl+click to select, right-click for other options. Ctrl+V pastes before the mechanic under the mouse.");
-        M3Text.Bullet("주황색 모서리는 RSR에서 읽을 수 없는 항목을 표시합니다. BMR이 계획된 기술을 실행하는 경우에만 사용됩니다.");
+        M3Text.Bullet(Loc.T("Click a mechanic to add a cooldown just before it."));
+        M3Text.Bullet(Loc.T("Timeline: drag in a track to create an entry, drag an entry to move it (it snaps to mechanics; hold Alt to place it freely) and drag its bottom edge to resize the window."));
+        M3Text.Bullet(Loc.T("Click to select, Ctrl+click to select several. Right-click disables an entry, Shift+right-click deletes it."));
+        M3Text.Bullet(Loc.T("Ctrl+Z / Ctrl+Y undo and redo, Ctrl+C / Ctrl+V copy and paste at the mouse, Ctrl+D duplicates, Delete removes the selection."));
+        M3Text.Bullet(Loc.T("Mechanic sheet: a dot is a cooldown pressed for that mechanic, a line means one pressed earlier is still active, and a grey cell means the action would still be on cooldown. Click a cell to add or remove, Ctrl+click to select, right-click for other options. Ctrl+V pastes before the mechanic under the mouse."));
+        M3Text.Bullet(Loc.T("An orange corner marks entries Rotation Solver Reborn can't read; those are only pressed while BossMod presses planned actions."));
     }
 
     private void RequestQuickAdd(StateMachineTree.Node node)
@@ -459,8 +459,8 @@ public sealed class PlanEditorWindow : RebornPanelWindow
 
         var node = _quickAddNode;
         var hit = _planner.Tree.Phases[node.PhaseID].StartTime + node.Time;
-        var name = node.State.Name.Length > 0 ? node.State.Name : $"state {node.State.ID:X}";
-        M3Menu.Heading($"Before '{name}'{ColumnStateMachine.HintTags(node.State.EndHint)} at {hit:f1}s");
+        var name = node.State.Name.Length > 0 ? node.State.Name : Loc.F("state {0:X}", node.State.ID);
+        M3Menu.Heading(Loc.F("Before '{0}'{1} at {2:f1}s", name, ColumnStateMachine.HintTags(node.State.EndHint), hit));
 
         var anySuggested = false;
         foreach (var cols in _planner.StrategyColumns)
@@ -484,7 +484,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         }
         if (!anySuggested)
         {
-            M3Text.Draw("이 기믹에 제안할 생존기가 없습니다.", M3TextStyle.Faint);
+            M3Text.Draw(Loc.T("No mitigation suggestions for this mechanic"), M3TextStyle.Faint);
         }
 
         M3Menu.Divider();
@@ -524,7 +524,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
 
         var plan = _planner.Plan;
         Action? post = null;
-        M3Menu.Heading("현재 계획 포함 항목 (Shift 키를 누르면 제거)");
+        M3Menu.Heading(Loc.T("In this plan (hold Shift to remove)"));
         var shift = ImGui.GetIO().KeyShift;
         for (var i = 0; i < plan.Modules.Count; ++i)
         {
@@ -533,18 +533,18 @@ public sealed class PlanEditorWindow : RebornPanelWindow
             var index = i;
             var canUp = i > 0 && plan.Modules[i - 1].Definition.Order == m.Definition.Order;
             var canDown = i < plan.Modules.Count - 1 && plan.Modules[i + 1].Definition.Order == m.Definition.Order;
-            if (M3Widgets.IconButton("##up", FontAwesomeIcon.ArrowUp, "위로 이동", enabled: canUp))
+            if (M3Widgets.IconButton("##up", FontAwesomeIcon.ArrowUp, Loc.T("Move up"), enabled: canUp))
             {
                 post += () => _planner.SwapModules(index, false);
             }
             ImGui.SameLine();
-            if (M3Widgets.IconButton("##down", FontAwesomeIcon.ArrowDown, "아래로 이동", enabled: canDown))
+            if (M3Widgets.IconButton("##down", FontAwesomeIcon.ArrowDown, Loc.T("Move down"), enabled: canDown))
             {
                 post += () => _planner.SwapModules(index, true);
             }
             ImGui.SameLine();
             var added = true;
-            if (M3Widgets.LabeledCheckbox(m.Definition.DisplayName, ref added, shift, tooltip: shift ? null : "제거하려면 Shift 키를 누르세요.") && !added)
+            if (M3Widgets.LabeledCheckbox(m.Definition.DisplayName, ref added, shift, tooltip: shift ? null : Loc.T("Hold Shift to remove")) && !added)
             {
                 post += () => _planner.RemoveModule(index);
             }
@@ -552,8 +552,8 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         }
 
         M3Menu.Divider();
-        M3Menu.Heading("Available");
-        foreach (var (mt, m) in RotationModuleRegistry.Modules)
+        M3Menu.Heading(Loc.T("Available"));
+        foreach (var (mt, m) in RotationModuleRegistry.OrderedModules)
         {
             if (m.Definition.RelatedBossModule != null && m.Definition.RelatedBossModule != plan.Encounter || !m.Definition.Classes[(int)plan.Class] || plan.Modules.Exists(pm => pm.Type == mt))
             {
@@ -617,23 +617,23 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         {
             return;
         }
-        if (M3Menu.Item("##share", "공유 문자열 복사", FontAwesomeIcon.ShareAlt, tooltip: "다른 플레이어가 쿨다운 계획 페이지에서 가져올 수 있는 짧은 문자열"))
+        if (M3Menu.Item("##share", Loc.T("Copy share string"), FontAwesomeIcon.ShareAlt, tooltip: Loc.T("A short string other players can import from the Cooldown plans page")))
         {
             ImGui.SetClipboardText(PlanShare.Encode(_planner.Plan));
-            SetStatus("공유 문자열을 클립보드에 복사했습니다.", M3Severity.Success);
+            SetStatus(Loc.T("Copied a share string to the clipboard"), M3Severity.Success);
         }
-        if (M3Menu.Item("##json", "JSON 복사", FontAwesomeIcon.Code))
+        if (M3Menu.Item("##json", Loc.T("Copy JSON"), FontAwesomeIcon.Code))
         {
             ImGui.SetClipboardText(PlanShare.EncodeJson(_planner.Plan));
-            SetStatus("계획 JSON을 클립보드에 복사했습니다.", M3Severity.Success);
+            SetStatus(Loc.T("Copied the plan's JSON to the clipboard"), M3Severity.Success);
         }
-        if (M3Menu.Item("##paste", "클립보드에서 가져와 교체", FontAwesomeIcon.Paste, tooltip: "클립보드의 공유 문자열 또는 JSON으로 계획을 교체합니다. 실행 취소로 복원할 수 있습니다."))
+        if (M3Menu.Item("##paste", Loc.T("Replace from clipboard"), FontAwesomeIcon.Paste, tooltip: Loc.T("Replaces this plan with a share string or plan JSON from the clipboard; undo brings it back")))
         {
             var error = _planner.ImportFromClipboard();
-            SetStatus(error ?? "클립보드의 계획으로 교체했습니다.", error != null ? M3Severity.Error : M3Severity.Success);
+            SetStatus(error ?? Loc.T("Replaced the plan with the one from the clipboard"), error != null ? M3Severity.Error : M3Severity.Success);
         }
         M3Menu.Divider();
-        if (M3Menu.Item("##deleteplan", "계획 삭제...", FontAwesomeIcon.Trash))
+        if (M3Menu.Item("##deleteplan", Loc.T("Delete plan..."), FontAwesomeIcon.Trash))
         {
             _openDelete = true;
         }
@@ -646,12 +646,12 @@ public sealed class PlanEditorWindow : RebornPanelWindow
             M3Dialog.Open("##confirmdelete");
             _openDelete = false;
         }
-        using var dialog = M3Dialog.Begin("##confirmdelete", "이 계획을 삭제하시겠습니까?", $"'{_original.Name}' for {_original.Class} will be removed from the plan database. This can't be undone.", FontAwesomeIcon.Trash);
+        using var dialog = M3Dialog.Begin("##confirmdelete", Loc.T("Delete this plan?"), Loc.F("'{0}' for {1} will be removed from the plan database. This can't be undone.", _original.Name, _original.Class), FontAwesomeIcon.Trash);
         if (!dialog.IsOpen)
         {
             return;
         }
-        if (M3Dialog.Actions(_deleteActions) == 1)
+        if (M3Dialog.Actions(DeleteActions) == 1)
         {
             _db.ModifyPlan(_original, null);
             IsOpen = false;
@@ -668,7 +668,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         var dir = UIPlanDatabaseEditor.ReplayDirectory;
         if (dir == null || !dir.Exists)
         {
-            M3Text.Draw("리플레이 폴더가 아직 없습니다. 먼저 해당 전투를 녹화하세요.", M3TextStyle.Muted);
+            M3Text.Draw(Loc.T("The replay folder doesn't exist yet. Record a pull of this fight first."), M3TextStyle.Muted);
             return;
         }
         if (_replayFiles == null)
@@ -683,10 +683,10 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         }
         if (_replayFiles.Count == 0)
         {
-            M3Text.Draw("리플레이를 찾을 수 없습니다. 먼저 해당 전투를 녹화하세요.", M3TextStyle.Muted);
+            M3Text.Draw(Loc.T("No replays found. Record a pull of this fight first."), M3TextStyle.Muted);
             return;
         }
-        M3Menu.Heading("최근 리플레이");
+        M3Menu.Heading(Loc.T("Recent replays"));
         for (var i = 0; i < _replayFiles.Count; ++i)
         {
             var file = _replayFiles[i];
@@ -717,7 +717,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         _replayLoad = null;
         if (!task.IsCompletedSuccessfully)
         {
-            SetStatus($"Couldn't load {_replayFile}", M3Severity.Error);
+            SetStatus(Loc.F("Couldn't load {0}", _replayFile), M3Severity.Error);
             return;
         }
 
@@ -742,7 +742,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
 
         if (best == null || player == null)
         {
-            SetStatus($"{_replayFile} has no pull of this fight with a {_planner.Plan.Class}", M3Severity.Warning);
+            SetStatus(Loc.F("{0} has no pull of this fight with a {1}", _replayFile, _planner.Plan.Class), M3Severity.Warning);
             return;
         }
 
@@ -756,7 +756,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
             }
         }
         _planner.SetComparison(actions, best.Time.Start);
-        SetStatus($"Showing your casts (white dots on the timeline) from a {best.Time.Duration:f0}s pull in {_replayFile}", M3Severity.Success);
+        SetStatus(Loc.F("Showing your casts (white dots on the timeline) from a {0:f0}s pull in {1}", best.Time.Duration, _replayFile), M3Severity.Success);
     }
 
     private void ApplyReplayTimings()
@@ -782,7 +782,7 @@ public sealed class PlanEditorWindow : RebornPanelWindow
             phaseStart = phase.Exit;
         }
         _planner.ApplyPhaseDurations(durations);
-        SetStatus("리플레이에 맞춰 페이즈 길이를 조정했습니다.", M3Severity.Success);
+        SetStatus(Loc.T("Phase lengths now match the replay"), M3Severity.Success);
     }
 
     private void Save()
@@ -792,6 +792,6 @@ public sealed class PlanEditorWindow : RebornPanelWindow
         _db.ModifyPlan(stillStored ? _original : null, newPlan);
         _original = newPlan;
         _planner.Modified = false;
-        SetStatus($"Saved '{newPlan.Name}'", M3Severity.Success);
+        SetStatus(Loc.F("Saved '{0}'", newPlan.Name), M3Severity.Success);
     }
 }

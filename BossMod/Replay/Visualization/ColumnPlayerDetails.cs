@@ -143,7 +143,7 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
 
                 using (ImRaii.Disabled(!haveDifferentPhaseTimes))
                 {
-                    if (UIMisc.M3Button("페이즈 시간을 리플레이와 동기화"))
+                    if (UIMisc.M3Button("Sync phase durations to replay"))
                     {
                         for (var i = 0; i < _tree.Phases.Count; ++i)
                         {
@@ -166,13 +166,13 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
 
         var isDefault = selection == list.SelectedIndex;
         ImGui.SameLine();
-        if (UIMisc.Checkbox("기본값", ref isDefault))
+        if (UIMisc.Checkbox("Default", ref isDefault))
         {
             list.SelectedIndex = isDefault ? selection : -1;
             _planDatabase.ModifyManifest(moduleType, _playerClass);
         }
         ImGui.SameLine();
-        if (UIMisc.Button("저장", _planner == null || !_planner.Modified, "Current plan was not modified"))
+        if (UIMisc.Button("Save", _planner == null || !_planner.Modified, "Current plan was not modified"))
         {
             SaveChanges();
         }
@@ -196,7 +196,7 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
             _planner.Modified = false;
         }
         ImGui.SameLine();
-        if (UIMisc.Button("New", _planner != null && _planner.Modified, "Current preset is modified, save or discard changes") && _moduleInfo != null)
+        if (UIMisc.Button("New", _planner != null && _planner.Modified, "Current plan is modified, save or discard changes") && _moduleInfo != null)
         {
             var plans = _planDatabase.GetPlans(_moduleInfo.ModuleType, _playerClass);
             var plan = new Plan($"New {plans.Plans.Count + 1}", _moduleInfo.ModuleType) { Guid = Guid.NewGuid().ToString(), Class = _playerClass, Level = _moduleInfo.PlanLevel };
@@ -204,7 +204,7 @@ public sealed class ColumnPlayerDetails : Timeline.ColumnGroup
             selection = plans.Plans.Count - 1;
         }
         ImGui.SameLine();
-        if (UIMisc.Button("삭제", 0, (!ImGui.GetIO().KeyShift, "Hold shift to delete"), (_planner == null, "No preset is selected")) && _moduleInfo != null && _selectedPlan >= 0)
+        if (UIMisc.Button("Delete", 0, (!ImGui.GetIO().KeyShift, "Hold shift to delete"), (_planner == null, "No plan is selected")) && _moduleInfo != null && _selectedPlan >= 0)
         {
             var plans = _planDatabase.GetPlans(_moduleInfo.ModuleType, _playerClass);
             _planDatabase.ModifyPlan(plans.Plans[_selectedPlan], null);

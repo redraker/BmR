@@ -44,7 +44,7 @@ sealed class P1FlameThrower(BossModule module) : Components.GenericAOEs(module)
         {
             var flame1Dir = AOEs.Ref(0).Rotation - Module.PrimaryActor.Rotation;
             // if ne/sw, set of safe cones is offset by 1 rotation
-            if (_config.P1PantokratorNESW)
+            if (_config.PantokratorNESW)
             {
                 flame1Dir += 60f.Degrees();
             }
@@ -59,7 +59,7 @@ sealed class P1FlameThrower(BossModule module) : Components.GenericAOEs(module)
                 _ => -90f.Degrees(), // assume groups go CW
             };
             // undo direction adjustment to correct target safe spot
-            if (_config.P1PantokratorNESW)
+            if (_config.PantokratorNESW)
             {
                 dir -= 60f.Degrees();
             }
@@ -96,13 +96,15 @@ sealed class P1Pantokrator(BossModule module) : P1CommonAssignments(module)
     public int NumSpreadsDone;
     public int NumStacksDone;
 
+    private DateTime _activation = module.WorldState.FutureTime(12.1d);
+
     private const float _spreadRadius = 5f;
     private readonly AOEShapeRect _stackShape = new(50f, 3f);
 
     protected override (GroupAssignmentUnique assignment, bool global) Assignments()
     {
         var config = Service.Config.Get<TOPConfig>();
-        return (config.P1PantokratorAssignments, config.P1PantokratorGlobalPriority);
+        return (config.PantokratorAssignments, config.PantokratorGlobalPriority);
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -128,6 +130,40 @@ sealed class P1Pantokrator(BossModule module) : P1CommonAssignments(module)
             {
                 hints.Add("쉐어하세요!");
             }
+        }
+    }
+
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        var spreadOrder = NextSpreadOrder();
+        if (spreadOrder == 0)
+        {
+            return;
+        }
+
+        BitMask spreads = default;
+        BitMask stacks = default;
+        foreach (var (i, _) in Raid.WithSlot(false, true, true))
+        {
+            var order = PlayerStates[i].Order;
+            if (order == spreadOrder)
+            {
+                spreads.Set(i);
+            }
+            else if (order != 0)
+            {
+                stacks.Set(i);
+            }
+        }
+
+        if (spreads.Any())
+        {
+            hints.AddPredictedDamage(spreads, _activation);
+        }
+
+        if (stacks.Any())
+        {
+            hints.AddPredictedDamage(stacks, _activation, AIHints.PredictedDamageType.Shared);
         }
     }
 
@@ -160,6 +196,13 @@ sealed class P1Pantokrator(BossModule module) : P1CommonAssignments(module)
             case (uint)AID.CondensedWaveCannonKyrios:
                 ++NumStacksDone;
                 break;
+            default:
+                return;
+        }
+
+        if (_activation < WorldState.FutureTime(1d))
+        {
+            _activation = WorldState.FutureTime(6d);
         }
     }
 
@@ -178,11 +221,65 @@ sealed class P1Pantokrator(BossModule module) : P1CommonAssignments(module)
 
 sealed class P1DiffuseWaveCannonKyrios : Components.GenericBaitAway
 {
-    private readonly AOEShape _shape = new AOEShapeCone(60f, 60f.Degrees()); // TODO: verify angle
+    private readonly TOPConfig _config = Service.Config.Get<TOPConfig>();
+    private readonly AOEShape _shape = new AOEShapeCone(60f, 60f.Degrees());
+    private DateTime _activation;
 
-    public P1DiffuseWaveCannonKyrios(BossModule module) : base(module, (uint)AID.DiffuseWaveCannonKyrios)
+    public P1DiffuseWaveCannonKyrios(BossModule module) : base(module, (uint)AID.DiffuseWaveCannonKyrios, damageType: AIHints.PredictedDamageType.Tankbuster)
     {
+        _activation = WorldState.FutureTime(6.7d);
         ForbiddenPlayers = Raid.WithSlot(false, true, true).WhereActor(a => a.Role != Role.Tank).Mask();
+    }
+
+    private bool Stacking(Actor actor) => _config.UseNAUR && actor.Role == Role.Tank;
+
+    public override void AddHints(int slot, Actor actor, TextHints hints)
+    {
+        if (!Stacking(actor))
+        {
+            base.AddHints(slot, actor, hints);
+            return;
+        }
+
+        hints.Add("Stack with the other tank and use invulnerability!", !IsBaitTarget(actor));
+        foreach (ref var bait in CollectionsMarshal.AsSpan(CurrentBaits))
+        {
+            if (bait.Target == actor && PlayersClippedBy(ref bait).Exists(p => p.Role != Role.Tank))
+                hints.Add(BaitAwayHint);
+        }
+    }
+
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        if (!Stacking(actor))
+        {
+            base.AddAIHints(slot, actor, assignment, hints);
+            return;
+        }
+
+        var boss = Module.PrimaryActor;
+        foreach (var p in Raid.WithoutSlot(false, true, true))
+        {
+            if (p.Role != Role.Tank)
+                hints.AddForbiddenZone(_shape, boss.Position, boss.AngleTo(p), _activation);
+        }
+
+        hints.AddPredictedDamage(Raid.WithSlot(false, true, true).MaskByRole(Role.Tank), _activation, AIHints.PredictedDamageType.Tankbuster);
+    }
+
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        base.OnEventCast(caster, spell);
+        if (spell.Action.ID == WatchedAction && _activation < WorldState.FutureTime(1d))
+        {
+            _activation = WorldState.FutureTime(2d);
+        }
+    }
+
+    public override void DrawArenaBackground(int pcSlot, Actor pc)
+    {
+        if (!Stacking(pc))
+            base.DrawArenaBackground(pcSlot, pc);
     }
 
     public override void Update()
@@ -199,12 +296,12 @@ sealed class P1DiffuseWaveCannonKyrios : Components.GenericBaitAway
         var len = party.Length;
         for (var i = Math.Max(0, len - 2); i < len; ++i)
         {
-            CurrentBaits.Add(new(Module.PrimaryActor, party[i], _shape));
+            CurrentBaits.Add(new(Module.PrimaryActor, party[i], _shape, _activation));
         }
     }
 }
 
-sealed class P1WaveCannonKyrios(BossModule module) : Components.GenericBaitAway(module)
+sealed class P1WaveCannonKyrios(BossModule module) : Components.GenericBaitAway(module, damageType: AIHints.PredictedDamageType.Raidwide)
 {
     private readonly AOEShapeRect _shape = new(50f, 3f);
 
@@ -221,7 +318,98 @@ sealed class P1WaveCannonKyrios(BossModule module) : Components.GenericBaitAway(
     {
         if (iconID == (uint)IconID.WaveCannonKyrios)
         {
-            CurrentBaits.Add(new(Module.PrimaryActor, actor, _shape));
+            CurrentBaits.Add(new(Module.PrimaryActor, actor, _shape, WorldState.FutureTime(5.2d)));
+        }
+    }
+}
+
+sealed class P1WaveCannonKyriosSpots(BossModule module) : BossComponent(module)
+{
+    private readonly TOPConfig _config = Service.Config.Get<TOPConfig>();
+    private const float TankDistance = 14f;
+    private const float ArcRadius = 10.5f;
+    private Angle? _tankDir;
+
+    private Angle TankDir()
+    {
+        if (_tankDir is { } dir)
+        {
+            return dir;
+        }
+
+        var center = Arena.Center;
+        var sum = new WDir();
+        var count = 0;
+        foreach (var p in Raid.WithoutSlot(false, true, true))
+        {
+            if (p.Role == Role.Tank && (p.Position - center).LengthSq() > 64f)
+            {
+                sum += (p.Position - center).Normalized();
+                ++count;
+            }
+        }
+        return count > 0 ? Angle.FromDirection(sum) : 180f.Degrees();
+    }
+
+    private WPos? Spot(Actor actor)
+    {
+        if (!_config.UseNAUR)
+            return null;
+
+        var center = Arena.Center;
+        var tankDir = TankDir();
+        if (actor.Role == Role.Tank)
+        {
+            return center + TankDistance * tankDir.ToDirection();
+        }
+
+        var away = tankDir + 180f.Degrees();
+        var others = new List<(Actor actor, float rel)>();
+        foreach (var p in Raid.WithoutSlot(false, true, true))
+        {
+            if (p.Role != Role.Tank)
+            {
+                others.Add((p, (Angle.FromDirection(p.Position - center) - away).Normalized().Deg));
+            }
+        }
+        if (others.Count == 0)
+        {
+            return null;
+        }
+
+        others.Sort((a, b) => a.rel.CompareTo(b.rel));
+        var index = others.FindIndex(o => o.actor == actor);
+        if (index < 0)
+        {
+            return null;
+        }
+
+        var step = others.Count > 1 ? 180f / (others.Count - 1) : 0f;
+        var offset = others.Count > 1 ? -90f + step * index : 0f;
+        return center + ArcRadius * (away + offset.Degrees()).ToDirection();
+    }
+
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        if (Spot(actor) is { } spot)
+        {
+            hints.AddForbiddenZone(new SDInvertedCircle(spot, 1.5f));
+        }
+    }
+
+    public override void DrawArenaForeground(int pcSlot, Actor pc)
+    {
+        if (Spot(pc) is { } spot)
+        {
+            Arena.ZoneCircleOutline(spot, 1.5f, Colors.Safe);
+        }
+    }
+
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        if (spell.Action.ID == (uint)AID.DiffuseWaveCannonKyrios && _tankDir == null)
+        {
+            _tankDir = TankDir();
         }
     }
 }

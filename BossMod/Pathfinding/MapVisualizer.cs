@@ -1,5 +1,6 @@
 ﻿using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
+using System.Diagnostics;
 
 namespace BossMod.Pathfinding;
 
@@ -15,14 +16,6 @@ public sealed class MapVisualizer
     public Map Map;
     public WPos StartPos;
     public float ScreenPixelSize = 12f;
-    public List<(WPos center, float ir, float or, Angle dir, Angle halfWidth)> Sectors = [];
-    public List<(WPos origin, float lenF, float lenB, float halfWidth, Angle dir)> Rects = [];
-    public List<(WPos origin, WPos dest)> Lines = [];
-
-    // Teleporter overlay toggles
-    public bool ShowTeleEntrances = true;
-    public bool ShowTeleShadow = true;
-    public bool ShowTeleConnections = true;
 
     private ThetaStar _pathfind;
     private float _lastExecTime;
@@ -31,9 +24,6 @@ public sealed class MapVisualizer
     {
         Map = map;
         StartPos = startPos;
-        ShowTeleEntrances = MapVizPrefs.ShowTeleEntrances;
-        ShowTeleShadow = MapVizPrefs.ShowTeleShadow;
-        ShowTeleConnections = MapVizPrefs.ShowTeleConnections;
         _pathfind = BuildPathfind();
         ExecTimed(() => _pathfind.Execute());
     }
@@ -135,31 +125,6 @@ public sealed class MapVisualizer
         // path
         DrawPath(dl, tl, hoverNode >= 0 ? hoverNode : _pathfind.BestIndex());
 
-        // shapes
-        foreach (var c in Sectors)
-        {
-            DrawSector(dl, tl, c.center, c.ir, c.or, c.dir, c.halfWidth);
-        }
-
-        foreach (var r in Rects)
-        {
-            var direction = r.dir.ToDirection();
-            var side = r.halfWidth * direction.OrthoR();
-            var front = r.origin + r.lenF * direction;
-            var back = r.origin - r.lenB * direction;
-            dl.AddQuad(
-                tl + Map.WorldToGridFrac(front + side) * ScreenPixelSize,
-                tl + Map.WorldToGridFrac(front - side) * ScreenPixelSize,
-                tl + Map.WorldToGridFrac(back - side) * ScreenPixelSize,
-                tl + Map.WorldToGridFrac(back + side) * ScreenPixelSize,
-                Colors.PathfindingColor3
-            );
-        }
-        foreach (var l in Lines)
-        {
-            dl.AddLine(tl + Map.WorldToGridFrac(l.origin) * ScreenPixelSize, tl + Map.WorldToGridFrac(l.dest) * ScreenPixelSize, Colors.PathfindingColor3);
-        }
-
         // right column
         ImGui.TableNextColumn();
 
@@ -171,15 +136,15 @@ public sealed class MapVisualizer
             var pixPriority = Map.PixelPriority[hoverNode];
             if (pixMaxG < float.MaxValue)
             {
-                ImGui.TextUnformatted($"픽셀 {x}x{y} ({wpos}): 이동 불가, 비용={pixMaxG:f3}, 우선순위={pixPriority}");
+                ImGui.TextUnformatted($"Pixel at {x}x{y} ({wpos}): blocked, g={pixMaxG:f3}, prio={pixPriority}");
             }
             else if (pixPriority != default)
             {
-                ImGui.TextUnformatted($"픽셀 {x}x{y} ({wpos}): 목표, 우선순위={pixPriority}");
+                ImGui.TextUnformatted($"Pixel at {x}x{y} ({wpos}): goal, prio={pixPriority}");
             }
             else
             {
-                ImGui.TextUnformatted($"픽셀 {x}x{y} ({wpos}): 일반");
+                ImGui.TextUnformatted($"Pixel at {x}x{y} ({wpos}): normal");
             }
 
             // teleporter hover info
@@ -187,19 +152,18 @@ public sealed class MapVisualizer
             {
                 if (Map.IsTeleShadow(hoverNode))
                 {
-                    ImGui.TextUnformatted("순간이동: 그림자");
+                    ImGui.TextUnformatted("Tele: shadow");
                 }
                 if (Map.HasTeleEdges(hoverNode))
                 {
                     var edges = Map.TeleEdgesForIndex(hoverNode);
-                    ImGui.TextUnformatted($"순간이동: 입구, 연결 수={edges.Length}");
+                    ImGui.TextUnformatted($"Tele: entrance, edges={edges.Length}");
                     var len = edges.Length;
                     for (var i = 0; i < len; ++i)
                     {
                         ref readonly var e = ref edges[i];
-                        var d = e.DestIndex;
-                        var (dx, dy) = Map.IndexToGrid(d);
-                        ImGui.TextUnformatted($"  → {dx}x{dy}  (사용={edges[i].UseTime:F2}, 가능 시각={edges[i].NotBeforeG:F2})");
+                        var (dx, dy) = Map.IndexToGrid(e.DestIndex);
+                        ImGui.TextUnformatted($"  → {dx}x{dy}  (Use={e.UseTime:F2}, NB={e.NotBeforeG:F2})");
                     }
                 }
             }
@@ -208,41 +172,36 @@ public sealed class MapVisualizer
             if (pfNode.OpenHeapIndex != 0)
             {
                 var (parentX, parentY) = Map.IndexToGrid(pfNode.ParentIndex);
-                ImGui.TextUnformatted($"경로 탐색: g={pfNode.GScore:f3}, h={pfNode.HScore:f3}, g+h={pfNode.FScore:f3}, 점수={pfNode.Score}, 부모={parentX}x{parentY}, 인덱스={pfNode.OpenHeapIndex}, 허용 오차={pfNode.PathLeeway}");
-                //if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
-                //{
-                //    var res = _pathfind.IsLeftBetter(ref _pathfind.NodeByIndex(hoverNode), ref Map.Pixels[hoverNode], ref _pathfind.NodeByIndex(_pathfind.BestIndex), ref Map.Pixels[_pathfind.BestIndex]);
-                //}
-
+                ImGui.TextUnformatted($"PF: g={pfNode.GScore:f3}, h={pfNode.HScore:f3}, g+h={pfNode.FScore:f3}, score={pfNode.Score}, parent={parentX}x{parentY}, index={pfNode.OpenHeapIndex}, leeway={pfNode.PathLeeway}");
                 ref var pfParent = ref _pathfind.NodeByIndex(pfNode.ParentIndex);
                 var (grandParentX, grandParentY) = Map.IndexToGrid(pfParent.ParentIndex);
                 var gpGScore = _pathfind.NodeByIndex(pfParent.ParentIndex).GScore;
 
                 var canSee = _pathfind.LineOfSight(grandParentX, grandParentY, x, y, gpGScore, out var gpLineOfSightLeeway, out var gpLineOfSightDist, out var gpLineOfSightMinG);
-                ImGui.TextUnformatted($"경로 탐색: 조부모={grandParentX}x{grandParentY}, 시야 확보={canSee}, 거리={gpLineOfSightDist:F2}, 허용 오차={gpLineOfSightLeeway:F2}, 최소 비용={gpLineOfSightMinG:F2}");
+                ImGui.TextUnformatted($"PF: grandparent={grandParentX}x{grandParentY}, canSee={canSee}, dist={gpLineOfSightDist:F2}, leeway={gpLineOfSightLeeway:F2}, minG={gpLineOfSightMinG:F2}");
             }
         }
 
         // pathfinding controls
-        if (ImGui.Button("경로 탐색 초기화"))
+        if (ImGui.Button("Reset pf"))
         {
             ExecTimed(() => _pathfind = BuildPathfind());
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("경로 탐색 한 단계"))
+        if (ImGui.Button("Step pf"))
         {
             ExecTimed(() => _pathfind.ExecuteStep());
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("경로 탐색 실행"))
+        if (ImGui.Button("Run pf"))
         {
             ExecTimed(() => _pathfind.Execute());
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("한 단계 뒤로") && _pathfind.NumSteps > 0)
+        if (ImGui.Button("Step back") && _pathfind.NumSteps > 0)
         {
             ExecTimed(() =>
             {
@@ -256,7 +215,7 @@ public sealed class MapVisualizer
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("재개될 때까지 실행"))
+        if (ImGui.Button("Run until reopen"))
         {
             ExecTimed(() =>
             {
@@ -269,7 +228,7 @@ public sealed class MapVisualizer
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("100단계 실행"))
+        if (ImGui.Button("Step x100"))
         {
             ExecTimed(() =>
             {
@@ -282,44 +241,44 @@ public sealed class MapVisualizer
         }
 
         ImGui.SameLine();
-        ImGui.TextUnformatted($"마지막 작업: {_lastExecTime:f3}s, 단계 수: {_pathfind.NumSteps}, 재개 횟수: {_pathfind.NumReopens}");
+        ImGui.TextUnformatted($"Last op: {_lastExecTime:f3}s, num steps: {_pathfind.NumSteps}, num reopens: {_pathfind.NumReopens}");
 
         var pfRes = _pathfind.BestIndex();
         if (pfRes >= 0)
         {
             ref var node = ref _pathfind.NodeByIndex(pfRes);
-            ImGui.TextUnformatted($"경로 길이: {node.GScore:f3} to {_pathfind.CellCenter(pfRes)}, 허용 오차={node.PathLeeway}");
+            ImGui.TextUnformatted($"Path length: {node.GScore:f3} to {_pathfind.CellCenter(pfRes)}, leeway={node.PathLeeway}");
         }
 
         // teleporter UI
         if (Map.HasTeleporters)
         {
             ImGui.Separator();
-            ImGui.TextUnformatted("순간이동 장치");
+            ImGui.TextUnformatted("Teleporters");
 
             var showShadow = MapVizPrefs.ShowTeleShadow;
             var showEntrances = MapVizPrefs.ShowTeleEntrances;
             var showConnections = MapVizPrefs.ShowTeleConnections;
 
-            if (ImGui.Checkbox("그림자 표시###tele_shadow", ref showShadow))
+            if (ImGui.Checkbox("Show shadow###tele_shadow", ref showShadow))
             {
                 MapVizPrefs.ShowTeleShadow = showShadow;
             }
 
             ImGui.SameLine();
-            if (ImGui.Checkbox("입구 표시###tele_entr", ref showEntrances))
+            if (ImGui.Checkbox("Show entrances###tele_entr", ref showEntrances))
             {
                 MapVizPrefs.ShowTeleEntrances = showEntrances;
             }
 
             ImGui.SameLine();
-            if (ImGui.Checkbox("연결 표시###tele_conn", ref showConnections))
+            if (ImGui.Checkbox("Show connections###tele_conn", ref showConnections))
             {
                 MapVizPrefs.ShowTeleConnections = showConnections;
             }
 
             CountTele(out var cntShadow, out var cntEntrances, out var cntEdges);
-            ImGui.TextUnformatted($"그림자 셀: {cntShadow}, 입구: {cntEntrances}, 연결: {cntEdges}");
+            ImGui.TextUnformatted($"Shadow cells: {cntShadow}, Entrances: {cntEntrances}, Edges: {cntEdges}");
         }
 
         using var n = ImRaii.TreeNode("Waypoints");
@@ -331,34 +290,9 @@ public sealed class MapVisualizer
 
     private void ExecTimed(Action action)
     {
-        var now = DateTime.Now;
+        var start = Stopwatch.GetTimestamp();
         action();
-        _lastExecTime = (float)(DateTime.Now - now).TotalSeconds;
-    }
-
-    private void DrawSector(ImDrawListPtr dl, Vector2 tl, WPos center, float ir, float or, Angle dir, Angle halfWidth)
-    {
-        if (halfWidth.Rad <= 0 || or <= 0 || ir >= or)
-        {
-            return;
-        }
-
-        var sCenter = tl + Map.WorldToGridFrac(center) * ScreenPixelSize;
-        if (halfWidth.Rad >= MathF.PI)
-        {
-            dl.AddCircle(sCenter, or / Map.Resolution * ScreenPixelSize, Colors.PathfindingColor3);
-            if (ir > 0)
-            {
-                dl.AddCircle(sCenter, ir / Map.Resolution * ScreenPixelSize, Colors.PathfindingColor3);
-            }
-        }
-        else
-        {
-            var sDir = Angle.HalfPi - dir.Rad;
-            dl.PathArcTo(sCenter, ir / Map.Resolution * ScreenPixelSize, sDir + halfWidth.Rad, sDir - halfWidth.Rad);
-            dl.PathArcTo(sCenter, or / Map.Resolution * ScreenPixelSize, sDir - halfWidth.Rad, sDir + halfWidth.Rad);
-            dl.PathStroke(Colors.PathfindingColor3, ImDrawFlags.Closed, 1f);
-        }
+        _lastExecTime = (float)Stopwatch.GetElapsedTime(start).TotalSeconds;
     }
 
     private void DrawPath(ImDrawListPtr dl, Vector2 tl, int startingIndex)
@@ -421,7 +355,7 @@ public sealed class MapVisualizer
             var curCenter = _pathfind.CellCenter(startingIndex);
             var prevCenter = _pathfind.CellCenter(node.ParentIndex);
             var turn = (curCenter - prevCenter).OrthoL().Dot(futureCenter - curCenter);
-            using var n = ImRaii.TreeNode($"Waypoint: {x1}x{y1} ({Map.GridToWorld(x1, y1, 0.5f, 0.5f)}), 최소 비용={node.PathMinG}, 허용 오차={node.PathLeeway}, turn={turn}", ImGuiTreeNodeFlags.Leaf);
+            using var n = ImRaii.TreeNode($"Waypoint: {x1}x{y1} ({Map.GridToWorld(x1, y1, 0.5f, 0.5f)}), minG={node.PathMinG}, leeway={node.PathLeeway}, turn={turn}", ImGuiTreeNodeFlags.Leaf);
             startingIndex = nextIndex;
             nextIndex = _pathfind.NodeByIndex(node.ParentIndex).ParentIndex;
             (x1, y1) = (x2, y2);
@@ -467,45 +401,26 @@ public sealed class MapVisualizer
 
         if (MapVizPrefs.ShowTeleEntrances)
         {
-            var idx = 0;
-            for (var y = 0; y < h; ++y)
+            foreach (var idx in Map.TeleEntrances)
             {
-                for (var x = 0; x < w; ++x, ++idx)
-                {
-                    if (!Map.HasTeleEdges(idx))
-                    {
-                        continue;
-                    }
-                    var p0 = tl + new Vector2(x, y) * sp;
-                    dl.AddRect(p0, p0 + new Vector2(sp, sp), Colors.PathfindingColor7, default, ImDrawFlags.None, 2f);
-                }
+                var (x, y) = Map.IndexToGrid(idx);
+                var p0 = tl + new Vector2(x, y) * sp;
+                dl.AddRect(p0, p0 + new Vector2(sp, sp), Colors.PathfindingColor7, default, ImDrawFlags.None, 2f);
             }
         }
 
-        if (MapVizPrefs.ShowTeleConnections && Map.HasTeleporters)
+        if (MapVizPrefs.ShowTeleConnections)
         {
-            var idx = 0;
-            for (var y = 0; y < h; ++y)
+            foreach (var idx in Map.TeleEntrances)
             {
-                for (var x = 0; x < w; ++x, ++idx)
+                var (x, y) = Map.IndexToGrid(idx);
+                var ec = CellCenterScreen(tl, x, y);
+                foreach (ref readonly var e in Map.TeleEdgesForIndex(idx))
                 {
-                    if (!Map.HasTeleEdges(idx))
-                    {
-                        continue;
-                    }
-                    var edges = Map.TeleEdgesForIndex(idx);
-                    var ec = CellCenterScreen(tl, x, y);
-                    var len = edges.Length;
-                    for (var i = 0; i < len; ++i)
-                    {
-                        ref readonly var e = ref edges[i];
-                        var d = e.DestIndex;
-                        var dx = d % w;
-                        var dy = d / w;
-                        var dc = CellCenterScreen(tl, dx, dy);
-                        dl.AddLine(ec, dc, Colors.PathfindingColor5, 2f);
-                        dl.AddCircle(dc, sp * 0.3f, Colors.PathfindingColor6, 12, 2f);
-                    }
+                    var (dx, dy) = Map.IndexToGrid(e.DestIndex);
+                    var dc = CellCenterScreen(tl, dx, dy);
+                    dl.AddLine(ec, dc, Colors.PathfindingColor5, 2f);
+                    dl.AddCircle(dc, sp * 0.3f, Colors.PathfindingColor6, 12, 2f);
                 }
             }
         }
@@ -514,36 +429,22 @@ public sealed class MapVisualizer
     private void CountTele(out int cntShadow, out int cntEntrances, out int cntEdges)
     {
         cntShadow = 0;
-        cntEntrances = 0;
-        cntEdges = 0;
-
-        var idx = 0;
-        var h = Map.Height;
-        var w = Map.Width;
-        for (var y = 0; y < h; ++y)
+        var numCells = Map.Width * Map.Height;
+        for (var i = 0; i < numCells; ++i)
         {
-            for (var x = 0; x < w; ++x, ++idx)
+            if (Map.IsTeleShadow(i))
             {
-                if (Map.IsTeleShadow(idx))
-                {
-                    ++cntShadow;
-                }
+                ++cntShadow;
             }
         }
 
-        idx = 0;
-        for (var y = 0; y < Map.Height; ++y)
+        cntEntrances = Map.TeleEntrances.Length;
+        cntEdges = 0;
+        foreach (var idx in Map.TeleEntrances)
         {
-            for (var x = 0; x < Map.Width; ++x, ++idx)
-            {
-                if (!Map.HasTeleEdges(idx))
-                {
-                    continue;
-                }
-                ++cntEntrances;
-                cntEdges += Map.TeleEdgesForIndex(idx).Length;
-            }
+            cntEdges += Map.TeleEdgesForIndex(idx).Length;
         }
     }
+
     private Vector2 CellCenterScreen(Vector2 tl, int x, int y) => tl + new Vector2(x + 0.5f, y + 0.5f) * ScreenPixelSize;
 }

@@ -4,9 +4,80 @@ sealed class P2OptimizedSagittariusArrow(BossModule module) : Components.SimpleA
 
 sealed class P2OptimizedBladedance : Components.BaitAwayTethers
 {
-    public P2OptimizedBladedance(BossModule module) : base(module, new AOEShapeCone(100f, 45f.Degrees()), (uint)TetherID.OptimizedBladedance, (uint)AID.OptimizedBladedanceAOE)
+    public P2OptimizedBladedance(BossModule module) : base(module, new AOEShapeCone(100f, 45f.Degrees()), (uint)TetherID.OptimizedBladedance, (uint)AID.OptimizedBladedanceAOE, activationDelay: 8.2d)
     {
         ForbiddenPlayers = Raid.WithSlot(true, true, true).WhereActor(p => p.Role != Role.Tank).Mask();
+    }
+}
+
+sealed class P2NaurBladedanceTanks(BossModule module) : BossComponent(module)
+{
+    private readonly TOPConfig _config = Service.Config.Get<TOPConfig>();
+    private readonly List<WPos> _sources = [];
+
+    private (WPos source, WPos spot)? Assigned(int slot)
+    {
+        if (!_config.UseNAUR || _sources.Count != 2 || (uint)slot >= PartyState.MaxPartySize)
+        {
+            return null;
+        }
+
+        var assignment = Service.Config.Get<PartyRolesConfig>()[Raid.Members[slot].ContentId];
+        if (assignment is not (PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.OT))
+        {
+            return null;
+        }
+
+        var center = Arena.Center;
+        var first = ((_sources[0] - center).ToAngle().Deg + 180f) % 360f;
+        var second = ((_sources[1] - center).ToAngle().Deg + 180f) % 360f;
+        var mtIndex = first <= second ? 0 : 1;
+        var source = _sources[assignment == PartyRolesConfig.Assignment.MT ? mtIndex : 1 - mtIndex];
+
+        var dir = ((source - center).ToAngle() - 25f.Degrees()).ToDirection();
+        return (source, center + 19f * dir);
+    }
+
+    public override void AddHints(int slot, Actor actor, TextHints hints)
+    {
+        if (Assigned(slot) is { } a)
+        {
+            var mt = Service.Config.Get<PartyRolesConfig>()[Raid.Members[slot].ContentId] == PartyRolesConfig.Assignment.MT;
+            hints.Add($"NAUR: take the tether from the add first {(mt ? "CCW" : "CW")} from north, drag it clockwise along the wall", false);
+        }
+    }
+
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        if (Assigned(slot) is { } a)
+        {
+            hints.AddForbiddenZone(new SDInvertedCircle(a.spot, 1.5f));
+        }
+    }
+
+    public override void DrawArenaForeground(int pcSlot, Actor pc)
+    {
+        if (Assigned(pcSlot) is { } a)
+        {
+            Arena.AddLine(a.source, a.spot, Colors.Safe);
+            Arena.ZoneCircleOutline(a.spot, 1.5f, Colors.Safe);
+        }
+    }
+
+    public override void OnTethered(Actor source, in ActorTetherInfo tether)
+    {
+        if (tether.ID == (uint)TetherID.OptimizedBladedance && _sources.Count < 2 && !_sources.Exists(p => p.AlmostEqual(source.Position, 1f)))
+        {
+            _sources.Add(source.Position);
+        }
+    }
+
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        if (spell.Action.ID == (uint)AID.OptimizedBladedanceAOE)
+        {
+            _sources.Clear();
+        }
     }
 }
 
@@ -80,7 +151,7 @@ sealed class P2BeyondDefense(BossModule module) : Components.UniformStackSpread(
                 }
 
                 CurMechanic = Mechanic.Stack;
-                _activation = WorldState.FutureTime(3.2d);
+                _activation = WorldState.FutureTime(Module.StateMachine.ActivePhaseIndex == 1 ? 3.1d : 5.4d);
                 break;
             case (uint)AID.PilePitch:
                 CurMechanic = Mechanic.None;
@@ -89,7 +160,7 @@ sealed class P2BeyondDefense(BossModule module) : Components.UniformStackSpread(
     }
 }
 
-sealed class P2CosmoMemory(BossModule module) : Components.CastCounter(module, (uint)AID.CosmoMemoryAOE);
+sealed class P2CosmoMemory(BossModule module) : Components.RaidwideTimed(module, (uint)AID.CosmoMemoryAOE, 10.2d);
 
 sealed class P2OptimizedPassageOfArms(BossModule module) : BossComponent(module)
 {

@@ -17,10 +17,20 @@ public sealed class ReplayUploader : IDisposable
 {
     public const string ServiceUrl = "https://bmr-replay-upload.bmr-replay-uploader.workers.dev";
     public const string UploadEndpoint = ServiceUrl + "/upload";
+    private const string StatusEndpoint = ServiceUrl + "/status";
+    private const string FormUrl = "https://forms.gle/azKuE9mfbz9qG8EBA";
     public const long MaxUploadBytes = 95L * 1024 * 1024;
     private const int RecentCount = 5;
     private const int InfoMaxEntries = 20000;
     private const int MaxNameLength = 150;
+
+    private enum ConnectionState
+    {
+        Disconnected,
+        Connecting,
+        Connected,
+        Unavailable
+    }
 
     private enum UploadState
     {
@@ -110,6 +120,7 @@ public sealed class ReplayUploader : IDisposable
     private readonly CancellationTokenSource _cancel = new();
     private readonly SemaphoreSlim _uploadThrottle = new(1);
     private readonly List<Entry> _entries = [];
+    private volatile ConnectionState _connection;
     private string? _scanDirectory;
     private string? _scanTarget;
     private bool _scanAll;
@@ -153,21 +164,27 @@ public sealed class ReplayUploader : IDisposable
         ApplyDelete();
         Refresh();
 
-        M3Text.Draw("개발 지원을 위해 절, 최신 고난도, 미지원 콘텐츠 또는 모듈 오류의 녹화 기록을 제출할 수 있습니다. 업로드 버튼을 누르면 각 리플레이를 검사한 뒤 전송합니다.", M3TextStyle.Muted, wrap: true);
+        M3Text.Draw(Loc.T("Submit Ultimate, current high-end, missing module or module error recordings to help with development. Nothing is sent until you press Upload, and each replay is checked before it is sent."), M3TextStyle.Muted, wrap: true);
         if (_config.AnonymizeUploads)
         {
-            M3Text.Draw("업로드 사본은 플레이어 이름과 콘텐츠 ID를 대체하고 원시 네트워크 패킷 및 사용자 마커를 제거합니다. 원본 파일은 유지됩니다. BMR 모듈 개발자가 업로드 기록을 다운로드할 수 있습니다.", M3TextStyle.Muted, wrap: true);
+            M3Text.Draw(Loc.T("The uploaded copy replaces player names and content IDs and removes raw network packets and user markers. Your own replay file is not changed. Uploaded replays can be downloaded by BossMod Reborn module developers."), M3TextStyle.Muted, wrap: true);
         }
         else
         {
-            M3Text.Draw("익명화하지 않은 업로드에는 플레이어 이름이 포함됩니다. 프로젝트 관리자만 열람할 수 있습니다.", M3TextStyle.Warning, wrap: true);
+            M3Text.Draw(Loc.T("Uploads are not anonymized, so they include player names. They are only visible to the project maintainer, not to other module developers."), M3TextStyle.Warning, wrap: true);
+        }
+
+        if (_connection != ConnectionState.Connected)
+        {
+            DrawConnection();
+            return;
         }
 
         var flow = new M3Flow();
         for (var i = 0; i < Sections.Length; ++i)
         {
-            flow.Next(M3Widgets.ChipWidth(Sections[i]));
-            if (M3Widgets.Chip($"##section{i}", Sections[i], _section == i))
+            flow.Next(M3Widgets.ChipWidth(Loc.T(Sections[i])));
+            if (M3Widgets.Chip($"##section{i}", Loc.T(Sections[i]), _section == i))
             {
                 _section = i;
                 Rebuild();
@@ -179,22 +196,22 @@ public sealed class ReplayUploader : IDisposable
         if (scanning)
         {
             var stopping = _scanCancel is not { IsCancellationRequested: false };
-            if (M3Widgets.Button("##scan", stopping ? "중지 중…" : "검색 중지", M3ButtonStyle.Tonal, FontAwesomeIcon.Stop, enabled: !stopping,
-                tooltip: "검색을 중지합니다. 이미 발견한 기록은 목록에 남습니다."))
+            if (M3Widgets.Button("##scan", stopping ? Loc.T("Stopping…") : Loc.T("Stop scan"), M3ButtonStyle.Tonal, FontAwesomeIcon.Stop, enabled: !stopping,
+                tooltip: Loc.T("Stop scanning. Recordings already found stay in the list.")))
             {
                 StopScan();
             }
         }
-        else if (M3Widgets.Button("##scan", scanned ? "다시 검색" : "검색", M3ButtonStyle.Tonal, FontAwesomeIcon.Search,
-            tooltip: needsAll ? "전체 기록 폴더를 검색합니다. 기록이 많으면 시간이 걸릴 수 있습니다." : "최근 녹화 기록을 검색합니다."))
+        else if (M3Widgets.Button("##scan", scanned ? Loc.T("Rescan") : Loc.T("Scan"), M3ButtonStyle.Tonal, FontAwesomeIcon.Search,
+            tooltip: needsAll ? Loc.T("Look through the whole log folder. This can take a while with many recordings.") : Loc.T("Look for your most recent recordings.")))
         {
             RequestScan(needsAll);
         }
         if (_indexing && (_scanAll || !needsAll))
-            M3Text.Draw("이전 녹화 기록 정리 중…", M3TextStyle.Muted);
+            M3Text.Draw(Loc.T("Indexing older recordings…"), M3TextStyle.Muted);
         if (!scanned && !scanning)
         {
-            M3Text.Draw("녹화 기록을 찾으려면 검색 버튼을 누르세요.", M3TextStyle.Muted);
+            M3Text.Draw(Loc.T("Press Scan to look for recordings."), M3TextStyle.Muted);
             return;
         }
         if (_section == 0)
@@ -219,7 +236,62 @@ public sealed class ReplayUploader : IDisposable
             }
         }
         if (_section == 0 ? _recent.Count == 0 : _groups.Count == 0)
-            M3Text.Draw(_scan != null || _indexing ? "녹화 기록 확인 중…" : "이 항목에는 녹화 기록이 없습니다.", M3TextStyle.Muted);
+            M3Text.Draw(_scan != null || _indexing ? Loc.T("Checking recordings…") : Loc.T("No recordings in this section."), M3TextStyle.Muted);
+    }
+
+    private void DrawConnection()
+    {
+        var connection = _connection;
+        var connecting = connection == ConnectionState.Connecting;
+        if (connection == ConnectionState.Unavailable)
+        {
+            M3Text.Draw(Loc.T("Uploader not currently available due to maintenance"), M3TextStyle.Warning, wrap: true);
+            if (M3Widgets.Button("##form", Loc.T("Open the Google Form uploader"), M3ButtonStyle.Tonal, FontAwesomeIcon.ExternalLinkAlt, tooltip: FormUrl))
+            {
+                var error = RebornUI.HomePage.OpenLink(FormUrl);
+                if (error.Length > 0)
+                {
+                    M3Snackbar.Show(error, severity: M3Severity.Error);
+                }
+            }
+        }
+        if (M3Widgets.Button("##connect", connecting ? Loc.T("Connecting…") : Loc.T("Connect to uploader"), M3ButtonStyle.Tonal, FontAwesomeIcon.Plug, enabled: !connecting,
+            tooltip: Loc.T("Check that BossMod Reborn can reach the upload server.")))
+        {
+            _connection = ConnectionState.Connecting;
+            var cancel = _cancel.Token;
+            _ = Task.Run(async () => _connection = await TestConnection(cancel).ConfigureAwait(false) ? ConnectionState.Connected : ConnectionState.Unavailable, cancel);
+        }
+    }
+
+    private async Task<bool> TestConnection(CancellationToken cancel)
+    {
+        try
+        {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+            timeout.CancelAfter(TimeSpan.FromSeconds(15));
+            using var response = await _http.GetAsync(StatusEndpoint, timeout.Token).ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode)
+            {
+                Service.Log($"[ReplayUploader] Connection check returned {(int)response.StatusCode}.");
+                return false;
+            }
+            using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(timeout.Token).ConfigureAwait(false));
+            var available = doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty("uploads", out var uploads) && uploads.ValueKind == JsonValueKind.True;
+            if (!available)
+            {
+                Service.Log("[ReplayUploader] The server is not accepting uploads.");
+            }
+            return available;
+        }
+        catch (Exception ex)
+        {
+            if (!cancel.IsCancellationRequested)
+            {
+                Service.Log($"[ReplayUploader] Connection check failed: {ex.Message}");
+            }
+            return false;
+        }
     }
 
     private void DrawEntry(Entry entry)
@@ -229,29 +301,29 @@ public sealed class ReplayUploader : IDisposable
         var summary = entry.Index?.Summary;
         var loading = entry.Index == null;
         var start = summary == null ? entry.FallbackTime : new DateTime(summary.Start);
-        M3Text.Draw(summary == null ? loading ? "리플레이 읽는 중…" : "읽을 수 없는 리플레이" : DutyName(summary.Duty, summary.Zone), M3TextStyle.Label);
+        M3Text.Draw(summary == null ? loading ? Loc.T("Reading replay…") : Loc.T("Unreadable replay") : DutyName(summary.Duty, summary.Zone), M3TextStyle.Label);
         M3Text.Draw($"{start:yyyy-MM-dd HH:mm} · {FormatSize(entry.Length)}", M3TextStyle.Muted);
         if (summary != null)
         {
             if (summary.Fate != 0 && Service.LuminaRow<Fate>(summary.Fate) is { } fate)
                 M3Text.Draw(fate.Name.ToString(), M3TextStyle.Label);
-            var kind = summary.Clip ? "클리어 전투" : summary.Clear > 0 ? "클리어 · 전체 녹화" :
-                summary.Wipes > 0 ? "공략 진행" : "전체 녹화";
+            var kind = summary.Clip ? Loc.T("Clear pull") : summary.Clear > 0 ? Loc.T("Clear · Full recording") :
+                summary.Wipes > 0 ? Loc.T("Progression") : Loc.T("Full recording");
             var duration = TimeSpan.FromTicks(summary.End - summary.Start);
-            var pulls = summary.Pulls == 1 ? "1회 전투" : $"{summary.Pulls} pulls";
+            var pulls = summary.Pulls == 1 ? Loc.T("1 pull") : Loc.F("{0} pulls", summary.Pulls);
             M3Text.Draw($"{kind} · {duration:hh\\:mm\\:ss} · {pulls}", M3TextStyle.Muted);
             if (entry.Index?.Damaged == true)
-                M3Text.Draw("손상된 녹화 기록입니다. 읽을 수 있는 부분만 전송할 수 있습니다.", M3TextStyle.Warning, wrap: true);
+                M3Text.Draw(Loc.T("Damaged recording. Only the readable part can be sent."), M3TextStyle.Warning, wrap: true);
             if (summary.HasErrors)
             {
-                M3Text.Draw($"{summary.Errors} module errors · {summary.Crashes} crashes", M3TextStyle.Warning);
+                M3Text.Draw(Loc.F("{0} module errors · {1} crashes", summary.Errors, summary.Crashes), M3TextStyle.Warning);
                 if (summary.Faults.Length > 0)
                     M3Text.Draw($"{summary.Faults[0].Module} · {summary.Faults[0].Component}", M3TextStyle.Muted);
             }
         }
         if (entry.Index?.Uploaded == true)
         {
-            M3Text.Draw("이미 업로드되었습니다.", M3TextStyle.Success);
+            M3Text.Draw(Loc.T("Already uploaded."), M3TextStyle.Success);
             DrawDelete(entry);
             return;
         }
@@ -259,7 +331,7 @@ public sealed class ReplayUploader : IDisposable
         switch (state)
         {
             case UploadState.Queued:
-                M3Text.Draw("다른 업로드가 끝나기를 기다리는 중…", M3TextStyle.Muted);
+                M3Text.Draw(Loc.T("Waiting for another upload to finish…"), M3TextStyle.Muted);
                 break;
             case UploadState.Validating:
                 M3Text.Draw(message, M3TextStyle.Muted);
@@ -267,14 +339,14 @@ public sealed class ReplayUploader : IDisposable
                 break;
             case UploadState.Uploading:
                 var progress = Math.Clamp(Volatile.Read(ref entry.Progress), 0f, 1f);
-                M3Text.Draw($"Uploading ({progress:P0})", M3TextStyle.Muted);
+                M3Text.Draw(Loc.F("Uploading ({0:P0})", progress), M3TextStyle.Muted);
                 M3Widgets.LinearProgress(new(ContentWidth(), 4f * M3.Scale), progress);
                 break;
             case UploadState.Uploaded:
                 M3Text.Draw(message, M3TextStyle.Success, wrap: true);
                 break;
             case UploadState.Duplicate:
-                M3Text.Draw("이 리플레이는 이미 업로드되었습니다.", M3TextStyle.Success);
+                M3Text.Draw(Loc.T("This replay was already uploaded."), M3TextStyle.Success);
                 break;
             case UploadState.Rejected:
                 M3Text.Draw(message, M3TextStyle.Error, wrap: true);
@@ -286,9 +358,9 @@ public sealed class ReplayUploader : IDisposable
 
         if (state is UploadState.Ready or UploadState.Failed)
         {
-            var reason = loading ? "리플레이 읽는 중…" : Blocked(summary);
+            var reason = loading ? Loc.T("Reading replay…") : Blocked(summary);
             var canUpload = reason == null;
-            if (M3Widgets.Button("##upload", state == UploadState.Failed ? "다시 시도" : "업로드", M3ButtonStyle.Tonal, FontAwesomeIcon.CloudUploadAlt, enabled: canUpload,
+            if (M3Widgets.Button("##upload", state == UploadState.Failed ? Loc.T("Retry") : Loc.T("Upload"), M3ButtonStyle.Tonal, FontAwesomeIcon.CloudUploadAlt, enabled: canUpload,
                 tooltip: reason))
             {
                 StartUpload(entry);
@@ -304,8 +376,8 @@ public sealed class ReplayUploader : IDisposable
     {
         if (_deleteErrors.TryGetValue(entry.Path, out var error))
             M3Text.Draw(error, M3TextStyle.Warning, wrap: true);
-        if (M3Widgets.HoldButton("##delete", "로컬 사본 삭제", icon: FontAwesomeIcon.TrashAlt, enabled: !ReplayArchive.Busy(entry.Path),
-            tooltip: "길게 눌러 기록 폴더에서 해당 파일을 삭제합니다. 업로드 사본은 유지됩니다."))
+        if (M3Widgets.HoldButton("##delete", Loc.T("Delete local copy"), icon: FontAwesomeIcon.TrashAlt, enabled: !ReplayArchive.Busy(entry.Path),
+            tooltip: Loc.T("Hold to delete this recording from your log folder. The uploaded copy is kept.")))
         {
             _pendingDelete = entry;
         }
@@ -324,7 +396,7 @@ public sealed class ReplayUploader : IDisposable
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             Service.Log($"[ReplayUploader] Failed to delete {entry.Path}: {ex.Message}");
-            _deleteErrors[entry.Path] = "녹화 기록을 삭제할 수 없습니다. 다른 창에서 열려 있을 수 있습니다.";
+            _deleteErrors[entry.Path] = Loc.T("Could not delete the recording. It may be open in another window.");
             return;
         }
         _deleteErrors.Remove(entry.Path);
@@ -337,7 +409,7 @@ public sealed class ReplayUploader : IDisposable
 
     internal static string FormatSize(long bytes) => bytes >= 1024 * 1024 ? $"{bytes / (1024f * 1024f):f1} MB" : $"{Math.Max(1, bytes / 1024)} KB";
 
-    private static readonly string[] Sections = ["최근", "절", "고난도", "미지원 모듈", "오류"];
+    private static readonly string[] Sections = [Loc.N("Recent"), Loc.N("Ultimate"), Loc.N("High End"), Loc.N("Missing Modules"), Loc.N("Errors")];
     private int _section;
     private readonly Dictionary<uint, List<Entry>> _groups = [];
     private readonly HashSet<uint> _collapsed = [];
@@ -496,7 +568,7 @@ public sealed class ReplayUploader : IDisposable
             if (summary == null || _section == 0 || summary.Mixed)
                 continue;
             var duty = ReplayDuty.Get(summary.Duty).ForFate(summary.Fate);
-            if (!(_section switch { 1 => duty.Ultimate, 2 => duty.HighEnd, 3 => duty.Missing, 4 => summary.HasErrors, _ => false }))
+            if (duty.Excluded || !(_section switch { 1 => duty.Ultimate, 2 => duty.HighEnd, 3 => duty.Missing, 4 => summary.HasErrors, _ => false }))
                 continue;
             if (Redundant(summary))
                 continue;
@@ -519,13 +591,16 @@ public sealed class ReplayUploader : IDisposable
     private string? Blocked(ReplaySummary? s)
     {
         if (s == null)
-            return "리플레이 파일을 읽을 수 없습니다.";
+            return Loc.T("This file could not be read as a replay.");
         if (s.Mixed || s.Converted)
-            return "단일 임무의 원본 녹화 기록만 제출할 수 있습니다.";
-        if (!s.HasErrors && !ReplayDuty.Get(s.Duty).ForFate(s.Fate).Eligible)
-            return "절, 최신 고난도, 미완성 모듈 및 모듈 오류 기록만 제출할 수 있습니다.";
+            return Loc.T("Only original recordings of a single duty can be submitted.");
+        var duty = ReplayDuty.Get(s.Duty).ForFate(s.Fate);
+        if (duty.Excluded)
+            return Loc.T("Field operation and guildhest recordings are not needed.");
+        if (!s.HasErrors && !duty.Eligible)
+            return Loc.T("Only Ultimates, current high-end duties, incomplete modules and module errors are needed.");
         if (Redundant(s))
-            return "이 녹화에서 추출한 클리어 기록을 사용하세요.";
+            return Loc.T("Use the extracted clear for this recording.");
         return null;
     }
 
@@ -539,7 +614,7 @@ public sealed class ReplayUploader : IDisposable
         {
             return ModuleViewer.FixCase(place.Name);
         }
-        return zone != 0 ? $"Zone {zone}" : "알 수 없는 위치";
+        return zone != 0 ? Loc.F("Zone {0}", zone) : Loc.T("Unknown location");
     }
 
     private void StartUpload(Entry entry)
@@ -564,12 +639,12 @@ public sealed class ReplayUploader : IDisposable
             }
             catch (OperationCanceledException)
             {
-                entry.Set(UploadState.Failed, "업로드가 취소되었습니다.");
+                entry.Set(UploadState.Failed, Loc.T("Upload was cancelled."));
             }
             catch (Exception ex)
             {
                 Service.Log($"[ReplayUploader] Upload of {entry.Path} failed: {ex}");
-                entry.Set(UploadState.Failed, "업로드에 실패했습니다. dalamud.log에서 상세 내용을 확인하세요.");
+                entry.Set(UploadState.Failed, Loc.T("Upload failed unexpectedly. Check dalamud.log for details."));
             }
             finally
             {
@@ -588,19 +663,19 @@ public sealed class ReplayUploader : IDisposable
 
     private PreparedUpload? Prepare(Entry entry, bool anonymize, CancellationToken cancel)
     {
-        entry.Set(UploadState.Validating, "리플레이 확인 중…");
+        entry.Set(UploadState.Validating, Loc.T("Checking replay…"));
         var file = new FileInfo(entry.Path);
         if (!file.Exists || !entry.Matches(file) || ReplayArchive.Busy(entry.Path) || ReplayIndex.Excluded(file.Name) ||
             entry.Length < 64 || ReplayParserLog.ReadInfo(entry.Path, InfoMaxEntries) is not { } info)
         {
-            entry.Set(UploadState.Rejected, "녹화 기록이 없거나 변경되었습니다. 목록을 새로 고치세요.");
+            entry.Set(UploadState.Rejected, Loc.T("Recording missing or changed. Refresh the list."));
             return null;
         }
         var replay = ReplayParserLog.Parse(entry.Path, ref entry.Progress, cancel, out var parseError);
         cancel.ThrowIfCancellationRequested();
         if (replay.Ops.Count == 0)
         {
-            entry.Set(UploadState.Rejected, "이 리플레이에 읽을 수 있는 항목이 없습니다.");
+            entry.Set(UploadState.Rejected, Loc.T("This replay has no readable entries."));
             return null;
         }
         var summary = ReplaySummary.Analyze(replay, info);
@@ -610,7 +685,7 @@ public sealed class ReplayUploader : IDisposable
             return null;
         }
         var duration = TimeSpan.FromTicks(summary.End - summary.Start);
-        entry.Set(UploadState.Validating, anonymize ? "익명화 사본 생성 중…" : "리플레이 준비 중…", 0.5f);
+        entry.Set(UploadState.Validating, anonymize ? Loc.T("Making an anonymized copy…") : Loc.T("Preparing replay…"), 0.5f);
         try
         {
             return new(Reencode(replay, _tempDir, anonymize, summary), duration, anonymize, parseError != null);
@@ -618,7 +693,7 @@ public sealed class ReplayUploader : IDisposable
         catch (Exception ex)
         {
             Service.Log($"[ReplayUploader] Converting {entry.Path} for upload failed: {ex}");
-            entry.Set(UploadState.Rejected, "The replay could not be prepared for upload. Check dalamud.log for details.");
+            entry.Set(UploadState.Rejected, Loc.T("The replay could not be prepared for upload. Check dalamud.log for details."));
             return null;
         }
     }
@@ -640,12 +715,12 @@ public sealed class ReplayUploader : IDisposable
             var uploadLength = new FileInfo(uploadPath).Length;
             if (info == null || ReadMagic(uploadPath) != ReplayLogFormatMagic.CompressedBinary)
             {
-                entry.Set(UploadState.Rejected, "The replay could not be prepared for upload.");
+                entry.Set(UploadState.Rejected, Loc.T("The replay could not be prepared for upload."));
                 return;
             }
             if (uploadLength > MaxUploadBytes)
             {
-                entry.Set(UploadState.Rejected, $"The replay is larger than {MaxUploadBytes / (1024 * 1024)} MB and can't be uploaded.");
+                entry.Set(UploadState.Rejected, Loc.F("The replay is larger than {0} MB and can't be uploaded.", MaxUploadBytes / (1024 * 1024)));
                 return;
             }
 
@@ -688,34 +763,38 @@ public sealed class ReplayUploader : IDisposable
             switch (response.StatusCode)
             {
                 case HttpStatusCode.Created:
-                    entry.Set(UploadState.Uploaded, !prepared.Damaged ? "Uploaded. Thank you!"
-                        : "Uploaded the readable part of this damaged log. Thank you!");
+                    entry.Set(UploadState.Uploaded, !prepared.Damaged ? Loc.T("Uploaded. Thank you!")
+                        : Loc.T("Uploaded the readable part of this damaged log. Thank you!"));
                     break;
                 case HttpStatusCode.OK:
                     entry.Set(UploadState.Duplicate);
                     break;
                 case HttpStatusCode.TooManyRequests:
-                    entry.Set(UploadState.Failed, "Too many uploads right now. Try again in a minute.");
+                    entry.Set(UploadState.Failed, Loc.T("Too many uploads right now. Try again in a minute."));
                     break;
                 case HttpStatusCode.RequestTimeout:
-                    entry.Set(UploadState.Failed, "The upload timed out. Try again later.");
+                    entry.Set(UploadState.Failed, Loc.T("The upload timed out. Try again later."));
                     break;
                 case >= HttpStatusCode.BadRequest and < HttpStatusCode.InternalServerError:
-                    entry.Set(UploadState.Rejected, $"The server refused the replay: {ServerError(body) ?? response.ReasonPhrase ?? "unknown reason"}.");
+                    entry.Set(UploadState.Rejected, Loc.F("The server refused the replay: {0}.", ServerError(body) ?? response.ReasonPhrase ?? Loc.T("unknown reason")));
+                    break;
+                case HttpStatusCode.ServiceUnavailable when ServerError(body) == "maintenance":
+                    entry.Set(UploadState.Failed, Loc.T("Uploader not currently available due to maintenance"));
+                    _connection = ConnectionState.Unavailable;
                     break;
                 default:
-                    entry.Set(UploadState.Failed, $"The upload server is unavailable ({(int)response.StatusCode}). Try again later.");
+                    entry.Set(UploadState.Failed, Loc.F("The upload server is unavailable ({0}). Try again later.", (int)response.StatusCode));
                     break;
             }
         }
         catch (HttpRequestException ex)
         {
             Service.Log($"[ReplayUploader] Upload of {entry.Path} failed: {ex.Message}");
-            entry.Set(UploadState.Failed, "Could not reach the upload server. Check your connection and try again.");
+            entry.Set(UploadState.Failed, Loc.T("Could not reach the upload server. Check your connection and try again."));
         }
         catch (TaskCanceledException) when (!cancel.IsCancellationRequested)
         {
-            entry.Set(UploadState.Failed, "The upload timed out. Try again later.");
+            entry.Set(UploadState.Failed, Loc.T("The upload timed out. Try again later."));
         }
         finally
         {

@@ -1,15 +1,16 @@
 namespace BossMod;
 
+[ConfigKey("actions.smartrotation")]
 [ConfigDisplay(Name = "Smart character orientation", Parent = typeof(ActionTweaksConfig), Order = -20)]
 class SmartRotationConfig : ConfigNode
 {
-    [PropertyDisplay("사용", tooltip: "게임 내 '대상을 바라보기' 옵션을 개선해 대상을 정면 범위에 두지 않았을 때만 기술 사용 시 방향을 돌립니다.\n시전 중에는 캐릭터가 대상을 계속 바라봅니다.")]
+    [PropertyDisplay("Enabled", tooltip: "Replace in-game 'auto face target' option with a smarter alternative.\nWhen using an action, changes direction only if target is not in frontal cone.\nDuring cast, keep character facing the target.")]
     public bool Enabled = true;
 
-    [PropertyDisplay("시선 공격 자동 회피")]
+    [PropertyDisplay("Automatically avoid gazes")]
     public bool AvoidGazes = true;
 
-    [PropertyDisplay("시선 공격 발동 전 회피를 시작할 시간")]
+    [PropertyDisplay("Time before gaze activation to start avoiding")]
     [PropertySlider(0, 10, Speed = 0.01f)]
     public float MinTimeToAvoid = 0.5f;
 }

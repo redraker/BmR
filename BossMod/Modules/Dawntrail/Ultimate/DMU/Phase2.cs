@@ -6,18 +6,24 @@ sealed class Forsaken(BossModule module) : Components.RaidwideCast(module, (uint
 
 sealed class LightOfJudgmentP2(BossModule module) : Components.RaidwideCast(module, (uint)AID.LightOfJudgmentP2);
 
+sealed class P2Enrage(BossModule module) : Components.RaidwideCast(module, (uint)AID.LightOfJudgmentP2Enrage, "Enrage");
+
 // Used for towers' spawn locations and marking them as SW or SE depending on the spawn point.
 sealed class PathOfLight(BossModule module) : Components.GenericTowers(module, (uint)AID.ThePathOfLight)
 {
     public int CurrentSW = -1;
     public int CurrentSE = -1;
+    public BitMask Soakers;
+    private readonly ForsakenShapes.Shape[] soakerShapes = new ForsakenShapes.Shape[PartyState.MaxPartySize];
+    public DateTime SpellsAt;
+    public const double SpellDelay = 0.65d;
 
     public override void OnMapEffect(byte index, uint state)
     {
         if (index >= 0x01 && index <= 0x08 && state == 0x00020001u)
         {
             var angle = (180f - (index - 1) * 45f).Degrees();
-            Towers.Add(new(Arena.Center + angle.ToDirection() * 8f, 4f, 2, 2, default, WorldState.FutureTime(10d)));
+            Towers.Add(new(Arena.Center + angle.ToDirection() * 8f, 4f, 2, 2, default, WorldState.FutureTime(10.1d)));
             UpdateCurrentTowers();
         }
     }
@@ -38,9 +44,58 @@ sealed class PathOfLight(BossModule module) : Components.GenericTowers(module, (
                 }
             }
             UpdateCurrentTowers();
+
+            SpellsAt = WorldState.FutureTime(SpellDelay);
+            var shapes = Module.FindComponent<ForsakenShapes>();
+            var targets = CollectionsMarshal.AsSpan(spell.Targets);
+            var len = targets.Length;
+            for (var i = 0; i < len; ++i)
+            {
+                var slot = Raid.FindSlot(targets[i].ID);
+                if (slot >= 0)
+                {
+                    Soakers.Set(slot);
+                    soakerShapes[slot] = shapes?.shapes[slot] ?? ForsakenShapes.Shape.None;
+                }
+            }
+        }
+        else if (spell.Action.ID is (uint)AID.Spelldriver or (uint)AID.Spellscatter or (uint)AID.Spellwave)
+        {
+            Soakers.Reset();
         }
     }
-    public override void Update() => UpdateCurrentTowers();
+
+    public override void Update()
+    {
+        UpdateCurrentTowers();
+        if (Soakers != default && WorldState.CurrentTime > SpellsAt.AddSeconds(0.5d))
+        {
+            Soakers.Reset();
+        }
+    }
+
+    public ForsakenShapes.Shape SpellShape(int slot, ForsakenShapes shapes) => Soakers[slot] ? soakerShapes[slot] : shapes.shapes[slot];
+
+    public DateTime SpellActivation(int slot, Actor player)
+    {
+        if (Soakers[slot])
+        {
+            return SpellsAt;
+        }
+
+        var towers = CollectionsMarshal.AsSpan(Towers);
+        var len = towers.Length;
+        for (var i = 0; i < len; ++i)
+        {
+            ref var t = ref towers[i];
+            if (player.Position.InCircle(t.Position, 4f))
+            {
+                return t.Activation.AddSeconds(SpellDelay);
+            }
+        }
+        return default;
+    }
+
     public void UpdateCurrentTowers()
     {
         if (Towers.Count != 2)
@@ -637,23 +692,24 @@ sealed class ForsakenBaitsSpreadStacks(BossModule module) : Components.UniformSt
 
         foreach (var (i, player) in Raid.WithSlot(true, true, true))
         {
-            if (DMUHelpers.InAnyTower(towers.Towers, player.Position, 4f))
+            var activation = towers.SpellActivation(i, player);
+            if (activation != default)
             {
-                var shape = shapes.shapes[i];
+                var shape = towers.SpellShape(i, shapes);
                 if (shape == ForsakenShapes.Shape.Stack)
                 {
-                    AddStack(player);
+                    AddStack(player, activation);
                 }
                 else if (shape == ForsakenShapes.Shape.Spread)
                 {
-                    AddSpread(player);
+                    AddSpread(player, activation);
                 }
             }
         }
     }
 }
 
-sealed class ForsakenBaitsCone(BossModule module) : Components.GenericBaitAway(module, (uint)AID.Spellwave)
+sealed class ForsakenBaitsCone(BossModule module) : Components.GenericBaitAway(module, (uint)AID.Spellwave, damageType: AIHints.PredictedDamageType.Raidwide)
 {
     private readonly ForsakenShapes? shapes = module.FindComponent<ForsakenShapes>();
     private readonly PathOfLight? towers = module.FindComponent<PathOfLight>();
@@ -670,9 +726,10 @@ sealed class ForsakenBaitsCone(BossModule module) : Components.GenericBaitAway(m
 
         foreach (var (i, player) in Raid.WithSlot(true, true, true))
         {
-            if (DMUHelpers.InAnyTower(towers.Towers, player.Position, 4f))
+            var activation = towers.SpellActivation(i, player);
+            if (activation != default)
             {
-                if (shapes.shapes[i] == ForsakenShapes.Shape.Cone)
+                if (towers.SpellShape(i, shapes) == ForsakenShapes.Shape.Cone)
                 {
                     Actor? closestPlayer = null;
                     var bestDistSq = float.MaxValue;
@@ -694,7 +751,7 @@ sealed class ForsakenBaitsCone(BossModule module) : Components.GenericBaitAway(m
                     }
                     if (closestPlayer != null)
                     {
-                        CurrentBaits.Add(new(player, closestPlayer, cone));
+                        CurrentBaits.Add(new(player, closestPlayer, cone, activation));
                     }
                 }
             }
@@ -709,6 +766,7 @@ sealed class ForsakenBaitsBossClones(DMU module) : Components.UniformStackSpread
     private readonly List<Actor> _clones = module.Enemies((uint)OID.P2KefkaHelpers);
     private readonly Actor bossP2 = module.BossP2()!;
     private int NumCasts = 0;
+    private DateTime activation;
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
@@ -720,6 +778,7 @@ sealed class ForsakenBaitsBossClones(DMU module) : Components.UniformStackSpread
                 clones.Add(_clones[i]);
             }
             clones.Add(bossP2);
+            activation = Module.CastFinishAt(spell, 0.25d);
         }
     }
 
@@ -773,7 +832,7 @@ sealed class ForsakenBaitsBossClones(DMU module) : Components.UniformStackSpread
             }
 
             baiters.Add(baiter);
-            AddSpread(baiter);
+            AddSpread(baiter, activation);
         }
     }
 }
@@ -1238,9 +1297,10 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
 
 sealed class WingsOfDestructionLeftRight(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.WingsOfDestructionLeft, (uint)AID.WingsOfDestructionRight], new AOEShapeRect(80f, 20f));
 
-sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAway(module, (uint)AID.WingsOfDestructionTB, true, true)
+sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAway(module, (uint)AID.WingsOfDestructionTB, true, true, true, damageType: AIHints.PredictedDamageType.Tankbuster)
 {
     private Actor? casterPosition;
+    private DateTime activation;
     private readonly AOEShapeCircle circle = new(7f);
     private readonly PartyRolesConfig partyConfig = Service.Config.Get<PartyRolesConfig>();
 
@@ -1249,6 +1309,7 @@ sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAwa
         if (spell.Action.ID == (uint)AID.WingsOfDestructionTB)
         {
             casterPosition = caster;
+            activation = Module.CastFinishAt(spell, 0.1d);
         }
     }
 
@@ -1289,8 +1350,8 @@ sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAwa
                     farthest = party[i];
                 }
             }
-            CurrentBaits.Add(new(casterPosition, closest, circle));
-            CurrentBaits.Add(new(casterPosition, farthest, circle));
+            CurrentBaits.Add(new(casterPosition, closest, circle, activation));
+            CurrentBaits.Add(new(casterPosition, farthest, circle, activation));
         }
     }
 
@@ -1342,10 +1403,11 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
 
         var direction = oid == (uint)OID.YellowTriangle ? 1f : -1f;
         var pos = actor.Position;
+        var activation = WorldState.FutureTime(11.9d);
 
-        aoes.Add(new(circle, pos + new WDir(direction * radius, 0f)));
-        aoes.Add(new(circle, pos + new WDir(direction * -halfradius, 5f)));
-        aoes.Add(new(circle, pos + new WDir(direction * -halfradius, -5f)));
+        aoes.Add(new(circle, pos + new WDir(direction * radius, 0f), default, activation));
+        aoes.Add(new(circle, pos + new WDir(direction * -halfradius, 5f), default, activation));
+        aoes.Add(new(circle, pos + new WDir(direction * -halfradius, -5f), default, activation));
     }
 
     public override void OnActorEAnim(Actor actor, uint state)
@@ -1548,6 +1610,19 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
 
 static class DMUHelpers
 {
+    public static bool AllWithin(ReadOnlySpan<Actor> actors, WPos pos, float radius)
+    {
+        var len = actors.Length;
+        for (var i = 0; i < len; ++i)
+        {
+            if (!actors[i].Position.InCircle(pos, radius))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static bool InAnyTower(List<Components.GenericTowers.Tower> towers, WPos pos, float radius)
     {
         var count = towers.Count;

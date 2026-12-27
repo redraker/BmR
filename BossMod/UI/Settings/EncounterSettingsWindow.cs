@@ -7,7 +7,7 @@ namespace BossMod.RebornUI;
 
 internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, WorldState ws) : RebornWindow($"{info.ModuleType.Name} config", true, new(900, 700))
 {
-    private static readonly M3Tab[] _tabs = [new("전투", FontAwesomeIcon.SlidersH), new("파티 역할", FontAwesomeIcon.Users)];
+    private static M3Tab[] Tabs => [new(Loc.T("Encounter"), FontAwesomeIcon.SlidersH), new(Loc.T("Party roles"), FontAwesomeIcon.Users)];
 
     private readonly BossModuleRegistry.Info _info = info;
     private readonly ConfigNode? _node = info.ConfigType != null ? Service.Config.Get<ConfigNode>(info.ConfigType) : null;
@@ -18,7 +18,7 @@ internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, Worl
 
     public override void Draw()
     {
-        var clicked = M3Navigation.Tabs("##tabs", _tabs, _tab);
+        var clicked = M3Navigation.Tabs("##tabs", Tabs, _tab);
         if (clicked >= 0)
         {
             _tab = clicked;
@@ -45,7 +45,7 @@ internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, Worl
     {
         if (_info.HasPrePullHints)
         {
-            using var card = M3Card.Begin("hints", "전투 전 안내", FontAwesomeIcon.CommentDots, M3.Scheme.Secondary);
+            using var card = M3Card.Begin("hints", Loc.T("Pre-fight hints"), FontAwesomeIcon.CommentDots, M3.Scheme.Secondary);
             SettingsRenderer.DrawPrePullHintSetting(_info);
         }
 
@@ -55,7 +55,7 @@ internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, Worl
         }
         else if (!_info.HasPrePullHints)
         {
-            M3Widgets.EmptyState("##nosettings", "설정 없음", "이 모듈에는 추가로 설정할 항목이 없습니다.", FontAwesomeIcon.SlidersH);
+            M3Widgets.EmptyState("##nosettings", Loc.T("No settings"), Loc.T("This module does not expose any additional configuration."), FontAwesomeIcon.SlidersH);
         }
     }
 
@@ -67,7 +67,7 @@ internal sealed class EncounterSettingsWindow(BossModuleRegistry.Info info, Worl
         }
         else
         {
-            M3Widgets.EmptyState("##noplayer", "로그인되지 않음", "로그인하면 파티 역할을 지정할 수 있습니다.", FontAwesomeIcon.Users);
+            M3Widgets.EmptyState("##noplayer", Loc.T("Not logged in"), Loc.T("Party roles can be assigned once you're logged in."), FontAwesomeIcon.Users);
         }
     }
 }

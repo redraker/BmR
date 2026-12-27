@@ -8,19 +8,19 @@ internal static class AIControls
     private static readonly AIConfig _config = Service.Config.Get<AIConfig>();
     private static readonly ConfigTypeMetadata _metadata = GeneratedConfigMetadata.Get<AIConfig>();
 
-    public static string Label(string field) => _metadata.FieldsByName[field].Display?.Label ?? field;
+    public static string Label(string field) => Loc.T(_metadata.FieldsByName[field].Display?.Label ?? field);
 
-    public static string Tooltip(string field) => _metadata.FieldsByName[field].Display?.Tooltip ?? "";
+    public static string Tooltip(string field) => Loc.T(_metadata.FieldsByName[field].Display?.Tooltip ?? "");
 
     public static bool DistanceThresholdRows(AIConfig config, bool enabled)
     {
         const string field = nameof(AIConfig.DistanceThresholds);
         M3Widgets.SectionLabel(Label(field));
         M3Tooltip.Hovered(Tooltip(field));
-        var modified = DistanceThresholdRow(config, Role.Tank, "방어 역할", enabled);
-        modified |= DistanceThresholdRow(config, Role.Healer, "회복 역할", enabled);
-        modified |= DistanceThresholdRow(config, Role.Melee, "근거리 공격 역할", enabled);
-        modified |= DistanceThresholdRow(config, Role.Ranged, "원거리 공격 역할", enabled);
+        var modified = DistanceThresholdRow(config, Role.Tank, Loc.T("Tank"), enabled);
+        modified |= DistanceThresholdRow(config, Role.Healer, Loc.T("Healer"), enabled);
+        modified |= DistanceThresholdRow(config, Role.Melee, Loc.T("Melee DPS"), enabled);
+        modified |= DistanceThresholdRow(config, Role.Ranged, Loc.T("Ranged DPS"), enabled);
         return modified;
     }
 
@@ -40,30 +40,30 @@ internal static class AIControls
     {
         if (ai.Beh == null)
         {
-            return ("꺼짐", null);
+            return (Loc.T("Off"), null);
         }
 
         if (_config.ForbidMovement)
         {
-            return ("켜짐, 이동 일시 정지", M3Severity.Warning);
+            return (Loc.T("On, movement paused"), M3Severity.Warning);
         }
 
         if (_config.MovementMode == AIMovementMode.PositionalOnly)
         {
-            return ("켜짐, 방향 맞춤 전용", M3Severity.Success);
+            return (Loc.T("On, positional only"), M3Severity.Success);
         }
 
         if (ai.MasterSlot == PartyState.PlayerSlot)
         {
-            return ("켜짐, 플레이어 추적 중", M3Severity.Success);
+            return (Loc.T("On, following you"), M3Severity.Success);
         }
 
         var master = ai.WorldState.Party[ai.MasterSlot];
-        return (master != null ? $"켜짐, {master.Name} 추적 중 (슬롯 {ai.MasterSlot + 1})" : "켜짐", M3Severity.Success);
+        return (master != null ? Loc.F("On, following {0} (slot {1})", master.Name, ai.MasterSlot + 1) : Loc.T("On"), M3Severity.Success);
     }
 
     public static string ShortStatus(AIManager ai)
-        => ai.Beh == null ? "꺼짐" : _config.ForbidMovement ? "일시 정지" : _config.MovementMode == AIMovementMode.PositionalOnly ? "측후면 전용" : "켜짐";
+        => ai.Beh == null ? "Off" : _config.ForbidMovement ? "Paused" : _config.MovementMode == AIMovementMode.PositionalOnly ? "Positional" : "On";
 
     public static void SetEnabled(AIManager ai, bool enabled)
     {
@@ -81,11 +81,11 @@ internal static class AIControls
     {
         if (slot == PartyState.PlayerSlot)
         {
-            return $"슬롯 {slot + 1}: 나";
+            return Loc.F("Slot {0}: You", slot + 1);
         }
 
         var name = ws.Party[slot]?.Name;
-        return name == null ? $"슬롯 {slot + 1}: 비어 있음" : $"슬롯 {slot + 1}: {name}";
+        return name == null ? Loc.F("Slot {0}: empty", slot + 1) : Loc.F("Slot {0}: {1}", slot + 1, name);
     }
 
     public static int FollowedSlot(AIConfig config)
@@ -115,72 +115,30 @@ internal static class AIControls
     public static void EnabledRow(AIManager ai, bool showStatus)
     {
         var on = ai.Beh != null;
-        var supporting = !showStatus ? null : on ? Status(ai).Text : "선택한 파티원을 따라가려면 켜세요. /bmrai on 명령을 사용하거나 서버 정보 표시줄의 항목을 클릭해도 됩니다.";
-        if (M3Widgets.RowSwitch("자동 이동###ai_enabled", ref on, supporting))
+        var supporting = !showStatus ? null : on ? Status(ai).Text : Loc.T("Turn on to start following the selected party member. Also /bmrai on, or click the entry in the server info bar.");
+        if (M3Widgets.RowSwitch($"{Loc.T("Automovement")}###ai_enabled", ref on, supporting))
         {
             SetEnabled(ai, on);
         }
     }
 
-    public static void PresetRow(AIManager ai, string? supporting)
+    public static void OverrideNote(AIConfig config)
     {
-        var (names, index) = PresetChoices(ai);
-        if (M3Widgets.RowCombo("프리셋###ai_preset", ref index, names, supporting, search: names.Count > 12))
+        List<string>? overridden = null;
+        foreach (var field in _metadata.DisplayFields)
         {
-            SelectPreset(ai, names, index);
-        }
-    }
-
-    private static (List<string> Names, int Index) PresetChoices(AIManager ai)
-    {
-        var presets = ai.Presets.VisiblePresets;
-        var current = _config.PresetName;
-        var count = presets.Count;
-        List<string> names = [with(count + 2)];
-        names.Add("없음");
-        var index = 0;
-        for (var i = 0; i < count; ++i)
-        {
-            var name = presets[i].Name;
-            names.Add(name);
-            if (name == current)
+            if (Service.Config.OverrideOwner(config, field) is { } owner)
             {
-                index = i + 1;
+                (overridden ??= []).Add($"{Loc.T(field.Display!.Label)} = {ConfigValues.Format(field, field.Getter(config))} ({owner})");
             }
         }
-
-        if (current != null && index == 0)
+        if (overridden == null)
         {
-            names.Add(current);
-            index = names.Count - 1;
-        }
-        return (names, index);
-    }
-
-    private static void SelectPreset(AIManager ai, List<string> names, int index)
-    {
-        Preset? preset = null;
-        if (index > 0)
-        {
-            var presets = ai.Presets.VisiblePresets;
-            var count = presets.Count;
-            for (var i = 0; i < count; ++i)
-            {
-                if (presets[i].Name == names[index])
-                {
-                    preset = presets[i];
-                    break;
-                }
-            }
-
-            if (preset == null)
-            {
-                return;
-            }
+            return;
         }
 
-        ai.SetAIPreset(preset);
-        _config.Modified.Fire();
+        M3Text.Draw(Loc.F("Settings changed by other plugins for now: {0}", overridden.Count), M3TextStyle.Faint);
+        M3Tooltip.Hovered(string.Join("\n", overridden));
     }
 }
 
@@ -189,7 +147,7 @@ public sealed class AIFollowSlotRenderer : PropertyRenderer
     public override bool Draw(PropertyDisplayAttribute attrs, bool nested, ConfigNode node, object value, ConfigRoot root, UITree tree, WorldState ws)
     {
         var config = (AIConfig)node;
-        return AIControls.FollowRow(attrs.Label, attrs.Tooltip.Length > 0 ? attrs.Tooltip : null, config, ws);
+        return AIControls.FollowRow(Loc.T(attrs.Label), attrs.Tooltip.Length > 0 ? Loc.T(attrs.Tooltip) : null, config, ws);
     }
 }
 

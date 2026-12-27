@@ -1,17 +1,22 @@
 namespace BossMod.Dawntrail.Extreme.Ex6GuardianArkveld;
 
+[ConfigKey("encounter.ex6guardianarkveld")]
 [ConfigDisplay(Order = 0x150, Parent = typeof(DawntrailConfig))]
 public class Ex6GuardianArkveldConfig : ConfigNode
 {
     public enum LimitCutStrategy
     {
-        [PropertyDisplay("정방위에서 교대 (1번은 서쪽/동쪽)")]
+        [PropertyDisplay("Take turns at cardinals (1 W/E)")]
         Circle,
-        [PropertyDisplay("짝수는 북쪽, 홀수는 남쪽")]
+        [PropertyDisplay("Even numbers north, odd numbers south")]
         EvenNorth,
     }
 
-    [PropertyDisplay("리밋 컷 위치 안내")]
-    public LimitCutStrategy LimitCutHints = LimitCutStrategy.Circle;
-}
+    [PropertyDisplay("Use WTFDIG strats (Hector, wtfdig.info/73/ex6)", tooltip: "Draws your positions and shows hint text for your role. Needs party roles to be assigned. Limit cut always uses the cardinals strat while this is enabled.")]
+    public bool UseWTFDIG;
 
+    [PropertyDisplay("Limit cut positioning hints")]
+    public LimitCutStrategy LimitCutHints = LimitCutStrategy.Circle;
+
+    public LimitCutStrategy LimitCut => UseWTFDIG ? LimitCutStrategy.Circle : LimitCutHints;
+}

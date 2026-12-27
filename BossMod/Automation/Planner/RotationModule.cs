@@ -2,16 +2,16 @@ namespace BossMod.Autorotation;
 
 public enum RotationModuleQuality
 {
-    [PropertyDisplay("개발 중입니다. 자주 오작동하거나 아예 작동하지 않을 수 있습니다.")]
+    [PropertyDisplay("Work-in-progress - expect it to break a lot (or just be straight broken)")]
     WIP,
 
-    [PropertyDisplay("기본: 표준 로테이션이 작동하는 수준입니다. 레벨링이나 일반 콘텐츠에 적합하며, 전투 기록은 초록색/파란색 정도를 기대할 수 있습니다.")]
+    [PropertyDisplay("Basic - expect the standard rotation to work, but not much more - suitable for leveling or casual content, expect green/blue logs")]
     Basic,
 
-    [PropertyDisplay("양호: 대부분 상황에서 적절한 기술을 사용하고 사망 후 복구하며 기본 계획 기능을 제공합니다. 영식에 적합하며, 파란색/보라색 기록을 기대할 수 있습니다.")]
+    [PropertyDisplay("OK - expect to execute reasonable actions in most circumstances, recover from deaths, have basic planning support - suitable for savages, expect blue/purple logs")]
     Ok,
 
-    [PropertyDisplay("우수: 대부분 상황에서 최적의 기술을 사용하고 나머지는 계획 기능으로 대응합니다. 모든 콘텐츠에 적합하며, 보라색/주황색 기록을 기대할 수 있습니다.")]
+    [PropertyDisplay("Good - expect to execute optimal actions in most cases, and planner should cover the remaining situations - suitable for all content, expect purple/orange logs")]
     Good,
 
     [PropertyDisplay("Excellent - expect to be able to get orange/pink logs consistently if you use the planner correctly")]
@@ -22,13 +22,13 @@ public enum RotationModuleQuality
 
 public enum RotationModuleOrder
 {
-    [PropertyDisplay("[1] 상위 전략 모듈입니다. 대상 지정과 적 우선순위를 결정합니다.")]
+    [PropertyDisplay("[1] High-level strategy module. Responsible for targeting and enemy prioritization.")]
     HighLevel = 1,
 
-    [PropertyDisplay("[2] 표준 로테이션/유틸리티 모듈입니다. 사용할 기술을 결정하고 목표 구역을 설정합니다.")]
+    [PropertyDisplay("[2] Standard rotation/utility module. Responsible for deciding which actions to use and setting up goal zones.")]
     Actions = 2,
 
-    [PropertyDisplay("[3] 이동 모듈입니다. 경로를 찾고 이동을 실행합니다.")]
+    [PropertyDisplay("[3] Movement module. Responsible for pathfinding and executing movement.")]
     Movement = 3,
 }
 
@@ -50,14 +50,14 @@ public sealed record class RotationModuleDefinition(string DisplayName, string D
     // unfortunately, c# doesn't support partial type inference, and forcing user to spell out track enum twice is obnoxious, so here's the hopefully cheap solution
     public readonly ref struct DefineRef(List<StrategyConfig> configs, int index)
     {
-        public ConfigRef<Selector> As<Selector>(string internalName, string displayName = "", float uiPriority = 0, Type? renderer = null) where Selector : Enum
+        public ConfigRef<Selector> As<Selector>(string internalName, string displayName = "", float uiPriority = 0) where Selector : Enum
         {
             if (configs.Count != index)
             {
                 throw new ArgumentException($"Unexpected index for {internalName}: expected {index}, cur size {configs.Count}");
             }
 
-            var config = new StrategyConfigTrack(typeof(Selector), internalName, displayName, uiPriority, renderer ?? typeof(TrackRenderer));
+            var config = new StrategyConfigTrack(typeof(Selector), internalName, displayName, uiPriority);
             configs.Add(config);
             return new(config);
         }
@@ -101,13 +101,6 @@ public sealed record class RotationModuleDefinition(string DisplayName, string D
 
             return this;
         }
-
-        public ConfigRef<Index> VisibleWhen<TrackIndex>(TrackIndex track, int option) where TrackIndex : Enum
-        {
-            config.VisibleWhenTrack = (int)(object)track;
-            config.VisibleWhenOption = option;
-            return this;
-        }
     }
 
     public DefineRef Define<Index>(Index expectedIndex) where Index : Enum => new(Configs, (int)(object)expectedIndex);
@@ -121,7 +114,7 @@ public sealed record class RotationModuleDefinition(string DisplayName, string D
             throw new ArgumentException($"Unexpected index value for {internalName}: expected {idx}, cur size {Configs.Count}");
         }
 
-        Configs.Add(new StrategyConfigFloat(internalName, displayName, minValue, maxValue, uiPriority, typeof(FloatRenderer)));
+        Configs.Add(new StrategyConfigFloat(internalName, displayName, minValue, maxValue, uiPriority));
     }
 
     public void DefineInt<Index>(Index expectedIndex, string displayName = "", long minValue = 0, long maxValue = long.MaxValue, float uiPriority = 0) where Index : Enum
@@ -133,7 +126,7 @@ public sealed record class RotationModuleDefinition(string DisplayName, string D
             throw new ArgumentException($"Unexpected index value for {internalName}: expected {idx}, cur size {Configs.Count}");
         }
 
-        Configs.Add(new StrategyConfigInt(internalName, displayName, minValue, maxValue, uiPriority, typeof(IntRenderer)));
+        Configs.Add(new StrategyConfigInt(internalName, displayName, minValue, maxValue, uiPriority));
     }
 
     internal T NonDefault<T>(params T[] args) where T : struct
