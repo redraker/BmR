@@ -1,5 +1,6 @@
-﻿namespace BossMod.Dawntrail.Foray.ForkedTowerMagic.Normal.FTMN4Index;
+namespace BossMod.Dawntrail.Foray.ForkedTowerMagic.Normal.FTMN4Index;
 
+[ConfigKey("encounter.ftmn4index")]
 [ConfigDisplay(Order = 0x174, Parent = typeof(DawntrailConfig))]
 public sealed class FTMN4IndexConfig : ConfigNode
 {
@@ -9,3 +10,4 @@ public sealed class FTMN4IndexConfig : ConfigNode
     [PropertyDisplay("Force AI to target boss if no adds and no current target")]
     public bool ForceBossTargeting = false;
 }
+

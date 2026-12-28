@@ -94,7 +94,10 @@ sealed class Spotlight(BossModule module) : Components.GenericAOEs(module)
     {
         var count = _aoes.Count;
         if (count < 2 || !active)
+        {
             return;
+        }
+
         var aoes = CollectionsMarshal.AsSpan(_aoes);
         var countAdj = count == 6 ? 3 : count;
         var forbidden = new ShapeDistance[countAdj];
@@ -125,6 +128,6 @@ sealed class Spotlight(BossModule module) : Components.GenericAOEs(module)
                 break;
             }
         }
-        hints.Add("Go into a spotlight!", !isInside);
+        hints.Add("스포트라이트 안으로 들어가세요!", !isInside);
     }
 }

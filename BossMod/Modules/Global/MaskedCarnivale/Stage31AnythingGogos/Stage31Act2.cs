@@ -58,7 +58,9 @@ sealed class ThunderIII(BossModule module) : Components.VoidzoneAtCastTarget(mod
         var enemies = module.Enemies((uint)OID.Voidzone);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -154,7 +156,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isHeavy || isFrostbite)
         {
-            hints.Add($"Cleanse debuffs!");
+            hints.Add($"디버프를 해제하세요!");
         }
     }
 }

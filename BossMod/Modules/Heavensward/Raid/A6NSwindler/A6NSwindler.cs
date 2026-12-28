@@ -35,7 +35,7 @@ public enum IconID : uint
 {
     Height = 37, // player->self
     Icon_alex2_robo_ballistick0t = 64, // player->self
-    Enumeration = 66,
+    Enumeration = 66, // player->self
 }
 
 sealed class BioArithmeticks(BossModule module) : Components.RaidwideCast(module, (uint)AID.BioArithmeticks);
@@ -46,9 +46,13 @@ sealed class Height(BossModule module) : Components.CastCounter(module, (uint)AI
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.HighArithmeticks) != null)
-            hints.Add("Go to low ground!", false);
+        {
+            hints.Add("낮은 지대로 이동하세요!", false);
+        }
         else if (actor.FindStatus((uint)SID.LowArithmeticks) != null)
-            hints.Add("Go to high ground!", false);
+        {
+            hints.Add("높은 지대로 이동하세요!", false);
+        }
     }
 }
 

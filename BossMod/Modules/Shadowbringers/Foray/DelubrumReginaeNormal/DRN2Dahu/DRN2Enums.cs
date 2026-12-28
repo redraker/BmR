@@ -4,7 +4,7 @@ public enum OID : uint
 {
     Boss = 0x30A6, // R4.6
     Marchosias = 0x30A7, // R2.5
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -30,6 +30,7 @@ public enum AID : uint
 
     HeatBreath = 22374, // Boss->self/players, 4.0s cast, range 10 90-degree cone, tankbuster
     TailSwing = 22367, // Boss->self, 4.0s cast, range 10 circle
+    TailSmash = 22366, // Boss->self, 4.0s cast, range 12 90-degree cone
     RipperClaw = 22365 // Boss->self, 4.0s cast, range 10 90-degree cone
 }
 

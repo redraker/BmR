@@ -1,5 +1,6 @@
-﻿namespace BossMod.Endwalker.Savage.P4S2Hesperos;
+namespace BossMod.Endwalker.Savage.P4S2Hesperos;
 
+[ConfigKey("encounter.p4s2")]
 [ConfigDisplay(Order = 0x142, Parent = typeof(EndwalkerConfig))]
 public sealed class P4S2Config() : ConfigNode()
 {
@@ -12,3 +13,4 @@ public sealed class P4S2Config() : ConfigNode()
     [PropertyDisplay("Curtain call: DD break debuff first")]
     public bool CurtainCallDDFirst = false;
 }
+

@@ -8,14 +8,18 @@ sealed class P4MornAfah(BossModule module) : Components.UniformStackSpread(modul
         {
             var target = WorldState.Actors.Find(caster.TargetID);
             if (target != null)
+            {
                 AddStack(target, Module.CastFinishAt(spell, 0.9f));
+            }
         }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID == (uint)AID.MornAfahAOE)
+        {
             Stacks.Clear();
+        }
     }
 }
 
@@ -30,7 +34,7 @@ sealed class P4MornAfahHPCheck(BossModule module) : BossComponent(module)
         if (usurper != null && oracle != null)
         {
             var diff = (int)(usurper.HPMP.CurHP - oracle.HPMP.CurHP) * 100.0f / usurper.HPMP.MaxHP;
-            hints.Add($"Usurper HP: {(diff > 0 ? "+" : "")}{diff:f1}%");
+            hints.Add($"찬탈자 체력: {(diff > 0 ? "+" : "")}{diff:f1}%");
         }
     }
 }

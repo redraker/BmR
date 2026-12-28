@@ -105,7 +105,10 @@ sealed class MagitekMissile(BossModule module) : Components.GenericAOEs(module)
         }
         var aoesLen = count;
         if (_aoesBuffer.Length < aoesLen)
+        {
             _aoesBuffer = new AOEInstance[aoesLen];
+        }
+
         var aoes = _aoesBuffer;
         for (var i = 0; i < count; ++i)
         {
@@ -189,7 +192,7 @@ sealed class CorePlatform(BossModule module) : Components.GenericAOEs(module)
             ref var a = ref _aoe[0];
             if (!a.Check(actor.Position))
             {
-                hints.Add("Walk into the glowing circle!");
+                hints.Add("빛나는 원 안으로 들어가세요!");
             }
         }
     }

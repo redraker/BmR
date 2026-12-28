@@ -39,13 +39,15 @@ sealed class Lightwave1(BossModule module) : LightwaveCommon(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Waves.Count == 0)
+        {
             return;
+        }
 
         for (var i = 0; i < Waves.Count; ++i)
         {
             if (WaveAOE.Check(actor.Position, Waves[i]))
             {
-                hints.Add("GTFO from wave!");
+                hints.Add("파도에서 벗어나세요!");
                 break;
             }
         }
@@ -58,16 +60,22 @@ sealed class Lightwave1(BossModule module) : LightwaveCommon(module)
             _ => true
         };
         if (!safe)
-            hints.Add("Hide behind crystal!");
+        {
+            hints.Add("수정 뒤에 숨으세요!");
+        }
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         if (Waves.Count == 0)
+        {
             return;
+        }
 
         foreach (var wave in Waves)
+        {
             WaveAOE.Draw(Arena, wave);
+        }
 
         switch (NumCasts)
         {

@@ -41,6 +41,11 @@ public enum TetherID : uint
     Gurgle = 3 // Boss->Helper
 }
 
+public enum SID : uint
+{
+    HeadInTheClouds = 2472, // none->player, extra=0x0
+}
+
 sealed class Gurgle(BossModule module) : Components.GenericAOEs(module)
 {
     private readonly AOEShapeRect rect = new(60f, 5f);
@@ -95,7 +100,7 @@ sealed class Crack(BossModule module) : Components.GenericBaitAway(module, tankb
 
 sealed class GeysersCloudPlatform(BossModule module) : Components.GenericAOEs(module)
 {
-    private readonly AOEShapeCircle circle = new(6f);
+    private readonly AOEShapeCircle circle = new(6f), circleInv = new(6f, true);
     private readonly List<AOEInstance> _aoes = [with(5)];
     private readonly WPos bottomCenter = new(0f, -150f);
     private readonly WPos topPlatformCenter = new(0f, -175f);
@@ -108,11 +113,11 @@ sealed class GeysersCloudPlatform(BossModule module) : Components.GenericAOEs(mo
         var count = _aoes.Count;
         if (count != 0)
         {
+            ulong id = default; // id of geyer closest to the platform
+            var aoes = CollectionsMarshal.AsSpan(_aoes);
             if (active)
             {
-                ulong id = default; // id of geyer closest to the platform
                 var minDistanceSq = float.MaxValue;
-                var aoes = CollectionsMarshal.AsSpan(_aoes);
                 for (var i = 0; i < count; ++i)
                 {
                     ref var aoe = ref aoes[i];
@@ -123,19 +128,13 @@ sealed class GeysersCloudPlatform(BossModule module) : Components.GenericAOEs(mo
                         id = aoe.ActorID;
                     }
                 }
-                if (id != default)
-                {
-                    for (var i = 0; i < count; ++i)
-                    {
-                        ref var aoe = ref aoes[i];
-                        if (aoe.ActorID == id)
-                        {
-                            aoe.Shape.InvertForbiddenZone = true;
-                            aoe.Color = Colors.SafeFromAOE;
-                            break;
-                        }
-                    }
-                }
+            }
+            for (var i = 0; i < count; ++i)
+            {
+                ref var aoe = ref aoes[i];
+                var isSafe = aoe.ActorID == id;
+                aoe.Shape = isSafe ? circleInv : circle;
+                aoe.Color = isSafe ? Colors.SafeFromAOE : default;
             }
         }
     }
@@ -208,7 +207,7 @@ sealed class GeysersCloudPlatform(BossModule module) : Components.GenericAOEs(mo
                     break;
                 }
             }
-            hints.Add("Go to correct geyser and wait for erruption!", isRisky);
+            hints.Add("올바른 간헐천으로 이동해 분출을 기다리세요!", isRisky);
         }
         else
         {

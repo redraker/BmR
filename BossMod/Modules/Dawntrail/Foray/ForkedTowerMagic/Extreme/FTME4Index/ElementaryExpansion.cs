@@ -81,7 +81,7 @@ sealed class ElementaryExpansion(BossModule module) : Components.GenericAOEs(mod
 #if DEBUG
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Expansion[{NumCasts}]");
+        hints.Add($"확장[{NumCasts}]");
     }
 #endif
 }

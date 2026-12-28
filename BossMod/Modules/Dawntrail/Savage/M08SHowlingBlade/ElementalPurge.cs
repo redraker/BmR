@@ -31,7 +31,10 @@ sealed class HuntersHarvestBait(BossModule module) : Components.GenericBaitAway(
         var baits = CollectionsMarshal.AsSpan(CurrentBaits);
         var len = baits.Length;
         if (len == 0)
+        {
             return;
+        }
+
         ref var b = ref baits[0];
         for (var i = 0; i < 5; ++i)
         {
@@ -56,14 +59,14 @@ sealed class HuntersHarvestBait(BossModule module) : Components.GenericBaitAway(
     {
         if (actor.Role == Role.Tank && spreadTarget is Actor t && t != actor && bossmod.BossP2()!.TargetID != actor.InstanceID)
         {
-            hints.Add("Provoke for tankbuster!");
+            hints.Add("탱크 버스터를 위해 도발하세요!");
         }
     }
 }
 
 sealed class HuntersHarvest(BossModule module) : Components.SimpleAOEs(module, (uint)AID.HuntersHarvest, HuntersHarvestBait.Cone);
 
-sealed class GeotemporalBlast(BossModule module) : Components.GenericBaitAway(module, (uint)AID.GeotemporalBlast, tankbuster: true, damageType: AIHints.PredictedDamageType.Tankbuster, centerAtTarget: true)
+sealed class AerotemporalBlast(BossModule module) : Components.GenericBaitAway(module, (uint)AID.AerotemporalBlast, tankbuster: true, damageType: AIHints.PredictedDamageType.Tankbuster, centerAtTarget: true)
 {
     private readonly AOEShapeCircle circle = new(16f);
 
@@ -76,29 +79,26 @@ sealed class GeotemporalBlast(BossModule module) : Components.GenericBaitAway(mo
     }
 }
 
-sealed class AerotemporalBlast(BossModule module) : Components.GenericBaitStack(module, (uint)AID.AerotemporalBlast)
+sealed class GeotemporalBlast(BossModule module) : Components.GenericBaitStack(module, (uint)AID.GeotemporalBlast)
 {
     private readonly AOEShapeCircle circle = new(6f);
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)
     {
-        if (iconID == (uint)IconID.StalkingStoneWind)
+        if (iconID == (uint)IconID.StalkingStoneWind && actor.Role != Role.Tank)
         {
-            if (actor.Role == Role.Healer)
+            var party = Raid.WithSlot(true, true, true);
+            var len = party.Length;
+            BitMask forbidden = default;
+            for (var i = 0; i < len; ++i)
             {
-                var party = Raid.WithSlot(true, true, true);
-                var len = party.Length;
-                BitMask forbidden = default;
-                for (var i = 0; i < len; ++i)
+                ref var p = ref party[i];
+                if (p.Item2.Role == Role.Tank)
                 {
-                    ref var p = ref party[i];
-                    if (p.Item2.Role == Role.Tank)
-                    {
-                        forbidden.Set(p.Item1);
-                    }
+                    forbidden.Set(p.Item1);
                 }
-                CurrentBaits.Add(new(actor, actor, circle, WorldState.FutureTime(10.3d), forbidden));
             }
+            CurrentBaits.Add(new(actor, actor, circle, WorldState.FutureTime(10.3d), forbidden));
         }
     }
 }

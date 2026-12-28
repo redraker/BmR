@@ -14,12 +14,21 @@ sealed class DebugParty
         var gm = GroupManager.Instance()->GetGroup(secondary);
         var ui = UIState.Instance();
         ImGui.TextUnformatted($"Num members: {gm->MemberCount}, alliance={(!gm->IsAlliance ? "no" : gm->IsSmallGroupAlliance ? "small-group" : "yes")}, has-helpers={ui->Buddy.DutyHelperInfo.HasHelpers}");
+        if (gm->IsAlliance)
+        {
+            var groups = "";
+            for (var i = 0; i < gm->AllianceGroupIndexCount; ++i)
+            {
+                groups += $" {(char)('A' + gm->GetAllianceGroupIndexBySlot(i))}";
+            }
+            ImGui.TextUnformatted($"Alliance letters per group slot:{groups} (first is used as own alliance)");
+        }
 
         ImGui.BeginTable("party-custom", 7, ImGuiTableFlags.Resizable);
         ImGui.TableSetupColumn("Index");
         ImGui.TableSetupColumn("ContentId");
         ImGui.TableSetupColumn("EntityId");
-        ImGui.TableSetupColumn("Name");
+        ImGui.TableSetupColumn("이름");
         ImGui.TableSetupColumn("Zone");
         ImGui.TableSetupColumn("World");
         ImGui.TableSetupColumn("Position");

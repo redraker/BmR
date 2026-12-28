@@ -1,10 +1,11 @@
-﻿using Dalamud.Bindings.ImGui;
+using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using Lumina.Excel.Sheets;
 
 namespace BossMod.Global.DeepDungeon;
 
+[ConfigKey("deepdungeon")]
 [ConfigDisplay(Name = "Auto-DeepDungeon (Experimental)", Parent = typeof(ModuleConfig))]
 public sealed class AutoDDConfig : ConfigNode
 {
@@ -38,9 +39,6 @@ public sealed class AutoDDConfig : ConfigNode
     [PropertyDisplay("Automatic mob targeting behavior")]
     public ClearBehavior AutoClear = ClearBehavior.Leveling;
 
-    [PropertyDisplay("Disable DoTs on non-boss floors (only affects BMR autorotation)")]
-    public bool ForbidDOTs = false;
-
     [PropertyDisplay("Max number of mobs to pull before pausing navigation (0 = do not navigate while in combat)")]
     [PropertySlider(0, 15)]
     public int MaxPull = 0;
@@ -69,10 +67,11 @@ public sealed class AutoDDConfig : ConfigNode
     {
         foreach (var _ in tree.Node("Automatic pomander usage"))
         {
-            ImGui.TextWrapped("Highlighted pomanders will be used when a gold chest contains one that you can't carry.");
-            ImGui.TextWrapped("This feature is disabled in parties.");
+            ImGui.TextWrapped("금 상자에서 소지 한도를 초과하는 마기트가 나오면 강조 표시된 마기트를 사용합니다.");
+            ImGui.TextWrapped("파티에서는 이 기능을 사용할 수 없습니다.");
 
             for (var i = 1; i < (int)PomanderID.Count; ++i)
+            {
                 using (ImRaii.PushId($"pom{i}"))
                 {
                     var row = Service.LuminaRow<DeepDungeonItem>((uint)i)!.Value;
@@ -85,12 +84,19 @@ public sealed class AutoDDConfig : ConfigNode
                         Modified.Fire();
                     }
                     if (ImGui.IsItemHovered())
+                    {
                         ImGui.SetTooltip(row.Name.ToString());
+                    }
+
                     if (i % 8 > 0)
+                    {
                         ImGui.SameLine();
+                    }
                 }
+            }
 
             ImGui.Text(""); // undo last sameline
         }
     }
 }
+

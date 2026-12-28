@@ -11,6 +11,14 @@ sealed class LashingLariat(BossModule module) : Components.GenericAOEs(module)
 
     public override ReadOnlySpan<AOEInstance> ActiveAOEs(int slot, Actor actor) => _aoe;
 
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        if (_aoe.Length != 0 && !WTFDIGPositions.SeedsDropFirst(Module, _aoe[0].Activation))
+        {
+            base.AddAIHints(slot, actor, assignment, hints);
+        }
+    }
+
     public override void OnTethered(Actor source, in ActorTetherInfo tether)
     {
         if (tether.ID is (uint)TetherID.Wall && source.OID == (uint)OID.Wall)
@@ -23,7 +31,10 @@ sealed class LashingLariat(BossModule module) : Components.GenericAOEs(module)
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
     {
         if (status.ID != (uint)SID.Stoneringer)
+        {
             return;
+        }
+
         angle = status.Extra switch
         {
             0x388 or 0x38A => -90f.Degrees(),

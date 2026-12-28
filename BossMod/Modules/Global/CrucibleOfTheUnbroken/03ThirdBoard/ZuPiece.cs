@@ -114,7 +114,7 @@ sealed class CrossbreezeBait(ZuPiece module) : Components.BaitAwayIcon(module, n
             return;
         }
 
-        hints.Add("Avoid intersecting egg hitboxes!");
+        hints.Add("알 판정끼리 겹치지 않게 하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -188,7 +188,7 @@ sealed class FlyingFrenzy(ZuPiece module) : Components.BaitAwayIcon(module, bait
             return;
         }
 
-        hints.Add("Avoid intersecting egg hitboxes!");
+        hints.Add("알 판정끼리 겹치지 않게 하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -262,7 +262,7 @@ sealed class AiryPursuitPuddles(ZuPiece module) : Components.StandardChasingAOEs
             return;
         }
 
-        hints.Add("Avoid intersecting egg hitboxes!");
+        hints.Add("알 판정끼리 겹치지 않게 하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -350,7 +350,7 @@ sealed class AiryPursuitBait(ZuPiece module) : Components.BaitAwayIcon(module, b
             return;
         }
 
-        hints.Add("Avoid intersecting egg hitboxes!");
+        hints.Add("알 판정끼리 겹치지 않게 하세요!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

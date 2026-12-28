@@ -9,7 +9,9 @@ sealed class P5OmegaDoubleAOEs(BossModule module) : Components.GenericAOEs(modul
     {
         var count = AOEs.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         int startIndex = 0, endIndex = count;
         var aoes = CollectionsMarshal.AsSpan(AOEs);
@@ -46,13 +48,18 @@ sealed class P5OmegaDoubleAOEs(BossModule module) : Components.GenericAOEs(modul
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID is (uint)AID.BeyondStrength or (uint)AID.EfficientBladework or (uint)AID.SuperliminalSteel or (uint)AID.OptimizedBlizzard)
+        {
             ++NumCasts;
+        }
     }
 
     public override void OnActorPlayActionTimelineEvent(Actor actor, ushort id)
     {
         if (id != 0x1E43)
+        {
             return;
+        }
+
         void AddAOE(AOEShape shape, Angle offset = default) => AOEs.Add(new(shape, actor.Position.Quantized(), actor.Rotation + offset, WorldState.FutureTime(13.2d)));
         switch (actor.OID)
         {
@@ -91,7 +98,10 @@ sealed class P5OmegaDiffuseWaveCannon(BossModule module) : Components.GenericAOE
     {
         var count = _aoes.Count;
         if (count == 0)
+        {
             return [];
+        }
+
         var max = count > 2 ? 2 : count;
         return CollectionsMarshal.AsSpan(_aoes)[..max];
     }
@@ -138,32 +148,46 @@ sealed class P5OmegaNearDistantWorld(BossModule module) : NearDistantWorld(modul
     private BitMask _distant;
     private BitMask _first;
     private BitMask _second;
-    private DateTime _firstActivation;
-    private DateTime _secondActivation;
+    private readonly DateTime[] _expiration = new DateTime[PartyState.MaxPartySize];
 
     public bool HaveDebuffs => (_near | _distant | _first | _second).Any();
 
-    public void ShowFirst() => Reset(Raid[(_near & _first).LowestSetBit()], Raid[(_distant & _first).LowestSetBit()], _firstActivation);
-    public void ShowSecond() => Reset(Raid[(_near & _second).LowestSetBit()], Raid[(_distant & _second).LowestSetBit()], _secondActivation);
+    public void ShowFirst() => Show(_first);
+    public void ShowSecond() => Show(_second);
+
+    private void Show(BitMask order)
+    {
+        var near = (_near & order).LowestSetBit();
+        var distant = (_distant & order).LowestSetBit();
+        Reset(Raid[near], Raid[distant], near < PartyState.MaxPartySize ? _expiration[near] : distant < PartyState.MaxPartySize ? _expiration[distant] : default);
+    }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
     {
         switch (status.ID)
         {
             case (uint)SID.HelloNearWorld:
-                _near.Set(Raid.FindSlot(actor.InstanceID));
+                AssignDebuff(ref _near, actor, status.ExpireAt);
                 break;
             case (uint)SID.HelloDistantWorld:
-                _distant.Set(Raid.FindSlot(actor.InstanceID));
+                AssignDebuff(ref _distant, actor, status.ExpireAt);
                 break;
             case (uint)SID.InLine1:
                 _first.Set(Raid.FindSlot(actor.InstanceID));
-                _firstActivation = status.ExpireAt;
                 break;
             case (uint)SID.InLine2:
                 _second.Set(Raid.FindSlot(actor.InstanceID));
-                _secondActivation = status.ExpireAt;
                 break;
+        }
+    }
+
+    private void AssignDebuff(ref BitMask mask, Actor actor, DateTime expireAt)
+    {
+        var slot = Raid.FindSlot(actor.InstanceID);
+        if (slot is >= 0 and < PartyState.MaxPartySize)
+        {
+            mask.Set(slot);
+            _expiration[slot] = expireAt;
         }
     }
 }
@@ -174,6 +198,7 @@ sealed class P5OmegaOversampledWaveCannon(BossModule module) : Components.Unifor
     private readonly P5OmegaNearDistantWorld? _ndw = module.FindComponent<P5OmegaNearDistantWorld>();
     private Actor? _boss;
     private Angle _bossAngle;
+    private DateTime _activation;
 
     private readonly AOEShapeRect _shape = new(50f, 50f);
 
@@ -183,21 +208,28 @@ sealed class P5OmegaOversampledWaveCannon(BossModule module) : Components.Unifor
     {
         Spreads.Clear();
         if (_boss != null)
-            AddSpreads(Raid.WithoutSlot(false, true, true).InShape(_shape, _boss.Position, _boss.Rotation + _bossAngle));
+        {
+            AddSpreads(Raid.WithoutSlot(false, true, true).InShape(_shape, _boss.Position, _boss.Rotation + _bossAngle), _activation);
+        }
+
         base.Update();
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         if (_boss != null)
+        {
             _shape.Draw(Arena, _boss.Position, _boss.Rotation + _bossAngle);
+        }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         base.DrawArenaForeground(pcSlot, pc);
         foreach (var p in SafeSpots(pcSlot, pc))
+        {
             Arena.ZoneCircleOutline(p, 1f, Colors.Safe);
+        }
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -209,9 +241,13 @@ sealed class P5OmegaOversampledWaveCannon(BossModule module) : Components.Unifor
             _ => default
         };
         if (angle == default)
+        {
             return;
+        }
+
         _boss = caster;
         _bossAngle = angle;
+        _activation = Module.CastFinishAt(spell, 0.1d);
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
@@ -226,7 +262,9 @@ sealed class P5OmegaOversampledWaveCannon(BossModule module) : Components.Unifor
     private List<WPos> SafeSpots(int slot, Actor actor)
     {
         if (_ndw == null || _boss == null)
+        {
             return [];
+        }
 
         var center = Arena.Center;
         var rot = _boss.Rotation;
@@ -259,7 +297,7 @@ sealed class P5OmegaBlaster : Components.BaitAwayTethers
 {
     private readonly P5OmegaNearDistantWorld? _ndw;
 
-    public P5OmegaBlaster(BossModule module) : base(module, 15f, (uint)TetherID.Blaster, (uint)AID.OmegaBlasterAOE)
+    public P5OmegaBlaster(BossModule module) : base(module, 15f, (uint)TetherID.Blaster, (uint)AID.OmegaBlasterAOE, activationDelay: 12.2d)
     {
         ForbiddenPlayers = new(0xFF);
         _ndw = module.FindComponent<P5OmegaNearDistantWorld>();
@@ -269,19 +307,25 @@ sealed class P5OmegaBlaster : Components.BaitAwayTethers
     {
         base.DrawArenaForeground(pcSlot, pc);
         foreach (var p in SafeSpots(pc))
+        {
             Arena.ZoneCircleOutline(p, 1f, Colors.Safe);
+        }
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
     {
         if (status.ID == (uint)SID.QuickeningDynamis && status.Extra >= 3)
+        {
             ForbiddenPlayers.Clear(Raid.FindSlot(actor.InstanceID));
+        }
     }
 
     private List<WPos> SafeSpots(Actor actor)
     {
         if (_ndw == null || CurrentBaits.Count == 0)
+        {
             return [];
+        }
 
         var center = Arena.Center;
         var toBoss = (CurrentBaits.Ref(0).Source.Position - center).Normalized();

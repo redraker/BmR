@@ -92,7 +92,7 @@ sealed class CrystallineThornsHint(BossModule module) : Components.GenericAOEs(m
         ref var aoe = ref _aoe[0];
         if (!aoe.Check(actor.Position))
         {
-            hints.Add("Go into middle to prepare for knockback!");
+            hints.Add("넉백에 대비해 중앙으로 이동하세요!");
         }
     }
 }

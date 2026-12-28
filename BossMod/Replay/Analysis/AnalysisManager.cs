@@ -1,6 +1,6 @@
 ﻿using Dalamud.Bindings.ImGui;
 
-namespace BossMod.ReplayAnalysis;
+namespace BossMod.Replays.Analysis;
 
 sealed class AnalysisManager : IDisposable
 {
@@ -186,7 +186,7 @@ sealed class AnalysisManager : IDisposable
 
     public void Draw()
     {
-        ImGui.TextUnformatted($"{_replays.Count} logs found");
+        ImGui.TextUnformatted($"로그 {_replays.Count}개 발견");
         foreach (var n in _tree.Node("Global analysis"))
         {
             _global.Draw(_tree);

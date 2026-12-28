@@ -39,9 +39,13 @@ class EncounterHints : BossComponent
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID is (uint)AID.CharybdisCast or (uint)AID.Trounce or (uint)AID.Thunderbolt)
+        {
             ++NumCast;
+        }
         else if (spell.Action.ID == (uint)AID.EclipticMeteor)
+        {
             NumCast = 11;
+        }
 
         if (NumCast == 10)
         {
@@ -55,34 +59,34 @@ class EncounterHints : BossComponent
         switch (NumCast)
         {
             case 0:
-                hints.Add("Thunderbolt -> Charybdis x2 -> Thunderbolt -> Trounce from South Wall.");
+                hints.Add("번개 → 차리브디스 x2 → 번개 → 남쪽 벽에서 트라운스.");
                 break;
             case 1:
-                hints.Add("Charybdis x2 -> Thunderbolt -> Trounce from South Wall.");
+                hints.Add("차리브디스 x2 → 번개 → 남쪽 벽에서 트라운스.");
                 break;
             case 2:
-                hints.Add("Charybdis x1 -> Thunderbolt -> Trounce from South Wall!");
+                hints.Add("차리브디스 x1 → 번개 → 남쪽 벽에서 트라운스!");
                 break;
             case 3:
-                hints.Add("Thunderbolt -> Trounce from South Wall!");
+                hints.Add("번개 → 남쪽 벽에서 트라운스!");
                 break;
             case 4:
-                hints.Add("Boss is running to the South wall to cast Trounce!");
+                hints.Add("보스가 트라운스를 사용하려고 남쪽 벽으로 이동 중입니다!");
                 break;
             case 5:
-                hints.Add("Charybdis x2 -> Thunderbolt -> Charybdis -> Trounce from North Wall.");
+                hints.Add("차리브디스 x2 → 번개 → 차리브디스 → 북쪽 벽에서 트라운스.");
                 break;
             case 6:
-                hints.Add("Charybdis x1 -> Thunderbolt -> Charybdis -> Trounce from North Wall.");
+                hints.Add("차리브디스 x1 → 번개 → 차리브디스 → 북쪽 벽에서 트라운스.");
                 break;
             case 7:
-                hints.Add("Thunderbolt -> Charybdis -> Trounce from North Wall!");
+                hints.Add("번개 → 차리브디스 → 북쪽 벽에서 트라운스!");
                 break;
             case 8:
-                hints.Add("Charybdis -> Trounce from North Wall!");
+                hints.Add("차리브디스 → 북쪽 벽에서 트라운스!");
                 break;
             case 9:
-                hints.Add("Boss is running to the North wall to cast Trounce!");
+                hints.Add("보스가 트라운스를 사용하려고 북쪽 벽으로 이동 중입니다!");
                 break;
         }
     }
@@ -92,25 +96,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast Trounce (Cone AOE) from the South and North wall. \nMake sure to stay near him to dodge the AOE. \n{Module.PrimaryActor.Name} will also cast Ecliptic Meteor at 15% HP, plan accordingly!");
-    }
-}
-
-class ManualBurst(BossModule module) : BossComponent(module)
-{
-    private float HPRatio => Module.PrimaryActor.HPMP.CurHP / (float)Module.PrimaryActor.HPMP.MaxHP;
-    private bool Hold => HPRatio is > 0.15f and < 0.158f;
-
-    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
-    {
-        if (Hold && hints.FindEnemy(Module.PrimaryActor) is { } e)
-            e.Priority = AIHints.Enemy.PriorityForbidden;
-    }
-
-    public override void AddGlobalHints(Actor actor, GlobalHints hints)
-    {
-        if (HPRatio is > 0.15f and < 0.20f)
-            hints.Add("Autorotation will not attack if boss HP is between 15 and 16% - press buttons manually when ready to start burst");
+        hints.Add($"{Module.PrimaryActor.Name} 이(가) 남쪽과 북쪽 벽에서 원뿔 장판 트라운스를 사용합니다. \n장판을 피할 수 있도록 보스 가까이에 있으세요. \n{Module.PrimaryActor.Name} 체력이 15%일 때 일식 메테오도 사용하니 미리 대비하세요!");
     }
 }
 
@@ -145,12 +131,11 @@ class DD180DendainsonneStates : StateMachineBuilder
             .ActivateOnEnter<Thunderbolt>()
             .ActivateOnEnter<Charybdis>()
             .ActivateOnEnter<Maelstrom>()
-            .ActivateOnEnter<Trounce>()
-            .ActivateOnEnter<ManualBurst>();
+            .ActivateOnEnter<Trounce>();
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Contributed, Contributors = "LegendofIceman", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 216, NameID = 5461, PlanLevel = 60)]
+[ModuleInfo(BossModuleInfo.Maturity.Contributed, Contributors = "LegendofIceman (ported from upstream by The Combat Reborn Team - Malediktus)", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 216, NameID = 5461, PlanLevel = 60)]
 public class DD180Dendainsonne : BossModule
 {
     public DD180Dendainsonne(WorldState ws, Actor primary) : base(ws, primary, SharedBounds.ArenaBounds160170180190.Center, SharedBounds.ArenaBounds160170180190)

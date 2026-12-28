@@ -7,7 +7,7 @@ public enum OID : uint
     AethericCharge = 0x4C55, // R1.000-3.010, x0 (spawn during fight)
     TaurusPiece1 = 0x4C56, // R1.500, x0 (spawn during fight)
     AhrimanPiece = 0x4C57, // R0.900, x0 (spawn during fight)
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -123,7 +123,7 @@ sealed class Doom(BossModule module) : BossComponent(module)
     {
         if (_active)
         {
-            hints.Add("Cleanse Doom!", false);
+            hints.Add("죽음의 선고를 해제하세요!", false);
         }
     }
 

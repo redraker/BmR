@@ -40,7 +40,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
                 var magus = magi[i];
                 if (!magus.IsDead)
                 {
-                    hints.Add($"{magus.Name} is immune to magical damage!");
+                    hints.Add($"{magus.Name}은(는) 마법 피해에 면역입니다!");
                     break;
                 }
             }
@@ -54,7 +54,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
                 var viking = vikings[i];
                 if (!viking.IsDead)
                 {
-                    hints.Add($"{viking.Name} is immune to physical damage!");
+                    hints.Add($"{viking.Name}은(는) 물리 피해에 면역입니다!");
                     return;
                 }
             }

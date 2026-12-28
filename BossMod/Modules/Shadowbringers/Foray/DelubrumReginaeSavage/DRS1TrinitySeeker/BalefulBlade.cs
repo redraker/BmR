@@ -14,7 +14,7 @@ sealed class BalefulBlade(BossModule module) : Components.GenericAOEs(module)
             return;
         }
         ref var aoe = ref _aoe[0];
-        hints.Add(_phantomEdge ? "Stay in front of barricade!" : "Hide behind barricade!", !aoe.Check(actor.Position));
+        hints.Add(_phantomEdge ? "바리케이드 앞에 서세요!" : "바리케이드 뒤에 숨으세요!", !aoe.Check(actor.Position));
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

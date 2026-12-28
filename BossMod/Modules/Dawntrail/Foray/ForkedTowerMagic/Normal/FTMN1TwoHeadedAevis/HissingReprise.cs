@@ -66,7 +66,7 @@ sealed class HissingReprise(BossModule module) : Components.GenericKnockback(mod
             var movement = movements[i];
             if (DestinationUnsafe(slot, actor, movement.to) || InsideAOE(slot, actor, movement.to))
             {
-                hints.Add("About to be knocked into danger!");
+                hints.Add("위험 지대로 넉백됩니다!");
                 break;
             }
         }

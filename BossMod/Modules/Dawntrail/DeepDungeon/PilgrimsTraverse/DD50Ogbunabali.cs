@@ -3,7 +3,7 @@ namespace BossMod.Dawntrail.DeepDungeon.PilgrimsTraverse.DD50Ogbunabali;
 public enum OID : uint
 {
     Ogbunabali = 0x4872, // R5.67
-    Helper = 0x233C
+    Helper = 0x233C // R0.500, x8, Helper type
 }
 
 public enum AID : uint
@@ -178,7 +178,7 @@ sealed class Quicksand(BossModule module) : Components.GenericAOEs(module, warni
             ref var aoe = ref _aoeInv[0];
             if (!aoe.Check(actor.Position))
             {
-                hints.Add(isImminent ? "Go into quicksand to avoid knockback!" : "Prepare to go into quicksand to avoid knockback!");
+                hints.Add(isImminent ? "넉백을 피하려면 유사 안으로 들어가세요!" : "넉백을 피할 수 있도록 유사 안으로 들어갈 준비를 하세요!");
                 return;
             }
         }

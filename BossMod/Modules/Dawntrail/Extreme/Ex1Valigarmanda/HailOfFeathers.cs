@@ -7,6 +7,15 @@ sealed class HailOfFeathers : Components.SimpleAOEGroups
     {
         MaxDangerColor = 1;
     }
+
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        base.AddAIHints(slot, actor, assignment, hints);
+        if (Casters.Count != 0)
+        {
+            hints.AddPredictedDamage(Raid.WithSlot().Mask(), Casters.Ref(0).Activation);
+        }
+    }
 }
 
 sealed class FeatherOfRuin(BossModule module) : Components.Adds(module, (uint)OID.FeatherOfRuin);
@@ -38,7 +47,10 @@ sealed class BlightedBolt : Components.GenericAOEs
     {
         var count = _targets.Count;
         if (count == 6)
+        {
             return [];
+        }
+
         var targetsspan = CollectionsMarshal.AsSpan(_targets);
         var aoes = new AOEInstance[count];
         var index = 0;
@@ -48,9 +60,13 @@ sealed class BlightedBolt : Components.GenericAOEs
         {
             ref readonly var span = ref targetsspan[i];
             if (span.IsDead)
+            {
                 hasDead = true;
+            }
             else
+            {
                 aoes[index++] = new(_shape, span.Position, default, _activation);
+            }
         }
         return hasDead ? aoes[..index] : [];
     }
@@ -65,9 +81,11 @@ sealed class BlightedBolt : Components.GenericAOEs
             for (var i = 0; i < 6; ++i)
             {
                 if (_targets[i].IsDead)
+                {
                     return;
+                }
             }
-            hints.Add("Kill a feather!");
+            hints.Add("깃털을 처치하세요!");
         }
     }
 

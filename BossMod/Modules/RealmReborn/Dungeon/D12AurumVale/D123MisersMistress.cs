@@ -103,7 +103,7 @@ sealed class MorbolFruit(BossModule module) : BossComponent(module)
         {
             if (_fruits[i].IsTargetable)
             {
-                hints.Add("Eat a fruit to cleanse debuff!");
+                hints.Add("열매를 먹어 디버프를 해제하세요!");
                 return;
             }
         }
@@ -149,7 +149,7 @@ StatusIDType = typeof(SID),
 TetherIDType = null,
 IconIDType = null,
 PrimaryActorOID = (uint)OID.MisersMistress,
-Contributors = "The Combat Reborn Team (Malediktus)",
+Contributors = "veyn, Malediktus & Nonu (ported from upstream and modified by The Combat Reborn Team - Malediktus)",
 Expansion = BossModuleInfo.Expansion.RealmReborn,
 Category = BossModuleInfo.Category.Dungeon,
 GroupType = BossModuleInfo.GroupType.CFC,

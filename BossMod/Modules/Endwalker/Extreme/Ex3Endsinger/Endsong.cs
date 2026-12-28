@@ -12,7 +12,7 @@ sealed class Endsong(BossModule module) : BossComponent(module)
         {
             if (_aoe.Check(actor.Position, _active[i]))
             {
-                hints.Add("GTFO from aoe!");
+                hints.Add("장판에서 벗어나세요!");
                 return;
             }
         }
@@ -21,13 +21,17 @@ sealed class Endsong(BossModule module) : BossComponent(module)
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         foreach (var a in _active)
+        {
             _aoe.Draw(Arena, a);
+        }
     }
 
     public override void OnTethered(Actor source, in ActorTetherInfo tether)
     {
         if (tether.ID is (uint)TetherID.EndsongFirst or (uint)TetherID.EndsongNext)
+        {
             _active.Add(source);
+        }
     }
 
     public override void OnUntethered(Actor source, in ActorTetherInfo tether)

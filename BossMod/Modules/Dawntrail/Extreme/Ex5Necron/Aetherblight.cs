@@ -13,6 +13,9 @@ sealed class Aetherblight(BossModule module) : Components.GenericAOEs(module)
     private bool rectSidesRemoved;
     private int index;
 
+    public bool Relentless => relentlessReaping;
+    public string Next => Show && _aoes.Count != 0 && Hints.Count != 0 ? Hints[0] : "";
+
     public override ReadOnlySpan<AOEInstance> ActiveAOEs(int slot, Actor actor)
     {
         if (!Show)
@@ -193,7 +196,9 @@ sealed class Aetherblight(BossModule module) : Components.GenericAOEs(module)
                 sb.Append(ord[i]);
 
                 if (i < count - 1)
+                {
                     sb.Append(" -> ");
+                }
             }
             hints.Add(sb.ToString());
         }

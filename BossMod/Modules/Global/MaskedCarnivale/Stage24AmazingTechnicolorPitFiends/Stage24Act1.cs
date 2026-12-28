@@ -27,11 +27,11 @@ sealed class Hints2(Stage24Act1 module) : BossComponent(module)
         var primary = Module.PrimaryActor;
         if (!primary.IsDeadOrDestroyed)
         {
-            hints.Add($"{primary.Name} is immune to magical damage!");
+            hints.Add($"{primary.Name}은(는) 마법 피해에 면역입니다!");
         }
         if (module.Viking is Actor viking && !viking.IsDeadOrDestroyed)
         {
-            hints.Add($"{viking.Name} is immune to physical damage!");
+            hints.Add($"{viking.Name}은(는) 물리 피해에 면역입니다!");
         }
     }
 }

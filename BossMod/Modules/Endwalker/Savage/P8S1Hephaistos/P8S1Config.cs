@@ -1,5 +1,6 @@
-﻿namespace BossMod.Endwalker.Savage.P8S1Hephaistos;
+namespace BossMod.Endwalker.Savage.P8S1Hephaistos;
 
+[ConfigKey("encounter.p8s1")]
 [ConfigDisplay(Order = 0x181, Parent = typeof(EndwalkerConfig))]
 public sealed class P8S1Config() : ConfigNode()
 {
@@ -17,3 +18,4 @@ public sealed class P8S1Config() : ConfigNode()
     [PropertyDisplay("Snake 2: use cardinal priorities (G1 N/W, PF strat) instead of ordering (G1 first safe CCW from NW, Hector strat)")]
     public bool Snake2CardinalPriorities = true;
 }
+

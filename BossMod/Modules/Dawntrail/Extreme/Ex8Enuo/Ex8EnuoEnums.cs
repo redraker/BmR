@@ -2,8 +2,8 @@
 
 public enum OID : uint
 {
-    Enuo = 0x4DC1,
-    Helper = 0x233C,
+    Enuo = 0x4DC1, // R=6.000
+    Helper = 0x233C, // R=0.500
     Actor1e8536 = 0x1E8536, // R2.000, x1, EventObj type
     Exit = 0x1E850B, // R0.500, x1, EventObj type
     YawningVoid = 0x4DC3, // R1.000, x2
@@ -99,6 +99,7 @@ public enum AID : uint
     SelfDestruct = 50799, // 4DC8/4DC9/4DCA->self, 5.0s cast, range 60 circle
     BigBurst1 = 50008, // 4DC5->self, no cast, range 60 circle
     BigBurst2 = 50014, // Helper->self, no cast, range 60 circle
+    UnknownWeaponskill3 = 50015, // Helper->player, no cast, single-target
 }
 
 public enum TetherID : uint

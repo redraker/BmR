@@ -10,12 +10,15 @@ sealed class TrailOfCondemnation(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Module.PrimaryActor.Position == Arena.Center)
+        {
             return;
+        }
+
         if (_isCenter)
         {
             if (Raid.WithoutSlot(false, true, true).AnyInRadiusExcluding(actor, _aoeRadius))
             {
-                hints.Add("Spread!");
+                hints.Add("산개하세요!");
             }
         }
         else
@@ -26,17 +29,20 @@ sealed class TrailOfCondemnation(BossModule module) : BossComponent(module)
             foreach (var pair in Raid.WithoutSlot(false, true, true))
             {
                 if (!(pair != actor && pair.Position.InCircle(actor.Position, _aoeRadius)))
+                {
                     continue;
+                }
+
                 ++numStacked;
                 goodPair = (actor.Role == Role.Tank || actor.Role == Role.Healer) != (pair.Role == Role.Tank || pair.Role == Role.Healer);
             }
             if (numStacked != 1)
             {
-                hints.Add("Stack in pairs!");
+                hints.Add("2인 쉐어하세요!");
             }
             else if (!goodPair)
             {
-                hints.Add("Incorrect pairing!");
+                hints.Add("잘못된 짝입니다!");
             }
         }
     }
@@ -61,6 +67,8 @@ sealed class TrailOfCondemnation(BossModule module) : BossComponent(module)
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID is (uint)AID.FlareOfCondemnation or (uint)AID.SparksOfCondemnation)
+        {
             Done = true;
+        }
     }
 }

@@ -56,7 +56,7 @@ sealed class DraconiformMotionBait(BossModule module) : Components.GenericAOEs(m
                     break;
                 }
             }
-            hints.Add("Bait the cone AOEs!", !isInside);
+            hints.Add("원뿔 장판을 유도하세요!", !isInside);
         }
     }
 }

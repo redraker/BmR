@@ -37,7 +37,10 @@ sealed class AddInterruptHint(BossModule module) : BossComponent(module)
             e?.ShouldBeInterrupted = true;
         }
         if (countD != 0)
+        {
             return;
+        }
+
         var countC = castersCross.Count;
         for (var i = 0; i < countC; ++i)
         {
@@ -76,13 +79,13 @@ sealed class AddInterruptHint(BossModule module) : BossComponent(module)
     {
         if (castersDonut.Count != 0)
         {
-            hints.Add("Interrupt donut caster!");
+            hints.Add("도넛 장판 시전자를 차단하세요!");
             return;
         }
 
         if (castersCross.Count != 0)
         {
-            hints.Add("Interrupt cross caster!");
+            hints.Add("십자 장판 시전자를 차단하세요!");
         }
     }
 }

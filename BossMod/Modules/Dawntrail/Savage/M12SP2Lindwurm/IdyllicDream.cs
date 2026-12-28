@@ -39,7 +39,9 @@ sealed class IdyllicDreamStaging(BossModule module) : StagingAssignment<Replicat
     protected override IEnumerable<string> GetHelpHints(int slot, Actor actor)
     {
         if (WurmsFinished)
+        {
             return [];
+        }
 
         var wurm = WurmsBySlot[slot];
         if (wurm != null)
@@ -49,6 +51,27 @@ sealed class IdyllicDreamStaging(BossModule module) : StagingAssignment<Replicat
         }
 
         return base.GetHelpHints(slot, actor);
+    }
+
+    public override void Update()
+    {
+        if (!WurmsOrganized || WurmsAssigned || !_config.UseWTFDIG || _config.WTFDIGIdyllic != M12S2LindwurmConfig.IdyllicStrategy.EmergencyMeeting)
+        {
+            return;
+        }
+
+        var cardinalStacks = false;
+        for (var i = 0; i < WurmClones.Count; ++i)
+        {
+            var w = WurmClones[i];
+            cardinalStacks |= Clockspot.GetClosest(w.Position) == Clockspot.N && w.Shape == CloneShape.Stack;
+        }
+        var roles = cardinalStacks ? Replication3Presets.EmergencyMeetingCardinalStacks : Replication3Presets.EmergencyMeetingIntercardinalStacks;
+        for (var i = 0; i < PlayerClones.Count; ++i)
+        {
+            var c = PlayerClones[i];
+            c.WantedRole = roles[(int)c.Clock];
+        }
     }
 
     protected override Replication3Role? DeterminePlayerRole(PlayerClone c)
@@ -69,23 +92,35 @@ sealed class IdyllicDreamPowerGusherSnakingKick(BossModule module) : Components.
     public bool Risky;
     public bool WatchTeleport;
 
-    public void Reset() => NumCasts = 0;
+    public ReadOnlySpan<AOEInstance> Stored => CollectionsMarshal.AsSpan(_predicted);
+    public ReadOnlySpan<AOEInstance> Portaled => CollectionsMarshal.AsSpan(_portaled);
+    public DateTime ShownActivation;
+
+    public void Show(double delay)
+    {
+        Visible = true;
+        NumCasts = 0;
+        ShownActivation = WorldState.FutureTime(delay);
+        var predicted = CollectionsMarshal.AsSpan(_predicted);
+        for (var i = 0; i < predicted.Length; ++i)
+        {
+            predicted[i].Activation = ShownActivation;
+        }
+    }
 
     public override ReadOnlySpan<AOEInstance> ActiveAOEs(int slot, Actor actor)
     {
         if (!Visible || _predicted.Count == 0)
-            return default;
-
-        if (Risky)
         {
-            var span = CollectionsMarshal.AsSpan(_predicted);
-            for (var i = 0; i < span.Length; ++i)
-            {
-                if (!span[i].Risky)
-                    span[i] = span[i] with { Risky = true };
-            }
+            return default;
         }
-        return CollectionsMarshal.AsSpan(_predicted);
+
+        var predicted = CollectionsMarshal.AsSpan(_predicted);
+        for (var i = 0; i < predicted.Length; ++i)
+        {
+            predicted[i].Risky = Risky;
+        }
+        return predicted;
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -118,11 +153,15 @@ sealed class IdyllicDreamPowerGusherSnakingKick(BossModule module) : Components.
             Visible = false;
 
             if (WatchTeleport)
+            {
                 _predicted.Clear();
+            }
         }
 
         if (!WatchTeleport)
+        {
             return;
+        }
 
         if (aid == (uint)AID.TemporalTearEnter)
         {
@@ -143,7 +182,9 @@ sealed class IdyllicDreamPowerGusherSnakingKick(BossModule module) : Components.
 
             var span = CollectionsMarshal.AsSpan(_portaled);
             for (var i = 0; i < span.Length; ++i)
-                _predicted.Add(span[i] with { Origin = newPos });
+            {
+                _predicted.Add(span[i] with { Origin = newPos, Activation = ShownActivation });
+            }
 
             _portaled.Clear();
         }
@@ -156,7 +197,9 @@ sealed class IdyllicDreamPowerGusherSnakingKick(BossModule module) : Components.
             for (var i = 0; i < span.Length; ++i)
             {
                 if (span[i].Origin.AlmostEqual(oldPos, 1))
+                {
                     span[i] = span[i] with { Origin = newPos };
+                }
             }
         }
     }
@@ -214,7 +257,9 @@ sealed class IdyllicDreamWurmStackSpread : Components.UniformStackSpread
 
         var count = Stored.Count;
         if (count == 0)
+        {
             return;
+        }
 
         var limit = count > 2 ? 2 : count;
 
@@ -223,9 +268,13 @@ sealed class IdyllicDreamWurmStackSpread : Components.UniformStackSpread
             var entry = Stored[i];
 
             if (entry.Shape == CloneShape.Spread)
+            {
                 AddSpread(entry.Target, entry.Activation);
+            }
             else
+            {
                 AddStack(entry.Target, entry.Activation);
+            }
         }
     }
 
@@ -240,7 +289,9 @@ sealed class IdyllicDreamWurmStackSpread : Components.UniformStackSpread
         if (aid is (uint)AID.IdyllicDreamManaBurst or (uint)AID.IdyllicDreamHeavySlam)
         {
             if (Stored.Count > 0)
+            {
                 Stored.RemoveAt(0);
+            }
         }
     }
 }
@@ -253,21 +304,12 @@ sealed class IdyllicDreamManaBurstPlayer(BossModule module) : Components.Generic
 
     public override ReadOnlySpan<AOEInstance> ActiveAOEs(int slot, Actor actor)
     {
-        var count = _predicted.Count;
-        if (count == 0)
-            return default;
-
-        if (Risky)
+        var predicted = CollectionsMarshal.AsSpan(_predicted);
+        for (var i = 0; i < predicted.Length; ++i)
         {
-            var span = CollectionsMarshal.AsSpan(_predicted);
-            for (var i = 0; i < span.Length; ++i)
-            {
-                if (!span[i].Risky)
-                    span[i] = span[i] with { Risky = true };
-            }
+            predicted[i].Risky = Risky;
         }
-
-        return CollectionsMarshal.AsSpan(_predicted);
+        return predicted;
     }
 
     public void Predict(int spawnOrder)
@@ -279,6 +321,9 @@ sealed class IdyllicDreamManaBurstPlayer(BossModule module) : Components.Generic
             return;
         }
 
+        Risky = false;
+
+        var activation = Module.WorldState.FutureTime(IdyllicDreamPlayerCastCounter.Delay(spawnOrder));
         var party = Module.Raid.WithSlot(includeDead: true);
         var count = party.Length;
 
@@ -303,16 +348,20 @@ sealed class IdyllicDreamManaBurstPlayer(BossModule module) : Components.Generic
             }
 
             if (playerClone.SpawnOrder != spawnOrder)
+            {
                 continue;
+            }
 
             if (wurmClone.Shape != CloneShape.Spread)
+            {
                 continue;
+            }
 
             _predicted.Add(new AOEInstance(
                 new AOEShapeCircle(20f),
                 playerClone.Actor.Position,
                 default,
-                Module.WorldState.FutureTime(10d) // TODO: correct activation timing
+                activation
             ));
         }
     }
@@ -320,18 +369,24 @@ sealed class IdyllicDreamManaBurstPlayer(BossModule module) : Components.Generic
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID != (uint)AID.ManaBurstReplay)
+        {
             return;
+        }
 
         var target = Module.WorldState.Actors.Find(spell.MainTargetID);
         if (target == null)
+        {
             return;
+        }
 
         var pos = target.Position;
 
         for (var i = _predicted.Count - 1; i >= 0; --i)
         {
             if (_predicted[i].Origin.AlmostEqual(pos, 1f))
+            {
                 _predicted.RemoveAt(i);
+            }
         }
 
         NumCasts++;
@@ -354,6 +409,7 @@ sealed class IdyllicDreamHeavySlamPlayer(BossModule module) : Components.Generic
             return;
         }
 
+        var activation = Module.WorldState.FutureTime(IdyllicDreamPlayerCastCounter.Delay(spawnOrder));
         var party = Module.Raid.WithSlot(includeDead: true);
         var count = party.Length;
 
@@ -378,17 +434,21 @@ sealed class IdyllicDreamHeavySlamPlayer(BossModule module) : Components.Generic
             }
 
             if (playerClone.SpawnOrder != spawnOrder)
+            {
                 continue;
+            }
 
             if (wurmClone.Shape != CloneShape.Stack)
+            {
                 continue;
+            }
 
             Towers.Add(new(
                 playerClone.Actor.Position,
                 5f,
                 2,
                 6,
-                activation: Module.WorldState.FutureTime(10f) // TODO: correct timing
+                activation: activation
             ));
         }
     }
@@ -396,18 +456,25 @@ sealed class IdyllicDreamHeavySlamPlayer(BossModule module) : Components.Generic
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID != (uint)AID.HeavySlamReplay)
+        {
             return;
+        }
 
         var pos = caster.Position;
 
         for (var i = Towers.Count - 1; i >= 0; --i)
         {
             if (Towers[i].Position.AlmostEqual(pos, 1f))
+            {
                 Towers.RemoveAt(i);
+            }
         }
 
         ++NumCasts;
     }
 }
 
-sealed class IdyllicDreamPlayerCastCounter(BossModule module) : Components.CastCounterMulti(module, [(uint)AID.ManaBurstReplay, (uint)AID.HeavySlamReplay]);
+sealed class IdyllicDreamPlayerCastCounter(BossModule module) : Components.CastCounterMulti(module, [(uint)AID.ManaBurstReplay, (uint)AID.HeavySlamReplay])
+{
+    public static double Delay(int spawnOrder) => spawnOrder == 0 ? 13.7d : 10.9d;
+}

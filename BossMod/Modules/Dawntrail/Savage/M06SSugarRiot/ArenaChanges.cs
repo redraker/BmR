@@ -25,7 +25,9 @@ sealed class ArenaChanges(BossModule module) : Components.GenericAOEs(module)
                     active = true;
                     break;
                 case 0x00800040u:
-                    AddAOE(shape ??= GetRiverAOE(Arena.Center));
+                    shape ??= GetRiverAOE(Arena.Center);
+                    shape.InvertForbiddenZone = false;
+                    AddAOE(shape);
                     _risky = true;
                     break;
                 case 0x02000100u:
@@ -48,6 +50,7 @@ sealed class ArenaChanges(BossModule module) : Components.GenericAOEs(module)
                     break;
                 case 0x00080004u:
                     Arena.Bounds = new ArenaBoundsSquare(20f);
+                    DangerousLava = false;
                     break;
             }
         }
@@ -76,9 +79,8 @@ sealed class ArenaChanges(BossModule module) : Components.GenericAOEs(module)
         void AddAOE(AOEShapeCustom shape, uint color = default, bool invert = false)
         {
             var center = Arena.Center;
+            shape.InvertForbiddenZone = invert;
             _aoe = [new(shape, center, default, Module.CastFinishAt(spell, 4.2d), color, shapeDistance: shape.Distance(center, default))];
-            ref var aoe = ref _aoe[0];
-            aoe.Shape.InvertForbiddenZone = invert;
         }
     }
 
@@ -105,12 +107,12 @@ sealed class ArenaChanges(BossModule module) : Components.GenericAOEs(module)
         var isInside = aoe.Check(actor.Position);
         if (!_risky)
         {
-            hints.Add("Be inside river!", !isInside);
+            hints.Add("강 안에 들어가세요!", !isInside);
             return;
         }
         if (isInside)
         {
-            hints.Add("GTFO from river!");
+            hints.Add("강에서 벗어나세요!");
         }
     }
 

@@ -42,7 +42,7 @@ sealed class Distortion(BossModule module) : Components.GenericGaze(module)
         var inverted = eye.Inverted;
         if ((actor.Rotation.ToDirection().Dot((eye.Position - actor.Position).Normalized()) >= 0f) != inverted) // 0f = cos(pi/2)
         {
-            hints.Add(inverted ? "Face the eye!" : "Turn away from gaze!");
+            hints.Add(inverted ? "눈을 바라보세요!" : "시선 공격에서 등을 돌리세요!");
         }
     }
 

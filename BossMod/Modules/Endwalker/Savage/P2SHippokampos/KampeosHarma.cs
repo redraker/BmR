@@ -12,7 +12,7 @@ sealed class KampeosHarma(BossModule module) : Components.CastCounter(module, (u
         var safePos = GetSafeZone(slot);
         if (safePos != null && !actor.Position.InCircle(safePos.Value, 2))
         {
-            hints.Add("Go to safe zone!");
+            hints.Add("안전 지대로 이동하세요!");
         }
     }
 
@@ -29,7 +29,9 @@ sealed class KampeosHarma(BossModule module) : Components.CastCounter(module, (u
     {
         var pos = GetSafeZone(pcSlot);
         if (pos != null)
+        {
             Arena.ZoneCircleOutline(pos.Value, 1, Colors.Safe);
+        }
     }
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)
@@ -40,7 +42,9 @@ sealed class KampeosHarma(BossModule module) : Components.CastCounter(module, (u
 
             var slot = Raid.FindSlot(actor.InstanceID);
             if (slot >= 0)
+            {
                 _playerOrder[slot] = (int)(iconID - 144);
+            }
         }
     }
 

@@ -2,10 +2,10 @@
 
 public enum OID : uint
 {
-    GargoylePiece = 0x4CC2,
+    GargoylePiece = 0x4CC2, // R=4.600
     Malady = 0x4CC3, // R1.000, x10
     PurpleVoidZone = 0x1E963D, // R0.500, x0 (spawn during fight), EventObj type
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -303,11 +303,11 @@ sealed class MaladyOrbs : Components.PersistentInvertibleVoidzone
 
         if (Inverted)
         {
-            hints.Add("Soak orbs until you reach 4 stacks!", false);
+            hints.Add("중첩이 4회가 될 때까지 구슬을 밟으세요!", false);
         }
         else
         {
-            hints.Add("Don't soak any orbs!");
+            hints.Add("구슬을 밟지 마세요!");
         }
     }
 
@@ -358,7 +358,9 @@ sealed class PurpleVoidZone(BossModule module) : Components.Voidzone(module, 6.0
         var enemies = module.Enemies((uint)OID.PurpleVoidZone);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -366,7 +368,9 @@ sealed class PurpleVoidZone(BossModule module) : Components.Voidzone(module, 6.0
         {
             var z = enemies[i];
             if (z.EventState != 7)
+            {
                 voidzones[index++] = z;
+            }
         }
         return voidzones[..index];
     }
@@ -410,7 +414,7 @@ sealed class FivefoldFallout(BossModule module) : Components.GenericKnockback(mo
         }
 
         base.AddHints(slot, actor, hints);
-        hints.Add("4x Raidwide!");
+        hints.Add("전체 공격 4회!");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

@@ -3,7 +3,7 @@
 sealed class SickestTakeOff(BossModule module) : Components.SimpleAOEs(module, (uint)AID.SickestTakeOff, new AOEShapeRect(50f, 7.5f));
 sealed class SickSwell1(BossModule module) : Components.SimpleKnockbacks(module, (uint)AID.SickSwell1, 10f, kind: Kind.DirForward);
 
-sealed class AwesomeSplashSlab(BossModule module) : Components.GenericStackSpread(module, false)
+sealed class AwesomeSplashSlab(BossModule module) : Components.GenericStackSpread(module)
 {
     private readonly DebuffTracker _debuff = module.FindComponent<DebuffTracker>()!;
     private readonly FreakyPyrotation _freaky = module.FindComponent<FreakyPyrotation>()!;
@@ -113,13 +113,15 @@ sealed class AwesomeSplashSlab(BossModule module) : Components.GenericStackSprea
         base.AddHints(slot, actor, hints);
 
         if (_mech == Mechanic.None)
+        {
             return;
+        }
 
         // TODO: only display hint if watersnaking
     }
 }
 
-sealed class AlleyOopWater(BossModule module) : Components.GenericBaitAway(module, alwaysDrawOtherBaits: true)
+sealed class AlleyOopWater(BossModule module) : Components.GenericBaitAway(module, alwaysDrawOtherBaits: true, damageType: AIHints.PredictedDamageType.Raidwide)
 {
     private readonly DebuffTracker _debuff = module.FindComponent<DebuffTracker>()!;
     private readonly M10STheXtremesConfig _config = Service.Config.Get<M10STheXtremesConfig>();
@@ -137,7 +139,7 @@ sealed class AlleyOopWater(BossModule module) : Components.GenericBaitAway(modul
 
             for (var i = 0; i < len; ++i)
             {
-                CurrentBaits.Add(new(caster, targets[i], new AOEShapeCone(60f, 15f.Degrees()), Module.CastFinishAt(spell)));
+                CurrentBaits.Add(new(caster, targets[i], new AOEShapeCone(60f, 15f.Degrees()), Module.CastFinishAt(spell, 0.6d)));
             }
         }
     }
@@ -164,7 +166,9 @@ sealed class AlleyOopWater(BossModule module) : Components.GenericBaitAway(modul
         var len = party.Length;
 
         if (len == 0)
+        {
             return [];
+        }
 
         var actors = new Actor[len];
         for (var i = 0; i < len; ++i)
@@ -184,7 +188,9 @@ sealed class AlleyOopWater(BossModule module) : Components.GenericBaitAway(modul
         if (_config.ShowWaterAlleyOopHints)
         {
             if (CurrentBaits.Count == 0)
+            {
                 return;
+            }
 
             DrawPlayerPosition(pcSlot, pc);
         }
@@ -199,18 +205,26 @@ sealed class AlleyOopWater(BossModule module) : Components.GenericBaitAway(modul
         // don't use resolve since it returns empty unless everyone's assigned
 
         if (CurrentState == State.None)
+        {
             return;
+        }
 
         if (!_config.WaterAlleyOopAssignment.Validate())
+        {
             return;
+        }
 
         var assignment = _partyConfig[Raid.Members[pcSlot].ContentId];
         if (assignment == PartyRolesConfig.Assignment.Unassigned)
+        {
             return;
+        }
 
         var enemies = Module.Enemies((uint)OID.DeepBlue);
         if (enemies.Count == 0)
+        {
             return;
+        }
 
         var deepblue = enemies[0];
         var position = deepblue.Position;
@@ -252,7 +266,9 @@ sealed class AlleyOopWater(BossModule module) : Components.GenericBaitAway(modul
             if (waters.Any())
             {
                 if (!waters[pcSlot])
+                {
                     return;
+                }
             }
 
             var middle = new WPos(position.X, 100f);
@@ -350,7 +366,7 @@ sealed class AlleyOopWater(BossModule module) : Components.GenericBaitAway(modul
 sealed class AlleyOopWaterAfter(BossModule module) : Components.GenericAOEs(module)
 {
     private readonly List<AOEInstance> _aoes = [];
-    private readonly double _delay = 2.8f;
+    private readonly double _delay = 2.6d;
     private readonly Angle _offset = 22.5f.Degrees();
 
     public override ReadOnlySpan<AOEInstance> ActiveAOEs(int slot, Actor actor) => CollectionsMarshal.AsSpan(_aoes);
@@ -407,13 +423,17 @@ sealed class DeepImpactKnockback(BossModule module) : Components.GenericKnockbac
     public override ReadOnlySpan<Knockback> ActiveKnockbacks(int slot, Actor actor)
     {
         if (_impact.ActiveBaits.Count == 0)
+        {
             return [];
+        }
 
         var baits = CollectionsMarshal.AsSpan(_impact.ActiveBaits);
         var bait = baits[0];
 
         if (!_impact.IsBaitTarget(ref bait, actor))
+        {
             return [];
+        }
 
         var direction = (actor.Position - bait.Position).ToAngle();
         _kb[0] = new(actor.Position, 10f, bait.Activation, null, direction, Kind.DirForward);
@@ -430,26 +450,21 @@ sealed class DiversDareBlue(BossModule module) : Components.RaidwideCast(module,
 sealed class DeepVarial(BossModule module) : Components.SimpleAOEs(module, (uint)AID.DeepVarial, new AOEShapeCone(60f, 60f.Degrees()))
 {
     private readonly M10STheXtremesConfig _config = Service.Config.Get<M10STheXtremesConfig>();
-    AOEInstance _aoe;
-
     public override void OnActorPlayActionTimelineEvent(Actor actor, ushort id)
     {
-        if (actor.OID == (uint)OID.SickSwell && id == 0x2487)
+        if (_config.ShowDeepVarialEarly && actor.OID == (uint)OID.SickSwell && id == 0x2487)
         {
             var enemies = Module.Enemies((uint)OID.DeepBlue);
             if (enemies.Count == 0)
+            {
                 return;
+            }
 
             var deepblue = enemies[0];
             var rotation = actor.Rotation + 180f.Degrees();
             var origin = Arena.Center - rotation.ToDirection() * 20f;
             var activation = WorldState.FutureTime(14.2d);
-            _aoe = new(Shape, origin, rotation, activation, actorID: deepblue.InstanceID, shapeDistance: Shape.Distance(origin, rotation));
-
-            if (_config.ShowDeepVarialEarly)
-            {
-                Casters.Add(_aoe);
-            }
+            Casters.Add(new(Shape, origin, rotation, activation, actorID: deepblue.InstanceID, shapeDistance: Shape.Distance(origin, rotation)));
         }
     }
 
@@ -457,10 +472,8 @@ sealed class DeepVarial(BossModule module) : Components.SimpleAOEs(module, (uint
     {
         if (spell.Action.ID == WatchedAction)
         {
-            if (!_config.ShowDeepVarialEarly && ActiveCasters.Length == 0)
-            {
-                Casters.Add(_aoe);
-            }
+            Casters.Clear();
+            base.OnCastStarted(caster, spell);
         }
     }
 }
@@ -477,10 +490,14 @@ sealed class AwesomeSplashSlabAerial(BossModule module) : Components.GenericStac
     public override void OnMapEffect(byte index, uint state)
     {
         if (index is not 0x02 and not 0x04)
+        {
             return;
+        }
 
         if (state is not 0x00800040 and not 0x08000400)
+        {
             return;
+        }
 
         var party = _debuff.GetWaterActors();
         var len = party.Length;
@@ -493,11 +510,11 @@ sealed class AwesomeSplashSlabAerial(BossModule module) : Components.GenericStac
                 case 0x00800040:
                     if (player.Role == Role.Healer)
                     {
-                        Stacks.Add(new(player, 6f, 4, 4, WorldState.FutureTime(4.7d), _debuff.FirePlayers));
+                        Stacks.Add(new(player, 6f, 4, 4, WorldState.FutureTime(9.8d), _debuff.FirePlayers));
                     }
                     break;
                 case 0x08000400:
-                    Spreads.Add(new(player, 5f, WorldState.FutureTime(4.7d)));
+                    Spreads.Add(new(player, 5f, WorldState.FutureTime(9.8d)));
                     break;
             }
             /*

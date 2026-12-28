@@ -7,6 +7,7 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
     private Angle _coneDir;
     private readonly List<(WPos Pos, Actor? Source)> _tears = [];
     private BitMask _riskyTears;
+    private DateTime _activation;
 
     private const float _linkRadius = 9f; // TODO: verify
     private readonly AOEShapeRect _aoeLaser = new(70f, 4f);
@@ -16,9 +17,14 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
     {
         _tears.Clear();
         foreach (var tear in Module.Enemies((uint)OID.AetherialTear))
+        {
             _tears.Add((tear.Position, null));
+        }
+
         foreach (var target in Raid.WithSlot(true, true, true).IncludedInMask(_laserTargets).Actors())
+        {
             _tears.Add((TearPosition(target), target));
+        }
 
         _riskyTears.Reset();
         for (var i = 0; i < _tears.Count; ++i)
@@ -41,17 +47,24 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_laserTargets.None())
+        {
             return;
+        }
 
         var tearIndex = _tears.FindIndex(t => t.Source == actor);
-        hints.Add(tearIndex >= 0 ? "Next: laser" : "Next: cone", false);
+        hints.Add(tearIndex >= 0 ? "다음: 레이저" : "다음: 부채꼴", false);
         if (tearIndex >= 0)
         {
             // make sure actor's tear placement is good
             if (_riskyTears[tearIndex])
-                hints.Add("Aim away from other tears!");
+            {
+                hints.Add("다른 눈물에서 멀어지도록 유도하세요!");
+            }
+
             if (actor.Position.InCircle(_tears[tearIndex].Pos, _linkRadius))
-                hints.Add("Stay closer to center!");
+            {
+                hints.Add("중앙에 더 가까이 머무르세요!");
+            }
         }
 
         // make sure actor is not clipped by any lasers
@@ -61,7 +74,7 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
         {
             if (otherLasers[s] && _aoeLaser.Check(actor.Position, Arena.Center, Angle.FromDirection(target.Position - Arena.Center)))
             {
-                hints.Add("GTFO from laser aoe!");
+                hints.Add("레이저 장판에서 벗어나세요!");
                 break;
             }
         }
@@ -69,28 +82,49 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
         // make sure actor is either not hit by cone (if is target of a laser) or is hit by a cone (otherwise)
         var hitByCone = _aoeCone.Check(actor.Position, Arena.Center, _coneDir);
         if (tearIndex >= 0 && hitByCone)
-            hints.Add("GTFO from cone aoe!");
+        {
+            hints.Add("부채꼴 장판에서 벗어나세요!");
+        }
         else if (tearIndex < 0 && !hitByCone)
-            hints.Add("Stack with others!");
+        {
+            hints.Add("다른 플레이어와 쉐어하세요!");
+        }
+    }
+
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        if (_laserTargets.Any())
+        {
+            hints.AddPredictedDamage(Raid.WithSlot(false, true, true).Mask(), _activation);
+        }
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
     {
         if (_laserTargets.None())
+        {
             return;
+        }
 
         foreach (var t in Raid.WithSlot(false, true, true).IncludedInMask(_laserTargets).Actors())
+        {
             _aoeLaser.Draw(Arena, Arena.Center, Angle.FromDirection(t.Position - Arena.Center));
+        }
+
         _aoeCone.Draw(Arena, Arena.Center, _coneDir);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         for (var i = 0; i < _tears.Count; ++i)
+        {
             Arena.ZoneCircleOutline(_tears[i].Pos, _linkRadius, _riskyTears[i] ? default : Colors.Safe);
+        }
 
         if (_laserTargets[pcSlot])
+        {
             Arena.AddLine(Arena.Center, TearPosition(pc));
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
@@ -106,9 +140,18 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
     {
         if (iconID == (uint)IconID.HyperdimensionalSlash)
         {
+            if (_laserTargets.None())
+            {
+                _activation = WorldState.FutureTime(6.3d);
+            }
+
             _laserTargets.Set(Raid.FindSlot(actor.InstanceID));
         }
     }
 
-    private WPos TearPosition(Actor target) => Arena.Center + Arena.Bounds.ClampToBounds(50f * (target.Position - Arena.Center).Normalized());
+    private WPos TearPosition(Actor target)
+    {
+        var dir = (target.Position - Arena.Center).Normalized();
+        return Arena.Center + Arena.Bounds.IntersectRay(new WDir(), dir) * dir;
+    }
 }

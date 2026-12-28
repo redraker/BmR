@@ -134,7 +134,10 @@ sealed class Chess(BossModule module) : Components.GenericAOEs(module)
             var count = tiles.Count;
             var color = Colors.SafeFromAOE;
             if (AOEs[slot] == null)
+            {
                 AOEs[slot] = [with(count)];
+            }
+
             for (var i = 0; i < count; ++i)
             {
                 AOEs[slot].Add(new(square, tiles[i], default, _activation, color));
@@ -174,16 +177,21 @@ sealed class Chess(BossModule module) : Components.GenericAOEs(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (slot is < 0 or > 23)
+        {
             return;
+        }
+
         if (distancesPending[slot] != default)
         {
-            hints.Add("Prepare for movement!", false);
+            hints.Add("이동에 대비하세요!", false);
             return;
         }
         var aoes = ActiveAOEs(slot, actor);
         var len = aoes.Length;
         if (len == 0)
+        {
             return;
+        }
 
         var isInside = false;
         for (var i = 0; i < len; ++i)
@@ -194,7 +202,7 @@ sealed class Chess(BossModule module) : Components.GenericAOEs(module)
                 break;
             }
         }
-        hints.Add("Move to a safe tile!", !isInside);
+        hints.Add("안전한 칸으로 이동하세요!", !isInside);
     }
 
     private readonly List<ShapeDistance> _forbiddenBuffer = [];
@@ -203,7 +211,10 @@ sealed class Chess(BossModule module) : Components.GenericAOEs(module)
         var aoes = ActiveAOEs(slot, actor);
         var len = aoes.Length;
         if (len == 0)
+        {
             return;
+        }
+
         var forbidden = _forbiddenBuffer;
         forbidden.Clear();
         for (var i = 0; i < len; ++i)

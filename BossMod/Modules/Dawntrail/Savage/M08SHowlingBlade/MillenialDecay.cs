@@ -18,6 +18,7 @@ sealed class AeroIII(BossModule module) : Components.SimpleKnockbacks(module, (u
         {
             ref readonly var c = ref Casters.Ref(0);
             var act = c.Activation;
+            hints.AddPredictedDamage(Raid.WithSlot().Mask(), act);
             if (!IsImmune(slot, act))
             {
                 hints.AddForbiddenZone(new SDInvertedCircle(c.Origin, 4f), act);
@@ -49,8 +50,31 @@ sealed class ProwlingGale(BossModule module) : Components.CastTowers(module, (ui
     }
 }
 
-sealed class Gust(BossModule module) : Components.SpreadFromIcon(module, (uint)IconID.Gust, (uint)AID.Gust, 5f, 5.1f);
-sealed class WindsOfDecayTether(BossModule module) : Components.StretchTetherDuo(module, 16f, 5.7f)
+sealed class Gust(BossModule module) : Components.SpreadFromIcon(module, (uint)IconID.Gust, (uint)AID.Gust, 5f, 5.1f)
+{
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        if (spell.Action.ID != SpreadAction)
+        {
+            return;
+        }
+        ++NumFinishedSpreads;
+        var id = spell.MainTargetID;
+        var deadline = WorldState.FutureTime(1d);
+        var count = Spreads.Count;
+        for (var i = 0; i < count; ++i)
+        {
+            ref var s = ref Spreads.Ref(i);
+            if (s.Target.InstanceID == id && s.Activation < deadline)
+            {
+                Spreads.RemoveAt(i);
+                return;
+            }
+        }
+    }
+}
+
+sealed class WindsOfDecayTether(BossModule module) : Components.StretchTetherDuo(module, 16f, 7.1f)
 {
     private readonly AeroIII _kb = module.FindComponent<AeroIII>()!;
 
@@ -113,7 +137,10 @@ sealed class WindsOfDecayBait(BossModule module) : Components.GenericBaitAway(mo
     {
         base.DrawArenaForeground(pcSlot, pc);
         if (_kb.NumCasts == 2)
+        {
             return;
+        }
+
         var baits = ActiveBaitsOn(pc);
         if (baits.Count != 0)
         {
@@ -157,7 +184,7 @@ sealed class WindsOfDecayBait(BossModule module) : Components.GenericBaitAway(mo
             {
                 if (!_kb.IsImmune(slot, CurrentBaits.Ref(0).Activation))
                 {
-                    hints.Add("Wait in marked spot for knockback!");
+                    hints.Add("넉백에 대비해 표식된 위치에서 대기하세요!");
                 }
             }
         }
@@ -168,4 +195,14 @@ sealed class WindsOfDecayBait(BossModule module) : Components.GenericBaitAway(mo
     }
 }
 
-sealed class TrackingTremors(BossModule module) : Components.StackWithIcon(module, (uint)IconID.TrackingTremors, (uint)AID.TrackingTremors, 6f, 6f, 8, 8, 8);
+sealed class TrackingTremors(BossModule module) : Components.StackWithIcon(module, (uint)IconID.TrackingTremors, (uint)AID.TrackingTremors, 6f, 6f, 8, 8, 8)
+{
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        base.OnEventCast(caster, spell);
+        if (spell.Action.ID == StackAction && Stacks.Count != 0)
+        {
+            Stacks.Ref(0).Activation = WorldState.FutureTime(1.1d);
+        }
+    }
+}

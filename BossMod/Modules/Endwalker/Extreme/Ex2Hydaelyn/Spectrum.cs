@@ -12,18 +12,29 @@ sealed class Spectrum(BossModule module) : Components.CastCounter(module, (uint)
         {
             var other = party[i];
             if (other == actor || !other.Position.InCircle(actor.Position, _radius))
+            {
                 continue;
+            }
+
             if (other.Role == Role.Tank)
+            {
                 ++tanksInRange;
+            }
             else
+            {
                 ++nonTanksInRange;
+            }
         }
 
         if (nonTanksInRange != 0 || actor.Role != Role.Tank && tanksInRange != 0)
-            hints.Add("Spread!");
+        {
+            hints.Add("산개하세요!");
+        }
 
         if (actor.Role == Role.Tank && tanksInRange == 0)
-            hints.Add("Stack with co-tank");
+        {
+            hints.Add("부탱과 쉐어하세요");
+        }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

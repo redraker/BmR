@@ -1,9 +1,10 @@
 ﻿namespace BossMod.Endwalker.Ultimate.DSW2;
 
-sealed class P4IntermissionBrightwing(BossModule module) : Components.GenericBaitAway(module)
+sealed class P4IntermissionBrightwing(BossModule module) : Components.GenericBaitAway(module, damageType: AIHints.PredictedDamageType.Raidwide)
 {
     private static readonly AOEShapeCone _shape = new(18f, 15f.Degrees()); // TODO: verify angle
     private readonly DSW2 bossmod = (DSW2)module;
+    private DateTime _activation = module.WorldState.FutureTime(15.4d);
 
     public override void Update()
     {
@@ -16,7 +17,9 @@ sealed class P4IntermissionBrightwing(BossModule module) : Components.GenericBai
                 List<Actor> sorted = [];
                 Raid.WithoutSlot(false, true, true).SortedByRange(charibert.Position, sorted);
                 for (var i = 0; i < sorted.Count && i < 2; ++i)
-                    CurrentBaits.Add(new(charibert, sorted[i], _shape));
+                {
+                    CurrentBaits.Add(new(charibert, sorted[i], _shape, _activation));
+                }
             }
         }
     }
@@ -25,9 +28,14 @@ sealed class P4IntermissionBrightwing(BossModule module) : Components.GenericBai
     {
         if (spell.Action.ID == (uint)AID.Brightwing)
         {
-            ++NumCasts;
+            if ((++NumCasts & 1) == 0)
+            {
+                _activation = WorldState.FutureTime(5d);
+            }
             foreach (var t in spell.Targets)
+            {
                 ForbiddenPlayers.Set(Raid.FindSlot(t.ID));
+            }
         }
     }
 }
@@ -46,7 +54,7 @@ sealed class P4IntermissionSkyblindBait(BossModule module) : BossComponent(modul
             {
                 if (!_baiters[s] && p.Position.InCircle(actor.Position, _radius))
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("파티에서 멀리 떨어지세요!");
                     break;
                 }
             }
@@ -61,20 +69,28 @@ sealed class P4IntermissionSkyblindBait(BossModule module) : BossComponent(modul
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         foreach (var (s_, player) in Raid.WithSlot(false, true, true))
+        {
             if (_baiters[s_])
+            {
                 Arena.ZoneCircleOutline(player.Position, _radius, Colors.Danger);
+            }
+        }
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
     {
         if (status.ID == (uint)SID.Skyblind)
+        {
             _baiters.Set(Raid.FindSlot(actor.InstanceID));
+        }
     }
 
     public override void OnStatusLose(Actor actor, ref ActorStatus status)
     {
         if (status.ID == (uint)SID.Skyblind)
+        {
             _baiters.Clear(Raid.FindSlot(actor.InstanceID));
+        }
     }
 }
 
@@ -87,6 +103,8 @@ sealed class P4Haurchefant(BossModule module) : BossComponent(module)
     public override void OnActorPlayActionTimelineEvent(Actor actor, ushort id)
     {
         if (id == 0x11D3 && actor.OID == (uint)OID.Haurchefant)
+        {
             Appear = true;
+        }
     }
 }

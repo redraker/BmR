@@ -183,7 +183,7 @@ sealed class Barbeque(BossModule module) : Components.GenericAOEs(module)
     {
         if (imminent)
         {
-            hints.Add("Go to the opposite side of the arena and work against getting sucked in!");
+            hints.Add("투기장 반대편으로 이동해 빨려 들어가지 않도록 버티세요!");
         }
     }
 }

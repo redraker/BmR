@@ -64,7 +64,7 @@ sealed class UltraviolentRay(BossModule module) : Components.GenericBaitAway(mod
                     {
                         if (occupiedPlatforms[k] == angle && playerPlatform == angle)
                         {
-                            hints.Add("More than 1 defamation on your platform!");
+                            hints.Add("발판에 죄악 표식 대상이 2명 이상 있습니다!");
                             return;
                         }
                     }
@@ -76,12 +76,22 @@ sealed class UltraviolentRay(BossModule module) : Components.GenericBaitAway(mod
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
-        var playerBait = ActiveBaitsOn(actor);
-        if (playerBait.Count != 0)
+        var baits = CollectionsMarshal.AsSpan(CurrentBaits);
+        var len = baits.Length;
+        if (len == 0)
         {
-            var baits = CollectionsMarshal.AsSpan(CurrentBaits);
-            var len = baits.Length;
+            return;
+        }
+        BitMask targets = default;
+        for (var i = 0; i < len; ++i)
+        {
+            targets.Set(Raid.FindSlot(baits[i].Target.InstanceID));
+        }
+        hints.AddPredictedDamage(Raid.WithSlot().Mask(), baits[0].Activation);
+        if (targets[slot])
+        {
             Span<int> playersPerPlatform = stackalloc int[5];
+            playersPerPlatform.Clear();
             var pos = actor.Position;
             var playerPlatform = -1;
             for (var i = 0; i < len; ++i)

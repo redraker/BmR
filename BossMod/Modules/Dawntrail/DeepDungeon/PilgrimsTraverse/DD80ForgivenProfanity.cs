@@ -4,7 +4,7 @@ public enum OID : uint
 {
     ForgivenProfanity = 0x485D, // R5.6
     BallOfLevin = 0x485E, // R1.3
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -56,17 +56,24 @@ sealed class StalkingStaticShock(BossModule module) : Components.GenericAOEs(mod
     public override void OnActorCreated(Actor actor)
     {
         if (actor.OID == (uint)OID.BallOfLevin && levins.Count == 9)
+        {
             _spawnTime = WorldState.CurrentTime;
+        }
     }
 
     public override void OnTethered(Actor source, in ActorTetherInfo tether)
     {
         if (tether.ID != (uint)TetherID.Lightning)
+        {
             return;
+        }
+
         _next[source.InstanceID] = tether.Target;
         _targets.Add(tether.Target);
         if (_next.Count == 8)
+        {
             BuildChain();
+        }
     }
 
     private void BuildChain()
@@ -87,7 +94,10 @@ sealed class StalkingStaticShock(BossModule module) : Components.GenericAOEs(mod
         {
             var next = WorldState.Actors.Find(nextID);
             if (next == null)
+            {
                 break;
+            }
+
             var pos = current.Position;
             var dir = next.Position.Quantized() - pos;
             var rot = Angle.FromDirection(dir);
@@ -185,7 +195,7 @@ sealed class ProfaneWaulShadowOfDeath(BossModule module) : Components.GenericAOE
         else if (_aoeInv.Length != 0)
         {
             ref var aoe = ref _aoeInv[0];
-            hints.Add("Get hit by cone AOE!", !aoe.Check(actor.Position));
+            hints.Add("원뿔 장판을 맞으세요!", !aoe.Check(actor.Position));
         }
     }
 }
@@ -223,7 +233,7 @@ sealed class NowhereToRun(BossModule module) : BossComponent(module)
             return;
         }
         var stacks = numStacks[slot];
-        hints.Add($"Minimize movement! {stacks}/8 stacks", stacks > 4);
+        hints.Add($"움직임을 최소화하세요! {stacks}/8중첩", stacks > 4);
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

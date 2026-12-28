@@ -12,16 +12,19 @@ sealed class DespairUnforgotten(BossModule module) : BossComponent(module)
     {
         // TODO: improve
         if (_doneCasts[slot] > 3)
+        {
             return;
+        }
+
         switch (_states[slot * 4 + _doneCasts[slot]])
         {
             case State.Donut:
             case State.Stack:
-                hints.Add("Stay in center", false);
+                hints.Add("중앙에 머무르세요", false);
                 break;
             case State.Spread:
             case State.Flare:
-                hints.Add("Go to edge", false);
+                hints.Add("가장자리로 이동하세요", false);
                 break;
         }
     }
@@ -51,7 +54,10 @@ sealed class DespairUnforgotten(BossModule module) : BossComponent(module)
 
                 var slot = Raid.FindSlot(actor.InstanceID);
                 if (slot >= 0)
+                {
                     _states[slot * 4 + 3] = _states[slot * 4 + 3 - rings];
+                }
+
                 break;
             case (uint)SID.EchoesOfNausea:
                 ModifyState(actor, State.Donut);
@@ -78,7 +84,10 @@ sealed class DespairUnforgotten(BossModule module) : BossComponent(module)
             case (uint)SID.EchoesOfBenevolence:
                 var slot = WorldState.Party.FindSlot(actor.InstanceID);
                 if (slot >= 0)
+                {
                     Done |= ++_doneCasts[slot] > 3;
+                }
+
                 break;
         }
     }
@@ -89,9 +98,13 @@ sealed class DespairUnforgotten(BossModule module) : BossComponent(module)
         if (slot >= 0)
         {
             if (_doneCasts[slot] > 3)
+            {
                 ReportError($"Unexpected state change after {_doneCasts[slot]} casts");
+            }
             else
+            {
                 _states[slot * 4 + _doneCasts[slot]] = state;
+            }
         }
     }
 }

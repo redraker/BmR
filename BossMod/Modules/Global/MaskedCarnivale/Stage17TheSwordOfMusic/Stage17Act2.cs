@@ -29,7 +29,9 @@ sealed class MagitekRay(BossModule module) : Components.VoidzoneAtCastTarget(mod
         var enemies = module.Enemies((uint)OID.MagitekRayVoidzone);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -53,11 +55,11 @@ sealed class Hints(Stage17Act2 module) : BossComponent(module)
     {
         if (module.LeftClaw is Actor clawL && !clawL.IsDeadOrDestroyed)
         {
-            hints.Add($"{clawL.Name} counters magical damage!");
+            hints.Add($"{clawL.Name}은(는) 마법 피해로 공략하세요!");
         }
         if (module.RightClaw is Actor clawR && !clawR.IsDeadOrDestroyed)
         {
-            hints.Add($"{clawR.Name} counters physical damage!");
+            hints.Add($"{clawR.Name}은(는) 물리 피해로 공략하세요!");
         }
     }
 }

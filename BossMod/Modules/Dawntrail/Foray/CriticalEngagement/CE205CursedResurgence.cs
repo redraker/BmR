@@ -258,7 +258,7 @@ sealed class AetherialWard(BossModule module) : BossComponent(module)
                 ref var angle = ref angles[i];
                 if (actor.Position.InCone(Arena.Center, angle, 45f.Degrees()))
                 {
-                    hints.Add("Attack from unshielded side!");
+                    hints.Add("보호막이 없는 쪽에서 공격하세요!");
                     return;
                 }
             }

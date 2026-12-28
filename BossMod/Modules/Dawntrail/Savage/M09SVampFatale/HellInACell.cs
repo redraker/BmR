@@ -51,7 +51,9 @@ sealed class BloodyBondage(BossModule module) : Components.CastTowers(module, (u
         }
 
         if (Towers.Count != 4)
+        {
             return;
+        }
 
         var index = GetTowerIndex(pcSlot);
         var towers = CollectionsMarshal.AsSpan(Towers);
@@ -110,7 +112,9 @@ sealed class BloodyBondage(BossModule module) : Components.CastTowers(module, (u
         }
 
         if (Towers.Count != 4)
+        {
             return;
+        }
 
         var index = GetTowerIndex(slot);
 
@@ -126,7 +130,9 @@ sealed class BloodyBondage(BossModule module) : Components.CastTowers(module, (u
 
             // not in light party that's doing towers
             if (!actorParty)
+            {
                 return;
+            }
 
             base.AddHints(slot, actor, hints);
         }
@@ -141,7 +147,9 @@ sealed class BloodyBondage(BossModule module) : Components.CastTowers(module, (u
         }
 
         if (Towers.Count != 4)
+        {
             return;
+        }
 
         var index = GetTowerIndex(slot);
         var towers = CollectionsMarshal.AsSpan(Towers);
@@ -178,7 +186,9 @@ sealed class BloodyBondage(BossModule module) : Components.CastTowers(module, (u
     private int GetTowerIndex(int pcSlot)
     {
         if (_partyConfig.SlotsPerAssignment(Raid).Length == 0)
+        {
             return -1;
+        }
 
         var assignment = _partyConfig[Raid.Members[pcSlot].ContentId];
         var index = assignment switch
@@ -196,7 +206,9 @@ sealed class BloodyBondage(BossModule module) : Components.CastTowers(module, (u
     private int GetLightParty(int pcSlot)
     {
         if (_partyConfig.SlotsPerAssignment(Raid).Length == 0)
+        {
             return 0;
+        }
 
         var assignment = _partyConfig[Raid.Members[pcSlot].ContentId];
         var lp = assignment switch
@@ -226,13 +238,17 @@ sealed class BloodyBondageUndeadDeathmatch(BossModule module) : Components.CastT
         }
 
         if (Towers.Count != 2)
+        {
             return;
+        }
 
         var lightparty = GetLightParty(slot);
         if (lightparty == 0)
+        {
             return;
+        }
 
-        Tower[] lpTowers = new Tower[2];
+        var lpTowers = new Tower[2];
         var towers = CollectionsMarshal.AsSpan(Towers);
         var len = towers.Length;
 
@@ -255,7 +271,9 @@ sealed class BloodyBondageUndeadDeathmatch(BossModule module) : Components.CastT
     private int GetLightParty(int pcSlot)
     {
         if (_partyConfig.SlotsPerAssignment(Raid).Length == 0)
+        {
             return 0;
+        }
 
         var assignment = _partyConfig[Raid.Members[pcSlot].ContentId];
         var lp = assignment switch
@@ -303,12 +321,9 @@ sealed class UltrasonicSpreadTank(BossModule module) : Components.GenericBaitAwa
         }
     }
 }
-// TODO: DPS stay together, make it cleaner, maybe separate component to track party slots currently in cells
 // add hint on where to stand if healer/dps
 sealed class UltrasonicSpreadRest(BossModule module) : Components.GenericBaitAway(module, (uint)AID.UltrasonicSpreadRest)
 {
-    private bool _healer;
-    private bool _dps;
     private readonly AOEShapeCone _cone = new(40f, 22.5f.Degrees());
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
@@ -319,23 +334,10 @@ sealed class UltrasonicSpreadRest(BossModule module) : Components.GenericBaitAwa
 
             for (var i = 0; i < len; ++i)
             {
-                var status = party[i].FindStatus((uint)SID.HellAwaits);
-                if (status == null || status.Value.ExpireAt.AddSeconds(-1) < WorldState.CurrentTime)
+                if (party[i].Role == Role.Healer && !UltrasonicAmp.InCell(party[i], WorldState.CurrentTime))
                 {
-                    if (party[i].Role == Role.Healer && !_healer)
-                    {
-                        CurrentBaits.Add(new(caster, party[i], _cone));
-                        _healer = true;
-                        if (_healer && _dps)
-                            return;
-                    }
-                    else if (party[i].Role is Role.Melee or Role.Ranged && !_dps)
-                    {
-                        CurrentBaits.Add(new(caster, party[i], _cone));
-                        _dps = true;
-                        if (_healer && _dps)
-                            return;
-                    }
+                    CurrentBaits.Add(new(caster, party[i], _cone, Module.CastFinishAt(spell)));
+                    return;
                 }
             }
         }
@@ -345,35 +347,83 @@ sealed class UltrasonicSpreadRest(BossModule module) : Components.GenericBaitAwa
     {
         if (spell.Action.ID == WatchedAction)
         {
-            _healer = false;
-            _dps = false;
             ++NumCasts;
             CurrentBaits.Clear();
         }
     }
 }
 
-// TODO: stack for non-cell party, bait away from cells, default to tank for now
-// add hint for non-cell party where to stand (middle of long side)
-sealed class UltrasonicAmp(BossModule module) : Components.GenericBaitAway(module, (uint)AID.UltrasonicAmp)
+sealed class UltrasonicSpreadDPS(BossModule module) : Components.GenericBaitStack(module, (uint)AID.UltrasonicSpreadRest)
 {
+    private readonly AOEShapeCone _cone = new(40f, 22.5f.Degrees());
+
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
-        if (spell.Action.ID == (uint)AID.UltrasonicAmpCast)
+        if (spell.Action.ID == (uint)AID.UltrasonicSpreadCast)
         {
-            var party = Raid.WithoutSlot(false, true, true);
+            Actor? target = null;
+            BitMask allowed = default;
+            var party = Raid.WithSlot(false, true, true);
             var len = party.Length;
 
             for (var i = 0; i < len; ++i)
             {
-                if (party[i].Role == Role.Tank)
+                ref readonly var p = ref party[i];
+                if (p.Item2.Role is Role.Melee or Role.Ranged && !UltrasonicAmp.InCell(p.Item2, WorldState.CurrentTime))
                 {
-                    if (party[i].FindStatus((uint)SID.HellAwaits) == null)
-                    {
-                        CurrentBaits.Add(new(caster, party[i], new AOEShapeCone(40f, 50f.Degrees())));
-                        return;
-                    }
+                    target ??= p.Item2;
+                    allowed.Set(p.Item1);
                 }
+            }
+
+            if (target != null)
+            {
+                CurrentBaits.Add(new(caster, target, _cone, Module.CastFinishAt(spell), forbidden: ~allowed));
+            }
+        }
+    }
+
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        if (spell.Action.ID == WatchedAction)
+        {
+            ++NumCasts;
+            CurrentBaits.Clear();
+        }
+    }
+}
+
+sealed class UltrasonicAmp(BossModule module) : Components.GenericBaitStack(module, (uint)AID.UltrasonicAmp)
+{
+    private readonly AOEShapeCone _cone = new(40f, 50f.Degrees());
+
+    public static bool InCell(Actor actor, DateTime now) => actor.FindStatus((uint)SID.HellAwaits) is { } status && status.ExpireAt.AddSeconds(-1d) >= now;
+
+    public override void OnCastStarted(Actor caster, ActorCastInfo spell)
+    {
+        if (spell.Action.ID == (uint)AID.UltrasonicAmpCast)
+        {
+            Actor? target = null;
+            BitMask forbidden = default;
+            var party = Raid.WithSlot(false, true, true);
+            var len = party.Length;
+
+            for (var i = 0; i < len; ++i)
+            {
+                ref readonly var p = ref party[i];
+                if (InCell(p.Item2, WorldState.CurrentTime))
+                {
+                    forbidden.Set(p.Item1);
+                }
+                else if (p.Item2.Role == Role.Tank)
+                {
+                    target ??= p.Item2;
+                }
+            }
+
+            if (target != null)
+            {
+                CurrentBaits.Add(new(caster, target, _cone, Module.CastFinishAt(spell), forbidden: forbidden));
             }
         }
     }

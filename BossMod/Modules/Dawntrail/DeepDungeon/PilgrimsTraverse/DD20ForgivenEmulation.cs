@@ -159,7 +159,7 @@ sealed class BareRootPlantingBait(BossModule module) : Components.GenericBaitAwa
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Drop baited AOEs at arena border!");
+            hints.Add("유도 장판을 전장 가장자리에 깔아두세요!");
         }
     }
 }

@@ -12,8 +12,13 @@ sealed class ElementalBelone : BossComponent
         var assignments = module.FindComponent<SettingTheScene>()!;
         uint forbiddenCorners = 1; // 0 corresponds to 'unknown' corner
         foreach (var actor in WorldState.Actors)
+        {
             if (actor.OID == (uint)OID.Helper && actor.Tether.ID == (uint)TetherID.Bloodrake)
+            {
                 forbiddenCorners |= 1u << (int)assignments.FromPos(actor.Position);
+            }
+        }
+
         var safeCorner = (SettingTheScene.Corner)BitOperations.TrailingZeroCount(~forbiddenCorners);
         _safeElement = assignments.FindElement(safeCorner);
     }
@@ -24,7 +29,7 @@ sealed class ElementalBelone : BossComponent
         {
             if (actor.Position.InRect(_imminentExplodingCorners[i], new WDir(1f, default), 10f, 10f, 10f))
             {
-                hints.Add("GTFO from exploding square");
+                hints.Add("폭발하는 칸에서 벗어나세요");
                 break;
             }
         }
@@ -32,7 +37,7 @@ sealed class ElementalBelone : BossComponent
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        hints.Add($"Safe square: {_safeElement}");
+        hints.Add($"안전한 칸: {_safeElement}");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

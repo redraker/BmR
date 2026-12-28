@@ -30,7 +30,9 @@ sealed class VacuumBlade(BossModule module) : Components.Voidzone(module, 3f, Ge
         var enemies = module.Enemies((uint)OID.VacuumWave);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -38,7 +40,9 @@ sealed class VacuumBlade(BossModule module) : Components.Voidzone(module, 3f, Ge
         {
             var z = enemies[i];
             if (!z.IsDead)
+            {
                 voidzones[index++] = z;
+            }
         }
         return voidzones[..index];
     }
@@ -74,13 +78,16 @@ sealed class Hints2(BossModule module) : BossComponent(module)
         var magi = Module.Enemies((uint)OID.ArenaMagus);
         var count = magi.Count;
         if (count == 0)
+        {
             return;
+        }
+
         for (var i = 0; i < count; ++i)
         {
             var magus = magi[i];
             if (!magus.IsDead)
             {
-                hints.Add($"Kill {magus.Name} fast or wipe!\nUse ranged physical attacks.");
+                hints.Add($"{magus.Name}을(를) 빠르게 처치하지 못하면 전멸합니다!\n원거리 물리 공격을 사용하세요.");
                 return;
             }
         }

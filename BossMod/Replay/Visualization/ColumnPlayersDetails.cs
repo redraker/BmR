@@ -1,7 +1,7 @@
 ﻿using BossMod.Autorotation;
 using Dalamud.Bindings.ImGui;
 
-namespace BossMod.ReplayVisualization;
+namespace BossMod.Replays.Visualization;
 
 public sealed class ColumnPlayersDetails : Timeline.ColumnGroup
 {
@@ -56,7 +56,7 @@ public sealed class ColumnPlayersDetails : Timeline.ColumnGroup
                 {
                     col.DrawConfig(tree);
                 }
-                else if (ImGui.Button("Show details..."))
+                else if (ImGui.Button("세부 정보 표시..."))
                 {
                     _columns[i] = Add(new ColumnPlayerDetails(Timeline, _tree, _phaseBranches, _replay, _encounter, p, c, _planDB));
                 }

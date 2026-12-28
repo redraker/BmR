@@ -12,7 +12,9 @@ sealed class P1Ratzon(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if ((_greenTargets | _purpleTargets).None())
+        {
             return;
+        }
 
         var party = Raid.WithSlot(false, true, true);
         var green = _greenTargets;
@@ -21,7 +23,7 @@ sealed class P1Ratzon(BossModule module) : BossComponent(module)
         purple.Clear(slot);
         var clippedByGreen = party.AnyInRadius(green, actor.Position, _greenRadius);
         var clippedByPurple = party.AnyInRadius(purple, actor.Position, _purpleRadius);
-        hints.Add($"Spread! (debuff: {(_greenTargets[slot] ? "green" : _purpleTargets[slot] ? "purple" : "none")})", clippedByGreen || clippedByPurple);
+        hints.Add($"Spread! (debuff: {(_greenTargets[slot] ? "초록" : _purpleTargets[slot] ? "보라" : "없음")})", clippedByGreen || clippedByPurple);
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)
@@ -32,11 +34,20 @@ sealed class P1Ratzon(BossModule module) : BossComponent(module)
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         foreach (var (slot, actor) in Raid.WithSlot(false, true, true))
+        {
             if (_greenTargets[slot])
+            {
                 Arena.ZoneCircleOutline(actor.Position, _greenRadius, Colors.Safe, slot == pcSlot ? 2 : 1);
+            }
+        }
+
         foreach (var (slot, actor) in Raid.WithSlot(false, true, true))
+        {
             if (_purpleTargets[slot])
+            {
                 Arena.ZoneCircleOutline(actor.Position, _purpleRadius, Colors.Vulnerable, slot == pcSlot ? 2 : 1);
+            }
+        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)

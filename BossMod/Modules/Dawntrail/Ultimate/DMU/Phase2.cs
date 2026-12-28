@@ -6,18 +6,24 @@ sealed class Forsaken(BossModule module) : Components.RaidwideCast(module, (uint
 
 sealed class LightOfJudgmentP2(BossModule module) : Components.RaidwideCast(module, (uint)AID.LightOfJudgmentP2);
 
+sealed class P2Enrage(BossModule module) : Components.RaidwideCast(module, (uint)AID.LightOfJudgmentP2Enrage, "Enrage");
+
 // Used for towers' spawn locations and marking them as SW or SE depending on the spawn point.
 sealed class PathOfLight(BossModule module) : Components.GenericTowers(module, (uint)AID.ThePathOfLight)
 {
     public int CurrentSW = -1;
     public int CurrentSE = -1;
+    public BitMask Soakers;
+    private readonly ForsakenShapes.Shape[] soakerShapes = new ForsakenShapes.Shape[PartyState.MaxPartySize];
+    public DateTime SpellsAt;
+    public const double SpellDelay = 0.65d;
 
     public override void OnMapEffect(byte index, uint state)
     {
         if (index >= 0x01 && index <= 0x08 && state == 0x00020001u)
         {
             var angle = (180f - (index - 1) * 45f).Degrees();
-            Towers.Add(new(Arena.Center + angle.ToDirection() * 8f, 4f, 2, 2, default, WorldState.FutureTime(10d)));
+            Towers.Add(new(Arena.Center + angle.ToDirection() * 8f, 4f, 2, 2, default, WorldState.FutureTime(10.1d)));
             UpdateCurrentTowers();
         }
     }
@@ -38,9 +44,58 @@ sealed class PathOfLight(BossModule module) : Components.GenericTowers(module, (
                 }
             }
             UpdateCurrentTowers();
+
+            SpellsAt = WorldState.FutureTime(SpellDelay);
+            var shapes = Module.FindComponent<ForsakenShapes>();
+            var targets = CollectionsMarshal.AsSpan(spell.Targets);
+            var len = targets.Length;
+            for (var i = 0; i < len; ++i)
+            {
+                var slot = Raid.FindSlot(targets[i].ID);
+                if (slot >= 0)
+                {
+                    Soakers.Set(slot);
+                    soakerShapes[slot] = shapes?.shapes[slot] ?? ForsakenShapes.Shape.None;
+                }
+            }
+        }
+        else if (spell.Action.ID is (uint)AID.Spelldriver or (uint)AID.Spellscatter or (uint)AID.Spellwave)
+        {
+            Soakers.Reset();
         }
     }
-    public override void Update() => UpdateCurrentTowers();
+
+    public override void Update()
+    {
+        UpdateCurrentTowers();
+        if (Soakers != default && WorldState.CurrentTime > SpellsAt.AddSeconds(0.5d))
+        {
+            Soakers.Reset();
+        }
+    }
+
+    public ForsakenShapes.Shape SpellShape(int slot, ForsakenShapes shapes) => Soakers[slot] ? soakerShapes[slot] : shapes.shapes[slot];
+
+    public DateTime SpellActivation(int slot, Actor player)
+    {
+        if (Soakers[slot])
+        {
+            return SpellsAt;
+        }
+
+        var towers = CollectionsMarshal.AsSpan(Towers);
+        var len = towers.Length;
+        for (var i = 0; i < len; ++i)
+        {
+            ref var t = ref towers[i];
+            if (player.Position.InCircle(t.Position, 4f))
+            {
+                return t.Activation.AddSeconds(SpellDelay);
+            }
+        }
+        return default;
+    }
+
     public void UpdateCurrentTowers()
     {
         if (Towers.Count != 2)
@@ -90,6 +145,9 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
     public bool pairsLocked;
     private bool pairsSwapped;
 
+    private readonly int[] previousSide = new int[8];
+    private readonly bool[] previousRear = new bool[8];
+
     public sealed class PairInfo(PartyRolesConfig.Assignment player1, PartyRolesConfig.Assignment player2, bool isSupport)
     {
         public PartyRolesConfig.Assignment player1Assignment = player1;
@@ -112,7 +170,12 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
             return;
         }
 
-        if (++pathOfLightCasts < 2)
+        if (++pathOfLightCasts == 1)
+        {
+            RememberTowerPositions();
+        }
+
+        if (pathOfLightCasts < 2)
         {
             return;
         }
@@ -162,6 +225,9 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
 
         SetupPairs(slots);
 
+        var southAdjust = dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.South_Adjust;
+        var useKroxyForSouthAdjust = southAdjust && (currentTowerSet is 1 or 4 || !HasPreviousSides(slots));
+
         if ((currentTowerSet == 4 || currentTowerSet == 8) && !pairsSwapped)
         {
             foreach (var pair in pairs)
@@ -198,7 +264,7 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
                 }
             }
 
-            if (pair.role == TowerRole.Taker && dmuConfig.P2Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+            if (pair.role == TowerRole.Taker && dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
             {
                 // First set of towers (tower set odd)
                 if ((currentTowerSet & 1) != 0)
@@ -328,7 +394,7 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
                 }
             }
 
-            if (pair.role == TowerRole.Taker && dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex)
+            if (pair.role == TowerRole.Taker && (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex or DMUConfig.P2ForsakenStrategy.LPDU || useKroxyForSouthAdjust))
             {
                 // First set of towers (tower set odd)
                 if ((currentTowerSet & 1) != 0)
@@ -440,21 +506,108 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
                 }
             }
         }
+
+        if (southAdjust && !useKroxyForSouthAdjust)
+        {
+            ApplySouthAdjust(slots);
+        }
+    }
+
+    private bool HasPreviousSides(int[] slots)
+    {
+        foreach (var pair in pairs)
+        {
+            if (pair.role == TowerRole.Taker && (previousSide[slots[(int)pair.player1Assignment]] == 0 || previousSide[slots[(int)pair.player2Assignment]] == 0))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void ApplySouthAdjust(int[] slots)
+    {
+        Span<int> takers = stackalloc int[4];
+        var count = 0;
+        foreach (var pair in pairs)
+        {
+            if (pair.role == TowerRole.Taker && count <= 2)
+            {
+                takers[count++] = slots[(int)pair.player1Assignment];
+                takers[count++] = slots[(int)pair.player2Assignment];
+            }
+        }
+
+        var oddSet = (currentTowerSet & 1) != 0;
+        for (var i = 0; i < count; ++i)
+        {
+            var slot = takers[i];
+            var shape = shapes[slot];
+            var side = previousSide[slot];
+            var buddy = -1;
+            for (var j = 0; j < count; ++j)
+            {
+                if (j != i && previousSide[takers[j]] == side)
+                {
+                    buddy = takers[j];
+                }
+            }
+
+            var duplicate = buddy >= 0 && shapes[buddy] == shape;
+            if (oddSet && shape == Shape.Cone)
+            {
+                side = 1;
+            }
+            else if (oddSet && shape == Shape.Spread)
+            {
+                side = 2;
+            }
+            else if (duplicate && previousRear[slot])
+            {
+                side = 3 - side;
+                isFlexing[slot] = true;
+            }
+
+            if (side == 1)
+            {
+                swSoakers.Set(slot);
+            }
+            else
+            {
+                seSoakers.Set(slot);
+            }
+        }
+    }
+
+    private void RememberTowerPositions()
+    {
+        var oddSet = (currentTowerSet & 1) != 0;
+        for (var slot = 0; slot < previousSide.Length; ++slot)
+        {
+            if (!swSoakers[slot] && !seSoakers[slot])
+            {
+                continue;
+            }
+
+            previousSide[slot] = swSoakers[slot] ? 1 : 2;
+            previousRear[slot] = oddSet ? shapes[slot] != Shape.Stack : shapes[slot] == Shape.Spread;
+        }
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.ForsakenNone || !pairsLocked || currentTowerSet > 8)
+        if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.ForsakenNone || !pairsLocked || currentTowerSet > 8)
         {
             return;
         }
 
-        var swapPrefix = currentTowerSet is 4 or 8 ? "SWAP! " : "";
+        var swapPrefix = currentTowerSet is 4 or 8 ? "교대! " : "";
         if (swSoakers[slot] || seSoakers[slot])
         {
-            var side = swSoakers[slot] ? "SW" : "SE";
-            var flexSuffix = isFlexing[slot] ? " [FLEX]" : "";
-            hints.Add($"{swapPrefix}Tower {currentTowerSet}/8: TAKER ({side}, {shapes[slot]}){flexSuffix}", false);
+            var side = swSoakers[slot] ? "남서" : "남동";
+            var flexSuffix = isFlexing[slot] ? " [유동 담당]" : "";
+            var shapeName = shapes[slot] switch { ForsakenShapes.Shape.Spread => "산개", ForsakenShapes.Shape.Cone => "부채꼴", ForsakenShapes.Shape.Stack => "쉐어", _ => "없음" };
+            hints.Add($"{swapPrefix}기둥 {currentTowerSet}/8: 인계 담당 ({side}, {shapeName}){flexSuffix}", false);
             return;
         }
 
@@ -465,21 +618,21 @@ sealed class ForsakenShapes(BossModule module) : BossComponent(module)
             if ((currentTowerSet & 1) != 0)
             {
                 job = supportHelpers[slot]
-                    ? (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 ? "Bait SW Cone" : "Help SW Stack")
-                    : "Help SE Stack";
+                    ? (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 ? "남서 부채꼴 유도" : "남서 쉐어 보조")
+                    : "남동 쉐어 보조";
             }
             else
             {
                 job = assignment switch
                 {
-                    PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.OT => "Bait Left Clone",
-                    PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2 => "Bait Right Clone",
-                    PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 => "Bait Left Cone",
-                    _ => "Bait Right Cone",
+                    PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.OT => "왼쪽 복제체 유도",
+                    PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2 => "오른쪽 복제체 유도",
+                    PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2 => "왼쪽 부채꼴 유도",
+                    _ => "오른쪽 부채꼴 유도",
                 };
             }
 
-            hints.Add($"{swapPrefix}Tower {currentTowerSet}/8: HELPER ({job})", false);
+            hints.Add($"{swapPrefix}기둥 {currentTowerSet}/8: 보조 담당 ({job})", false);
         }
     }
 
@@ -539,23 +692,24 @@ sealed class ForsakenBaitsSpreadStacks(BossModule module) : Components.UniformSt
 
         foreach (var (i, player) in Raid.WithSlot(true, true, true))
         {
-            if (DMUHelpers.InAnyTower(towers.Towers, player.Position, 4f))
+            var activation = towers.SpellActivation(i, player);
+            if (activation != default)
             {
-                var shape = shapes.shapes[i];
+                var shape = towers.SpellShape(i, shapes);
                 if (shape == ForsakenShapes.Shape.Stack)
                 {
-                    AddStack(player);
+                    AddStack(player, activation);
                 }
                 else if (shape == ForsakenShapes.Shape.Spread)
                 {
-                    AddSpread(player);
+                    AddSpread(player, activation);
                 }
             }
         }
     }
 }
 
-sealed class ForsakenBaitsCone(BossModule module) : Components.GenericBaitAway(module, (uint)AID.Spellwave)
+sealed class ForsakenBaitsCone(BossModule module) : Components.GenericBaitAway(module, (uint)AID.Spellwave, damageType: AIHints.PredictedDamageType.Raidwide)
 {
     private readonly ForsakenShapes? shapes = module.FindComponent<ForsakenShapes>();
     private readonly PathOfLight? towers = module.FindComponent<PathOfLight>();
@@ -572,9 +726,10 @@ sealed class ForsakenBaitsCone(BossModule module) : Components.GenericBaitAway(m
 
         foreach (var (i, player) in Raid.WithSlot(true, true, true))
         {
-            if (DMUHelpers.InAnyTower(towers.Towers, player.Position, 4f))
+            var activation = towers.SpellActivation(i, player);
+            if (activation != default)
             {
-                if (shapes.shapes[i] == ForsakenShapes.Shape.Cone)
+                if (towers.SpellShape(i, shapes) == ForsakenShapes.Shape.Cone)
                 {
                     Actor? closestPlayer = null;
                     var bestDistSq = float.MaxValue;
@@ -583,7 +738,10 @@ sealed class ForsakenBaitsCone(BossModule module) : Components.GenericBaitAway(m
                     {
                         var p = party[j];
                         if (p == player)
+                        {
                             continue;
+                        }
+
                         var distSq = (p.Position - player.Position).LengthSq();
                         if (distSq < bestDistSq)
                         {
@@ -593,7 +751,7 @@ sealed class ForsakenBaitsCone(BossModule module) : Components.GenericBaitAway(m
                     }
                     if (closestPlayer != null)
                     {
-                        CurrentBaits.Add(new(player, closestPlayer, cone));
+                        CurrentBaits.Add(new(player, closestPlayer, cone, activation));
                     }
                 }
             }
@@ -608,6 +766,7 @@ sealed class ForsakenBaitsBossClones(DMU module) : Components.UniformStackSpread
     private readonly List<Actor> _clones = module.Enemies((uint)OID.P2KefkaHelpers);
     private readonly Actor bossP2 = module.BossP2()!;
     private int NumCasts = 0;
+    private DateTime activation;
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
@@ -619,6 +778,7 @@ sealed class ForsakenBaitsBossClones(DMU module) : Components.UniformStackSpread
                 clones.Add(_clones[i]);
             }
             clones.Add(bossP2);
+            activation = Module.CastFinishAt(spell, 0.25d);
         }
     }
 
@@ -655,7 +815,10 @@ sealed class ForsakenBaitsBossClones(DMU module) : Components.UniformStackSpread
             {
                 var p = party[i];
                 if (baiters.Contains(p))
+                {
                     continue;
+                }
+
                 var d = (p.Position - clone.Position).LengthSq();
                 if (d < bestDistSq)
                 {
@@ -669,7 +832,7 @@ sealed class ForsakenBaitsBossClones(DMU module) : Components.UniformStackSpread
             }
 
             baiters.Add(baiter);
-            AddSpread(baiter);
+            AddSpread(baiter, activation);
         }
     }
 }
@@ -685,7 +848,7 @@ sealed class ForsakenSolverSet1(BossModule module) : BossComponent(module)
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
-        if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.ForsakenNone || shapes == null || towers == null)
+        if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.ForsakenNone || shapes == null || towers == null)
         {
             return;
         }
@@ -711,12 +874,21 @@ sealed class ForsakenSolverSet1(BossModule module) : BossComponent(module)
         var towardSE = (posSE - midpoint).Normalized();
         var center = Arena.Center;
 
+        if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.LPDU)
+        {
+            if (LpduOddSpot(pcSlot, posSW, posSE, midpoint, towardSE) is WPos lpduSpot)
+            {
+                Arena.ZoneCircleOutline(lpduSpot, 1.0f, colourCircle, 2.0f);
+            }
+            return;
+        }
+
         // Case: SW players with different debuffs
         if (shapes.swSoakers[pcSlot])
         {
             var shape = shapes.shapes[pcSlot];
 
-            if (dmuConfig.P2Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+            if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
             {
                 if (shape == ForsakenShapes.Shape.Stack)
                 {
@@ -727,7 +899,7 @@ sealed class ForsakenSolverSet1(BossModule module) : BossComponent(module)
                     Arena.ZoneCircleOutline(posSW + newSouth * 3.0f, 1.0f, colourCircle, 2.0f);
                 }
             }
-            else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex)
+            else if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex or DMUConfig.P2ForsakenStrategy.South_Adjust or DMUConfig.P2ForsakenStrategy.LPDU)
             {
                 var toCenter = (center - posSW).Normalized();
                 if (shape == ForsakenShapes.Shape.Stack)
@@ -736,7 +908,7 @@ sealed class ForsakenSolverSet1(BossModule module) : BossComponent(module)
                 }
                 else if (shape == ForsakenShapes.Shape.Cone)
                 {
-                    Arena.ZoneCircleOutline(posSW - 3.0f * toCenter, 1.0f, colourCircle, 2.0f);
+                    Arena.ZoneCircleOutline(posSW - 2.5f * toCenter, 1.0f, colourCircle, 2.0f);
                 }
             }
         }
@@ -746,7 +918,7 @@ sealed class ForsakenSolverSet1(BossModule module) : BossComponent(module)
         {
             var assignment = partyConfig[Raid.Members[pcSlot].ContentId];
 
-            if (dmuConfig.P2Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+            if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
             {
                 if (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2)
                 {
@@ -757,7 +929,7 @@ sealed class ForsakenSolverSet1(BossModule module) : BossComponent(module)
                     Arena.ZoneCircleOutline(posSW - towardSW * 3.0f - newSouth * 4.0f, 1.0f, colourCircle, 2.0f);
                 }
             }
-            else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex)
+            else if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex or DMUConfig.P2ForsakenStrategy.South_Adjust or DMUConfig.P2ForsakenStrategy.LPDU)
             {
                 var toCenter = (center - posSW).Normalized();
                 if (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2)
@@ -776,7 +948,7 @@ sealed class ForsakenSolverSet1(BossModule module) : BossComponent(module)
         {
             var shape = shapes.shapes[pcSlot];
 
-            if (dmuConfig.P2Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+            if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
             {
                 if (shape == ForsakenShapes.Shape.Stack)
                 {
@@ -787,17 +959,17 @@ sealed class ForsakenSolverSet1(BossModule module) : BossComponent(module)
                     Arena.ZoneCircleOutline(posSE + towardSE * 2.0f - newSouth * 3.0f, 1.0f, colourCircle, 2.0f);
                 }
             }
-            else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex)
+            else if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex or DMUConfig.P2ForsakenStrategy.South_Adjust or DMUConfig.P2ForsakenStrategy.LPDU)
             {
                 var toCenter = (center - posSE).Normalized();
                 var orthoL = toCenter.OrthoL();
                 if (shape == ForsakenShapes.Shape.Stack)
                 {
-                    Arena.ZoneCircleOutline(posSE + 3.0f * toCenter - 2.0f * orthoL, 1.0f, colourCircle, 2.0f);
+                    Arena.ZoneCircleOutline(posSE + 3.0f * toCenter - 1.0f * orthoL, 1.0f, colourCircle, 2.0f);
                 }
                 else if (shape == ForsakenShapes.Shape.Spread)
                 {
-                    Arena.ZoneCircleOutline(posSE - 2.5f * toCenter + 2.5f * orthoL, 1.0f, colourCircle, 2.0f);
+                    Arena.ZoneCircleOutline(posSE - 3.0f * toCenter + 0.8f * orthoL, 1.0f, colourCircle, 2.0f);
                 }
             }
         }
@@ -807,14 +979,14 @@ sealed class ForsakenSolverSet1(BossModule module) : BossComponent(module)
         {
             var assignment = partyConfig[Raid.Members[pcSlot].ContentId];
 
-            if (dmuConfig.P2Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+            if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
             {
                 if (assignment is PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2 or PartyRolesConfig.Assignment.R1 or PartyRolesConfig.Assignment.R2)
                 {
                     Arena.ZoneCircleOutline(posSE - towardSE * 4.0f + newSouth * 3.0f, 1.0f, colourCircle, 2.0f);
                 }
             }
-            else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex)
+            else if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex or DMUConfig.P2ForsakenStrategy.South_Adjust or DMUConfig.P2ForsakenStrategy.LPDU)
             {
                 var toCenter = (center - posSE).Normalized();
                 if (assignment is PartyRolesConfig.Assignment.M1 or PartyRolesConfig.Assignment.M2 or PartyRolesConfig.Assignment.R1 or PartyRolesConfig.Assignment.R2)
@@ -823,6 +995,52 @@ sealed class ForsakenSolverSet1(BossModule module) : BossComponent(module)
                 }
             }
         }
+    }
+
+    private WPos? LpduOddSpot(int pcSlot, WPos posSW, WPos posSE, WPos midpoint, WDir towardSE)
+    {
+        if (shapes == null)
+        {
+            return null;
+        }
+
+        var center = Arena.Center;
+        var swToCenter = (center - posSW).Normalized();
+        var shape = shapes.shapes[pcSlot];
+        if (shapes.swSoakers[pcSlot])
+        {
+            return shape switch
+            {
+                ForsakenShapes.Shape.Stack => posSW + swToCenter + 0.5f * swToCenter.OrthoL(),
+                ForsakenShapes.Shape.Cone => posSW - 3.0f * swToCenter + towardSE,
+                _ => null
+            };
+        }
+
+        if (shapes.seSoakers[pcSlot])
+        {
+            return shape switch
+            {
+                ForsakenShapes.Shape.Stack => posSE - 2.5f * towardSE,
+                ForsakenShapes.Shape.Spread => posSE + 3.0f * towardSE,
+                _ => null
+            };
+        }
+
+        var assignment = partyConfig[Raid.Members[pcSlot].ContentId];
+        if (shapes.supportHelpers[pcSlot])
+        {
+            return assignment is PartyRolesConfig.Assignment.MT or PartyRolesConfig.Assignment.OT
+                ? center + 3.0f * (posSW - center).Normalized()
+                : posSW - 4.5f * swToCenter + towardSE;
+        }
+
+        if (shapes.dpsHelpers[pcSlot])
+        {
+            return midpoint + 1.5f * towardSE;
+        }
+
+        return null;
     }
 
     public override void Update()
@@ -871,7 +1089,7 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
-        if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.ForsakenNone || shapes == null || towers == null)
+        if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.ForsakenNone || shapes == null || towers == null)
         {
             return;
         }
@@ -893,7 +1111,7 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
         if (shapes.swSoakers[pcSlot])
         {
             var toCenter = (center - towerSW).Normalized();
-            if (dmuConfig.P2Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+            if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
             {
                 if (shapes.shapes[pcSlot] == ForsakenShapes.Shape.Cone)
                 {
@@ -901,17 +1119,17 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
                 }
                 else if (shapes.shapes[pcSlot] == ForsakenShapes.Shape.Spread)
                 {
-                    if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Meow_Markerless)
+                    if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.Meow_Markerless)
                     {
                         Arena.ZoneCircleOutline(towerSW - toCenter * 3.5f, 0.75f, Colors.Safe, 1.0f);
                     }
-                    else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+                    else if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
                     {
                         Arena.ZoneCircleOutline(towerSW + (-toCenter).Rotate(34f.Degrees()) * 3.57f, 0.75f, Colors.Safe, 1.0f);
                     }
                 }
             }
-            else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex)
+            else if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex or DMUConfig.P2ForsakenStrategy.South_Adjust or DMUConfig.P2ForsakenStrategy.LPDU)
             {
                 var offset = 2.0f * toCenter.OrthoL();
                 if (shapes.shapes[pcSlot] == ForsakenShapes.Shape.Cone)
@@ -932,15 +1150,15 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
 
             var toCenter = (center - towerSW).Normalized();
 
-            if (dmuConfig.P2Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+            if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
             {
                 if (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2)
                 {
-                    if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Meow_Markerless)
+                    if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.Meow_Markerless)
                     {
                         Arena.ZoneCircleOutline(towerSW + toCenter.OrthoL() * 4.5f, 0.75f, Colors.Safe, 1.0f);
                     }
-                    else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+                    else if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
                     {
                         Arena.ZoneCircleOutline(towerSW + toCenter.Rotate(82f.Degrees()) * 7.07f, 0.75f, Colors.Safe, 1.0f);
                     }
@@ -950,7 +1168,7 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
                     Arena.ZoneCircleOutline(towerSW + toCenter.Rotate(35.0f.Degrees()) * 11.5f, 0.75f, Colors.Safe, 1.0f);
                 }
             }
-            else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex)
+            else if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex or DMUConfig.P2ForsakenStrategy.South_Adjust or DMUConfig.P2ForsakenStrategy.LPDU)
             {
                 var offset = toCenter.OrthoL();
                 if (assignment is PartyRolesConfig.Assignment.H1 or PartyRolesConfig.Assignment.H2)
@@ -970,7 +1188,7 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
         {
             var toCenter = (Arena.Center - towerSE).Normalized();
 
-            if (dmuConfig.P2Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+            if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
             {
                 if (shapes.shapes[pcSlot] == ForsakenShapes.Shape.Cone)
                 {
@@ -978,17 +1196,17 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
                 }
                 else if (shapes.shapes[pcSlot] == ForsakenShapes.Shape.Spread)
                 {
-                    if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Meow_Markerless)
+                    if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.Meow_Markerless)
                     {
                         Arena.ZoneCircleOutline(towerSE - toCenter * 3.5f, 0.75f, Colors.Safe, 1.0f);
                     }
-                    else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+                    else if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
                     {
                         Arena.ZoneCircleOutline(towerSE + (-toCenter).Rotate(-26f.Degrees()) * 3.6f, 0.75f, Colors.Safe, 1.0f);
                     }
                 }
             }
-            else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex)
+            else if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex or DMUConfig.P2ForsakenStrategy.South_Adjust or DMUConfig.P2ForsakenStrategy.LPDU)
             {
                 var offset = 2.0f * toCenter.OrthoL();
                 if (shapes.shapes[pcSlot] == ForsakenShapes.Shape.Cone)
@@ -1008,15 +1226,15 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
             var assignment = partyConfig[Raid.Members[pcSlot].ContentId];
             var toCenter = (center - towerSE).Normalized();
 
-            if (dmuConfig.P2Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+            if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
             {
                 if (assignment is PartyRolesConfig.Assignment.R1 or PartyRolesConfig.Assignment.R2)
                 {
-                    if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Meow_Markerless)
+                    if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.Meow_Markerless)
                     {
                         Arena.ZoneCircleOutline(towerSE + toCenter.OrthoR() * 4.5f, 0.75f, Colors.Safe, 1.0f);
                     }
-                    else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
+                    else if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers)
                     {
                         Arena.ZoneCircleOutline(towerSE + toCenter.Rotate(-82f.Degrees()) * 7.07f, 0.75f, Colors.Safe, 1.0f);
                     }
@@ -1026,7 +1244,7 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
                     Arena.ZoneCircleOutline(towerSE + toCenter.Rotate(-35.0f.Degrees()) * 11.5f, 0.75f, Colors.Safe, 1.0f);
                 }
             }
-            else if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex)
+            else if (dmuConfig.Forsaken is DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex or DMUConfig.P2ForsakenStrategy.South_Adjust or DMUConfig.P2ForsakenStrategy.LPDU)
             {
                 var offset = toCenter.OrthoL();
                 if (assignment is PartyRolesConfig.Assignment.R1 or PartyRolesConfig.Assignment.R2)
@@ -1079,9 +1297,10 @@ sealed class ForsakenSolverSet2(BossModule module) : BossComponent(module)
 
 sealed class WingsOfDestructionLeftRight(BossModule module) : Components.SimpleAOEGroups(module, [(uint)AID.WingsOfDestructionLeft, (uint)AID.WingsOfDestructionRight], new AOEShapeRect(80f, 20f));
 
-sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAway(module, (uint)AID.WingsOfDestructionTB, true, true)
+sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAway(module, (uint)AID.WingsOfDestructionTB, true, true, true, damageType: AIHints.PredictedDamageType.Tankbuster)
 {
     private Actor? casterPosition;
+    private DateTime activation;
     private readonly AOEShapeCircle circle = new(7f);
     private readonly PartyRolesConfig partyConfig = Service.Config.Get<PartyRolesConfig>();
 
@@ -1090,6 +1309,7 @@ sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAwa
         if (spell.Action.ID == (uint)AID.WingsOfDestructionTB)
         {
             casterPosition = caster;
+            activation = Module.CastFinishAt(spell, 0.1d);
         }
     }
 
@@ -1130,8 +1350,8 @@ sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAwa
                     farthest = party[i];
                 }
             }
-            CurrentBaits.Add(new(casterPosition, closest, circle));
-            CurrentBaits.Add(new(casterPosition, farthest, circle));
+            CurrentBaits.Add(new(casterPosition, closest, circle, activation));
+            CurrentBaits.Add(new(casterPosition, farthest, circle, activation));
         }
     }
 
@@ -1153,9 +1373,9 @@ sealed class WingsOfDestructionTB(BossModule module) : Components.GenericBaitAwa
         var assignment = partyConfig[Raid.Members[slot].ContentId];
         var msg = assignment switch
         {
-            PartyRolesConfig.Assignment.MT => "MT: Bait NEAR TB",
-            PartyRolesConfig.Assignment.OT => "OT: Bait FAR TB (outer edge)",
-            _ => "Party: Stay mid-range (2 rings from edge)"
+            PartyRolesConfig.Assignment.MT => "주탱: 가까운 탱크버스터 유도",
+            PartyRolesConfig.Assignment.OT => "부탱: 먼 탱크버스터 유도 (외곽)",
+            _ => "파티: 중간 거리 대기 (가장자리에서 두 겹 안쪽)"
         };
         hints.Add(msg, false);
     }
@@ -1183,10 +1403,11 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
 
         var direction = oid == (uint)OID.YellowTriangle ? 1f : -1f;
         var pos = actor.Position;
+        var activation = WorldState.FutureTime(11.9d);
 
-        aoes.Add(new(circle, pos + new WDir(direction * radius, 0f)));
-        aoes.Add(new(circle, pos + new WDir(direction * -halfradius, 5f)));
-        aoes.Add(new(circle, pos + new WDir(direction * -halfradius, -5f)));
+        aoes.Add(new(circle, pos + new WDir(direction * radius, 0f), default, activation));
+        aoes.Add(new(circle, pos + new WDir(direction * -halfradius, 5f), default, activation));
+        aoes.Add(new(circle, pos + new WDir(direction * -halfradius, -5f), default, activation));
     }
 
     public override void OnActorEAnim(Actor actor, uint state)
@@ -1225,14 +1446,14 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        if (dmuConfig.P2Trine == DMUConfig.P2TrineStrategy.TrineNone || triangles.Count < 3)
+        if (dmuConfig.Trine == DMUConfig.P2TrineStrategy.TrineNone || triangles.Count < 3)
         {
             return;
         }
 
         if (NumCasts < 9)
         {
-            hints.Add("Wait mid -> dodge into 1st Trine (red preview)", false);
+            hints.Add("중앙에서 대기 → 빨간 예고가 나온 첫 번째 트라인으로 피하세요", false);
             return;
         }
 
@@ -1245,16 +1466,16 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
         var assignment = partyConfig[Raid.Members[slot].ContentId];
         var msg = assignment switch
         {
-            PartyRolesConfig.Assignment.MT => "MT: Dodge CCW from 1 (near boss)",
-            PartyRolesConfig.Assignment.OT => "OT: Dodge CCW from 1 (outer edge)",
-            _ => "Party: Dodge CW from A (mid-range)"
+            PartyRolesConfig.Assignment.MT => "주탱: 1번부터 반시계 방향으로 회피 (보스 근처)",
+            PartyRolesConfig.Assignment.OT => "부탱: 1번부터 반시계 방향으로 회피 (외곽)",
+            _ => "파티: A부터 시계 방향으로 회피 (중간 거리)"
         };
         hints.Add(msg, false);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
-        if (dmuConfig.P2Trine == DMUConfig.P2TrineStrategy.TrineNone || triangles.Count < 3)
+        if (dmuConfig.Trine == DMUConfig.P2TrineStrategy.TrineNone || triangles.Count < 3)
         {
             return;
         }
@@ -1289,9 +1510,15 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
         {
             var cw = (waymarkAAngle - (firstWave[i] - center).ToAngle()).Normalized().Deg;
             if (cw < 0f)
+            {
                 cw += 360f;
+            }
+
             if (cw is < 0.5f or > 359.5f)
+            {
                 cw = 0f;
+            }
+
             if (cw < bestCW)
             {
                 bestCW = cw;
@@ -1311,12 +1538,21 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
         for (var i = 0; i < firstWave.Length; ++i)
         {
             if (firstWave[i].AlmostEqual(partySpot, 0.5f))
+            {
                 continue;
+            }
+
             var ccw = ((firstWave[i] - center).ToAngle() - waymark1Angle).Normalized().Deg;
             if (ccw < 0f)
+            {
                 ccw += 360f;
+            }
+
             if (ccw is < 0.5f or > 359.5f)
+            {
                 ccw = 0f;
+            }
+
             if (ccw < bestCCW)
             {
                 bestCCW = ccw;
@@ -1374,13 +1610,28 @@ sealed class Trine(DMU module) : Components.GenericAOEs(module, (uint)AID.Trine)
 
 static class DMUHelpers
 {
+    public static bool AllWithin(ReadOnlySpan<Actor> actors, WPos pos, float radius)
+    {
+        var len = actors.Length;
+        for (var i = 0; i < len; ++i)
+        {
+            if (!actors[i].Position.InCircle(pos, radius))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static bool InAnyTower(List<Components.GenericTowers.Tower> towers, WPos pos, float radius)
     {
         var count = towers.Count;
         for (var i = 0; i < count; ++i)
         {
             if (pos.InCircle(towers[i].Position, radius))
+            {
                 return true;
+            }
         }
         return false;
     }
@@ -1391,7 +1642,9 @@ static class DMUHelpers
         for (var i = start; i < end; ++i)
         {
             if (aoes[i].Check(pos))
+            {
                 return true;
+            }
         }
         return false;
     }

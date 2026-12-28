@@ -6,7 +6,8 @@ sealed class M07SBruteAbombinatorStates : StateMachineBuilder
 
     public M07SBruteAbombinatorStates(BossModule module) : base(module)
     {
-        DeathPhase(default, SinglePhase);
+        DeathPhase(default, SinglePhase)
+            .ActivateOnEnter<WTFDIGPositions>();
     }
 
     private void SinglePhase(uint id)
@@ -200,7 +201,9 @@ sealed class M07SBruteAbombinatorStates : StateMachineBuilder
             var casts = i * 6;
             var cond = ComponentCondition<Sporesplosion>(offset, time, comp => comp.NumCasts == casts, desc);
             if (i == 3)
+            {
                 cond.DeactivateOnExit<Sporesplosion>();
+            }
         }
         ComponentCondition<BrutalSwing>(id + 0x60u, 5.1f, static comp => comp.NumCasts != 0, "Stoneringer resolves")
             .ActivateOnEnter<ElectrogeneticForce>()

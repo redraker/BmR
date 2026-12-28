@@ -18,21 +18,25 @@ sealed class ThornsOfDeath(BossModule module) : BossComponent(module)
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         if (TetheredPlayers != default)
+        {
             hints.AddPredictedDamage(TetheredPlayers, WorldState.FutureTime(1d), AIHints.PredictedDamageType.Tankbuster);
+        }
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (!TetheredPlayers[slot])
+        {
             return;
+        }
 
         if (actor.Role != Role.Tank)
         {
-            hints.Add("Stay close to tethered wall!");
+            hints.Add("줄로 연결된 벽 가까이에 있으세요!");
         }
         else
         {
-            hints.Add("Stay close to tethered wall or pass aggro to co-tank if needed!");
+            hints.Add("줄로 연결된 벽 가까이에 있으세요. 필요하면 서브 탱커에게 적개심을 넘기세요!");
         }
     }
 

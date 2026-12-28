@@ -53,7 +53,7 @@ sealed class OilWell(BossModule module) : Components.GenericAOEs(module, (uint)A
         {
             if (!OnPad(actor.Position))
             {
-                hints.Add("Go to platform!");
+                hints.Add("발판으로 이동하세요!");
             }
         }
         else if (OnPad(actor.Position))

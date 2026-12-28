@@ -15,12 +15,12 @@ sealed class P1FiendishRage(BossModule module) : Components.CastCounter(module, 
             {
                 if (numClips > 0)
                 {
-                    hints.Add("GTFO from marked players!");
+                    hints.Add("표식 대상에게서 떨어지세요!");
                 }
             }
             else if (numClips != 1)
             {
-                hints.Add("Stack with single group!");
+                hints.Add("한 그룹과 쉐어하세요!");
             }
         }
     }
@@ -33,12 +33,16 @@ sealed class P1FiendishRage(BossModule module) : Components.CastCounter(module, 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         foreach (var target in Raid.WithSlot(true, true, true).IncludedInMask(_targets))
+        {
             Arena.ZoneCircleOutline(target.Item2.Position, _range, Colors.Danger);
+        }
     }
 
     public override void OnEventIcon(Actor actor, uint iconID, ulong targetID)
     {
         if (iconID == (uint)IconID.FiendishRage)
+        {
             _targets.Set(Raid.FindSlot(actor.InstanceID));
+        }
     }
 }

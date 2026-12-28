@@ -5,6 +5,7 @@ sealed class P2Ravensbeak(BossModule module) : BossComponent(module)
 {
     private Actor? _caster;
     private ulong _targetId;
+    private DateTime _activation;
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
@@ -15,11 +16,19 @@ sealed class P2Ravensbeak(BossModule module) : BossComponent(module)
 
         if (actor.InstanceID == _targetId)
         {
-            hints.Add("Pass aggro!");
+            hints.Add("적개심을 넘기세요!");
         }
         else if (actor.Role == Role.Tank)
         {
-            hints.Add("Taunt!");
+            hints.Add("도발하세요!");
+        }
+    }
+
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        if (_activation != default)
+        {
+            hints.AddPredictedDamage(BitMask.Build(Raid.FindSlot(_targetId)), _activation, AIHints.PredictedDamageType.Tankbuster);
         }
     }
 
@@ -29,6 +38,7 @@ sealed class P2Ravensbeak(BossModule module) : BossComponent(module)
         {
             _caster = caster;
             _targetId = spell.TargetID;
+            _activation = Module.CastFinishAt(spell);
         }
     }
 }

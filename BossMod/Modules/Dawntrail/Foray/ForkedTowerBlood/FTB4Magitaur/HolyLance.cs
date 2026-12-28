@@ -167,7 +167,7 @@ sealed class HolyIV(BossModule module) : Components.GenericStackSpread(module)
     {
         if (numTargets > 9)
         {
-            hints.Add($"Too many targets, mechanic potentially unsolveable!");
+            hints.Add($"대상이 너무 많아 기믹을 해결하지 못할 수 있습니다!");
         }
     }
 

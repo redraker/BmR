@@ -1,6 +1,6 @@
 ﻿using Dalamud.Bindings.ImGui;
 
-namespace BossMod.ReplayVisualization;
+namespace BossMod.Replays.Visualization;
 
 public sealed class ColumnPlayerActions : Timeline.ColumnGroup
 {
@@ -19,6 +19,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
     private readonly ColumnGenericHistory _animLocks;
     private readonly CooldownGroup[] _cdGroups = new CooldownGroup[ClientState.NumCooldownGroups];
     private readonly ColumnSeparator _sep;
+    private readonly int _playerLevel;
     private readonly Dictionary<ActionID, (int group, float cd)> _cooldownReductions = [];
 
     public ColumnPlayerActions(Timeline timeline, StateMachineTree tree, List<int> phaseBranches, Replay replay, Replay.Encounter enc, Replay.Participant player, Class playerClass)
@@ -29,6 +30,9 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
         _sep = Add(new ColumnSeparator(timeline));
         GetCooldownColumn(ActionDefinitions.GCDGroup, new()).Name = "GCD"; // make sure GCD column always exists and is before any others
         SetupClass(playerClass);
+
+        var memberIndex = enc.PartyMembers.FindIndex(m => m.Item1 == player);
+        _playerLevel = memberIndex >= 0 && enc.PartyMembers[memberIndex].Item3 is var level && level > 0 ? level : int.MaxValue;
 
         var iCast = 0;
         var minTime = enc.Time.Start.AddSeconds(timeline.MinTime);
@@ -126,7 +130,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
                                 var duration = (float)((status?.Time.End ?? a.Timestamp) - a.Timestamp).TotalSeconds;
                                 var delay = ((status?.Time.Start ?? a.Timestamp) - a.Timestamp).TotalSeconds;
                                 effectDuration = Math.Max(effectDuration, duration);
-                                effectTooltip.Add($"- effect: {Utils.StatusString(eff.Value)}, duration={(status != null ? status.Time : "???")}s, start-delay={delay:f3}s");
+                                effectTooltip.Add($"- 효과: {Utils.StatusString(eff.Value)}, 지속 시간={(status != null ? status.Time : "???")}s, 시작 지연={delay:f3}s");
                             }
                         }
                     }
@@ -168,7 +172,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
                         }
                     }
                 }
-                data.Column?.AddHistoryEntryDot(enc.Time.Start, a.Timestamp, $"CD reduced by {actualReduction:f1}/{cdr.cd:f1}s: {actionName}", actualReduction < cdr.cd ? Colors.TextColor2 : Colors.TextColor11).AddActionTooltip(a);
+                data.Column?.AddHistoryEntryDot(enc.Time.Start, a.Timestamp, $"재사용 대기시간 감소량 {actualReduction:f1}/{cdr.cd:f1}s: {actionName}", actualReduction < cdr.cd ? Colors.TextColor2 : Colors.TextColor11).AddActionTooltip(a);
             }
         }
 
@@ -190,7 +194,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
 
     public void DrawConfig(UITree tree)
     {
-        if (ImGui.Button("Show all"))
+        if (UIMisc.M3Button("모두 표시"))
         {
             foreach (var col in Columns)
             {
@@ -199,7 +203,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Hide all"))
+        if (UIMisc.M3Button("모두 숨기기"))
         {
             foreach (var col in Columns)
             {
@@ -210,7 +214,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
         foreach (var col in Columns)
         {
             var visible = col.Width > 0;
-            if (ImGui.Checkbox(col.Name, ref visible))
+            if (UIMisc.Checkbox(col.Name, ref visible))
             {
                 col.Width = visible ? ColumnGenericHistory.DefaultWidth : 0;
             }
@@ -346,9 +350,9 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
             // off cd -> cd
             data.ChargeCooldownEnd = data.Cursor.AddSeconds(actionDef.Cooldown);
             data.ChargesOnCooldown = 1;
-            data.MaxCharges = actionDef.MaxChargesAtCap(); // TODO: at player level
+            data.MaxCharges = actionDef.MaxChargesAtLevel(_playerLevel);
         }
-        else if (data.ChargesOnCooldown < actionDef.MaxChargesAtCap()) // TODO: at player level
+        else if (data.ChargesOnCooldown < actionDef.MaxChargesAtLevel(_playerLevel))
         {
             // just spend new charge
             ++data.ChargesOnCooldown;
@@ -358,7 +362,7 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
             // already at max charges, assume previous cooldown is slightly smaller than expected
             var deficit = (data.ChargeCooldownEnd - data.Cursor).TotalSeconds;
             var e = data.Column!.AddHistoryEntryLine(encStart, timestamp, aid.ToString(), Colors.TextColor1);
-            e.TooltipExtra = (res, _) => res.Add($"- cooldown {deficit:f1}s smaller than expected");
+            e.TooltipExtra = (res, _) => res.Add($"- 재사용 대기시간 {deficit:f1}s 예상보다 짧음");
             data.ChargeCooldownEnd = data.Cursor.AddSeconds(actionDef.Cooldown);
         }
         data.ChargeCooldown = actionDef.Cooldown;

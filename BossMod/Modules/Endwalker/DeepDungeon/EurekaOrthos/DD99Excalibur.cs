@@ -168,7 +168,7 @@ sealed class Steelstrike(BossModule module) : Components.GenericAOEs(module)
     {
         if (nextRaidwide is bool next)
         {
-            hints.Add(!next ? "Next raidwide: Fire" : "Next raidwide: Ice");
+            hints.Add(!next ? "다음 전체 공격: 화염" : "다음 전체 공격: 얼음");
         }
     }
 
@@ -179,11 +179,11 @@ sealed class Steelstrike(BossModule module) : Components.GenericAOEs(module)
         {
             if (soulOfIce[slot] && next)
             {
-                hints.Add("Get hit by a fire blade!");
+                hints.Add("화염 칼날에 맞으세요!");
             }
             else if (soulOfFire[slot] && !next)
             {
-                hints.Add("Get hit by a single ice blade!");
+                hints.Add("얼음 칼날 하나에 맞으세요!");
             }
         }
     }
@@ -316,7 +316,10 @@ sealed class ThermalDivideSides(BossModule module) : Components.GenericAOEs(modu
             var check = condition ? 1f : -1f;
             var aoesLen = 2;
             if (_aoesBuffer.Length < aoesLen)
+            {
                 _aoesBuffer = new AOEInstance[aoesLen];
+            }
+
             var aoes = _aoesBuffer;
             aoes[0] = new(cone, condition ? pos1 : pos2, rotation + check * a90, activation);
             aoes[1] = new(coneInv, condition ? pos2 : pos1, rotation - check * a90, activation, Colors.SafeFromAOE);
@@ -364,13 +367,18 @@ sealed class ThermalDivideSides(BossModule module) : Components.GenericAOEs(modu
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
         if (spell.Action.ID is (uint)AID.ThermalDivide2)
+        {
             pattern = null;
+        }
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (pattern == null)
+        {
             return;
+        }
+
         var aoes = ActiveAOEs(slot, actor);
         var len = aoes.Length;
         var isRisky = true;
@@ -383,7 +391,7 @@ sealed class ThermalDivideSides(BossModule module) : Components.GenericAOEs(modu
                 break;
             }
         }
-        hints.Add("Go to safe side!", isRisky);
+        hints.Add("안전한 쪽으로 이동하세요!", isRisky);
     }
 }
 

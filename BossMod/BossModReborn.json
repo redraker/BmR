@@ -1,9 +1,9 @@
 {
   "Author": "The Combat Reborn Team",
-  "Name": "BossMod Reborn",
+  "Name": "BossMod Reborn (KR)",
   "InternalName": "BossModReborn",
-  "RepoUrl": "https://github.com/FFXIV-CombatReborn/BossmodReborn",
-  "Description": "A bunch of utilities to simplify boss mechanics",
+  "RepoUrl": "https://github.com/redraker/BmR",
+  "Description": "보스 전투를 간편하게 도와드립니다. 보스 레이더, 기믹 힌트, 자동 이동 기능을 제공하며, 옵션으로 WrathCombo 포지셔닝 연동을 지원합니다.",
   "ApplicableVersion": "any",
   "Tags": [
     "combat",
@@ -21,8 +21,8 @@
   "LoadPriority": 0,
   "IsTestingExclusive": false,
   "IconUrl": "https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/BMR_Icon.png",
-  "Punchline": "Don't fail at raid mechanics anymore",
-  "AcceptsFeedback": true,
+  "Punchline": "레이드 기믹, 이제 놓치지 마세요.",
+  "AcceptsFeedback": false,
   "ImageUrls": [
     "https://raw.githubusercontent.com/FFXIV-CombatReborn/BossmodReborn/master/Data/image1.png",
     "https://raw.githubusercontent.com/FFXIV-CombatReborn/BossmodReborn/master/Data/image2.png",

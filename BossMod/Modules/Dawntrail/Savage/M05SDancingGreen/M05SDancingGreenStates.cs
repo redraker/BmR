@@ -4,7 +4,8 @@ sealed class M05SDancingGreenStates : StateMachineBuilder
 {
     public M05SDancingGreenStates(BossModule module) : base(module)
     {
-        DeathPhase(default, SinglePhase);
+        DeathPhase(default, SinglePhase)
+            .ActivateOnEnter<WTFDIGPositions>();
     }
 
     private void SinglePhase(uint id)
@@ -120,7 +121,9 @@ sealed class M05SDancingGreenStates : StateMachineBuilder
 
             var cond = ComponentCondition<GetDownBait>(offset, time, comp => comp.NumCasts == casts, desc);
             if (i == 8)
+            {
                 cond.DeactivateOnExit<GetDownBait>();
+            }
         }
 
         ComponentCondition<GetDownCone>(id + 0xA0u, 2.5f, static comp => comp.NumCasts == 8, "Cone repeat")
@@ -227,7 +230,9 @@ sealed class M05SDancingGreenStates : StateMachineBuilder
 
             var cond = ComponentCondition<GetDownBait>(offset, time, comp => comp.NumCasts == casts, desc);
             if (i == 8)
+            {
                 cond.DeactivateOnExit<GetDownBait>();
+            }
         }
 
         ComponentCondition<GetDownCone>(id + 0x130u, 2.5f, static comp => comp.NumCasts == 8, "Cone repeat")

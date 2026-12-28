@@ -2,10 +2,10 @@
 
 public enum OID : uint
 {
-    YoungerTablitaurPiece = 0x4C60,
+    YoungerTablitaurPiece = 0x4C60, // R=3.600
     ElderTablitaurPiece = 0x4C5F, // R3.600, x1
     Gen = 0x4E00, // R1.000, x2
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -148,9 +148,10 @@ sealed class EndlessSwing(BossModule module) : Components.GenericAOEs(module)
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
-        if (spell.Action.ID is (uint)AID.EndlessSwipes1 or (uint)AID.EndlessSwipes3)
+        if (spell.Action.ID is (uint)AID.EndlessSwingFirst or (uint)AID.EndlessSwingRest)
         {
-            if (++NumCasts == 13)
+            activation = WorldState.FutureTime(1.1d);
+            if (++NumCasts == 23)
             {
                 source = null;
                 NumCasts = 0;
@@ -160,9 +161,10 @@ sealed class EndlessSwing(BossModule module) : Components.GenericAOEs(module)
 
     public override void OnActorDeath(Actor actor)
     {
-        if (actor.OID is (uint)OID.YoungerTablitaurPiece or (uint)OID.ElderTablitaurPiece)
+        if (actor == source)
         {
             source = null;
+            NumCasts = 0;
         }
     }
 }
@@ -247,7 +249,7 @@ sealed class HpChecker(YoungerTablitaurPiece module) : BossComponent(module)
 
         var younger = Module.PrimaryActor;
         var difference = (int)(younger.HPMP.CurHP - elder.HPMP.CurHP) * 100f / younger.HPMP.MaxHP;
-        hints.Add($"Younger Tablitaur HP difference: {difference:f1}%");
+        hints.Add($"어린 타블리타우르 체력 차이: {difference:f1}%");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

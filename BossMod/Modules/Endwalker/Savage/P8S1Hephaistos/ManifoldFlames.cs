@@ -20,7 +20,7 @@ abstract class NestOfFlamevipersCommon(BossModule module) : Components.CastCount
         {
             if (BaitingPlayers[s] && p != actor && _shape.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(p.Position - Module.PrimaryActor.Position)))
             {
-                hints.Add("GTFO from baited aoe!");
+                hints.Add("유도된 장판에서 벗어나세요!");
                 break;
             }
         }
@@ -29,8 +29,12 @@ abstract class NestOfFlamevipersCommon(BossModule module) : Components.CastCount
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         foreach (var (s_, player) in Raid.WithSlot(false, true, true))
+        {
             if (BaitingPlayers[s_])
+            {
                 _shape.Outline(Arena, Module.PrimaryActor.Position, Angle.FromDirection(player.Position - Module.PrimaryActor.Position));
+            }
+        }
     }
 }
 
@@ -49,7 +53,9 @@ sealed class NestOfFlamevipersBaited(BossModule module) : NestOfFlamevipersCommo
         {
             Raid.WithSlot(false, true, true).SortedByRange(Module.PrimaryActor.Position, _sorted);
             for (var i = 0; i < _sorted.Count && i < 4; ++i)
+            {
                 BaitingPlayers.Set(_sorted[i].Item1);
+            }
         }
     }
 
@@ -59,7 +65,7 @@ sealed class NestOfFlamevipersBaited(BossModule module) : NestOfFlamevipersCommo
         if (Active)
         {
             var shouldBait = !_forbiddenPlayers[slot];
-            hints.Add(shouldBait ? "Move closer to bait" : "GTFO to avoid baits", shouldBait != BaitingPlayers[slot]);
+            hints.Add(shouldBait ? "유도 대상에 더 가까이 이동하세요" : "유도 장판을 피하도록 멀리 이동하세요", shouldBait != BaitingPlayers[slot]);
         }
     }
 
@@ -67,7 +73,9 @@ sealed class NestOfFlamevipersBaited(BossModule module) : NestOfFlamevipersCommo
     {
         base.OnEventCast(caster, spell);
         if (spell.Action.ID == (uint)AID.HemitheosFlare)
+        {
             _forbiddenPlayers.Set(Raid.FindSlot(spell.MainTargetID));
+        }
     }
 }
 
@@ -79,6 +87,8 @@ sealed class NestOfFlamevipersEveryone(BossModule module) : NestOfFlamevipersCom
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == (uint)AID.NestOfFlamevipers)
+        {
             BaitingPlayers = Raid.WithSlot(false, true, true).Mask();
+        }
     }
 }

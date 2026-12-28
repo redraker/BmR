@@ -37,7 +37,9 @@ sealed class Thunderhead(BossModule module) : Components.Voidzone(module, 8f, Ge
         var enemies = module.Enemies((uint)OID.Thunderhead);
         var count = enemies.Count;
         if (count == 0)
+        {
             return [];
+        }
 
         var voidzones = new Actor[count];
         var index = 0;
@@ -61,7 +63,10 @@ sealed class DadJoke(BossModule module) : Components.GenericKnockback(module)
     public override ReadOnlySpan<Knockback> ActiveKnockbacks(int slot, Actor actor)
     {
         if (_activation != default)
+        {
             return new Knockback[1] { new(Module.PrimaryActor.Position, 15f, _activation, direction: Angle.FromDirection(actor.Position - Module.PrimaryActor.Position), kind: Kind.DirForward) };
+        }
+
         return [];
     }
 
@@ -136,7 +141,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isBuffed)
         {
-            hints.Add($"Dispel {Module.PrimaryActor.Name} with Eerie Soundwave!");
+            hints.Add($"기묘한 음파로 {Module.PrimaryActor.Name}의 강화 효과를 해제하세요!");
         }
     }
 
@@ -144,7 +149,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (isElectrocuted)
         {
-            hints.Add("Electrocution on you! Cleanse it with Exuviation.");
+            hints.Add("자신에게 감전이 걸렸습니다! 정화의 비약으로 해제하세요.");
         }
     }
 }

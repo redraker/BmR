@@ -25,8 +25,12 @@ abstract class StagingAssignment<TRole>(
     public bool PlayersAssigned { get; private set; }
     public bool WurmsAssigned { get; private set; }
 
+    private readonly M12S2LindwurmConfig _positions = Service.Config.Get<M12S2LindwurmConfig>();
     private bool _wurmsOrganized;
     public bool WatchSpawns = true;
+
+    public bool HidePositions => _positions.UseWTFDIG;
+    public bool WurmsOrganized => _wurmsOrganized;
 
     public class PlayerClone(Actor actor, Angle position, int spawnOrder)
     {
@@ -62,7 +66,9 @@ abstract class StagingAssignment<TRole>(
     public override void OnActorPlayActionTimelineEvent(Actor actor, ushort id)
     {
         if (WurmsAssigned)
+        {
             return;
+        }
 
         if ((OID)actor.OID == OID.Understudy && id == 0x11D2)
         {
@@ -142,7 +148,9 @@ abstract class StagingAssignment<TRole>(
         };
 
         if (shape == null)
+        {
             return;
+        }
 
         var wurm = FindWurmClone(source);
 
@@ -179,7 +187,9 @@ abstract class StagingAssignment<TRole>(
         for (var i = 0; i < list.Count; ++i)
         {
             if (list[i].Actor == actor)
+            {
                 return list[i];
+            }
         }
         return null;
     }
@@ -190,7 +200,9 @@ abstract class StagingAssignment<TRole>(
         for (var i = 0; i < list.Count; ++i)
         {
             if (list[i].Actor == actor)
+            {
                 return list[i];
+            }
         }
         return null;
     }
@@ -202,12 +214,16 @@ abstract class StagingAssignment<TRole>(
     private void AssignPlayers()
     {
         if (PlayersAssigned)
+        {
             return;
+        }
 
         for (var i = 0; i < PlayersBySlot.Length; ++i)
         {
             if (PlayersBySlot[i] == null)
+            {
                 return;
+            }
         }
 
         for (var i = 0; i < PlayerClones.Count; ++i)
@@ -222,12 +238,16 @@ abstract class StagingAssignment<TRole>(
     private void OrganizeWurms()
     {
         if (_wurmsOrganized)
+        {
             return;
+        }
 
         for (var i = 0; i < WurmClones.Count; ++i)
         {
             if (WurmClones[i].Shape == null)
+            {
                 return;
+            }
         }
 
         if (hasBossTether)
@@ -243,11 +263,15 @@ abstract class StagingAssignment<TRole>(
             }
 
             if (!foundBoss)
+            {
                 return;
+            }
         }
 
         for (var i = 0; i < WurmClones.Count; ++i)
+        {
             WurmClones[i].AssignedRole = DetermineCloneRole(WurmClones[i]);
+        }
 
         _wurmsOrganized = true;
     }
@@ -255,12 +279,16 @@ abstract class StagingAssignment<TRole>(
     private void AssignWurms()
     {
         if (WurmsAssigned)
+        {
             return;
+        }
 
         for (var i = 0; i < WurmClones.Count; ++i)
         {
             if (!WurmClones[i].Locked)
+            {
                 return;
+            }
         }
 
         for (var i = 0; i < WurmClones.Count; ++i)
@@ -274,7 +302,9 @@ abstract class StagingAssignment<TRole>(
 
             var slot = Raid.FindSlot(w.Target.InstanceID);
             if (slot >= 0)
+            {
                 WurmsBySlot[slot] = w;
+            }
         }
 
         WurmsAssigned = true;
@@ -301,20 +331,28 @@ abstract class StagingAssignment<TRole>(
 
         var p = PlayersBySlot[slot];
         if (p != null)
-            yield return $"Position: {p.Clock}, role: {RoleReadable(p.WantedRole)}";
+        {
+            yield return $"위치: {p.Clock}, role: {RoleReadable(p.WantedRole)}";
+        }
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         var p = PlayersBySlot[slot];
         if (p == null)
+        {
             return;
+        }
 
         foreach (var hint in GetHelpHints(slot, actor))
+        {
             hints.Add(hint, false);
+        }
 
         if (WurmsAssigned)
+        {
             return;
+        }
 
         var correctExists = false;
         var wrongGrab = false;
@@ -326,31 +364,43 @@ abstract class StagingAssignment<TRole>(
             if (w.Target != null &&
                 RoleEq(p.WantedRole, w.AssignedRole) &&
                 w.Target != actor)
+            {
                 correctExists = true;
+            }
 
             if (w.Target == actor &&
                 !RoleEq(p.WantedRole, w.AssignedRole))
+            {
                 wrongGrab = true;
+            }
         }
 
         if (correctExists)
-            hints.Add("Grab correct tether!");
+        {
+            hints.Add("올바른 줄을 잡으세요!");
+        }
 
         if (wrongGrab)
-            hints.Add("Pass tether!");
+        {
+            hints.Add("줄을 넘기세요!");
+        }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         var p = PlayersBySlot[pcSlot];
         if (p == null || WurmsAssigned)
+        {
             return;
+        }
 
         for (var i = 0; i < WurmClones.Count; ++i)
         {
             var w = WurmClones[i];
             if (w.Locked || w.Target == null)
+            {
                 continue;
+            }
 
             var correct = RoleEq(p.WantedRole, w.AssignedRole);
 
@@ -365,7 +415,9 @@ abstract class StagingAssignment<TRole>(
     private void DrawTether(Actor a, Actor b, uint color, float thickness)
     {
         if (BossModule.WindowConfig.ShowOutlinesAndShadows)
+        {
             Arena.AddLine(a.Position, b.Position, 0xFF000000, thickness + 1);
+        }
 
         Arena.AddLine(a.Position, b.Position, color, thickness);
     }

@@ -6,7 +6,7 @@ public enum OID : uint
     BigRock = 0x4851, // R2.0
     MediumRock = 0x4843, // R1.5
     SmallRock = 0x4842, // R1.0
-    Helper = 0x233C
+    Helper = 0x233C // R0.500, x15, Helper type
 }
 
 public enum AID : uint
@@ -140,7 +140,7 @@ sealed class ThunderIII(BossModule module) : Components.BaitAwayCast(module, (ui
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Avoid intersecting rock hitboxes!");
+            hints.Add("바위 충돌 판정이 겹치는 곳을 피하세요!");
         }
     }
 }
@@ -186,7 +186,7 @@ sealed class RayOfLightning(BossModule module) : Components.LineStack(module, ic
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Avoid intersecting rock hitboxes!");
+            hints.Add("바위 충돌 판정이 겹치는 곳을 피하세요!");
         }
     }
 }
@@ -258,7 +258,7 @@ sealed class ThunderIISpread(BossModule module) : Components.SpreadFromCastTarge
     {
         if (IsSpreadTarget(actor))
         {
-            hints.Add("Avoid intersecting safe rock hitboxes!");
+            hints.Add("안전한 바위의 충돌 판정이 겹치는 곳을 피하세요!");
         }
     }
 }

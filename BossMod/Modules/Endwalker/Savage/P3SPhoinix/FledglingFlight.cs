@@ -15,7 +15,9 @@ sealed class FledglingFlight(BossModule module) : BossComponent(module)
     public override void Update()
     {
         if (_sources.Count == 0)
+        {
             return;
+        }
 
         foreach ((var i, var player) in Raid.WithSlot(false, true, true))
         {
@@ -24,7 +26,9 @@ sealed class FledglingFlight(BossModule module) : BossComponent(module)
             for (var j = 0; j < _sources.Count; ++j)
             {
                 if (player.Position.InCone(_sources[j].Item1.Position, _sources[j].Item2, _coneHalfAngle))
+                {
                     ++hits;
+                }
             }
             _playerAOECount[i] = hits;
         }
@@ -33,28 +37,32 @@ sealed class FledglingFlight(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_sources.Count == 0)
+        {
             return;
+        }
 
         var eyePos = GetEyePlacementPosition(slot, actor);
         if (eyePos != null && !actor.Position.InCircle(eyePos.Value, 5))
         {
-            hints.Add("Get closer to eye placement position!");
+            hints.Add("눈 배치 위치에 더 가까이 이동하세요!");
         }
 
         if (_playerAOECount[slot] < _playerDeathTollStacks[slot])
         {
-            hints.Add($"Enter more aoes ({_playerAOECount[slot]}/{_playerDeathTollStacks[slot]})!");
+            hints.Add($"장판을 더 밟으세요 ({_playerAOECount[slot]}/{_playerDeathTollStacks[slot]})!");
         }
         else if (_playerAOECount[slot] > _playerDeathTollStacks[slot])
         {
-            hints.Add($"GTFO from eyes ({_playerAOECount[slot]}/{_playerDeathTollStacks[slot]})!");
+            hints.Add($"눈 장판에서 벗어나세요 ({_playerAOECount[slot]}/{_playerDeathTollStacks[slot]})!");
         }
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         if (_sources.Count == 0)
+        {
             return;
+        }
 
         // draw all players
         foreach ((var i, var player) in Raid.WithSlot(false, true, true))
@@ -65,7 +73,9 @@ sealed class FledglingFlight(BossModule module) : BossComponent(module)
 
         var eyePos = GetEyePlacementPosition(pcSlot, pc);
         if (eyePos != null)
+        {
             Arena.ZoneCircleOutline(eyePos.Value, 1, Colors.Safe);
+        }
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)
@@ -123,11 +133,15 @@ sealed class FledglingFlight(BossModule module) : BossComponent(module)
     private WPos? GetEyePlacementPosition(int slot, Actor player)
     {
         if (PlacementDone)
+        {
             return null;
+        }
 
         (var src, var rot) = _sources.Find(srcRot => srcRot.Item1 == player);
         if (src == null)
+        {
             return null;
+        }
 
         var offset = rot.ToDirection() * _eyePlacementOffset;
         return _playerDeathTollStacks[slot] > 0 ? Arena.Center - offset : Arena.Center + offset;

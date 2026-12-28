@@ -140,7 +140,7 @@ sealed class ElementaryChemistry(BossModule module) : BossComponent(module)
             {
                 colors.Add("lightning");
             }
-            hints.Add($"Grab {string.Join(" & ", colors)} orb{(colors.Count > 1 ? "s" : "")}!", false);
+            hints.Add($"{string.Join(" & ", colors)} 구슬을 잡으세요!", false);
         }
     }
 

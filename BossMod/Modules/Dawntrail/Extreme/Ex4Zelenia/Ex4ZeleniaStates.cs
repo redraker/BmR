@@ -6,6 +6,7 @@ sealed class Ex4ZeleniaStates : StateMachineBuilder
     {
         // splitting fight into 3 parts since you will likely be able to skip mechs in phase 1 once item lvl goes up
         SimplePhase(default, Phase1, "P1")
+            .ActivateOnEnter<WTFDIGPositions>()
             .ActivateOnEnter<ThornedCatharsisRaidwide>()
             .ActivateOnEnter<PerfumedQuietusRaidwide>()
             .Raw.Update = () => Module.PrimaryActor.IsDeadOrDestroyed || (Module.PrimaryActor.CastInfo?.Action.ID ?? 0u) == (uint)AID.BlessedBarricade;
@@ -88,7 +89,9 @@ sealed class Ex4ZeleniaStates : StateMachineBuilder
         ComponentCondition<SpecterOfTheLost>(id, delay, static comp => comp.Active, "Tank tethers appear")
             .ActivateOnEnter<SpecterOfTheLost>();
         ComponentCondition<SpecterOfTheLost>(id + 0x10u, 7.7f, static comp => comp.NumCasts != 0, "Tankbusters")
+            .ActivateOnEnter<SpecterOfTheLostAOE>()
             .SetHint(StateMachine.StateHint.Tankbuster)
+            .DeactivateOnExit<SpecterOfTheLostAOE>()
             .DeactivateOnExit<SpecterOfTheLost>();
     }
 
@@ -254,8 +257,8 @@ sealed class Ex4ZeleniaStates : StateMachineBuilder
             var offset = id + extra + (uint)((i - 1) * 0x10u);
             var time = i == 1 ? delay1 : 3.1f;
             var desc = $"Baits {i}";
-            var casts = i * 4;
-            var cond = ComponentCondition<EscelonsFall>(offset, time, comp => comp.NumCasts == casts, desc);
+            var wave = i;
+            var cond = ComponentCondition<EscelonsFall>(offset, time, comp => comp.NumWaves >= wave, desc);
             if (i == 4)
             {
                 cond.DeactivateOnExit<EscelonsFall>();

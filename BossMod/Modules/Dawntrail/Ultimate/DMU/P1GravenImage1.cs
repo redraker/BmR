@@ -7,6 +7,7 @@ sealed class PulseWave(BossModule module) : Components.GenericKnockback(module, 
     public const float KnockbackDistance = 13.0f;
     public BitMask affectedPlayers;
     public Actor? tetherSource = null;
+    public bool Resolved => active && affectedPlayers.None();
     private readonly DMUConfig dmuConfig = Service.Config.Get<DMUConfig>();
 
     public override void OnTethered(Actor source, in ActorTetherInfo tether)
@@ -20,16 +21,27 @@ sealed class PulseWave(BossModule module) : Components.GenericKnockback(module, 
         }
     }
 
-    public override void OnUntethered(Actor source, in ActorTetherInfo tether)
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
     {
-        if (tether.ID == (uint)TetherID.GravenImageTether && Raid.FindSlot(tether.Target) is var slot && slot >= 0)
+        base.OnEventCast(caster, spell);
+        if (spell.Action.ID == WatchedAction && Raid.FindSlot(spell.MainTargetID) is var slot && slot >= 0)
         {
-            affectedPlayers[slot] = false;
-            NumCasts++;
+            affectedPlayers.Clear(slot);
+        }
+    }
 
-            if (NumCasts == 4)
+    public override void Update()
+    {
+        if (affectedPlayers.None())
+        {
+            return;
+        }
+
+        for (var i = 0; i < PartyState.MaxPartySize; ++i)
+        {
+            if (affectedPlayers[i] && Raid[i] is not { IsDead: false })
             {
-                active = false;
+                affectedPlayers.Clear(i);
             }
         }
     }
@@ -174,11 +186,11 @@ class FlagrantFire(BossModule module) : Components.UniformStackSpread(module, 6.
 
         if (mechanic == SpreadStack.Stack)
         {
-            hints.Add("Fire: Stack (Supports W / DPS E)");
+            hints.Add("불: 쉐어 (지원 역할 서쪽 / 딜러 동쪽)");
         }
         else if (mechanic == SpreadStack.Spread)
         {
-            hints.Add("Fire: Spread");
+            hints.Add("불: 산개");
         }
     }
 
@@ -188,7 +200,7 @@ class FlagrantFire(BossModule module) : Components.UniformStackSpread(module, 6.
 
         if (PulseWave != null && PulseWave.affectedPlayers[slot] && dmuConfig.P1GravenImage1KnockbackAdditionalHints && SafeSpot(slot, actor) != default)
         {
-            hints.Add("Stand on green circle to KB into safe spot", false);
+            hints.Add("초록 원에 서서 안전 지대로 넉백되세요", false);
         }
     }
 
@@ -230,6 +242,11 @@ class FlagrantFire(BossModule module) : Components.UniformStackSpread(module, 6.
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
+        if (Active)
+        {
+            hints.AddPredictedDamage(Raid.WithSlot(false, true, true).Mask(), activation, Stacks.Count != 0 ? AIHints.PredictedDamageType.Shared : AIHints.PredictedDamageType.Raidwide);
+        }
+
         addAIHintSafeSpots(slot, actor, assignment, hints);
     }
 
@@ -266,7 +283,7 @@ class FlagrantFire(BossModule module) : Components.UniformStackSpread(module, 6.
     // Pulls the data spot for the player
     private WPos SafeSpot(int pcSlot, Actor pc)
     {
-        if (dmuConfig.P1GravenImage1 == DMUConfig.P1GravenImage1Strategy.GravenImage1None)
+        if (dmuConfig.GravenImage1 == DMUConfig.P1GravenImage1Strategy.GravenImage1None)
         {
             return default;
         }
@@ -337,7 +354,7 @@ class FlagrantFire(BossModule module) : Components.UniformStackSpread(module, 6.
             BitMask allowedSupports = default;
             BitMask allowedDDs = default;
 
-            for (int i = 0; i < party.Length; i++)
+            for (var i = 0; i < party.Length; i++)
             {
                 ref var p = ref party[i];
 
@@ -355,7 +372,7 @@ class FlagrantFire(BossModule module) : Components.UniformStackSpread(module, 6.
             var addedSupport = false;
             var addedDD = false;
 
-            for (int i = 0; i < party.Length; i++)
+            for (var i = 0; i < party.Length; i++)
             {
                 ref var player = ref party[i];
                 var p = player.Item2;

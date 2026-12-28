@@ -9,11 +9,13 @@ sealed class Dissociation(BossModule module) : BossComponent(module)
     {
         var head = Module.Enemies((uint)OID.DissociatedHead) is [var h, ..] ? h : null;
         if (_shape == null || head == null || Arena.InBounds(head.Position))
+        {
             return; // inactive or head not teleported yet
+        }
 
         if (_shape.Check(actor.Position, head))
         {
-            hints.Add("GTFO from dissociation!");
+            hints.Add("분리 공격에서 벗어나세요!");
         }
     }
 
@@ -21,7 +23,9 @@ sealed class Dissociation(BossModule module) : BossComponent(module)
     {
         var head = Module.Enemies((uint)OID.DissociatedHead) is [var h, ..] ? h : null;
         if (_shape == null || head == null || Arena.InBounds(head.Position))
+        {
             return; // inactive or head not teleported yet
+        }
 
         _shape.Draw(Arena, head);
     }
@@ -29,6 +33,8 @@ sealed class Dissociation(BossModule module) : BossComponent(module)
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (caster.OID == (uint)OID.DissociatedHead && (AID)spell.Action.ID == AID.DissociationAOE)
+        {
             _shape = null;
+        }
     }
 }

@@ -9,6 +9,7 @@ sealed class AllThingsEnding(BossModule module) : Components.GenericBaitAway(mod
 {
     private enum BaitType { None, Far, Close }
     private BaitType currentBait = BaitType.None;
+    private DateTime activation;
     private readonly List<Actor> clones = [with(4)]; // Also includes the boss since he will cast the same spell
     private readonly List<Actor> baiters = [with(4)]; // players currently baiting
     private WPos? lastKnownTowerMidPoint = null;
@@ -41,6 +42,7 @@ sealed class AllThingsEnding(BossModule module) : Components.GenericBaitAway(mod
         if (spell.Action.ID is (uint)AID.PastsEndSpread or (uint)AID.PastsEndSpread1 or (uint)AID.FuturesEndSpread or (uint)AID.FuturesEndSpread1)
         {
             clones.Add(caster);
+            activation = WorldState.FutureTime(5.9d);
         }
     }
 
@@ -100,36 +102,36 @@ sealed class AllThingsEnding(BossModule module) : Components.GenericBaitAway(mod
                 direction += 180f.Degrees();
             }
 
-            CurrentBaits.Add(new(clonePos, baiter, cone, customRotation: direction));
+            CurrentBaits.Add(new(clonePos, baiter, cone, activation, direction));
         }
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
-        if (aoesLocked || currentBait == BaitType.None || dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.ForsakenNone)
+        if (aoesLocked || currentBait == BaitType.None || dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.ForsakenNone)
         {
             return;
         }
 
-        if (shapes?.currentTowerSet == 9 && (dmuConfig.P2Forsaken != DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex ||
-            dmuConfig.P2ForsakenFinalBait == DMUConfig.P2ForsakenFinalBaitStrategy.AtWaymarkA))
+        if (shapes?.currentTowerSet == 9 && (dmuConfig.Forsaken != DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex ||
+            dmuConfig.ForsakenFinalBait == DMUConfig.P2ForsakenFinalBaitStrategy.AtWaymarkA))
         {
             hints.Add(currentBait == BaitType.Close
-                ? "Past's End: Bait CLOSE at A (stay)"
-                : "Future's End: Bait FAR at A (cross over)");
+                ? "과거의 끝: A에서 가까운 쪽 유도 (자리 유지)"
+                : "미래의 끝: A에서 먼 쪽 유도 (가로질러 이동)");
             return;
         }
 
         hints.Add(currentBait == BaitType.Close
-            ? "Past's End: Bait CLOSE (between towers)"
-            : "Future's End: Bait FAR (away from towers)");
+            ? "과거의 끝: 기둥 사이에서 가까운 쪽 유도"
+            : "미래의 끝: 기둥에서 떨어져 먼 쪽 유도");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         base.DrawArenaForeground(pcSlot, pc);
 
-        if (aoesLocked || dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.ForsakenNone)
+        if (aoesLocked || dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.ForsakenNone)
         {
             return;
         }
@@ -147,8 +149,8 @@ sealed class AllThingsEnding(BossModule module) : Components.GenericBaitAway(mod
         // Final set displays safe spots differently compared to every other tower set
         if (shapes.currentTowerSet == 9)
         {
-            if (dmuConfig.P2Forsaken is DMUConfig.P2ForsakenStrategy.Meow_Markerless or DMUConfig.P2ForsakenStrategy.Meow_DN_ZENITH_Markers ||
-                dmuConfig.P2ForsakenFinalBait == DMUConfig.P2ForsakenFinalBaitStrategy.AtWaymarkA)
+            if (dmuConfig.Forsaken != DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex ||
+                dmuConfig.ForsakenFinalBait == DMUConfig.P2ForsakenFinalBaitStrategy.AtWaymarkA)
             {
                 var waymark = WorldState.Waymarks.GetFieldMark((int)Waymark.A);
                 if (waymark is Vector3 way)
@@ -158,7 +160,7 @@ sealed class AllThingsEnding(BossModule module) : Components.GenericBaitAway(mod
                 }
             }
 
-            if (dmuConfig.P2Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex && lastKnownTowerMidPoint != null)
+            if (dmuConfig.Forsaken == DMUConfig.P2ForsakenStrategy.Kroxy_Rinon_Melee_Flex && lastKnownTowerMidPoint != null)
             {
                 BaitSafeSpot(lastKnownTowerMidPoint.Value);
             }

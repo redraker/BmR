@@ -5,7 +5,7 @@ public enum OID : uint
     Boss = 0x421F, // R26.0
     StrayGeist = 0x4221, // R2.0
     StrayPhantagenitrix = 0x4220, // R1.5
-    Helper = 0x233C
+    Helper = 0x233C // R=0.500
 }
 
 public enum AID : uint
@@ -194,11 +194,11 @@ sealed class GhostlyGuise(BossModule module) : Components.GenericAOEs(module)
     {
         if (isFleshbuster || _seek.CurrentBaits.Count != 0)
         {
-            hints.Add("Turn into a ghost!", !Ghostly[slot]);
+            hints.Add("유령으로 변하세요!", !Ghostly[slot]);
         }
         else if (_avoid.Spreads.Count != 0)
         {
-            hints.Add("Turn into flesh!", Ghostly[slot]);
+            hints.Add("인간으로 돌아오세요!", Ghostly[slot]);
         }
     }
 

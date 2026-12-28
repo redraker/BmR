@@ -12,7 +12,9 @@ sealed class WateryGrave(BossModule module) : Components.Adds(module, (uint)OID.
         base.DrawArenaBackground(pcSlot, pc);
 
         if (ActiveActorsCount > 0)
+        {
             Arena.ZoneCircleOutline(Arena.Center, 4f, default);
+        }
     }
 }
 
@@ -22,11 +24,26 @@ sealed class WateryGrave(BossModule module) : Components.Adds(module, (uint)OID.
 // could merge into 1 component? reduce duplicate code
 sealed class RedTether(BossModule module) : Components.BaitAwayIcon(module, new AOEShapeRect(60f, 4f), (uint)IconID.TetherRed, (uint)AID.XtremeWaveRed)
 {
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        if (CurrentBaits.Count == 0 || CurrentBaits.Ref(0) is var bait && bait.Target != actor)
+        {
+            base.AddAIHints(slot, actor, assignment, hints);
+            return;
+        }
+        var source = bait.Source.Position;
+        var orb = Arena.Center - source;
+        hints.AddForbiddenZone(new SDCircle(source, 30f), bait.Activation);
+        hints.AddForbiddenZone(new SDInvertedCone(source, 60f, orb.ToAngle(), Angle.Asin(Math.Min(7f / orb.Length(), 1f))), bait.Activation);
+    }
+
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         // no hints for people inside bubble
         if (actor.FindStatus((uint)SID.WateryGrave) != null)
+        {
             return;
+        }
 
         if (!IsBaitTarget(actor))
         {
@@ -36,16 +53,20 @@ sealed class RedTether(BossModule module) : Components.BaitAwayIcon(module, new 
 
         var source = BaitSource(actor);
         if (source == null)
+        {
             return;
+        }
 
         if (actor.DistanceToPoint(source.Position) <= 30f)
         {
-            hints.Add("Stretch tether!");
+            hints.Add("줄을 늘리세요!");
         }
 
         var orbs = Module.Enemies((uint)OID.WateryGrave);
         if (orbs.Count == 0)
+        {
             return;
+        }
 
         var orb = orbs[0];
         var pos = Module.PrimaryActor.Position;
@@ -55,7 +76,7 @@ sealed class RedTether(BossModule module) : Components.BaitAwayIcon(module, new 
         var inside = orb.Position.InRect(pos, rotation, 60f, 0f, 7f);
         if (!inside)
         {
-            hints.Add("Bait through orb!");
+            hints.Add("구슬을 통과하도록 장판을 유도하세요!");
         }
     }
 }
@@ -66,15 +87,33 @@ sealed class BlueTether(BossModule module) : Components.BaitAwayIcon(module, new
     {
         var enemies = Module.Enemies((uint)OID.DeepBlue);
         if (enemies.Count == 0)
+        {
             return default;
+        }
 
         return enemies[0];
     }
+
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        base.AddAIHints(slot, actor, assignment, hints);
+        if (CurrentBaits.Count == 0 || CurrentBaits.Ref(0) is var bait && bait.Target != actor)
+        {
+            return;
+        }
+        var source = bait.Source.Position;
+        var orb = Arena.Center - source;
+        hints.AddForbiddenZone(new SDCircle(source, 30f), bait.Activation);
+        hints.AddForbiddenZone(new SDCone(source, 60f, orb.ToAngle(), Angle.Asin(Math.Min(9f / orb.Length(), 1f))), bait.Activation);
+    }
+
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         // no hints for people inside bubble
         if (actor.FindStatus((uint)SID.WateryGrave) != null)
+        {
             return;
+        }
 
         if (!IsBaitTarget(actor))
         {
@@ -84,20 +123,26 @@ sealed class BlueTether(BossModule module) : Components.BaitAwayIcon(module, new
 
         var source = BaitSource(actor);
         if (source == null)
+        {
             return;
+        }
 
         if (actor.DistanceToPoint(source.Position) <= 30f)
         {
-            hints.Add("Stretch tether!");
+            hints.Add("줄을 늘리세요!");
         }
 
         var orbs = Module.Enemies((uint)OID.WateryGrave);
         if (orbs.Count == 0)
+        {
             return;
+        }
 
         var enemies = Module.Enemies((uint)OID.DeepBlue);
         if (enemies.Count == 0)
+        {
             return;
+        }
 
         var orb = orbs[0];
         var pos = enemies[0].Position;
@@ -107,7 +152,7 @@ sealed class BlueTether(BossModule module) : Components.BaitAwayIcon(module, new
         var inside = orb.Position.InRect(pos, rotation, 60f, 0f, 9f);
         if (inside)
         {
-            hints.Add("Bait away from orb!");
+            hints.Add("구슬에서 멀리 장판을 유도하세요!");
         }
     }
 }
@@ -127,7 +172,9 @@ sealed class RedBlueTether(BossModule module) : Components.GenericBaitAway(modul
         {
             var enemies = Module.Enemies((uint)OID.DeepBlue);
             if (enemies.Count == 0)
+            {
                 return;
+            }
 
             _blue = enemies[0];
             CurrentBaits.Add(new(_blue, WorldState.Actors.Find(targetID) ?? actor, _rect));

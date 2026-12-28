@@ -9,7 +9,7 @@ sealed class TwofoldTempestVoidzone(BossModule module) : Components.GenericAOEs(
 
     public override void OnActorEState(Actor actor, ushort state)
     {
-        if (_aoes.Count != 0 && state == 0x004)
+        if (_aoes.Count != 0 && state == 0x004 && actor.OID == (uint)OID.WindVoidzone)
         {
             _aoes.RemoveAt(0);
         }
@@ -26,7 +26,25 @@ sealed class TwofoldTempestVoidzone(BossModule module) : Components.GenericAOEs(
 
 sealed class TwofoldTempestTetherAOE(BossModule module) : Components.InterceptTetherAOE(module, (uint)AID.TwofoldTempestCircle, (uint)TetherID.TwofoldTempest, 6f)
 {
+    private readonly M08SHowlingBladeConfig _config = Service.Config.Get<M08SHowlingBladeConfig>();
     private BitMask vulnerability;
+
+    public override void OnCastStarted(Actor caster, ActorCastInfo spell)
+    {
+        if (spell.Action.ID == (uint)AID.TwofoldTempestVisual1)
+        {
+            Activation = Module.CastFinishAt(spell, 0.1d);
+        }
+    }
+
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        base.OnEventCast(caster, spell);
+        if (spell.Action.ID == WatchedAction)
+        {
+            Activation = NumCasts < 4 ? WorldState.FutureTime(7.1d) : default;
+        }
+    }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
@@ -37,7 +55,7 @@ sealed class TwofoldTempestTetherAOE(BossModule module) : Components.InterceptTe
         }
         if (Tethers[0].Player == actor && vulnerability[slot])
         {
-            hints.Add("Pass tether!");
+            hints.Add("줄을 넘기세요!");
         }
     }
 
@@ -48,14 +66,30 @@ sealed class TwofoldTempestTetherAOE(BossModule module) : Components.InterceptTe
         {
             return;
         }
-        if (Tethers[0].Player == actor)
+        var target = Tethers[0].Player;
+        if (Activation != default)
+        {
+            BitMask hit = default;
+            var party = Raid.WithSlot(false, true, true);
+            var len = party.Length;
+            for (var i = 0; i < len; ++i)
+            {
+                ref readonly var p = ref party[i];
+                if (p.Item2.Position.InCircle(target.Position, Radius))
+                {
+                    hit.Set(p.Item1);
+                }
+            }
+            hints.AddPredictedDamage(hit, Activation);
+        }
+        if (target == actor)
         {
             if (!vulnerability[slot])
             {
                 hints.AddForbiddenZone(new SDCircle(new(100f, 100f), 23.5f), Activation);
             }
         }
-        else
+        else if (!_config.UseWTFDIG || vulnerability[slot])
         {
             base.AddAIHints(slot, actor, assignment, hints);
         }
@@ -127,6 +161,15 @@ sealed class TwofoldTempestRect(BossModule module) : Components.GenericBaitStack
         }
     }
 
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        base.OnEventCast(caster, spell);
+        if (spell.Action.ID == WatchedAction)
+        {
+            _activation = NumCasts < 4 ? WorldState.FutureTime(7.1d) : default;
+        }
+    }
+
     public override void Update()
     {
         CurrentBaits.Clear();
@@ -156,7 +199,10 @@ sealed class TwofoldTempestRect(BossModule module) : Components.GenericBaitStack
             var baits = CollectionsMarshal.AsSpan(CurrentBaits);
 
             if (baits.Length == 0)
+            {
                 return;
+            }
+
             ref var b = ref baits[0];
             for (var i = 0; i < 5; ++i)
             {
@@ -206,7 +252,7 @@ sealed class TwofoldTempestRect(BossModule module) : Components.GenericBaitStack
                 }
                 else if (vulnerability[slot])
                 {
-                    hints.Add("Avoid bait!");
+                    hints.Add("유도 장판을 피하세요!");
                     return;
                 }
                 playerPlatform = i;
@@ -230,11 +276,35 @@ sealed class TwofoldTempestRect(BossModule module) : Components.GenericBaitStack
             {
                 if (++countP == 2)
                 {
-                    hints.Add("More than 2 players on your platform!");
+                    hints.Add("발판에 플레이어가 2명 넘게 있습니다!");
                 }
             }
         }
     }
 
-    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) { }
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
+    {
+        if (CurrentBaits.Count == 0)
+        {
+            return;
+        }
+        ref var b = ref CurrentBaits.Ref(0);
+        var origin = b.Source.Position;
+        var rotation = b.Rotation;
+        var party = Raid.WithSlot(false, true, true);
+        var len = party.Length;
+        BitMask targets = default;
+        for (var i = 0; i < len; ++i)
+        {
+            ref readonly var p = ref party[i];
+            if (rect.Check(p.Item2.Position, origin, rotation))
+            {
+                targets.Set(p.Item1);
+            }
+        }
+        if (targets != default)
+        {
+            hints.AddPredictedDamage(targets, b.Activation, AIHints.PredictedDamageType.Shared);
+        }
+    }
 }

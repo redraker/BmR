@@ -11,8 +11,11 @@ class Comet(BossModule module) : Components.Adds(module, (uint)OID.Comet)
     {
         foreach (var c in Actors)
         {
-            if (!(!IsFinished(c)))
+            if (!!IsFinished(c))
+            {
                 continue;
+            }
+
             Arena.Actor(c, IsActive(c) ? Colors.Enemy : Colors.Object, true);
         }
     }
@@ -40,15 +43,24 @@ class BeastlyBile(BossModule module) : Components.UniformStackSpread(module, 6, 
                 if (c.Position.InCircle(actor.Position, StackRadius))
                 {
                     if (Comet.IsActive(c))
+                    {
                         nearActive = true;
+                    }
                     else
+                    {
                         nearInactive = true;
+                    }
                 }
             }
             if (nearInactive)
-                hints.Add("GTFO from normal comets!");
+            {
+                hints.Add("일반 혜성에서 벗어나세요!");
+            }
+
             if (!nearActive)
-                hints.Add("Bait to glowing comet!");
+            {
+                hints.Add("빛나는 혜성으로 유도하세요!");
+            }
         }
     }
 
@@ -57,7 +69,10 @@ class BeastlyBile(BossModule module) : Components.UniformStackSpread(module, 6, 
         Stacks.Clear();
         var target = NumCasts < 2 ? Raid.WithoutSlot(false, true, true).FarthestFrom(Module.PrimaryActor.Position) : null;
         if (target != null)
+        {
             AddStack(target, _activation, _forbiddenPlayers);
+        }
+
         base.Update();
     }
 
@@ -68,7 +83,9 @@ class BeastlyBile(BossModule module) : Components.UniformStackSpread(module, 6, 
             ++NumCasts;
             _activation = WorldState.FutureTime(6);
             foreach (var t in spell.Targets)
+            {
                 _forbiddenPlayers.Set(Raid.FindSlot(t.ID));
+            }
         }
     }
 }
@@ -86,7 +103,9 @@ class Thunderbolt(BossModule module) : Components.GenericBaitAway(module, (uint)
         CurrentBaits.Clear();
         Raid.WithoutSlot(false, true, true).SortedByRange(Module.PrimaryActor.Position, _sorted);
         for (var i = 0; i < _sorted.Count && i < 4; ++i)
+        {
             CurrentBaits.Add(new(Module.PrimaryActor, _sorted[i], _shape));
+        }
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -105,7 +124,7 @@ class Thunderbolt(BossModule module) : Components.GenericBaitAway(module, (uint)
                 {
                     if (IsClippedBy(comets![i], ref bait))
                     {
-                        hints.Add("Aim away from comets!");
+                        hints.Add("혜성 반대 방향으로 유도하세요!");
                         return;
                     }
                 }
@@ -120,7 +139,9 @@ class Thunderbolt(BossModule module) : Components.GenericBaitAway(module, (uint)
         {
             ++NumCasts;
             foreach (var t in spell.Targets)
+            {
                 ForbiddenPlayers.Set(Raid.FindSlot(t.ID));
+            }
         }
     }
 }
@@ -137,7 +158,9 @@ class EclipticMeteor(BossModule module) : Components.GenericLineOfSightAOE(modul
             {
                 var c = comets[i];
                 if (c != actor && !Comet.IsFinished(c))
+                {
                     blockers.Add((c.Position, c.HitboxRadius));
+                }
             }
             Modify(actor.Position, blockers);
         }

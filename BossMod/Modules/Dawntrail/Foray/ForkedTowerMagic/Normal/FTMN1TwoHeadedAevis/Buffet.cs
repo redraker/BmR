@@ -44,7 +44,7 @@ sealed class Buffet(BossModule module) : BossComponent(module)
         {
             if (target != assignedSlot)
             {
-                hints.Add($"Target {assignedSlot?.Name}!");
+                hints.Add($"{assignedSlot?.Name}을(를) 대상으로 삼으세요!");
             }
         }
     }

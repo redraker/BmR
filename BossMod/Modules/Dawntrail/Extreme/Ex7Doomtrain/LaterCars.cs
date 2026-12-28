@@ -16,9 +16,25 @@ sealed class DerailmentSiege(BossModule module) : Components.GenericTowers(modul
 {
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
-        if (spell.Action.ID is (uint)AID.DerailmentSiegeVisual5 or (uint)AID.DerailmentSiegeVisual6 or (uint)AID.DerailmentSiegeVisual7 or (uint)AID.DerailmentSiegeVisual8)
+        switch (spell.Action.ID)
         {
-            Towers.Add(new(spell.LocXZ, 5f, 1, PartyState.MaxPartySize, activation: Module.CastFinishAt(spell)));
+            case (uint)AID.DerailmentSiegeVisual5:
+            case (uint)AID.DerailmentSiegeVisual6:
+            case (uint)AID.DerailmentSiegeVisual7:
+            case (uint)AID.DerailmentSiegeVisual8:
+                Towers.Add(new(spell.LocXZ, 5f, 1, PartyState.MaxPartySize, activation: WorldState.FutureTime(7.1d)));
+                break;
+            case (uint)AID.DerailmentSiege2:
+                UpdateActivation(Module.CastFinishAt(spell));
+                break;
+        }
+    }
+
+    private void UpdateActivation(DateTime activation)
+    {
+        if (Towers.Count != 0)
+        {
+            Towers.Ref(0).Activation = activation;
         }
     }
 
@@ -35,6 +51,10 @@ sealed class DerailmentSiege(BossModule module) : Components.GenericTowers(modul
                 break;
             case (uint)AID.DerailmentSiege1:
                 ++NumCasts;
+                UpdateActivation(WorldState.FutureTime(1d));
+                break;
+            case (uint)AID.DerailmentSiege2:
+                Towers.Clear();
                 break;
         }
     }
@@ -45,6 +65,7 @@ sealed class Derail(BossModule module) : Components.CastCounter(module, (uint)AI
 sealed class Launchpad(BossModule module) : BossComponent(module)
 {
     private WPos? _pad;
+    private DateTime _activation;
     private const float Radius = 2f;
 
     public override void OnMapEffect(byte index, uint state)
@@ -52,6 +73,7 @@ sealed class Launchpad(BossModule module) : BossComponent(module)
         if (state == 0x00020001u && index is >= 0x0A and <= 0x0C)
         {
             _pad = new(100f, 212.5f + 50f * (index - 0x0A));
+            _activation = WorldState.FutureTime(5.1d);
         }
     }
 
@@ -69,7 +91,7 @@ sealed class Launchpad(BossModule module) : BossComponent(module)
     {
         if (Relevant(actor))
         {
-            hints.Add("Get to launchpad!", !actor.Position.InCircle(_pad!.Value, Radius));
+            hints.Add("발사대로 이동하세요!", !actor.Position.InCircle(_pad!.Value, Radius));
         }
     }
 
@@ -77,7 +99,7 @@ sealed class Launchpad(BossModule module) : BossComponent(module)
     {
         if (Relevant(actor))
         {
-            hints.AddForbiddenZone(new SDInvertedCircle(_pad!.Value, Radius), DateTime.MaxValue);
+            hints.AddForbiddenZone(new SDInvertedCircle(_pad!.Value, Radius), _activation);
         }
     }
 }
@@ -184,8 +206,8 @@ sealed class Breathlight(BossModule module) : Components.GenericAOEs(module)
         }
         void AddCasts(bool airFirst)
         {
-            _casts.Add((airFirst, Module.CastFinishAt(spell)));
-            _casts.Add((!airFirst, Module.CastFinishAt(spell, 2.5d)));
+            _casts.Add((airFirst, Module.CastFinishAt(spell, 1.1d)));
+            _casts.Add((!airFirst, Module.CastFinishAt(spell, 3.6d)));
             UpdateAOE();
         }
     }
@@ -207,7 +229,7 @@ sealed class Breathlight(BossModule module) : Components.GenericAOEs(module)
     {
         if (!Draw && _casts.Count != 0)
         {
-            hints.Add(_casts[0].Air ? "Next: ground safe" : "Next: platform safe");
+            hints.Add(_casts[0].Air ? "다음: 지면이 안전" : "다음: 발판이 안전");
         }
     }
 
@@ -227,7 +249,21 @@ sealed class Breathlight(BossModule module) : Components.GenericAOEs(module)
     }
 }
 
-sealed class Plummet(BossModule module) : Components.SpreadFromCastTargets(module, (uint)AID.Plummet, 8f);
+sealed class Plummet(BossModule module) : Components.SpreadFromCastTargets(module, (uint)AID.Plummet, 8f)
+{
+    public int NumWaves;
+    private DateTime _lastWave;
+
+    public override void OnEventCast(Actor caster, ActorCastEvent spell)
+    {
+        base.OnEventCast(caster, spell);
+        if (spell.Action.ID == (uint)AID.Plummet && WorldState.CurrentTime > _lastWave.AddSeconds(1d))
+        {
+            _lastWave = WorldState.CurrentTime;
+            ++NumWaves;
+        }
+    }
+}
 
 sealed class HailOfThunder(BossModule module) : Components.GenericAOEs(module)
 {
@@ -238,6 +274,8 @@ sealed class HailOfThunder(BossModule module) : Components.GenericAOEs(module)
     private DateTime _nextActivation;
     private int _advance;
     private int _lastPos;
+
+    public int NextPosition => _aoe.Length != 0 ? _lastPos : -1;
 
     public override ReadOnlySpan<AOEInstance> ActiveAOEs(int slot, Actor actor) => _aoe;
 

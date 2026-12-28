@@ -20,7 +20,9 @@ sealed class UpliftStompDead : Components.UniformStackSpread
         {
             Stacks.Clear();
             if (Raid.WithoutSlot().FarthestFrom(Module.PrimaryActor.Position) is var target && target != null)
+            {
                 AddStack(target);
+            }
         }
         base.Update();
     }
@@ -29,7 +31,7 @@ sealed class UpliftStompDead : Components.UniformStackSpread
     {
         if (OrderPerSlot[slot] > 0)
         {
-            hints.Add($"Bait order: {OrderPerSlot[slot]}", false);
+            hints.Add($"유도 순서: {OrderPerSlot[slot]}", false);
         }
 
         if (Spreads.Count > 0)
@@ -50,7 +52,7 @@ sealed class UpliftStompDead : Components.UniformStackSpread
                 }
             }
             var shouldBait = OrderPerSlot[slot] == NumStomps + 1;
-            hints.Add(shouldBait ? "Bait jump!" : "Avoid jump!", isBaiting != shouldBait);
+            hints.Add(shouldBait ? "도약 공격을 유도하세요!" : "도약 공격을 피하세요!", isBaiting != shouldBait);
         }
     }
 

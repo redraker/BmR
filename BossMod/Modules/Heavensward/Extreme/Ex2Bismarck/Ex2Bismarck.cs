@@ -24,13 +24,17 @@ sealed class PrimalTears(BossModule module) : Components.GenericAOEs(module, (ui
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == WatchedAction)
+        {
             _aoe = [new(_shape, Ex2Bismarck.IslandCenter, default, Module.CastFinishAt(spell, 0.3d))];
+        }
     }
 
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)
     {
         if (spell.Action.ID == WatchedAction)
+        {
             _aoe = [];
+        }
     }
 }
 
@@ -42,10 +46,16 @@ sealed class SharpGust(BossModule module) : Components.SimpleKnockbacks(module, 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         if (Casters.Count == 0)
+        {
             return;
+        }
+
         ref readonly var c = ref Casters.Ref(0);
         if (IsImmune(slot, c.Activation))
+        {
             return;
+        }
+
         if (!_polyInit)
         {
             _poly = Ex2Bismarck.DeckBounds.Shape.Offset(-1f);
@@ -60,22 +70,31 @@ sealed class DeadWindWater(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.WillOfTheWind) != null)
-            hints.Add("Will of the Wind: attack Ul'sanuwa (water), not So'sanuwa!", false);
+        {
+            hints.Add("바람의 의지: 물 속성 울사누와를 공격하고 소사누와는 공격하지 마세요!", false);
+        }
         else if (actor.FindStatus((uint)SID.WillOfTheWater) != null)
-            hints.Add("Will of the Water: attack So'sanuwa (wind), not Ul'sanuwa!", false);
+        {
+            hints.Add("물의 의지: 바람 속성 소사누와를 공격하고 울사누와는 공격하지 마세요!", false);
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         var forbidden = actor.FindStatus((uint)SID.WillOfTheWind) != null ? (uint)OID.Sosanuwa : actor.FindStatus((uint)SID.WillOfTheWater) != null ? (uint)OID.Ulsanuwa : 0u;
         if (forbidden == 0u)
+        {
             return;
+        }
+
         var count = hints.PotentialTargets.Count;
         for (var i = 0; i < count; ++i)
         {
             var e = hints.PotentialTargets[i];
             if (e.Actor.OID == forbidden)
+            {
                 e.Priority = AIHints.Enemy.PriorityForbidden;
+            }
         }
     }
 }
@@ -90,7 +109,10 @@ sealed class SanuwaSeparation(BossModule module) : BossComponent(module)
     private static Actor? OtherSanuwa(Actor tank, Actor? dry, Actor? wet)
     {
         if (dry == null || wet == null)
+        {
             return null;
+        }
+
         return dry.TargetID == tank.InstanceID ? wet : wet.TargetID == tank.InstanceID ? dry : null;
     }
 
@@ -99,20 +121,27 @@ sealed class SanuwaSeparation(BossModule module) : BossComponent(module)
         var dry = Dry;
         var wet = Wet;
         if (OtherSanuwa(actor, dry, wet) != null && (dry!.Tether.ID == (uint)TetherID.SanuwaLink || dry.Position.InCircle(wet!.Position, MinDistance)))
-            hints.Add("Pull the sanuwas apart!");
+        {
+            hints.Add("사누와들을 서로 떨어뜨리세요!");
+        }
     }
 
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         var dry = Dry;
         if (dry != null && Wet != null)
-            hints.Add(dry.Tether.ID == (uint)TetherID.SanuwaLink ? "Sanuwas linked: they take less damage!" : "Keep the sanuwas apart");
+        {
+            hints.Add(dry.Tether.ID == (uint)TetherID.SanuwaLink ? "사누와들이 연결되어 받는 피해가 감소합니다!" : "사누와들을 계속 떨어뜨려 두세요.");
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         if (OtherSanuwa(actor, Dry, Wet) is not Actor other)
+        {
             return;
+        }
+
         hints.AddForbiddenZone(new SDCircle(other.Position, MinDistance));
         if (hints.FindEnemy(other) is AIHints.Enemy e)
         {
@@ -124,7 +153,9 @@ sealed class SanuwaSeparation(BossModule module) : BossComponent(module)
     public override void DrawArenaForeground(int pcSlot, Actor pc)
     {
         if (OtherSanuwa(pc, Dry, Wet) is Actor other)
+        {
             Arena.ZoneCircleOutline(other.Position, MinDistance, Colors.Danger);
+        }
     }
 }
 
@@ -157,9 +188,13 @@ sealed class Weather(BossModule module) : BossComponent(module)
         if (Module.Enemies((uint)OID.VaporBubble).Exists(static b => !b.IsDead))
         {
             if (Current == Kind.Thunder)
-                hints.Add("Thunder: keep the Vapor Bubbles alive!");
+            {
+                hints.Add("번개: 증기 거품을 살려 두세요!");
+            }
             else if (Current == Kind.Water)
-                hints.Add("Water: kill the Vapor Bubbles!");
+            {
+                hints.Add("물: 증기 거품을 처치하세요!");
+            }
         }
     }
 
@@ -176,7 +211,9 @@ sealed class Weather(BossModule module) : BossComponent(module)
         {
             var e = hints.PotentialTargets[i];
             if (e.Actor.OID == (uint)OID.VaporBubble)
+            {
                 e.Priority = priority;
+            }
         }
     }
 }
@@ -201,13 +238,17 @@ sealed class Writhe(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Active && actor.FindStatus((uint)SID.Whaleback) != null)
-            hints.Add("Bismarck is shaking: get off its back now!");
+        {
+            hints.Add("비스마르크가 흔들립니다. 지금 등에서 내려오세요!");
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         if (Active)
+        {
             hints.ActionsToExecute.Push(ActionID.MakeSpell(ClassShared.AID.Sprint), actor, ActionQueue.Priority.High);
+        }
     }
 }
 
@@ -220,13 +261,17 @@ sealed class Whaleback(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.Whaleback) == null && ShellUp)
-            hints.Add("Get on Bismarck's back!");
+        {
+            hints.Add("비스마르크의 등에 올라타세요!");
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
     {
         if (actor.FindStatus((uint)SID.Whaleback) == null && ShellUp)
+        {
             hints.AddForbiddenZone(new SDInvertedCircle(_backCenter, 5f));
+        }
     }
 }
 
@@ -245,7 +290,10 @@ sealed class DeckArena(BossModule module) : BossComponent(module)
             }
         }
         if (Module.FindComponent<Writhe>()?.Active ?? false)
+        {
             shellUp = false;
+        }
+
         var bounds = shellUp ? Ex2Bismarck.ShellBounds : Ex2Bismarck.DeckBounds;
         if (!ReferenceEquals(Arena.Bounds, bounds))
         {
@@ -277,7 +325,9 @@ sealed class Interactables(BossModule module) : BossComponent(module)
         for (var i = 0; i < actors.Count; ++i)
         {
             if (actors[i].IsTargetable)
+            {
                 list.Add(actors[i]);
+            }
         }
     }
 
@@ -287,7 +337,9 @@ sealed class Interactables(BossModule module) : BossComponent(module)
         for (var i = 0; i < actors.Count; ++i)
         {
             if (actors[i].IsTargetable)
+            {
                 return actors[i];
+            }
         }
         return null;
     }
@@ -295,9 +347,14 @@ sealed class Interactables(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(Actor actor, GlobalHints hints)
     {
         if (FirstTargetable((uint)OID.FieldGeneratorSwitch) != null)
-            hints.Add("Use the field generator!");
+        {
+            hints.Add("야전 발전기를 사용하세요!");
+        }
+
         if (FirstTargetable((uint)OID.DragonkillerNorth) != null || FirstTargetable((uint)OID.DragonkillerSouth) != null)
-            hints.Add("Fire the Dragonkiller cannons within 10s!");
+        {
+            hints.Add("10초 안에 드래곤킬러 대포를 발사하세요!");
+        }
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -307,7 +364,9 @@ sealed class Interactables(BossModule module) : BossComponent(module)
         for (var i = 0; i < raid.Length; ++i)
         {
             if (!raid[i].IsDead)
+            {
                 _party.Add(raid[i]);
+            }
         }
         var cannons = Cannons();
 
@@ -324,10 +383,14 @@ sealed class Interactables(BossModule module) : BossComponent(module)
                 }
             }
             if (!found)
+            {
                 _stale.Add(k);
+            }
         }
         for (var i = 0; i < _stale.Count; ++i)
+        {
             _gunners.Remove(_stale[i]);
+        }
 
         if (cannons.Count != 0)
         {
@@ -346,7 +409,10 @@ sealed class Interactables(BossModule module) : BossComponent(module)
                 }
                 hints.InteractWithTarget = nearest;
                 if (cannons.Count == 1)
+                {
                     hints.ActionsToExecute.Push(ActionID.MakeSpell(ClassShared.AID.Sprint), actor, ActionQueue.Priority.High);
+                }
+
                 return;
             }
 
@@ -354,14 +420,20 @@ sealed class Interactables(BossModule module) : BossComponent(module)
             {
                 var cannon = cannons[c];
                 if (_gunners.TryGetValue(cannon.InstanceID, out var id) && PartyContains(id))
+                {
                     continue;
+                }
+
                 Actor? gunner = null;
                 var best = float.MaxValue;
                 for (var i = 0; i < _party.Count; ++i)
                 {
                     var p = _party[i];
                     if (_gunners.ContainsValue(p.InstanceID))
+                    {
                         continue;
+                    }
+
                     var d = cannon.DistanceToHitbox(p);
                     if (d < best)
                     {
@@ -370,7 +442,9 @@ sealed class Interactables(BossModule module) : BossComponent(module)
                     }
                 }
                 if (gunner != null)
+                {
                     _gunners[cannon.InstanceID] = gunner.InstanceID;
+                }
             }
             for (var c = 0; c < cannons.Count; ++c)
             {
@@ -394,7 +468,9 @@ sealed class Interactables(BossModule module) : BossComponent(module)
         for (var i = 0; i < _party.Count; ++i)
         {
             if (_party[i].InstanceID == id)
+            {
                 return true;
+            }
         }
         return false;
     }
@@ -464,7 +540,9 @@ public sealed class Ex2Bismarck(WorldState ws, Actor primary) : BossModule(ws, p
         for (var i = 0; i < actors.Count; ++i)
         {
             if (!actors[i].IsDead)
+            {
                 return actors[i];
+            }
         }
         return null;
     }
@@ -475,7 +553,9 @@ public sealed class Ex2Bismarck(WorldState ws, Actor primary) : BossModule(ws, p
         for (var i = 0; i < actors.Count; ++i)
         {
             if (actors[i].IsTargetable)
+            {
                 return true;
+            }
         }
         return false;
     }
@@ -486,7 +566,9 @@ public sealed class Ex2Bismarck(WorldState ws, Actor primary) : BossModule(ws, p
         for (var i = 0; i < party.Length; ++i)
         {
             if (party[i].InCombat)
+            {
                 return true;
+            }
         }
         return false;
     }
